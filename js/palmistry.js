@@ -56,6 +56,9 @@
       return;
     }
     if (imageUrl) URL.revokeObjectURL(imageUrl);
+    sourceImage = null;
+    $('palm-analyze-btn').disabled = true;
+    showStatus('Đang mở ảnh trên thiết bị…', 'info');
     imageUrl = URL.createObjectURL(file);
     const img = new Image();
     img.onload = () => {
@@ -247,6 +250,8 @@
   function init() {
     if (initialized) return;
     initialized = true;
+    const input = $('palm-image-input');
+    if (input) input.addEventListener('change', event => loadImage(event.target.files && event.target.files[0]));
   }
   global.PALM_READER = { init, loadImage, analyze, clear };
 })(window);

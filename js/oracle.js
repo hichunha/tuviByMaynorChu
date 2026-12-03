@@ -190,10 +190,12 @@
       ? photoAnalysis.observed.map(o => ({ ...o.symbol, observedShape: o.shapeDesc, observedPos: o.position }))
       : symbols.map(s => ({ ...s, observedShape: `Biểu tượng ${s.vi}`, observedPos: s.cupPos || 'Trung tâm tách trà' }));
 
-    const summaryLines = items.map(it =>
-      `**${it.vi}** (*${it.observedPos}*): Quan sát từ ${lc(it.observedShape)} gợi ý ${lc(it.meaning)} Mốc tham khảo: **${it.time}**.`
-    );
-    const conclusion = `Trong chủ đề **${topic}**, tách trà cho thấy sự kết hợp giữa ${items.map(i => `**${i.vi}**`).join(' và ')}. Điều quan trọng nhất lúc này là giữ sự tỉnh táo, lắng nghe trực giác và chuyển hóa tín hiệu biểu tượng thành một bước đi nhỏ nhưng chắc chắn.`;
+    const summaryLines = items.map((it, idx) => {
+      const lead = idx === 0 ? 'Tín hiệu đầu tiên hiện lên là' : idx === items.length - 1 ? 'Khép lại tách trà là hình ảnh' : 'Nối tiếp ngay sau đó là';
+      return `${lead} **${it.vi}** tại *${it.observedPos}*: ${lc(it.meaning)} Nhịp thời gian tự nhiên của dấu hiệu này rơi vào khoảng **${it.time}**.`;
+    });
+    const names = items.map(i => `**${i.vi}**`).join(' hòa quyện cùng ');
+    const conclusion = `Trong câu chuyện **${topic}**, tách trà đang mở ra một bức tranh khá rõ nét qua ${names}. Thay vì cố gắng kiểm soát mọi thứ ngay lập tức, hãy giữ tâm thế dịu lại một nhịp — lắng nghe điều trực giác đang nhắc bạn và chọn một bước đi nhỏ, chắc chắn ngay trong hôm nay.`;
     const safe = safetyCheck(conclusion, topic, qShown);
     return {
       type: 'tealeaf',
@@ -211,17 +213,19 @@
   // Standalone AI Oracle Chat with Knowledge Base retrieval + session context memory
   function askOracleChat({ message, contextReading, userProfile, chatHistory }) {
     const KB = global.MYSTIC_KB;
+    const NUM = global.MYSTIC_NUMEROLOGY;
     const q = nd(message);
     const steps = [];
+    const userName = userProfile && userProfile.name ? userProfile.name : 'bạn';
+    const zodiacNote = userProfile && userProfile.zodiac ? ` (${userProfile.zodiac.sym} ${userProfile.zodiac.name})` : '';
 
-    // 1. Identify request type
     let reqType = 'general';
     if (/(tra|tach tra|ba tra|tea)/.test(q)) reqType = 'tealeaf';
     else if (/(cung|hoang dao|tuong hop|bach duong|kim nguu|song tu|cu giai|su tu|xu nu|thien binh|bo cap|nhan ma|ma ket|bao binh|song ngu|zodiac)/.test(q)) reqType = 'zodiac';
+    else if (/(than so|so chu dao|dinh menh|linh hon|nhan cach)/.test(q)) reqType = 'numerology';
     else if (contextReading || /(la bai|tarot|trai bai|xuoi|nguoc|hoa giai|ket qua)/.test(q)) reqType = 'tarot';
     steps.push(`1. Nhận diện yêu cầu: ${reqType}`);
 
-    // 2. Retrieve from Knowledge Base
     const matchedCard = KB.FULL_TAROT_DECK.find(c => q.includes(nd(c.vi)) || q.includes(nd(c.name)) || q.includes(nd(c.name).replace(/^the /, '')));
     const matchedZodiac = KB.ZODIAC_SIGNS.find(z => q.includes(nd(z.name)) || q.includes(nd(z.en)));
     const matchedTea = KB.TEA_LEAF_DECK.find(t => q.includes(nd(t.vi)) || q.includes(nd(t.name)));
@@ -229,50 +233,49 @@
 
     const lines = [];
     if (matchedCard) {
-      lines.push(`🐾 **Về lá bài ${matchedCard.vi} (${matchedCard.name}):**`);
-      lines.push(`- **Thuộc tính:** ${matchedCard.suitVi} • ${matchedCard.elementFull}.`);
-      lines.push(`- **Chiều Xuôi:** ${matchedCard.up}.`);
-      lines.push(`- **Chiều Ngược:** ${matchedCard.rev}.`);
+      lines.push(`🐾 **${matchedCard.vi} (${matchedCard.name})** mang năng lượng của *${matchedCard.suitVi}* và hành *${matchedCard.elementFull}*.`);
+      lines.push(`Khi xuất hiện ở **chiều xuôi**, lá bài này như một lời nhắc dịu dàng về: ${lc(matchedCard.up)}`);
+      lines.push(`Còn nếu ở **chiều ngược**, đừng vội lo lắng — lá bài chỉ đang mời ${userName} chậm lại để nhìn kỹ hơn: ${lc(matchedCard.rev)}`);
       if (contextReading && contextReading.cards) {
         const inSpread = contextReading.cards.find(c => c.item && c.item.card.id === matchedCard.id);
         if (inSpread) {
-          lines.push(`- **Trong trải bài gần nhất của bạn:** Lá này nằm ở vị trí *${inSpread.position}* (${inSpread.item.isReversed ? 'Ngược' : 'Xuôi'}). ${inSpread.lines[0] || ''}`);
+          lines.push(`✨ Trong trải bài gần nhất của ${userName}, lá này nằm ngay ở vị trí *${inSpread.position}* (${inSpread.item.isReversed ? 'Ngược' : 'Xuôi'}). ${inSpread.lines[0] || ''}`);
         }
       }
     } else if (matchedZodiac) {
-      lines.push(`🐾 **Hồ sơ cung ${matchedZodiac.name} (${matchedZodiac.sym} • ${matchedZodiac.dates}):**`);
-      lines.push(`- **Nguyên tố & Sao chiếu:** ${matchedZodiac.element} (${matchedZodiac.quality}) • ${matchedZodiac.ruler}.`);
-      lines.push(`- **Tính cách:** ${matchedZodiac.traits}`);
-      lines.push(`- **Tình cảm:** ${matchedZodiac.love}`);
-      lines.push(`- **Công việc:** ${matchedZodiac.career}`);
-      lines.push(`- **Lời khuyên Mèo Tiên Tri:** *${matchedZodiac.catTip}*`);
+      lines.push(`🐾 Nhắc đến **${matchedZodiac.name} ${matchedZodiac.sym}** (*${matchedZodiac.dates}*, nguyên tố *${matchedZodiac.element}*):`);
+      lines.push(`${matchedZodiac.traits}`);
+      lines.push(`- **Trong tình cảm:** ${matchedZodiac.love}`);
+      lines.push(`- **Trong công việc:** ${matchedZodiac.career}`);
+      lines.push(`- **Lời nhắn nhỏ từ Mèo:** *“${matchedZodiac.catTip}”*`);
     } else if (matchedTea) {
-      lines.push(`🐾 **Biểu tượng Trà Đạo — ${matchedTea.vi}:**`);
-      lines.push(`- **Vị trí thường gặp:** ${matchedTea.cupPos} • Mốc tham khảo: ${matchedTea.time}.`);
-      lines.push(`- **Ý nghĩa truyền thống:** ${matchedTea.meaning}`);
+      lines.push(`🐾 Hình ảnh **${matchedTea.vi}** trong tách trà thường hiện lên ở *${matchedTea.cupPos.toLowerCase()}* (nhịp thời gian khoảng *${matchedTea.time}*).`);
+      lines.push(`Theo trà đạo cổ, đây là tín hiệu của: ${lc(matchedTea.meaning)} Hãy đón nhận thông điệp này bằng sự thư thái nhé.`);
+    } else if (reqType === 'numerology' && NUM && userProfile && userProfile.birth) {
+      const bc = NUM.analyzeBirthChart(userProfile.birth);
+      if (bc) {
+        lines.push(`🐾 Dựa trên ngày sinh của ${userName}${zodiacNote}, **Số Chủ Đạo ${bc.lifePath} (${bc.info.title})** là sợi chỉ đỏ dẫn đường cho bạn.`);
+        lines.push(`${bc.info.desc} Năm nay bạn đang đi qua nhịp **Năm cá nhân ${bc.personalYear}** — giai đoạn rất hợp để ${bc.lifePath === 1 ? 'chủ động mở lối riêng nhưng vẫn giữ sự lắng nghe' : 'tập trung vào giá trị cốt lõi và bước đi bền bỉ'}.`);
+      }
     } else if (contextReading && contextReading.cards && contextReading.cards.length) {
       const cards = contextReading.cards;
       const first = cards[0], last = cards[cards.length - 1];
-      lines.push(`🐾 **Đối chiếu từ trải bài gần nhất của bạn (*${contextReading.question}*):**`);
+      lines.push(`🐾 Nhìn lại trải bài gần nhất của ${userName} (*“${contextReading.question}”*), mình thấy một mạch cảm xúc khá rõ:`);
       if (/(hoa giai|vuot qua|tro ngai|kho khan|lam gi)/.test(q)) {
         const neg = cards.find(c => c.cls === 'neg') || last;
-        lines.push(`- Điểm cần tháo gỡ nằm ở **${neg.title}** (*${neg.position}*).`);
-        if (contextReading.actions && contextReading.actions.doList) {
-          lines.push(`- **Hành động gợi ý:** ${contextReading.actions.doList[0]}`);
-        }
+        lines.push(`Nút thắt lớn nhất lúc này nằm ở **${neg.title}** (*${neg.position}*). Thay vì tự trách hay gồng mình quá sức, ${userName} hãy thử tháo gỡ từ gốc bằng cách: ${lc(contextReading.actions && contextReading.actions.doList ? contextReading.actions.doList[0] : 'lắng nghe cảm xúc thật của mình trước khi quyết định')}.`);
       } else {
-        lines.push(`- Mạch bài đi từ **${first.title}** đến **${last.title}** (*${contextReading.verdict.label}*).`);
-        lines.push(`- ${contextReading.direct ? contextReading.direct.headline : ''}`);
+        lines.push(`Câu chuyện đi từ **${first.title}** rồi mở dần sang **${last.title}** (*${contextReading.verdict.label}*). ${contextReading.direct ? contextReading.direct.headline : ''}`);
       }
+    } else if (/(tinh yeu|yeu|nguoi ay|co don|chia tay|tinh cam)/.test(q)) {
+      lines.push(`🐾 Chào ${userName}${zodiacNote}, chuyện tình cảm đôi khi không cần vội tìm câu trả lời đúng – sai ngay lập tức, mà cần hiểu lòng mình đang thật sự cần sự bình yên nào.`);
+      lines.push(`Nếu bạn đang băn khoăn về một người cụ thể, hãy thử rút một trải bài Tarot 3 lá ở mục **Xem Tarot** hoặc kiểm tra **Độ Tương Thích** — Mèo sẽ cùng bạn đọc kỹ tâm ý và nhịp kết nối giữa hai người.`);
+    } else if (/(cong viec|su nghiep|tien|tai chinh|hoc|thi|chuyen viec)/.test(q)) {
+      lines.push(`🐾 Chào ${userName}${zodiacNote}, khi đứng trước những ngã rẽ công việc hay tài chính, sự tỉnh táo luôn quan trọng hơn tốc độ.`);
+      lines.push(`Bạn có thể hỏi mình về một lá bài bạn vừa rút, hoặc ghé **Giải Mã Bản Đồ Thần Số Học** để xem định hướng nghề nghiệp hợp với năng lượng bẩm sinh của mình nhất nhé.`);
     } else {
-      const greetingName = userProfile && userProfile.name ? userProfile.name : 'bạn';
-      const zodiacNote = userProfile && userProfile.zodiac ? ` (cung **${userProfile.zodiac.name}**)` : '';
-      lines.push(`🐾 Chào ${greetingName}${zodiacNote}! Mèo Tiên Tri đang lắng nghe bạn.`);
-      lines.push(`- Bạn có thể hỏi tên **1 lá bài Tarot** (ví dụ: *"The Star nghĩa là gì?"*), **1 cung hoàng đạo** (ví dụ: *"Tình yêu của Bọ Cạp?"*), **biểu tượng bã trà**, hoặc **rút bài Tarot** rồi quay lại đây để mình giải sâu hơn từng mối liên kết nhé!`);
-    }
-
-    if (chatHistory && chatHistory.length >= 2) {
-      lines.push(`- *(Mèo vẫn ghi nhớ ngữ cảnh ${Math.min(chatHistory.length, 6)} lượt trao đổi trước trong phiên này để trả lời nối tiếp cho bạn.)*`);
+      lines.push(`🐾 Chào ${userName}${zodiacNote}, Mèo Tiên Tri vẫn đang ở đây lắng nghe bạn.`);
+      lines.push(`Bạn có thể kể cho mình nghe điều bạn đang trăn trở, hỏi ý nghĩa **một lá Tarot** (như *The Star*, *The Lovers*), hỏi về **Cung Hoàng Đạo**, **Bài Trà**, hoặc rút một trải bài mới để mình luận giải sâu hơn nhé.`);
     }
 
     const safe = safetyCheck(lines.join('\n'), reqType, message);
@@ -298,7 +301,7 @@
     const n1 = NUM && name1 ? NUM.analyzeName(name1) : null;
     const n2 = NUM && name2 ? NUM.analyzeName(name2) : null;
 
-    let numScore = null, numDesc = '';
+    let numScore = null, numDesc = '', soulScore = null;
     if (b1 && b2) {
       const lp = NUM.getNumerologyCompatibility(b1.lifePath, b2.lifePath);
       numScore = lp.score;
@@ -310,18 +313,41 @@
     }
     if (b1 && b2 && n1 && n2) {
       const nm = NUM.getNumerologyCompatibility(n1.destiny, n2.destiny);
-      numScore = Math.round((numScore + nm.score) / 2);
-      numDesc += ` Tên gọi (${n1.destiny} & ${n2.destiny}) tạo thêm sự cộng hưởng về giao tiếp.`;
+      const sl = NUM.getNumerologyCompatibility(n1.soul, n2.soul);
+      soulScore = sl.score;
+      numScore = Math.round((numScore * 0.5 + nm.score * 0.25 + sl.score * 0.25));
+      numDesc += ` Tên gọi (Định mệnh ${n1.destiny} & ${n2.destiny}, Linh hồn ${n1.soul} & ${n2.soul}) bổ sung chiều sâu giao tiếp và đồng cảm.`;
     }
 
-    const finalScore = numScore !== null ? Math.round(zRes.score * 0.55 + numScore * 0.45) : zRes.score;
+    const finalScore = numScore !== null ? Math.round(zRes.score * 0.52 + numScore * 0.48) : zRes.score;
     const finalLabel = finalScore >= 88 ? 'Cực kỳ hòa hợp' : finalScore >= 75 ? 'Rất hòa hợp' : finalScore >= 64 ? 'Cân bằng & Bù trừ' : 'Cần kiên nhẫn thấu hiểu';
+
+    const p1Tag = `${zRes.z1.name}${b1 ? ` · Số chủ đạo ${b1.lifePath}` : ''}${n1 ? ` · Tên ${n1.destiny}` : ''}`;
+    const p2Tag = `${zRes.z2.name}${b2 ? ` · Số chủ đạo ${b2.lifePath}` : ''}${n2 ? ` · Tên ${n2.destiny}` : ''}`;
+    const sameEl = zRes.z1.element === zRes.z2.element;
+    const sameQual = zRes.z1.quality === zRes.z2.quality;
+
+    const synthesis = (b1 && b2)
+      ? `Giữa ${zRes.z1.name} (${zRes.z1.element}) mang Số chủ đạo ${b1.lifePath} và ${zRes.z2.name} (${zRes.z2.element}) mang Số chủ đạo ${b2.lifePath} có một sợi dây kết nối khá thú vị với mức hòa hợp ${finalScore}%. ${sameEl ? 'Vì cùng chung nguyên tố nên hai bạn thường hiểu nhau rất nhanh, đôi khi chỉ qua một ánh nhìn hay một câu nói ngắn.' : `Sự gặp gỡ giữa ${zRes.z1.element} và ${zRes.z2.element} tạo ra sức hút tự nhiên: người này có điều mà người kia đang tìm kiếm.`} Khi đặt cạnh cặp số ${b1.lifePath} – ${b2.lifePath}, mối quan hệ sẽ sâu sắc nhất khi cả hai cho nhau không gian để là chính mình.`
+      : `Ở góc độ Hoàng Đạo, ${zRes.z1.name} (${zRes.z1.element}) và ${zRes.z2.name} (${zRes.z2.element}) chạm mức ${zRes.score}%. Nếu bạn nhập thêm ngày sinh và họ tên của cả hai, Mèo sẽ ghép thêm Số Chủ Đạo và chỉ số Linh Hồn để bức tranh giữa hai người hiện lên sâu và sát thực tế hơn.`;
+
+    const love = (b1 && b2)
+      ? `Trong tình cảm, sự kết hợp giữa ${zRes.z1.name} – ${zRes.z2.name} và cặp Số chủ đạo ${b1.lifePath} – ${b2.lifePath}${soulScore ? ` (đồng điệu Linh hồn ${soulScore}%)` : ''} cho thấy: ${numScore >= 85 ? 'hai bạn dễ mang lại cho nhau cảm giác an toàn, tin tưởng và muốn đồng hành đường dài.' : 'cảm xúc dành cho nhau là thật, nhưng cách thể hiện đôi lúc lệch nhịp — chỉ cần nói thẳng điều mình cần thay vì giữ trong lòng, mọi nút thắt sẽ dịu xuống rất nhanh.'}`
+      : `${sameEl ? 'Cùng nguyên tố giúp hai bạn dễ đồng điệu cảm xúc và chia sẻ những điều thầm kín một cách tự nhiên.' : `Khác biệt giữa ${zRes.z1.element} và ${zRes.z2.element} mang lại nét mới mẻ, hấp dẫn, miễn là cả hai kiên nhẫn lắng nghe nhịp cảm xúc của đối phương.`}`;
+
+    const work = `Khi đồng hành trong công việc hay mục tiêu chung: ${sameQual ? `Cả hai đều có cá tính ${zRes.z1.quality.toLowerCase()} và chủ kiến rõ ràng, nên nếu chia rõ phần việc từ đầu thì tiến độ sẽ rất bứt phá.` : `Một người giữ nhịp ${zRes.z1.quality.toLowerCase()} (${zRes.z1.name}), người kia bổ sung nét ${zRes.z2.quality.toLowerCase()} (${zRes.z2.name}) — cặp bài này rất dễ hỗ trợ nhau lấp chỗ trống.`}${n1 && n2 ? ` Tần số tên ${n1.destiny} & ${n2.destiny} cũng gợi ý hai bạn hợp tác hiệu quả nhất khi trao đổi thẳng thắn nhưng nhẹ nhàng.` : ''}`;
+
+    const advice = finalScore >= 82
+      ? 'Nền tảng Hoàng Đạo và Thần Số Học đang nâng đỡ hai bạn rất tốt. Đừng quên dành cho nhau những cuộc trò chuyện không vội vã và giữ thói quen trân trọng những điều nhỏ bé hằng ngày.'
+      : 'Khác biệt không phải là rào cản, mà là nơi hai bạn học cách thấu hiểu nhau sâu hơn. Lúc căng thẳng, hãy chậm lại một nhịp, đặt mình vào góc nhìn của đối phương trước khi phản hồi.';
 
     return {
       z1: zRes.z1, z2: zRes.z2,
       zScore: zRes.score, zDesc: zRes.desc,
       numScore, numDesc,
       b1, b2, n1, n2,
+      p1Tag, p2Tag,
+      aiAnalysis: { synthesis, love, work, advice },
       score: finalScore, label: finalLabel
     };
   }

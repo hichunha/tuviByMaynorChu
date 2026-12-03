@@ -104,6 +104,17 @@
     .cute-gradient-text { background: linear-gradient(120deg, #fef0c7 0%, #f9a8d4 50%, #c4b5fd 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
     .fade-up { animation: fadeUp .45s cubic-bezier(.22,1,.36,1) both; }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .zodiac-wheel { filter: drop-shadow(0 16px 36px rgba(8,4,18,.45)); overflow: visible; }
+    .zodiac-orbit { transform-box: view-box; transform-origin: 50% 50%; animation: zodiacOrbit 52s linear infinite; }
+    .zodiac-node { cursor: pointer; transform-box: fill-box; transform-origin: center; transition: transform .22s ease, filter .22s ease; }
+    .zodiac-node:hover, .zodiac-node:focus-visible { transform: scale(1.16); filter: drop-shadow(0 0 8px var(--sign-color)); outline: none; }
+    .zodiac-node:focus-visible circle:first-child { stroke: #fff; stroke-width: 2.4; }
+    .zodiac-node.active { filter: drop-shadow(0 0 10px var(--sign-color)); }
+    .zodiac-center-glyph { animation: zodiacPulse 3s ease-in-out infinite; transform-origin: center; }
+    .zodiac-tab { min-height: 40px; padding-inline: 1rem; }
+    @keyframes zodiacOrbit { to { transform: rotate(360deg); } }
+    @keyframes zodiacPulse { 0%,100% { transform: scale(1); opacity: .95; } 50% { transform: scale(1.07); opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .zodiac-orbit, .zodiac-center-glyph { animation: none; } }
 
     /* ---------- Deck backs (Clean & Cute) ---------- */
     .deck-back-rws { background: linear-gradient(145deg, #2d2459 0%, #1a1438 100%); border: 2px solid #fcd34d; box-shadow: inset 0 0 14px rgba(252,211,77,.2); }
@@ -127,8 +138,33 @@
     @keyframes shuffleFan3 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(0,-20px) scale(1.07); } }
     @keyframes shuffleFan4 { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(30px,-16px) rotate(10deg); } }
     @keyframes shuffleFan5 { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(64px,-10px) rotate(20deg) scale(1.04); } }
+    @keyframes riffleHalfL {
+      0%,100% { transform: translate(0,0) rotate(0deg); }
+      20%,75% { transform: translate(-48px, 2px) rotate(-11deg); }
+    }
+    @keyframes riffleHalfR {
+      0%,100% { transform: translate(0,0) rotate(0deg); }
+      20%,75% { transform: translate(48px, 2px) rotate(11deg); }
+    }
+    @keyframes riffleFlickL {
+      0% { transform: translate(-48px, 2px) rotate(-11deg) scale(.98); opacity: .95; }
+      45% { transform: translate(-18px, -22px) rotate(-3deg) scale(1.04); opacity: 1; }
+      100% { transform: translate(0px, -2px) rotate(0deg) scale(1); opacity: .95; }
+    }
+    @keyframes riffleFlickR {
+      0% { transform: translate(48px, 2px) rotate(11deg) scale(.98); opacity: .95; }
+      45% { transform: translate(18px, -22px) rotate(3deg) scale(1.04); opacity: 1; }
+      100% { transform: translate(0px, -2px) rotate(0deg) scale(1); opacity: .95; }
+    }
     .deck-float-in { animation: deckFloatIn .55s cubic-bezier(.22,1,.36,1) both; }
     .deck-levitate { animation: deckLevitate 2.4s ease-in-out infinite; }
+    .deck-thick { box-shadow: 0 3px 0 #1b112d, 0 6px 0 rgba(231,196,119,.45), 0 9px 0 #140b24, 0 12px 0 rgba(231,196,119,.3), 0 18px 34px rgba(0,0,0,.65); }
+    .rf-half-l { animation: riffleHalfL 1.15s cubic-bezier(.4,0,.2,1) infinite; }
+    .rf-half-r { animation: riffleHalfR 1.15s cubic-bezier(.4,0,.2,1) infinite; }
+    .rf-flick-l { animation: riffleFlickL .38s cubic-bezier(.22,1,.36,1) infinite; }
+    .rf-flick-r { animation: riffleFlickR .38s cubic-bezier(.22,1,.36,1) infinite .19s; }
+    .rf-flick-l2 { animation: riffleFlickL .38s cubic-bezier(.22,1,.36,1) infinite .1s; }
+    .rf-flick-r2 { animation: riffleFlickR .38s cubic-bezier(.22,1,.36,1) infinite .29s; }
     .sf-idle { transform: translateY(0) rotate(0deg); transition: transform .35s ease; }
     .sf-1 { animation: shuffleFan1 .62s cubic-bezier(.4,0,.2,1) infinite; }
     .sf-2 { animation: shuffleFan2 .62s cubic-bezier(.4,0,.2,1) infinite .06s; }
@@ -190,6 +226,7 @@
     .perspective-1000 { perspective: 1200px; }
     .card-inner { position: relative; width: 100%; height: 100%; transition: transform .72s cubic-bezier(.22,1,.36,1); transform-style: preserve-3d; -webkit-transform-style: preserve-3d; }
     .card-inner.is-flipped { transform: rotateY(180deg); }
+    .card-inner.is-flipped .card-front { animation: cardRevealGlow .72s ease both; }
     .card-face { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 1.15rem; overflow: hidden; transition: opacity .2s ease, visibility .2s ease; }
     .card-back { transform: rotateY(0); z-index: 2; }
     .card-front { transform: rotateY(180deg); z-index: 1; }
@@ -198,6 +235,10 @@
     .mystic-card-glow { box-shadow: 0 12px 26px -6px rgba(8,6,20,.65), 0 0 0 1px rgba(255,255,255,.12); transition: transform .25s, box-shadow .25s; }
     .mystic-card-glow:hover { transform: translateY(-4px); box-shadow: 0 16px 32px -6px rgba(8,6,20,.75), 0 0 20px rgba(249,168,212,.28); }
     .mystic-card-glow:focus-visible { outline: 2px solid #fde68a; outline-offset: 3px; }
+    @keyframes cardRevealGlow { 0% { filter: brightness(1); } 42% { filter: brightness(1.45) drop-shadow(0 0 14px rgba(249,168,212,.55)); } 100% { filter: brightness(1); } }
+    @keyframes cardPickLift { 0% { transform: scale(1) translateY(0); } 45% { transform: scale(1.08) translateY(-12px) rotate(-3deg); } 100% { transform: scale(.86) translateY(0); } }
+    .pool-tile.picked { animation: cardPickLift .42s cubic-bezier(.22,1,.36,1) both; }
+    @media (prefers-reduced-motion: reduce) { .card-inner.is-flipped .card-front, .pool-tile.picked { animation: none; } }
 
     /* ---------- Board layouts ---------- */
     .board-wrap, .celtic { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
@@ -481,23 +522,13 @@
 
         <div id="pick-slots" class="hidden flex flex-wrap gap-2"></div>
 
-        <div id="shuffle-visual" class="py-12 flex flex-col items-center justify-center gap-6 deck-float-in">
-          <div class="relative w-28 h-44 deck-levitate">
-            <div class="absolute -inset-4 rounded-3xl bg-gold-300/15 blur-xl animate-pulse"></div>
-            <div id="tarot-sf-1" class="absolute inset-0 rounded-2xl deck-back-rws sf-idle opacity-80"></div>
-            <div id="tarot-sf-2" class="absolute inset-0 rounded-2xl deck-back-rws sf-idle opacity-90"></div>
-            <div id="tarot-sf-4" class="absolute inset-0 rounded-2xl deck-back-rws sf-idle opacity-90"></div>
-            <div id="tarot-sf-5" class="absolute inset-0 rounded-2xl deck-back-rws sf-idle opacity-80"></div>
-            <div id="tarot-sf-3" class="absolute inset-0 rounded-2xl deck-back-rws sf-idle flex flex-col items-center justify-center gap-2 shadow-2xl">
-              <img src="./assets/mystic-cat-mascot.svg" alt="Mystic Cat" class="w-14 h-14 object-contain" />
-              <span class="text-[10px] text-gold-300 font-bold tracking-widest">✦ ✧ ✦</span>
-            </div>
-          </div>
+        <div id="shuffle-visual" class="py-10 flex flex-col items-center justify-center gap-6 deck-float-in">
+          <div id="shuffle-stage-box" class="relative w-32 h-48 flex items-center justify-center deck-levitate"></div>
           <p id="shuffle-phase-text" class="font-serif italic text-xl text-gold-200 animate-pulse">Bộ bài đang nổi lên &amp; tụ khí...</p>
         </div>
 
         <div id="card-pool-container" class="hidden space-y-3">
-          <p class="text-xs text-purple-200/75 text-center">Các lá bài đã tõe ra — chạm vào lá bài khiến bạn có cảm giác thu hút nhất.</p>
+          <p id="pool-fan-caption" class="text-xs text-purple-200/80 text-center">Đủ 78 lá bài đã xào &amp; chìa ra — chạm chọn lá thu hút bạn nhất.</p>
           <div id="card-pool-grid" class="tarot-fan-wrap max-h-[440px] overflow-y-auto p-3 sub-panel"></div>
         </div>
       </section>
@@ -513,7 +544,7 @@
             </div>
             <div class="flex flex-wrap items-center gap-2.5">
               <button type="button" onclick="flipAllCards()" class="px-4 py-2.5 rounded-full bg-mystic hover:bg-purple-800/70 border border-white/20 text-gold-200 text-xs sm:text-sm font-bold transition flex items-center gap-2"><i class="fa-solid fa-eye text-pink-300"></i><span>Lật tất cả</span></button>
-              <button type="button" id="trigger-ai-btn" onclick="requestAIInterpretation()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-pink-400 via-rose-300 to-amber-300 hover:brightness-105 text-void font-display font-bold text-xs sm:text-sm shadow-[0_6px_20px_rgba(244,114,182,0.35)] transition flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Xem Luận Giải Chi Tiết</span></button>
+              <button type="button" id="trigger-ai-btn" disabled onclick="requestAIInterpretation()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-pink-400 via-rose-300 to-amber-300 hover:brightness-105 text-void font-display font-bold text-xs sm:text-sm shadow-[0_6px_20px_rgba(244,114,182,0.35)] transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Lật đủ lá để luận giải</span></button>
             </div>
           </div>
           <p class="text-xs text-center text-purple-200/65">Chạm từng lá để lật, hoặc nhấn "Ý nghĩa" để xem giải mã riêng của lá bài đó.</p>
@@ -640,7 +671,7 @@
             </div>
             <div class="flex gap-2">
               <button type="button" onclick="flipAllTeaDealCards()" class="px-3.5 py-2 rounded-full bg-abyss border border-gold-300/30 text-xs font-bold text-gold-200">Lật tất cả</button>
-              <button type="button" onclick="renderDetailedTeaReading()" class="px-4 py-2 rounded-full bg-gold-300 text-void text-xs font-bold">Luận giải chi tiết</button>
+              <button type="button" id="tea-reading-btn" disabled onclick="renderDetailedTeaReading()" class="px-4 py-2 rounded-full bg-gold-300 text-void text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed">Lật đủ lá để luận giải</button>
             </div>
           </div>
           <div id="tea-board-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4 justify-items-center"></div>
@@ -652,18 +683,26 @@
 
       <!-- E. CUNG HOÀNG ĐẠO -->
       <section id="view-zodiac" class="app-view hidden space-y-5 fade-up">
-        <div class="glass-panel rounded-3xl p-5 space-y-4 text-center">
-          <div id="zodiac-wheel-box"></div>
-          <div class="flex items-center justify-center gap-2">
-            <span class="text-xs text-blush-200/80">Tìm theo ngày sinh:</span>
-            <input type="date" id="zodiac-birth-input" onchange="detectZodiacFromInput()" class="rounded-full bg-void/85 border border-gold-300/35 px-3.5 py-1.5 text-xs text-gold-200 focus:outline-none">
+        <div class="glass-panel rounded-3xl p-4 sm:p-6 space-y-5 overflow-hidden">
+          <div class="text-center space-y-1">
+            <h3 class="font-display text-2xl text-gold-200 font-bold">Bản đồ 12 cung</h3>
+            <p class="text-xs text-purple-100/65">Chạm vào một biểu tượng để khám phá nét riêng của cung đó</p>
           </div>
-          <div class="flex justify-center gap-2" id="zodiac-tab-bar">
-            <button type="button" onclick="setZodiacTab('overview')" data-ztab="overview" class="chip on">Tổng Quan</button>
-            <button type="button" onclick="setZodiacTab('love')" data-ztab="love" class="chip">Tình Yêu</button>
-            <button type="button" onclick="setZodiacTab('career')" data-ztab="career" class="chip">Công Việc</button>
+          <div id="zodiac-wheel-box" class="mx-auto w-full max-w-[22rem]"></div>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-2 rounded-2xl bg-void/45 p-3">
+            <label for="zodiac-birth-input" class="text-xs text-blush-200/85">Tìm cung theo ngày sinh</label>
+            <input type="date" id="zodiac-birth-input" onchange="detectZodiacFromInput()" class="w-full sm:w-auto rounded-full bg-void/85 border border-gold-300/35 px-3.5 py-2 text-xs text-gold-200 focus:outline-none">
           </div>
-          <div id="zodiac-detail-box" class="sub-panel p-4 text-left text-sm space-y-2"></div>
+          <div class="space-y-3">
+            <div id="zodiac-tab-bar" class="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Các chủ đề luận giải cung hoàng đạo">
+              <button type="button" role="tab" aria-controls="zodiac-detail-box" aria-selected="true" onclick="setZodiacTab('overview')" data-ztab="overview" class="chip zodiac-tab on">Tổng quan</button>
+              <button type="button" role="tab" aria-controls="zodiac-detail-box" aria-selected="false" onclick="setZodiacTab('love')" data-ztab="love" class="chip zodiac-tab">Tình cảm</button>
+              <button type="button" role="tab" aria-controls="zodiac-detail-box" aria-selected="false" onclick="setZodiacTab('career')" data-ztab="career" class="chip zodiac-tab">Công việc</button>
+              <button type="button" role="tab" aria-controls="zodiac-detail-box" aria-selected="false" onclick="setZodiacTab('friendship')" data-ztab="friendship" class="chip zodiac-tab">Kết nối</button>
+            </div>
+            <div id="zodiac-detail-box" class="sub-panel rounded-2xl p-4 sm:p-5 text-left text-sm space-y-3" role="tabpanel" aria-live="polite"></div>
+          </div>
+          <p class="text-[10px] text-center text-purple-200/55">Chiêm tinh học mang tính tham khảo và tự khám phá; ngày sinh ranh giới cung có thể khác đôi chút theo năm.</p>
         </div>
       </section>
 
@@ -672,13 +711,13 @@
         <div class="glass-panel rounded-3xl p-5 space-y-5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="sub-panel p-3.5 space-y-2">
-              <div class="text-xs font-bold text-gold-300">Người thứ nhất (Bạn)</div>
+              <div class="text-xs font-bold text-gold-300"><i class="fa-solid fa-user mr-1.5"></i>Bạn</div>
               <input type="text" id="compat-n1" oninput="renderZodiacCompat()" placeholder="Tên bạn (tùy chọn)" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2 text-xs text-gold-200 focus:outline-none">
               <input type="date" id="compat-b1" onchange="renderZodiacCompat()" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2 text-xs text-gold-200 focus:outline-none">
               <select id="compat-z1" onchange="renderZodiacCompat()" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2 text-xs text-gold-200 focus:outline-none"></select>
             </div>
             <div class="sub-panel p-3.5 space-y-2">
-              <div class="text-xs font-bold text-blush-200">Người thứ hai</div>
+              <div class="text-xs font-bold text-blush-200"><i class="fa-solid fa-heart mr-1.5"></i>Đối phương</div>
               <input type="text" id="compat-n2" oninput="renderZodiacCompat()" placeholder="Tên đối phương (tùy chọn)" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2 text-xs text-gold-200 focus:outline-none">
               <input type="date" id="compat-b2" onchange="renderZodiacCompat()" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2 text-xs text-gold-200 focus:outline-none">
               <select id="compat-z2" onchange="renderZodiacCompat()" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2 text-xs text-gold-200 focus:outline-none"></select>
@@ -750,7 +789,7 @@
             <p class="text-sm text-purple-100/75 max-w-lg mx-auto">Chụp hoặc chọn ảnh lòng bàn tay. Mô hình có sẵn tìm bàn tay; bộ dò ảnh thử nghiệm đánh dấu những đường nét tương phản ngay trên thiết bị.</p>
           </div>
           <div class="sub-panel rounded-2xl p-4 space-y-3">
-            <label class="block"><span class="text-xs font-semibold text-gold-200 block mb-1.5">Ảnh lòng bàn tay</span><input id="palm-image-input" type="file" accept="image/*" capture="environment" onchange="PALM_READER.loadImage(this.files && this.files[0])" class="block w-full text-xs text-purple-100 file:mr-3 file:rounded-full file:border-0 file:bg-gold-300 file:px-4 file:py-2 file:text-xs file:font-bold file:text-void"></label>
+            <label class="block"><span class="text-xs font-semibold text-gold-200 block mb-1.5">Ảnh lòng bàn tay</span><input id="palm-image-input" type="file" accept="image/*" capture="environment" class="block w-full text-xs text-purple-100 file:mr-3 file:rounded-full file:border-0 file:bg-gold-300 file:px-4 file:py-2 file:text-xs file:font-bold file:text-void"></label>
             <p class="text-[11px] text-purple-200/65 leading-relaxed">Ảnh rõ, đủ sáng, chụp thẳng từ trên xuống; mở rộng các ngón tay và để trọn lòng bàn tay trong khung. Chỉ chụp một bàn tay.</p>
           </div>
           <div id="palm-preview-wrap" class="hidden relative overflow-hidden rounded-2xl border border-gold-300/25 bg-void/80"><canvas id="palm-preview" class="block w-full h-auto"></canvas></div>
@@ -1473,6 +1512,50 @@
       return copy;
     }
     function getQuestion() { return $('user-question').value.trim(); }
+    function renderDeckShuffleHTML(backCls, isShuffling) {
+      if (!isShuffling) {
+        return `
+          <div class="relative w-28 h-44">
+            <div class="absolute -inset-5 rounded-3xl bg-gold-300/20 blur-xl animate-pulse"></div>
+            <div class="absolute inset-0 rounded-2xl ${backCls} deck-thick flex flex-col items-center justify-center gap-2">
+              <img src="./assets/mystic-cat-mascot.svg" alt="Mystic Cat" class="w-14 h-14 object-contain" />
+              <span class="text-[10px] text-gold-300 font-bold tracking-widest">✦ ✧ ✦</span>
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="relative w-28 h-44">
+          <div class="absolute -inset-6 rounded-full bg-gold-300/20 blur-2xl animate-pulse"></div>
+          <div class="absolute inset-0 rounded-2xl ${backCls} deck-thick rf-half-l opacity-95"></div>
+          <div class="absolute inset-0 rounded-2xl ${backCls} deck-thick rf-half-r opacity-95"></div>
+          <div class="absolute inset-0 rounded-2xl ${backCls} rf-flick-l"></div>
+          <div class="absolute inset-0 rounded-2xl ${backCls} rf-flick-r"></div>
+          <div class="absolute inset-0 rounded-2xl ${backCls} rf-flick-l2"></div>
+          <div class="absolute inset-0 rounded-2xl ${backCls} rf-flick-r2 flex flex-col items-center justify-center gap-1.5 shadow-2xl">
+            <img src="./assets/mystic-cat-mascot.svg" alt="Mystic Cat" class="w-12 h-12 object-contain" />
+            <span class="text-[10px] text-gold-300 font-bold tracking-widest">✦ ✧ ✦</span>
+          </div>
+        </div>`;
+    }
+    function renderFullDeckFanHTML(total, backCls, iconCls, clickHandlerName, idPrefix) {
+      const perRow = window.innerWidth < 640 ? 13 : 16;
+      const rows = [];
+      for (let start = 0; start < total; start += perRow) {
+        const sliceLen = Math.min(perRow, total - start);
+        const mid = (sliceLen - 1) / 2;
+        let rowHtml = '';
+        for (let offset = 0; offset < sliceLen; offset++) {
+          const i = start + offset;
+          const rel = offset - mid;
+          const rot = (rel * 2.4).toFixed(1);
+          const ty = (Math.pow(rel, 2) * 0.45).toFixed(1);
+          const delay = Math.min(offset * 18 + Math.floor(start / perRow) * 65, 520);
+          rowHtml += `<button type="button" id="${idPrefix}-${i}" onclick="${clickHandlerName}(${i})" aria-label="Chọn lá bài số ${i + 1}" style="--rot:${rot}deg;--ty:${ty}px;animation-delay:${delay}ms" class="tarot-fan-card ${backCls}"><i class="fa-solid ${iconCls} text-[11px]"></i></button>`;
+        }
+        rows.push(`<div class="tarot-fan-row">${rowHtml}</div>`);
+      }
+      return rows.join('');
+    }
     let tarotRitualTimers = [];
     function clearTarotRitualTimers() {
       tarotRitualTimers.forEach(t => clearTimeout(t));
@@ -1499,64 +1582,39 @@
       $('auto-pick-btn').classList.add('hidden'); $('undo-btn').classList.add('hidden');
 
       const back = getDeckBackClass();
-      [1, 2, 3, 4, 5].forEach(n => {
-        const el = $('tarot-sf-' + n);
-        if (el) {
-          el.className = el.className.replace(/deck-back-\w+/g, back).replace(/\bsf-\d\b/g, 'sf-idle');
-          if (!el.className.includes('sf-idle')) el.classList.add('sf-idle');
-        }
-      });
-
-      $('picking-phase-label').textContent = 'Bước 1/3 • Khai mở bộ bài';
+      if ($('shuffle-stage-box')) $('shuffle-stage-box').innerHTML = renderDeckShuffleHTML(back, false);
+      $('picking-phase-label').textContent = 'Bước 1/3 • Bộ bài nổi lên';
       $('picking-instruction').textContent = 'Tập trung tâm trí vào câu hỏi của bạn';
-      if ($('shuffle-phase-text')) $('shuffle-phase-text').textContent = 'Bộ bài đang nổi lên & tụ khí...';
+      if ($('shuffle-phase-text')) $('shuffle-phase-text').textContent = `Bộ bài ${state.pool.length} lá đang nổi lên & tụ khí...`;
       $('ritual-question').textContent = getQuestion() ? `“${getQuestion()}”` : '';
       $('pick-counter-badge').textContent = `Đã chọn: 0 / ${state.spreadCount}`;
       updateStepper(2);
       $('picking-stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-      // Phase 2: Riffle & swirl shuffle
+      // Phase 2: Riffle shuffle
       tarotRitualTimers.push(setTimeout(() => {
-        [1, 2, 3, 4, 5].forEach(n => {
-          const el = $('tarot-sf-' + n);
-          if (el) { el.classList.remove('sf-idle'); el.classList.add('sf-' + n); }
-        });
+        if ($('shuffle-stage-box')) $('shuffle-stage-box').innerHTML = renderDeckShuffleHTML(back, true);
         $('picking-phase-label').textContent = 'Bước 2/3 • Đang xào trộn';
-        if ($('shuffle-phase-text')) $('shuffle-phase-text').textContent = 'Mystic Cat đang xào trộn năng lượng bộ bài...';
+        if ($('shuffle-phase-text')) $('shuffle-phase-text').textContent = `Đang xào trộn đủ ${state.pool.length} lá bài...`;
       }, 480));
 
-      // Phase 3: Fan out cards for picking
+      // Phase 3: Fan out full deck
       tarotRitualTimers.push(setTimeout(() => {
         $('shuffle-visual').classList.add('hidden');
         $('card-pool-container').classList.remove('hidden');
         $('pick-slots').classList.remove('hidden');
         $('auto-pick-btn').classList.remove('hidden');
-        $('picking-phase-label').textContent = state.systemMode === 'tealeaf' ? 'Bước 3/3 • Bộ Bài Trà đã tõe ra' : 'Bước 3/3 • Bộ bài Tarot đã tõe ra';
+        $('picking-phase-label').textContent = `Bước 3/3 • Đủ ${state.pool.length} lá đã chìa ra`;
         $('picking-instruction').textContent = `Chạm chọn ${state.spreadCount} lá bài thu hút bạn nhất`;
+        if ($('pool-fan-caption')) $('pool-fan-caption').textContent = `Đủ ${state.pool.length} lá bài đã xào & chìa ra — chạm vào lá thu hút bạn nhất.`;
         renderFaceDownPool(); renderSlots();
-      }, 1750));
+      }, 1900));
     }
     function getDeckBackClass() { return state.systemMode === 'tealeaf' ? 'deck-back-tealeaf' : `deck-back-${state.deckStyle}`; }
     function renderFaceDownPool() {
       const back = getDeckBackClass();
       const icon = state.systemMode === 'tealeaf' ? 'fa-mug-hot text-amber-300/80' : 'fa-cat text-gold-200/80';
-      const perRow = window.innerWidth < 640 ? 13 : 16;
-      const rows = [];
-      for (let start = 0; start < state.pool.length; start += perRow) {
-        const slice = state.pool.slice(start, start + perRow);
-        const mid = (slice.length - 1) / 2;
-        const rowHtml = slice.map((_, offset) => {
-          const i = start + offset;
-          const rel = offset - mid;
-          const rot = (rel * 2.4).toFixed(1);
-          const ty = (Math.pow(rel, 2) * 0.45).toFixed(1);
-          const delay = Math.min(offset * 22 + Math.floor(start / perRow) * 70, 520);
-          return `<button type="button" id="pool-card-${i}" onclick="pickCardFromPool(${i})" aria-label="Chọn lá bài số ${i + 1}" style="--rot:${rot}deg;--ty:${ty}px;animation-delay:${delay}ms"
-            class="tarot-fan-card ${back}"><i class="fa-solid ${icon} text-[11px]"></i></button>`;
-        }).join('');
-        rows.push(`<div class="tarot-fan-row">${rowHtml}</div>`);
-      }
-      $('card-pool-grid').innerHTML = rows.join('');
+      $('card-pool-grid').innerHTML = renderFullDeckFanHTML(state.pool.length, back, icon, 'pickCardFromPool', 'pool-card');
     }
     function renderSlots() {
       const sp = SPREADS.find(s => s.count === state.spreadCount);
@@ -1674,7 +1732,17 @@
       const size = state.spreadCount === 1 ? 'bcard-lg' : '';
       grid.innerHTML = state.selectedMainCards.map((item, idx) => cardHTML(item, idx, size, celtic ? `cc-${idx + 1}` : '')).join('');
       renderTeaBoard();
+      updateReadingUnlock();
       $('spread-board').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function updateReadingUnlock() {
+      const button = $('trigger-ai-btn');
+      if (!button) return;
+      const mainReady = state.selectedMainCards.length === state.spreadCount && state.selectedMainCards.every(card => card.flipped);
+      const teaReady = state.systemMode !== 'hybrid' || state.selectedTeaCards.every(card => card.flipped);
+      const ready = mainReady && teaReady;
+      button.disabled = !ready;
+      button.querySelector('span').textContent = ready ? 'Xem Luận Giải Chi Tiết' : 'Lật đủ lá để luận giải';
     }
     function renderTeaBoard() {
       const board = $('hybrid-tea-board');
@@ -1696,12 +1764,14 @@
             </div>
           </div>`;
       }).join('');
+      updateReadingUnlock();
     }
     function toggleFlipMainCard(idx) {
       const it = state.selectedMainCards[idx]; it.flipped = !it.flipped;
       const el = $('main-card-inner-' + idx); if (el) el.classList.toggle('is-flipped', it.flipped);
+      updateReadingUnlock();
     }
-    function toggleFlipTeaCard(idx) { state.selectedTeaCards[idx].flipped = !state.selectedTeaCards[idx].flipped; renderTeaBoard(); }
+    function toggleFlipTeaCard(idx) { state.selectedTeaCards[idx].flipped = !state.selectedTeaCards[idx].flipped; renderTeaBoard(); updateReadingUnlock(); }
     function flipAllCards() {
       state.selectedMainCards.forEach((c, idx) => {
         if (c.flipped) return;
@@ -1709,6 +1779,7 @@
         setTimeout(() => { const el = $('main-card-inner-' + idx); if (el) el.classList.add('is-flipped'); }, idx * 100);
       });
       if (state.systemMode === 'hybrid') { state.selectedTeaCards.forEach(c => (c.flipped = true)); renderTeaBoard(); }
+      updateReadingUnlock();
     }
     function openMainCardDetail(idx) {
       const item = state.selectedMainCards[idx], c = item.card, isTea = item.type === 'tealeaf';
@@ -2074,21 +2145,21 @@
       // Storyline synthesis
       if (total >= 2) {
         const chain = items.map((it, i) => `**${it.card.vi}${it.isReversed ? ' (ngược)' : ''}** (*${interps[i].core}*)`).join(' → ');
-        overview.push(`**Mạch truyện xuyên suốt:** Dòng chảy câu chuyện đi theo trình tự: ${chain}. Nhịp chuyển từ **${items[0].card.vi}** sang **${items[total - 1].card.vi}** cho thấy vấn đề không đứng yên mà đang dịch chuyển từng bước.`);
+        overview.push(`**Mạch truyện xuyên suốt:** Trải bài mở ra một hành trình chuyển biến rõ nét: ${chain}. Từ **${items[0].card.vi}** đến **${items[total - 1].card.vi}**, mọi thứ đang dần dịch chuyển theo từng bước bạn chọn.`);
       } else {
-        overview.push(`**Thông điệp tập trung:** Toàn bộ năng lượng trải bài dồn vào một lá duy nhất **${items[0].card.vi}${items[0].isReversed ? ' (ngược)' : ''}** — cho câu trả lời trực diện và rõ nét nhất cho câu hỏi của bạn.`);
+        overview.push(`**Thông điệp tập trung:** Năng lượng của trải bài hội tụ trọn vẹn vào **${items[0].card.vi}${items[0].isReversed ? ' (ngược)' : ''}** — như một tấm gương soi thẳng vào điều bạn đang trăn trở nhất lúc này.`);
       }
 
       if (tarotItems.length) {
         overview.push(majors.length >= Math.ceil(tarotItems.length / 2)
-          ? `**${majors.length}/${tarotItems.length} lá là Ẩn Chính**: vấn đề bạn hỏi gắn với bước ngoặt quan trọng và bài học trưởng thành lớn.`
+          ? `**${majors.length}/${tarotItems.length} lá là Ẩn Chính**: câu hỏi này chạm vào một bước ngoặt quan trọng, nơi bạn đang học một bài học trưởng thành sâu sắc.`
           : majors.length === 0
-            ? `Toàn bộ là **Ẩn Phụ**: cục diện nằm hoàn toàn trong tầm kiểm soát và hành động hằng ngày của bạn.`
-            : `Có **${majors.length} lá Ẩn Chính** xen kẽ Ẩn Phụ: phần lớn bạn chủ động xoay chuyển được, nhưng có ${majors.length} điểm nhấn mang tính bước ngoặt.`);
+            ? `Toàn bộ là **Ẩn Phụ**: cục diện hiện tại nằm trong tầm tay bạn — từng lựa chọn nhỏ hằng ngày sẽ quyết định hướng đi tiếp theo.`
+            : `Có **${majors.length} lá Ẩn Chính** đan xen Ẩn Phụ: phần lớn bạn vẫn chủ động xoay chuyển được, nhưng có ${majors.length} điểm chạm mang tính bước ngoặt cần trân trọng.`);
         patterns.push(`${majors.length} Ẩn Chính / ${minors.length} Ẩn Phụ`);
-        if (reversed.length === 0) overview.push('Tất cả lá đều **xuôi**: dòng chảy thông suốt, ít lực cản ngầm.');
-        else if (reversed.length > total / 2) overview.push(`**${reversed.length}/${total} lá ngược**: nội tâm đang giằng co hoặc hoàn cảnh cần tháo từng nút thắt trước khi tăng tốc.`);
-        else overview.push(`**${total - reversed.length} lá xuôi, ${reversed.length} lá ngược**: giai đoạn chuyển giao, vừa mở cơ hội vừa cần tỉnh táo điều chỉnh.`);
+        if (reversed.length === 0) overview.push('Tất cả lá đều **xuôi**: dòng năng lượng đang chảy khá êm, ít lực cản ngầm.');
+        else if (reversed.length > total / 2) overview.push(`**${reversed.length}/${total} lá ngược**: bên trong bạn có thể đang có chút giằng co hoặc mệt mỏi — hãy cho phép mình tháo từng nút thắt nhẹ nhàng thay vì ép bản thân tăng tốc.`);
+        else overview.push(`**${total - reversed.length} lá xuôi, ${reversed.length} lá ngược**: giai đoạn chuyển giao vừa có cơ hội mở ra, vừa nhắc bạn giữ sự tỉnh táo ở vài điểm nhạy cảm.`);
         patterns.push(`${reversed.length} lá ngược`);
       }
 
@@ -2347,8 +2418,11 @@
     function skipThinking() { if (state.thinkFinish) { const f = state.thinkFinish; cancelThinking(); f(); } }
     function requestAIInterpretation() {
       if (!state.selectedMainCards.length) return;
+      if (state.selectedMainCards.some(card => !card.flipped) || (state.systemMode === 'hybrid' && state.selectedTeaCards.some(card => !card.flipped))) {
+        showToast('Hãy lật tất cả các lá bài trước khi xem luận giải chi tiết.');
+        return;
+      }
       cancelThinking();
-      flipAllCards();
       const r = buildReading();
       state.reading = r; state.readingText = readingToPlain(r);
       const sec = $('ai-reading-section');
@@ -2413,42 +2487,42 @@
       const mention = items.find(it => { const v = nd(it.card.vi), n = nd(it.card.name); return q.includes(v) || q.includes(n) || q.includes(n.replace(/^the /, '')); });
       if (mention) {
         const i = items.indexOf(mention), ip = r.interps[i];
-        return `**${mention.card.vi}${mention.isReversed ? ' (ngược)' : ''}** ở vị trí *${mention.position.replace(/^\d+\.\s*/, '')}* nói lên: ${ip.core}.\n- ${ip.lines.slice(0, 2).map(plain).join(' ')}\n- **Ứng dụng thực tế:** hãy thực hiện ${lens.act}${ip.cls === 'neg' ? `, đồng thời tránh ${lens.risk}` : ''}.` + (i > 0 ? `\n- **Kết nối lá trước (${items[i - 1].card.vi}):** ${r.interps[i - 1].cls === ip.cls ? 'cùng chiều năng lượng, củng cố thêm xu hướng' : 'có sự chuyển sắc, đánh dấu bước ngoặt trong diễn biến'}.` : '');
+        return `Khi nhìn sâu vào **${mention.card.vi}${mention.isReversed ? ' (ngược)' : ''}** ở vị trí *${mention.position.replace(/^\d+\.\s*/, '')}*, thông điệp cốt lõi hiện lên là: ${ip.core}.\n- ${ip.lines.slice(0, 2).map(plain).join(' ')}\n- **Gợi ý nhẹ cho bạn:** lúc này bạn có thể ưu tiên ${lens.act}${ip.cls === 'neg' ? `, và để tâm tránh ${lens.risk} nhé` : ''}.` + (i > 0 ? `\n- **Nhịp nối với lá trước (${items[i - 1].card.vi}):** ${r.interps[i - 1].cls === ip.cls ? 'hai lá đang nâng đỡ cùng một hướng, giúp thông điệp càng thêm rõ ràng' : 'có một sự chuyển sắc đáng chú ý — đánh dấu bước ngoặt trong cảm xúc hoặc hoàn cảnh của bạn'}.` : '');
       }
       if (/(hoa giai|vuot qua|khac phuc|tro ngai|kho khan|xau)/.test(q)) {
         let w = 0; r.interps.forEach((ip, i) => { if (ip.tone < r.interps[w].tone) w = i; });
-        return `Điểm cần hóa giải nhất nằm ở **${items[w].card.vi}${items[w].isReversed ? ' (ngược)' : ''}** (*${items[w].position.replace(/^\d+\.\s*/, '')}*): ${r.interps[w].core}.\n- **Bước 1 (Nhận diện):** Không né tránh ${lens.risk}.\n- **Bước 2 (Hành động):** Chuyển hướng năng lượng sang ${lens.act}.\n- **Bước 3 (Điểm tựa):** Tận dụng thế mạnh từ **${items[r.keyIdx].card.vi}** để giữ vững thế chủ động.`;
+        return `Nút thắt lớn nhất lúc này nằm ở **${items[w].card.vi}${items[w].isReversed ? ' (ngược)' : ''}** (*${items[w].position.replace(/^\d+\.\s*/, '')}*) với thông điệp: ${r.interps[w].core}.\n- **Nhìn thẳng nhưng nhẹ lòng:** đừng vội tự trách hay né tránh ${lens.risk}.\n- **Chuyển nhịp hành động:** thử bắt đầu bằng ${lens.act} — chỉ cần một bước nhỏ thôi cũng đủ làm dòng năng lượng thông thoáng hơn.\n- **Điểm tựa của bạn:** lá **${items[r.keyIdx].card.vi}** vẫn đang nâng đỡ để bạn giữ được thế chủ động.`;
       }
       if (/(nguoi cu|quay lai|tai hop)/.test(q)) {
         const o = items[r.outcomeIdx];
         const positive = r.pct >= 58;
-        return `Xét trên toàn trải bài (${r.pct}/100) với lá kết quả **${o.card.vi}**: ${positive ? 'vẫn còn sợi dây kết nối và cơ hội nói chuyện lại' : 'năng lượng hiện tại thiên về khép lại để chữa lành hơn là quay lại vội vàng'}.\n- Điều quan trọng nhất lúc này là giải quyết gốc rễ vấn đề cũ thay vì chỉ lặp lại cảm xúc trước kia.`;
+        return `Nhìn tổng thể trải bài (${r.pct}/100) cùng lá kết quả **${o.card.vi}**: ${positive ? 'giữa hai người vẫn còn một sợi dây kết nối và cơ hội mở lòng trò chuyện lại' : 'năng lượng hiện tại đang khuyên bạn ưu tiên chữa lành và bình yên cho bản thân trước khi nghĩ đến chuyện quay lại'}.\n- Nếu có nối lại, điều quan trọng nhất là cả hai thật sự giải quyết gốc rễ hiểu lầm cũ chứ không chỉ lặp lại cảm xúc nhất thời.`;
       }
       if (/(7 ngay|hanh dong|lam gi|nen lam|ke hoach|buoc tiep)/.test(q))
-        return `Lộ trình hành động Chu Tuấn Anh gợi ý từ trải bài:\n` + r.actions.steps.map(s => `- **${s.when}:** ${s.text}`).join('\n');
+        return `Để 7 ngày tới nhẹ nhàng mà vẫn hiệu quả, bạn có thể đi theo nhịp gợi ý từ trải bài:\n` + r.actions.steps.map(s => `- **${s.when}:** ${s.text}`).join('\n');
       if (/(quan trong nhat|then chot|la nao|noi bat)/.test(q)) {
         const k = items[r.keyIdx];
-        return `Lá then chốt là **${k.card.vi}${k.isReversed ? ' (ngược)' : ''}** tại *${k.position.replace(/^\d+\.\s*/, '')}*: ${r.interps[r.keyIdx].core}.\n- Lá này giữ trọng số cao nhất${k.card.category === 'major' ? ' và thuộc bộ Ẩn Chính' : ''}, đóng vai trò trục xoay của toàn trải bài.`;
+        return `Trái tim của cả trải bài nằm ở **${k.card.vi}${k.isReversed ? ' (ngược)' : ''}** (*${k.position.replace(/^\d+\.\s*/, '')}*): ${r.interps[r.keyIdx].core}.\n- Lá này giữ vai trò như điểm xoay chính${k.card.category === 'major' ? ' (lại thuộc bộ Ẩn Chính)' : ''}, cho thấy chỉ cần bạn xử lý tốt thông điệp của lá này, các phần còn lại sẽ tự động sáng rõ theo.`;
       }
       if (/(khi nao|bao gio|thoi diem|may thang|bao lau)/.test(q)) {
         const o = items[r.outcomeIdx];
-        return `Theo lá kết quả **${o.card.vi}**, mốc ứng nghiệm ước tính khoảng **${timeOf(o)}**.\n- Mốc này có thể rút ngắn nếu bạn chủ động thực hiện ${lens.act}.`;
+        return `Theo nhịp của lá kết quả **${o.card.vi}**, dấu hiệu chuyển biến rõ nét thường rơi vào khoảng **${timeOf(o)}**.\n- Thời gian không cố định cứng nhắc — khi bạn chủ động ${lens.act}, mọi thứ thường đến sớm và êm hơn dự kiến.`;
       }
       if (/(doi phuong|nguoi ay|nguoi kia|nghi gi|anh ay|co ay|ho nghi)/.test(q)) {
         const t = items.find(it => posRole(it.position) === 'other') || items[Math.min(1, items.length - 1)];
         const ti = r.interps[items.indexOf(t)];
-        return `Qua lá **${t.card.vi}${t.isReversed ? ' (ngược)' : ''}** (*${t.position.replace(/^\d+\.\s*/, '')}*), năng lượng đối phương ${ti.cls === 'pos' ? 'cởi mở và thiện chí' : ti.cls === 'neg' ? 'đang dè dặt hoặc có bận tâm riêng' : 'chưa bộc lộ rõ, còn cân nhắc'}: ${ti.core}.\n- Cách tốt nhất vẫn là giao tiếp chân thành, nhẹ nhàng thay vì suy đoán.`;
+        return `Qua **${t.card.vi}${t.isReversed ? ' (ngược)' : ''}** (*${t.position.replace(/^\d+\.\s*/, '')}*), tâm thế của đối phương lúc này ${ti.cls === 'pos' ? 'khá cởi mở, có thiện chí và vẫn để tâm đến bạn' : ti.cls === 'neg' ? 'có phần dè dặt hoặc đang tự loay hoay với áp lực riêng' : 'còn đang quan sát và cân nhắc khá kỹ trước khi bộc lộ'}: ${ti.core}.\n- Thay vì tự đoán rồi mệt lòng, một cuộc trò chuyện chân thành, nhẹ nhàng sẽ giúp cả hai hiểu nhau nhanh hơn rất nhiều.`;
       }
       if (/(ngu hanh|tu vi|ban menh|tuoi|so chu dao|than so)/.test(q)) {
-        if (!state.easternProfile) return `Bạn chưa nhập ngày sinh ở Bước 1. Hãy nhập ngày sinh để đối chiếu chính xác Can Chi & Nạp Âm bản mệnh với trải bài.`;
+        if (!state.easternProfile) return `Bạn chưa nhập ngày sinh ở phần tùy chọn. Chỉ cần thêm ngày sinh, Mèo sẽ đối chiếu ngay Can Chi, Nạp Âm bản mệnh và Số Chủ Đạo với các lá bài bạn vừa rút.`;
         const ep = state.easternProfile;
-        return `Với tuổi **${ep.canChi}** (${ep.napAm}, mệnh **${ep.menh}**), số chủ đạo **${ep.lifePath}**:\n` + items.filter(i => i.type === 'tarot').map(i => `- **${i.card.vi}** (hành ${i.card.element}): ${analyzeNguHanhCompatibility(ep.menh, i.card.element)}`).join('\n');
+        return `Với tuổi **${ep.canChi}** (${ep.napAm}, mệnh **${ep.menh}**), Số chủ đạo **${ep.lifePath}**:\n` + items.filter(i => i.type === 'tarot').map(i => `- **${i.card.vi}** (hành ${i.card.element}): ${analyzeNguHanhCompatibility(ep.menh, i.card.element)}`).join('\n');
       }
       if (/(co nen|duoc khong|co the|lieu)/.test(q)) {
         const s = r.pct;
-        return `Xu hướng tổng thể là **${s >= 65 ? 'nghiêng về CÓ' : s >= 45 ? 'CÓ ĐIỀU KIỆN' : 'nên CHỜ hoặc điều chỉnh thêm'}** (${s}/100, lá kết quả ${last.card.vi}).\n- Điều kiện thuận: ${r.actions.doList[0]}\n- Điểm cần tránh: ${r.actions.avoidList[0]}`;
+        return `Cảm nhận tổng thể từ trải bài đang ${s >= 65 ? 'nghiêng nhiều về phía **CÓ**' : s >= 45 ? 'ở mức **CÓ ĐIỀU KIỆN**' : 'khuyên bạn **TẠM CHỜ hoặc điều chỉnh thêm**'} (${s}/100, kết ở **${last.card.vi}**).\n- **Điểm thuận lợi:** ${r.actions.doList[0]}\n- **Điều nên né:** ${r.actions.avoidList[0]}`;
       }
-      return `Đối chiếu câu hỏi *“${question}”* với trải bài: điểm hội tụ nằm ở **${last.card.vi}** (*${last.position.replace(/^\d+\.\s*/, '')}*): ${last.type === 'tealeaf' ? lc(last.card.meaning) : r.interps[items.length - 1].core}.\n- **Dòng chảy chính:** từ **${first.card.vi}** đến **${last.card.vi}** (${r.verdict.label}).\n- Bạn có thể hỏi cụ thể tên một lá bài, cách hóa giải trở ngại, thời điểm hoặc kế hoạch 7 ngày tới.`;
+      return `Khi đặt câu hỏi *“${question}”* cạnh trải bài này, điểm lắng đọng nhất nằm ở **${last.card.vi}** (*${last.position.replace(/^\d+\.\s*/, '')}*): ${last.type === 'tealeaf' ? lc(last.card.meaning) : r.interps[items.length - 1].core}.\n- Cả mạch bài đi từ **${first.card.vi}** sang **${last.card.vi}** (${r.verdict.label}). Bạn có thể hỏi sâu hơn về **một lá cụ thể**, **tâm ý đối phương**, **cách tháo gỡ trở ngại**, hoặc **kế hoạch 7 ngày tới** nhé.`;
     }
     function sendFollowupQuestion(e) {
       e.preventDefault();
@@ -2601,6 +2675,7 @@
     // --- B. TAROT HẰNG NGÀY ---
     let dailyRitualPhase = 'fan'; // 'floating' | 'shuffling' | 'fan' | 'revealed'
     let dailyRitualTimers = [];
+    let dailyPool = [];
     function clearDailyRitualTimers() {
       dailyRitualTimers.forEach(t => clearTimeout(t));
       dailyRitualTimers = [];
@@ -2608,6 +2683,7 @@
     function startDailyRitual(forceReplay = false) {
       clearDailyRitualTimers();
       if (forceReplay) dailyFlipped = false;
+      dailyPool = shuffleArray(FULL_TAROT_DECK);
       dailyRitualPhase = 'floating';
       renderDailyView();
       dailyRitualTimers.push(setTimeout(() => {
@@ -2617,9 +2693,9 @@
       dailyRitualTimers.push(setTimeout(() => {
         dailyRitualPhase = 'fan';
         renderDailyView();
-      }, 1700));
+      }, 1900));
     }
-    function pickDailyFanCard() {
+    function pickDailyFanCard(index) {
       dailyFlipped = true;
       dailyRitualPhase = 'revealed';
       renderDailyView();
@@ -2657,33 +2733,17 @@
           const isShuf = dailyRitualPhase === 'shuffling';
           $('daily-card-stage').innerHTML = `
             <div class="py-8 flex flex-col items-center justify-center gap-5 deck-float-in">
-              <div class="relative w-28 h-44 deck-levitate">
-                <div class="absolute -inset-4 rounded-3xl bg-gold-300/15 blur-xl animate-pulse"></div>
-                <div class="absolute inset-0 rounded-2xl ${backCls} ${isShuf ? 'sf-1' : 'sf-idle'} opacity-80"></div>
-                <div class="absolute inset-0 rounded-2xl ${backCls} ${isShuf ? 'sf-2' : 'sf-idle'} opacity-90"></div>
-                <div class="absolute inset-0 rounded-2xl ${backCls} ${isShuf ? 'sf-4' : 'sf-idle'} opacity-90"></div>
-                <div class="absolute inset-0 rounded-2xl ${backCls} ${isShuf ? 'sf-5' : 'sf-idle'} opacity-80"></div>
-                <div class="absolute inset-0 rounded-2xl ${backCls} ${isShuf ? 'sf-3' : 'sf-idle'} flex flex-col items-center justify-center gap-2 shadow-2xl">
-                  <img src="./assets/mystic-cat-mascot.svg" alt="Mystic Cat" class="w-12 h-12 object-contain" />
-                  <span class="text-[10px] text-gold-300 font-bold tracking-widest">✦ ✧ ✦</span>
-                </div>
-              </div>
-              <p class="font-serif italic text-lg text-gold-200 animate-pulse">${isShuf ? 'Mystic Cat đang xào trộn bộ bài hôm nay...' : 'Bộ bài Tarot hôm nay đang nổi lên...'}</p>
+              <div class="deck-levitate">${renderDeckShuffleHTML(backCls, isShuf)}</div>
+              <p class="font-serif italic text-lg text-gold-200 animate-pulse">${isShuf ? 'Đang xào trộn đủ 78 lá Tarot hôm nay...' : 'Bộ bài Tarot 78 lá đang nổi lên...'}</p>
             </div>`;
         } else {
-          const count = 9;
-          const mid = (count - 1) / 2;
-          const fanCards = Array.from({ length: count }, (_, i) => {
-            const rel = i - mid;
-            const rot = (rel * 5.2).toFixed(1);
-            const ty = (Math.pow(rel, 2) * 1.9).toFixed(1);
-            const delay = i * 45;
-            return `<button type="button" onclick="pickDailyFanCard()" aria-label="Chọn lá Tarot hằng ngày số ${i + 1}" style="--rot:${rot}deg;--ty:${ty}px;animation-delay:${delay}ms" class="daily-fan-card ${backCls} shadow-lg"><i class="fa-solid fa-cat text-gold-200/80 text-sm"></i></button>`;
-          }).join('');
+          const total = dailyPool.length || FULL_TAROT_DECK.length;
+          const fanHtml = renderFullDeckFanHTML(total, backCls, 'fa-cat text-gold-200/80', 'pickDailyFanCard', 'daily-pool-card');
           $('daily-card-stage').innerHTML = `
-            <div class="w-full flex flex-col items-center gap-2">
-              <div class="daily-fan-wrap">${fanCards}</div>
-              <button type="button" onclick="startDailyRitual(true)" class="px-3.5 py-1 rounded-full bg-void/70 border border-white/10 text-[11px] text-blush-200/80 hover:text-gold-200 transition"><i class="fa-solid fa-rotate mr-1"></i>Xào lại</button>
+            <div class="w-full flex flex-col items-center gap-2.5">
+              <div class="text-xs text-gold-300 font-semibold">Đủ ${total} lá Tarot đã xào &amp; chìa ra — Chạm chọn 1 lá hôm nay</div>
+              <div class="w-full tarot-fan-wrap max-h-[420px] overflow-y-auto p-3 sub-panel">${fanHtml}</div>
+              <button type="button" onclick="startDailyRitual(true)" class="px-4 py-1.5 rounded-full bg-void/70 border border-gold-300/25 text-[11px] text-blush-200/85 hover:text-gold-200 transition"><i class="fa-solid fa-rotate mr-1"></i>Xào lại cả bộ</button>
             </div>`;
         }
       }
@@ -2846,7 +2906,7 @@
         return `
           <div class="w-40 flex flex-col gap-1.5 fade-up" style="animation-delay:${idx * 70}ms">
             <div class="text-[11px] font-bold text-gold-300 text-center truncate">${esc(item.position)}</div>
-            <div class="perspective-1000 w-full aspect-[2/3.15] cursor-pointer rounded-2xl" onclick="toggleFlipTeaDealCard(${idx})">
+            <div role="button" tabindex="0" aria-label="Lật lá Bài Trà ${idx + 1}, ${esc(item.position)}" class="perspective-1000 w-full aspect-[2/3.15] cursor-pointer rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-300" onclick="toggleFlipTeaDealCard(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFlipTeaDealCard(${idx});}">
               <div class="card-inner ${item.flipped ? 'is-flipped' : ''}">
                 <div class="card-face card-back deck-back-tealeaf flex items-center justify-center p-3 text-center">
                   <div class="w-full h-full border border-gold-300/40 rounded-xl flex flex-col items-center justify-center gap-2 bg-void/30">
@@ -2865,11 +2925,22 @@
             </div>
           </div>`;
       }).join('');
+      updateTeaReadingUnlock();
+    }
+    function updateTeaReadingUnlock() {
+      const button = $('tea-reading-btn');
+      if (!button) return;
+      const ready = teaState.picked.length === teaState.count && teaState.picked.every(card => card.flipped);
+      button.disabled = !ready;
+      button.textContent = ready ? 'Luận giải chi tiết' : 'Lật đủ lá để luận giải';
     }
     function toggleFlipTeaDealCard(idx) { teaState.picked[idx].flipped = !teaState.picked[idx].flipped; renderTeaDealBoard(); }
     function flipAllTeaDealCards() { teaState.picked.forEach(p => (p.flipped = true)); renderTeaDealBoard(); }
     function renderDetailedTeaReading() {
-      flipAllTeaDealCards();
+      if (!teaState.picked.length || teaState.picked.some(card => !card.flipped)) {
+        showToast('Hãy lật tất cả lá Bài Trà trước khi xem luận giải chi tiết.');
+        return;
+      }
       const q = ($('tea-question').value || '').trim() || 'Thông điệp Trà Đạo cho giai đoạn hiện tại';
       const lens = TOPIC_LENS[teaTopic] || TOPIC_LENS['Tổng quan vận trình'];
       const symbols = teaState.picked.map(p => p.card);
@@ -2922,24 +2993,63 @@
     }
 
     // --- E. CUNG HOÀNG ĐẠO ---
+    const ZODIAC_ELEMENT_LENS = {
+      fire: { name: 'Lửa', strength: 'Chủ động, giàu động lực và dễ truyền nhiệt huyết cho người khác.', balance: 'Dễ phản ứng nhanh hoặc ôm quá nhiều việc cùng lúc; tạm dừng để chọn đúng ưu tiên.', love: 'Thường thể hiện sự quan tâm trực tiếp, nồng nhiệt; lắng nghe nhịp của đối phương giúp tình cảm bền hơn.', work: 'Phát huy tốt khi được khởi xướng, thử nghiệm và nhìn thấy tiến triển rõ ràng.' },
+      earth: { name: 'Đất', strength: 'Thực tế, ổn định và biết biến dự định thành những bước có thể làm được.', balance: 'Sự an toàn đôi khi khiến bạn giữ cách cũ quá lâu; thử thay đổi nhỏ trước khi quyết định lớn.', love: 'Thường xây niềm tin bằng sự hiện diện và hành động đều đặn; nói ra cảm xúc giúp người kia hiểu bạn hơn.', work: 'Hợp với mục tiêu dài hạn, quy trình rõ và kết quả có thể kiểm chứng.' },
+      air: { name: 'Khí', strength: 'Tò mò, kết nối ý tưởng nhanh và nhìn được nhiều góc độ của một vấn đề.', balance: 'Có thể suy nghĩ quá nhiều hoặc phân tán; chốt một việc cụ thể rồi mới mở hướng mới.', love: 'Kết nối qua trò chuyện và sự đồng điệu trí tuệ; sự nhất quán trong hành động tạo thêm cảm giác an tâm.', work: 'Tỏa sáng ở môi trường cần trao đổi, học hỏi, kết nối hoặc phát triển ý tưởng.' },
+      water: { name: 'Nước', strength: 'Nhạy cảm với bầu không khí, giàu đồng cảm và hiểu những sắc thái cảm xúc tinh tế.', balance: 'Dễ hấp thụ tâm trạng xung quanh; giữ ranh giới và kiểm tra cảm nhận bằng đối thoại rõ ràng.', love: 'Coi trọng sự thân mật và an toàn cảm xúc; nói rõ nhu cầu giúp tránh mong người kia tự đoán.', work: 'Hợp với công việc cần thấu hiểu con người, sáng tạo hoặc chăm chút trải nghiệm.' }
+    };
+    const ZODIAC_QUALITY_LENS = {
+      'Tiên phong': { style: 'Bạn thường mở đầu, đề xuất hướng mới và tạo đà cho mọi người.', watch: 'Hãy cho kế hoạch đủ thời gian chín trước khi chuyển sang mục tiêu tiếp theo.' },
+      'Kiên định': { style: 'Bạn có sức bền, giữ cam kết và giúp tập thể duy trì hướng đi.', watch: 'Linh hoạt điều chỉnh khi dữ kiện mới xuất hiện sẽ giúp sự bền bỉ phát huy tốt hơn.' },
+      'Linh hoạt': { style: 'Bạn thích nghi nhanh, kết nối nhiều lựa chọn và xoay xở tốt khi hoàn cảnh đổi thay.', watch: 'Chọn một ưu tiên chính để sự linh hoạt không biến thành phân tán.' }
+    };
     function renderZodiacView() {
       const signs = MYSTIC_KB.ZODIAC_SIGNS;
       if ($('zodiac-wheel-box') && window.MYSTIC_ART) {
         $('zodiac-wheel-box').innerHTML = MYSTIC_ART.getZodiacWheelSVG(signs, selectedZodiacId);
       }
       const cur = signs.find(z => z.id === selectedZodiacId) || signs[0];
-      const tabText = activeZodiacTab === 'love'
-        ? `<p><strong>Tình cảm:</strong> ${esc(cur.love)}</p><p><strong>Tình bạn:</strong> ${esc(cur.friendship)}</p>`
-        : activeZodiacTab === 'career'
-          ? `<p><strong>Công việc &amp; Sự nghiệp:</strong> ${esc(cur.career)}</p><p><strong>Lời khuyên:</strong> ${esc(cur.catTip)}</p>`
-          : `<p><strong>Tổng quan (${esc(cur.dates)}):</strong> ${esc(cur.traits)}</p><p><strong>Nguyên tố:</strong> ${esc(cur.element)} • <strong>Hành tinh chủ quản:</strong> ${esc(cur.ruler)}</p>`;
-      if ($('zodiac-detail-box')) {
-        $('zodiac-detail-box').innerHTML = `
-          <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2 mb-2">
-            <h3 class="font-display text-lg font-bold text-gold-200">${cur.sym} ${esc(cur.name)}</h3>
-            <span class="text-xs text-gold-300 font-semibold">${esc(cur.dates)}</span>
+      const element = ZODIAC_ELEMENT_LENS[cur.elementKey] || ZODIAC_ELEMENT_LENS.fire;
+      const quality = ZODIAC_QUALITY_LENS[cur.quality] || ZODIAC_QUALITY_LENS['Tiên phong'];
+      document.querySelectorAll('[data-ztab]').forEach(b => {
+        const active = b.dataset.ztab === activeZodiacTab;
+        b.classList.toggle('on', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      const header = `
+        <div class="flex items-center gap-3 border-b border-white/10 pb-3">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 border" style="color:${cur.color};background:${cur.color}18;border-color:${cur.color}66;box-shadow:0 0 24px ${cur.color}30">
+            <span class="font-serif text-4xl font-bold leading-none" aria-hidden="true">${cur.sym}</span>
           </div>
-          ${tabText}`;
+          <div class="min-w-0 flex-1"><div class="text-[10px] uppercase tracking-[.18em] text-purple-200/65">${esc(cur.en)} · ${esc(cur.dates)}</div><h3 class="font-display text-xl sm:text-2xl font-bold text-gold-200">${esc(cur.name)}</h3></div>
+          <span class="rounded-full px-2.5 py-1 text-[10px] font-bold border" style="color:${cur.color};border-color:${cur.color}66">${esc(cur.element)}</span>
+        </div>`;
+      let tabText = '';
+      if (activeZodiacTab === 'love') {
+        tabText = `
+          <div class="rounded-2xl p-4 border" style="background:${cur.color}0b;border-color:${cur.color}44"><div class="text-xs font-bold text-pink-200 mb-1"><i class="fa-solid fa-heart mr-1.5"></i>Cách bạn yêu và gắn bó</div><p class="text-sm leading-relaxed text-purple-100/90">${esc(cur.love)}</p></div>
+          <div class="grid sm:grid-cols-2 gap-3"><div class="sub-panel p-3.5"><div class="text-xs font-bold text-gold-300 mb-1">Nhu cầu cảm xúc</div><p class="text-xs leading-relaxed text-purple-100/80">${esc(element.love)}</p></div><div class="sub-panel p-3.5"><div class="text-xs font-bold text-gold-300 mb-1">Điều giúp kết nối bền</div><p class="text-xs leading-relaxed text-purple-100/80">${esc(quality.watch)}</p></div></div>`;
+      } else if (activeZodiacTab === 'career') {
+        tabText = `
+          <div class="rounded-2xl p-4 border" style="background:${cur.color}0b;border-color:${cur.color}44"><div class="text-xs font-bold text-pink-200 mb-1"><i class="fa-solid fa-compass mr-1.5"></i>Thế mạnh trong công việc</div><p class="text-sm leading-relaxed text-purple-100/90">${esc(cur.career)}</p></div>
+          <div class="grid sm:grid-cols-2 gap-3"><div class="sub-panel p-3.5"><div class="text-xs font-bold text-gold-300 mb-1">Môi trường hợp nhịp</div><p class="text-xs leading-relaxed text-purple-100/80">${esc(element.work)}</p></div><div class="sub-panel p-3.5"><div class="text-xs font-bold text-gold-300 mb-1">Cách phát huy</div><p class="text-xs leading-relaxed text-purple-100/80">${esc(quality.style)} ${esc(quality.watch)}</p></div></div>
+          <p class="text-xs leading-relaxed text-blush-200/90"><strong class="text-gold-300">Gợi ý:</strong> ${esc(cur.catTip)}</p>`;
+      } else if (activeZodiacTab === 'friendship') {
+        tabText = `
+          <div class="rounded-2xl p-4 border" style="background:${cur.color}0b;border-color:${cur.color}44"><div class="text-xs font-bold text-pink-200 mb-1"><i class="fa-solid fa-people-group mr-1.5"></i>Phong cách tình bạn</div><p class="text-sm leading-relaxed text-purple-100/90">${esc(cur.friendship)}</p></div>
+          <div class="sub-panel p-3.5 space-y-1"><div class="text-xs font-bold text-gold-300">Bạn thường mang gì đến một nhóm?</div><p class="text-xs leading-relaxed text-purple-100/80">${esc(element.strength)} ${esc(quality.style)}</p></div>
+          <div class="sub-panel p-3.5"><div class="text-xs font-bold text-gold-300 mb-1">Ranh giới nên nhớ</div><p class="text-xs leading-relaxed text-purple-100/80">${esc(element.balance)}</p></div>`;
+      } else {
+        tabText = `
+          <div class="rounded-2xl p-4 border" style="background:${cur.color}0b;border-color:${cur.color}44"><div class="text-xs font-bold text-pink-200 mb-1"><i class="fa-solid fa-sparkles mr-1.5"></i>Nét tính cách nổi bật</div><p class="text-sm leading-relaxed text-purple-100/90">${esc(cur.traits)}</p></div>
+          <div class="grid sm:grid-cols-2 gap-3"><div class="sub-panel p-3.5"><div class="text-xs font-bold text-gold-300 mb-1">Nguồn lực tự nhiên · ${esc(element.name)}</div><p class="text-xs leading-relaxed text-purple-100/80">${esc(element.strength)}</p></div><div class="sub-panel p-3.5"><div class="text-xs font-bold text-gold-300 mb-1">Nhịp hành động · ${esc(cur.quality)}</div><p class="text-xs leading-relaxed text-purple-100/80">${esc(quality.style)} ${esc(quality.watch)}</p></div></div>
+          <div class="flex flex-wrap gap-2 text-[10px]"><span class="rounded-full bg-void/70 border border-white/10 px-2.5 py-1 text-purple-100/80">Hành tinh chủ quản: ${esc(cur.ruler)}</span><span class="rounded-full bg-void/70 border border-white/10 px-2.5 py-1 text-purple-100/80">Nguyên tố: ${esc(cur.element)}</span><span class="rounded-full bg-void/70 border border-white/10 px-2.5 py-1 text-purple-100/80">Tính chất: ${esc(cur.quality)}</span></div>
+          <p class="text-xs leading-relaxed text-blush-200/90"><strong class="text-gold-300">Điểm cân bằng:</strong> ${esc(element.balance)}</p>
+          <p class="text-xs leading-relaxed text-purple-100/75 italic">${esc(cur.catTip)}</p>`;
+      }
+      if ($('zodiac-detail-box')) {
+        $('zodiac-detail-box').innerHTML = `${header}<div class="space-y-3 pt-1">${tabText}</div>`;
       }
     }
     function selectZodiac(id) { selectedZodiacId = id; renderZodiacView(); }
@@ -2987,12 +3097,30 @@
         $('compat-gauge-box').innerHTML = MYSTIC_ART.getCompatGaugeSVG(res.score, res.label);
       }
       if ($('compat-result-box')) {
+        const ai = res.aiAnalysis || {};
         $('compat-result-box').innerHTML = `
-          <p><strong>Hoàng Đạo (${res.zScore}% — ${res.z1.sym} ${esc(res.z1.name)} &amp; ${res.z2.sym} ${esc(res.z2.name)}):</strong> ${esc(res.zDesc)}</p>
-          ${res.numDesc ? `<p><strong>Thần Số Học (${res.numScore}%):</strong> ${esc(res.numDesc)}</p>` : '<p class="text-xs text-blush-200/75"><em>Mẹo: Nhập thêm tên và ngày sinh của cả hai để kết hợp phân tích Thần Số Học chính xác hơn.</em></p>'}
-          <p><strong>Tâm lý &amp; Giao tiếp hằng ngày:</strong> ${res.z1.element === res.z2.element ? 'Cùng nguyên tố giúp hai bạn dễ bắt sóng suy nghĩ và chia sẻ tự nhiên.' : `Sự kết hợp giữa ${res.z1.element} và ${res.z2.element} mang lại góc nhìn mới mẻ, giúp cả hai bổ sung cho nhau.`}</p>
-          <p><strong>Điểm mạnh gắn kết:</strong> ${res.numScore && res.numScore >= 85 ? 'Tần số con số hài hòa giúp hai bạn dễ tìm thấy mục tiêu chung dài hạn.' : 'Khi giữ sự tôn trọng ranh giới cá nhân, mối quan hệ sẽ phát triển rất bền.'}</p>
-          <p><strong>Điểm khác biệt &amp; Cách hòa hợp:</strong> ${res.z1.quality === res.z2.quality ? 'Cả hai đều có cá tính mạnh, hãy chủ động lắng nghe trước khi phản hồi lúc bất đồng.' : 'Nhịp độ hành động khác nhau — hãy thống nhất kỳ vọng rõ ràng thay vì tự đoán.'}</p>`;
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pb-2 border-b border-white/10">
+            <div class="rounded-xl bg-void/70 border border-gold-300/25 p-2.5 text-xs">
+              <div class="text-[10px] font-bold text-gold-300 uppercase">Bạn</div>
+              <div class="text-gold-200 font-semibold mt-0.5">${res.z1.sym} ${esc(res.p1Tag || res.z1.name)}</div>
+            </div>
+            <div class="rounded-xl bg-void/70 border border-pink-300/25 p-2.5 text-xs">
+              <div class="text-[10px] font-bold text-pink-300 uppercase">Đối phương</div>
+              <div class="text-gold-200 font-semibold mt-0.5">${res.z2.sym} ${esc(res.p2Tag || res.z2.name)}</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 text-[11px]">
+            <span class="px-2.5 py-1 rounded-full bg-mystic/80 border border-gold-300/30 text-gold-200 font-bold">Hoàng Đạo: ${res.zScore}%</span>
+            ${res.numScore !== null ? `<span class="px-2.5 py-1 rounded-full bg-mystic/80 border border-pink-300/30 text-pink-200 font-bold">Thần Số Học: ${res.numScore}%</span>` : '<span class="px-2.5 py-1 rounded-full bg-void/70 border border-white/10 text-blush-200/70">Chưa đủ dữ liệu Thần Số Học</span>'}
+          </div>
+          <p class="text-xs sm:text-sm text-gold-200/95"><strong><i class="fa-solid fa-wand-magic-sparkles text-gold-300 mr-1.5"></i>Tổng hợp Song Hệ (Hoàng Đạo &amp; Thần Số Học):</strong> ${esc(ai.synthesis || res.zDesc)}</p>
+          <p class="text-xs text-purple-100/90"><strong>Hoàng Đạo (${res.z1.sym} ${esc(res.z1.name)} &amp; ${res.z2.sym} ${esc(res.z2.name)}):</strong> ${esc(res.zDesc)}</p>
+          ${res.numDesc ? `<p class="text-xs text-purple-100/90"><strong>Thần Số Học (${res.numScore}%):</strong> ${esc(res.numDesc)}</p>` : '<p class="text-xs text-blush-200/75"><em>Mẹo: Nhập thêm tên và ngày sinh của cả Bạn và Đối phương để AI kết hợp đầy đủ Số Chủ Đạo, Linh Hồn, Định Mệnh cùng Cung Hoàng Đạo.</em></p>'}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <div class="rounded-xl bg-void/65 border border-pink-300/20 p-3 text-xs"><strong class="text-pink-300 block mb-1"><i class="fa-solid fa-heart mr-1"></i>Tình yêu &amp; Cảm xúc</strong>${esc(ai.love || '')}</div>
+            <div class="rounded-xl bg-void/65 border border-emerald-300/20 p-3 text-xs"><strong class="text-emerald-300 block mb-1"><i class="fa-solid fa-briefcase mr-1"></i>Công việc &amp; Đồng hành</strong>${esc(ai.work || '')}</div>
+          </div>
+          <p class="text-xs text-gold-200/90 pt-1"><strong class="text-gold-300"><i class="fa-solid fa-compass mr-1"></i>Bí quyết hòa hợp:</strong> ${esc(ai.advice || '')}</p>`;
       }
     }
 
@@ -3046,6 +3174,12 @@
       const s = lastSuggestedItems.find(x => x.name === selectedSuggestedName) || lastSuggestedItems[0];
       if (!s) { detailBox.innerHTML = ''; return; }
       selectedSuggestedName = s.name;
+      const numerology = window.MYSTIC_NUMEROLOGY;
+      const meanings = numerology && numerology.NUM_MEANINGS || {};
+      const meaning = meanings[s.destiny] || (numerology && meanings[numerology.reduceNum(s.destiny, false)]) || {};
+      const lifeText = s.life || [s.reason, meaning.desc, meaning.strength, meaning.growth && `Điểm cần bồi dưỡng: ${meaning.growth}`].filter(Boolean).join(' ');
+      const loveText = s.love || meaning.love || 'Hãy dùng chỉ số này như gợi ý để suy ngẫm về cách bạn xây dựng sự gắn kết.';
+      const careerText = s.career || meaning.career || 'Hãy cân nhắc môi trường làm việc phù hợp với thế mạnh và trải nghiệm thực tế của bạn.';
       detailBox.innerHTML = `
         <div class="sub-panel p-4 space-y-3 border border-gold-300/40 bg-mystic/25">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
@@ -3058,19 +3192,19 @@
               <span class="px-2.5 py-0.5 rounded-full bg-void/80 border border-gold-300/30 text-blush-200 font-semibold">Nhân cách: ${s.personality}</span>
             </div>
           </div>
-          <div class="text-[11px] text-blush-200/75"><strong>Công thức (${activeNumSystem}):</strong> ${esc(s.formula)}</div>
+          <div class="text-xs text-blush-200/85">${esc(s.reason)}</div>
           <div class="space-y-2.5 text-xs leading-relaxed">
             <div class="p-3 rounded-2xl bg-void/65 border border-gold-300/20">
               <div class="font-bold text-gold-300 mb-1"><i class="fa-solid fa-sparkles mr-1.5"></i>Năng lượng bổ trợ &amp; Cuộc sống</div>
-              <p class="text-gold-200/90">${esc(s.life)}</p>
+              <p class="text-gold-200/90">${esc(lifeText)}</p>
             </div>
             <div class="p-3 rounded-2xl bg-void/65 border border-pink-300/20">
               <div class="font-bold text-pink-300 mb-1"><i class="fa-solid fa-heart mr-1.5"></i>Tình yêu &amp; Các mối quan hệ</div>
-              <p class="text-purple-100/90">${esc(s.love)}</p>
+              <p class="text-purple-100/90">${esc(loveText)}</p>
             </div>
             <div class="p-3 rounded-2xl bg-void/65 border border-emerald-300/20">
               <div class="font-bold text-emerald-300 mb-1"><i class="fa-solid fa-briefcase mr-1.5"></i>Công việc &amp; Sự nghiệp</div>
-              <p class="text-purple-100/90">${esc(s.career)}</p>
+              <p class="text-purple-100/90">${esc(careerText)}</p>
             </div>
           </div>
         </div>`;
@@ -3104,8 +3238,8 @@
                   <span class="px-2 py-0.5 rounded-full bg-mystic text-gold-300 text-[10px] font-bold">Số ${s.destiny}</span>
                   <span class="text-[10px] text-blush-200/70">Linh hồn ${s.soul} · Nhân cách ${s.personality}</span>
                 </div>
-                <p class="text-[11px] text-blush-200/85 mt-1">${esc(s.reason)}</p>
-                <p class="text-[10px] text-blush-200/60 mt-0.5">${esc(s.formula)}</p>
+                <p class="text-[11px] text-gold-200/90 mt-1 leading-relaxed">${esc(s.reason)}</p>
+                <p class="text-[11px] text-blush-200/75 mt-0.5 leading-relaxed">${esc(s.synergyTip || s.compatDesc || '')}</p>
               </div>
               <button type="button" class="sug-action-btn px-3 py-1.5 rounded-full bg-gold-300/15 border border-gold-300/40 text-gold-200 text-[11px] font-bold shrink-0">${isSel ? 'Đang xem' : 'Xem luận giải'}</button>
             </div>`;

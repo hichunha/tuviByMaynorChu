@@ -324,17 +324,24 @@
 
       const formula = a.letters.map(l => `${l.ch}(${l.val})`).join('+') + ` = ${a.letters.reduce((s, l) => s + l.val, 0)} → ${a.destiny}`;
       const shortTitle = a.info.title.split('(')[0].trim();
+      const soulShort = a.soulInfo.title.split('(')[0].trim();
+      const persShort = a.persInfo.title.split('(')[0].trim();
+      const missingSoul = missingSet.has(a.soul);
       const reason = missingSet.has(a.destiny)
-        ? `Bổ trợ trực tiếp số ${a.destiny} còn thiếu trong ngày sinh & cộng hưởng Số chủ đạo ${lp}`
-        : `Mang tần số số ${a.destiny} (${shortTitle}) cộng hưởng hài hòa với Số chủ đạo ${lp}`;
+        ? `Bổ trợ trực tiếp số ${a.destiny} (${shortTitle}) đang thiếu trong ngày sinh${missingSoul ? ` và bồi đắp thêm Linh hồn ${a.soul}` : ''}, giúp cân bằng & nâng đỡ Số chủ đạo ${lp}.`
+        : `Mang tần số số ${a.destiny} (${shortTitle}) cộng hưởng tự nhiên với Số chủ đạo ${lp}, giúp phát huy điểm mạnh và mở rộng sức hút cá nhân.`;
+
+      const synergyTip = missingSet.has(a.destiny)
+        ? `Giúp bù đắp năng lượng ${shortTitle.toLowerCase()} còn khuyết, để hành trình số ${lp} vững vàng và tròn đầy hơn.`
+        : `Khuếch đại khí chất ${shortTitle.toLowerCase()}, tạo nhịp chảy thuận lợi hơn cho người mang Số chủ đạo ${lp}.`;
 
       const missingNote = missingSet.has(a.destiny)
-        ? `Tên "${c.name}" giúp lấp đầy trường năng lượng số ${a.destiny} đang vắng mặt trong biểu đồ ngày sinh, tạo sự cân bằng tự nhiên hơn cho hành trình của bạn.`
-        : `Tần số ${a.destiny} của tên "${c.name}" đồng điệu với nền tảng Số chủ đạo ${lp} (${lpInfo.title.split('(')[0].trim()}), giúp khuếch đại điểm mạnh sẵn có.`;
+        ? `Tên "${c.name}" đóng vai trò như mảnh ghép còn thiếu cho biểu đồ ngày sinh của bạn bằng việc bổ sung tần số số ${a.destiny} (${shortTitle}). Khi kết hợp với nền tảng Số chủ đạo ${lp} (${lpInfo.title.split('(')[0].trim()}), cái tên này giúp bạn cân bằng nội lực, giảm cảm giác chênh vênh và dễ thu hút những cơ hội phù hợp hơn.`
+        : `Tên "${c.name}" mang tần số Định mệnh ${a.destiny} (${shortTitle}) đồng điệu với Số chủ đạo ${lp} (${lpInfo.title.split('(')[0].trim()}). Sự cộng hưởng này giúp bạn giữ được bản sắc riêng nhưng vẫn linh hoạt, tự tin và dễ tạo thiện cảm hơn trong giao tiếp hằng ngày.`;
 
-      const life = `${missingNote} ${a.info.desc} Điểm sáng nổi bật khi dùng tên này là ${a.info.strength.toLowerCase()} Đồng thời nhắc bạn chú ý ${a.info.growth.toLowerCase()}`;
-      const love = `Trong tình cảm, năng lượng Định mệnh ${a.destiny} mang lại sắc thái: ${a.info.love} Kết hợp cùng chỉ số Linh hồn ${a.soul} (${a.soulInfo.title.split('(')[0].trim()}), tên này giúp bạn ${a.soul === 2 || a.soul === 6 || a.soul === 9 ? 'dễ kết nối sâu sắc, lắng nghe và nuôi dưỡng sự gắn bó bền vững' : 'thể hiện sức hút rõ nét, chủ động và giữ sự tươi mới trong các mối quan hệ'}.`;
-      const career = `Về công việc & sự nghiệp, tên "${c.name}" kích hoạt thế mạnh: ${a.info.career} Với chỉ số Nhân cách ${a.personality} (${a.persInfo.title.split('(')[0].trim()}), ấn tượng ban đầu bạn tạo ra với đồng nghiệp và đối tác là sự ${a.persInfo.strength.toLowerCase()}`;
+      const life = `${missingNote} ${a.info.desc} Nguồn năng lượng nổi bật mà tên mới kích hoạt là ${a.info.strength.toLowerCase()} Đồng thời, chỉ số Linh hồn ${a.soul} (${soulShort}) bên trong cái tên này nhắc bạn phát triển thêm sự điềm tĩnh và cân bằng để ${a.info.growth.toLowerCase()}`;
+      const love = `Trong tình cảm, tần số Định mệnh ${a.destiny} của "${c.name}" mang lại sắc thái: ${a.info.love} Khi đi cùng chỉ số Linh hồn ${a.soul} (${soulShort}), cái tên này giúp người mang Số chủ đạo ${lp} ${a.soul === 2 || a.soul === 6 || a.soul === 9 ? 'mở lòng tự nhiên hơn, biết lắng nghe và tạo cảm giác an toàn, ấm áp cho đối phương' : 'giữ được sức hút riêng, thể hiện tình cảm rõ ràng và truyền cảm hứng tích cực trong mối quan hệ'}.`;
+      const career = `Về công việc & sự nghiệp, tên "${c.name}" hỗ trợ mạnh ở phương diện: ${a.info.career} Bên cạnh đó, chỉ số Nhân cách ${a.personality} (${persShort}) giúp hình ảnh bên ngoài của bạn trở nên chuyên nghiệp và đáng tin hơn nhờ ${a.persInfo.strength.toLowerCase()} — rất có lợi khi xây dựng thương hiệu cá nhân hoặc hợp tác dài hạn.`;
 
       return {
         name: c.name,
@@ -346,6 +353,7 @@
         desc: a.info.desc,
         formula,
         reason,
+        synergyTip,
         compatDesc: compat.desc,
         life,
         love,
