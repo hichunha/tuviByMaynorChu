@@ -258,12 +258,71 @@
     return { score: 70, desc: `Tần số số ${a} và ${b} mang màu sắc khác biệt, cần sự lắng nghe để bù trừ khéo léo.` };
   }
 
+  function generatePersonalizedEnglishNames(fullName, birthDate, system = 'pythagorean') {
+    const birthChart = birthDate ? analyzeBirthChart(birthDate) : null;
+    const nameInfo = fullName ? analyzeName(fullName, system) : null;
+    const words = normalizeWords(fullName);
+    const surname = words.length ? words[0].charAt(0).toUpperCase() + words[0].slice(1) : '';
+    const englishRoots = ['Maynor', 'Liam', 'Ethan', 'Julian', 'Leo', 'Lucas', 'Noah', 'Oliver', 'Marcus', 'Victor', 'Adrian', 'Nathan', 'Clara', 'Luna', 'Aria', 'Sophia', 'Stella', 'Elena', 'Evelyn', 'Iris', 'Chloe', 'Maya'];
+
+    const candidates = [];
+    englishRoots.forEach(r => {
+      candidates.push({ name: r, isBlend: false });
+      if (surname && surname.length >= 2 && surname.toLowerCase() !== r.toLowerCase()) {
+        candidates.push({ name: `${r}${surname}`, isBlend: true });
+      }
+    });
+
+    const missingSet = new Set(birthChart ? birthChart.missing : []);
+    const lp = birthChart ? birthChart.lifePath : (nameInfo ? nameInfo.destiny : 1);
+
+    const scored = candidates.map(c => {
+      const a = analyzeName(c.name, system);
+      if (!a) return null;
+      const compat = getNumerologyCompatibility(lp, a.destiny);
+      let score = compat.score;
+      if (missingSet.has(a.destiny)) score += 18;
+      if (missingSet.has(a.soul)) score += 8;
+      if (c.isBlend) score += 6;
+      const formula = a.letters.map(l => `${l.ch}(${l.val})`).join('+') + ` = ${a.letters.reduce((s, l) => s + l.val, 0)} → ${a.destiny}`;
+      const reason = missingSet.has(a.destiny)
+        ? `Bổ trợ số ${a.destiny} còn thiếu trong ngày sinh & hợp Số chủ đạo ${lp}`
+        : `Mang năng lượng số ${a.destiny} (${a.info.title.split('(')[0].trim()}) cộng hưởng với Số ${lp}`;
+      return {
+        name: c.name,
+        isBlend: c.isBlend,
+        destiny: a.destiny,
+        soul: a.soul,
+        personality: a.personality,
+        title: a.info.title,
+        desc: a.info.desc,
+        formula,
+        reason,
+        score
+      };
+    }).filter(Boolean);
+
+    // Pick diverse top matches (mix of blended surname names and pure English names)
+    scored.sort((a, b) => b.score - a.score);
+    const picked = [];
+    const seenNum = new Set();
+    for (const item of scored) {
+      if (picked.length >= 6) break;
+      if (!seenNum.has(`${item.destiny}_${item.isBlend}`) || picked.length < 3) {
+        picked.push(item);
+        seenNum.add(`${item.destiny}_${item.isBlend}`);
+      }
+    }
+    return { birthChart, nameInfo, suggestions: picked };
+  }
+
   global.MYSTIC_NUMEROLOGY = {
     NUM_MEANINGS,
     WESTERN_NAMES,
     analyzeName,
     analyzeBirthChart,
     getComplementaryWesternNames,
-    getNumerologyCompatibility
+    getNumerologyCompatibility,
+    generatePersonalizedEnglishNames
   };
 })(window);

@@ -588,15 +588,18 @@
             <button type="button" onclick="setNumSystem('pythagorean')" id="numsys-pyth" class="chip on">Pythagorean</button>
             <button type="button" onclick="setNumSystem('chaldean')" id="numsys-chald" class="chip">Chaldean</button>
           </div>
-          <div class="flex gap-2">
-            <input type="text" id="naming-input" oninput="renderNamingView()" placeholder="Nhập họ tên hoặc tên tiếng Anh..." class="flex-1 rounded-full bg-void/85 border border-gold-300/35 px-4 py-2.5 text-sm text-gold-200 placeholder-blush-200/45 focus:border-gold-300 focus:outline-none">
-            <button type="button" onclick="addNameToCompare()" class="px-4 py-2.5 rounded-full bg-gold-300 text-void text-xs font-bold shrink-0">So sánh</button>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="text" id="naming-input" oninput="renderNamingView()" placeholder="Tên của bạn (VD: Chu Tuấn Anh)..." class="w-full rounded-full bg-void/85 border border-gold-300/35 px-4 py-2.5 text-sm text-gold-200 placeholder-blush-200/45 focus:border-gold-300 focus:outline-none">
+            <div class="flex gap-2">
+              <input type="date" id="naming-birth-input" onchange="renderNamingView()" class="flex-1 rounded-full bg-void/85 border border-gold-300/35 px-3.5 py-2.5 text-xs sm:text-sm text-gold-200 focus:border-gold-300 focus:outline-none">
+              <button type="button" onclick="addNameToCompare()" class="px-4 py-2.5 rounded-full bg-gold-300 text-void text-xs font-bold shrink-0">So sánh</button>
+            </div>
           </div>
           <div id="naming-result-box"></div>
-          <div class="space-y-2 pt-2">
-            <div class="text-xs font-bold text-gold-300">Gợi ý tên kiểu Tây mang năng lượng bổ trợ:</div>
-            <div id="naming-suggestions" class="flex flex-wrap gap-2"></div>
-            <p class="text-[11px] text-blush-200/65 italic">Lưu ý: Gợi ý tên kiểu Tây mang năng lượng bổ trợ theo Thần Số Học chỉ mang tính chất tham khảo.</p>
+          <div class="space-y-2.5 pt-2">
+            <div class="text-xs font-bold text-gold-300"><i class="fa-solid fa-wand-sparkles mr-1.5"></i>Gợi ý tên tiếng Anh / biệt danh bổ trợ theo tên &amp; ngày sinh:</div>
+            <div id="naming-suggestions" class="space-y-2"></div>
+            <p class="text-[11px] text-blush-200/65 italic">Lưu ý: Các tên tiếng Anh gợi ý mang năng lượng bổ trợ theo Thần Số Học chỉ mang tính chất tham khảo.</p>
           </div>
           <div id="naming-compare-box" class="hidden sub-panel p-4 space-y-2"></div>
         </div>
@@ -1438,15 +1441,15 @@
                   <span class="text-[9px] text-pink-200/65">🐾 Huyền Học Các</span>
                 </div>
               </div>
-              <div class="card-face card-front bg-void ${frontBorder} border-2 p-2 flex flex-col justify-between">
+              <div class="card-face card-front bg-void ${frontBorder} border-2 p-1.5 flex flex-col justify-between">
                 <div class="flex items-center justify-between px-1 pb-1 gap-1">
                   <span class="font-display font-bold text-[11px] ${isTea ? 'text-amber-200' : theme.accent} flex items-center gap-1"><i class="fa-solid ${icon} text-[9px] opacity-90"></i>${isTea ? 'TRÀ ĐẠO' : esc(c.num)}</span>
                   ${badge}
                 </div>
-                <div class="relative flex-1 flex items-center justify-center overflow-hidden rounded-xl bg-void/60">
+                <div class="relative flex-1 flex items-center justify-center overflow-hidden rounded-xl bg-void">
                   <div class="w-full h-full ${item.isReversed ? 'rotate-180' : ''}">${art}</div>
                 </div>
-                <div class="text-center mt-2 px-1.5 py-1.5 bg-mystic/90 border border-white/10 rounded-xl">
+                <div class="text-center mt-1.5 px-1.5 py-1 bg-mystic/90 border border-white/10 rounded-xl">
                   <h4 class="font-display font-bold text-[13px] text-white leading-snug truncate">${esc(c.vi)}</h4>
                   <p class="text-[10px] font-serif italic text-purple-200/80 truncate">${esc(c.name)}</p>
                   <button type="button" onclick="event.stopPropagation(); openMainCardDetail(${idx})" class="mt-1 text-[11px] text-pink-200 hover:text-gold-200 font-bold underline decoration-pink-300/40 underline-offset-2">Xem ý nghĩa</button>
@@ -2568,8 +2571,9 @@
         $('compat-result-box').innerHTML = `
           <p><strong>Hoàng Đạo (${res.zScore}% — ${res.z1.sym} ${esc(res.z1.name)} &amp; ${res.z2.sym} ${esc(res.z2.name)}):</strong> ${esc(res.zDesc)}</p>
           ${res.numDesc ? `<p><strong>Thần Số Học (${res.numScore}%):</strong> ${esc(res.numDesc)}</p>` : '<p class="text-xs text-blush-200/75"><em>Mẹo: Nhập thêm tên và ngày sinh của cả hai để kết hợp phân tích Thần Số Học chính xác hơn.</em></p>'}
-          <p><strong>Điểm mạnh:</strong> ${res.z1.element === res.z2.element ? 'Đồng điệu tự nhiên trong cách cảm nhận.' : 'Bổ trợ góc nhìn khác biệt cho nhau.'}</p>
-          <p><strong>Điểm khác biệt cần lưu ý:</strong> ${res.z1.quality === res.z2.quality ? 'Cả hai đều có cá tính riêng rõ rệt, cần nhường nhau khi tranh luận.' : 'Nhịp độ hành động khác nhau, hãy kiên nhẫn lắng nghe.'}</p>`;
+          <p><strong>Tâm lý &amp; Giao tiếp hằng ngày:</strong> ${res.z1.element === res.z2.element ? 'Cùng nguyên tố giúp hai bạn dễ bắt sóng suy nghĩ và chia sẻ tự nhiên.' : `Sự kết hợp giữa ${res.z1.element} và ${res.z2.element} mang lại góc nhìn mới mẻ, giúp cả hai bổ sung cho nhau.`}</p>
+          <p><strong>Điểm mạnh gắn kết:</strong> ${res.numScore && res.numScore >= 85 ? 'Tần số con số hài hòa giúp hai bạn dễ tìm thấy mục tiêu chung dài hạn.' : 'Khi giữ sự tôn trọng ranh giới cá nhân, mối quan hệ sẽ phát triển rất bền.'}</p>
+          <p><strong>Điểm khác biệt &amp; Cách hòa hợp:</strong> ${res.z1.quality === res.z2.quality ? 'Cả hai đều có cá tính mạnh, hãy chủ động lắng nghe trước khi phản hồi lúc bất đồng.' : 'Nhịp độ hành động khác nhau — hãy thống nhất kỳ vọng rõ ràng thay vì tự đoán.'}</p>`;
       }
     }
 
@@ -2583,28 +2587,45 @@
     function renderNamingView() {
       const prof = loadProfile();
       if ($('naming-input') && !$('naming-input').value && prof.name) $('naming-input').value = prof.name;
-      const birthChart = prof.birth ? MYSTIC_NUMEROLOGY.analyzeBirthChart(prof.birth) : null;
-      if ($('naming-suggestions') && window.MYSTIC_NUMEROLOGY) {
-        const list = MYSTIC_NUMEROLOGY.getComplementaryWesternNames(birthChart, activeNumSystem);
-        $('naming-suggestions').innerHTML = list.map(s => `<button type="button" onclick="$('naming-input').value='${s.name}';renderNamingView()" class="chip">${esc(s.name)} • Số ${s.destiny}${s.reason ? ` (${esc(s.reason)})` : ''}</button>`).join('');
-      }
+      if ($('naming-birth-input') && !$('naming-birth-input').value && prof.birth) $('naming-birth-input').value = prof.birth;
       const raw = ($('naming-input') && $('naming-input').value || '').trim();
+      const birthVal = $('naming-birth-input') ? $('naming-birth-input').value : prof.birth;
+
+      const gen = MYSTIC_NUMEROLOGY.generatePersonalizedEnglishNames(raw, birthVal, activeNumSystem);
+      if ($('naming-suggestions') && window.MYSTIC_NUMEROLOGY) {
+        $('naming-suggestions').innerHTML = gen.suggestions.map(s => `
+          <div class="sub-panel p-3 flex items-center justify-between gap-3 border border-gold-300/20">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-sm text-gold-200">${esc(s.name)}</span>
+                <span class="px-2 py-0.5 rounded-full bg-mystic text-gold-300 text-[10px] font-bold">Số ${s.destiny}</span>
+              </div>
+              <p class="text-[11px] text-blush-200/85 mt-0.5">${esc(s.reason)}</p>
+              <p class="text-[10px] text-blush-200/60 mt-0.5">${esc(s.formula)}</p>
+            </div>
+            <button type="button" onclick="$('naming-input').value='${esc(s.name)}';renderNamingView()" class="px-3 py-1.5 rounded-full bg-gold-300/15 border border-gold-300/40 text-gold-200 text-[11px] font-bold shrink-0">Phân tích</button>
+          </div>`).join('');
+      }
+
       const box = $('naming-result-box');
       if (!box) return;
       if (!raw) {
-        box.innerHTML = '<div class="sub-panel p-4 text-center text-xs text-blush-200/75">Nhập họ tên hoặc tên tiếng Anh ở trên để xem chi tiết chỉ số Định Mệnh, Linh Hồn và Nhân Cách.</div>';
+        box.innerHTML = '<div class="sub-panel p-4 text-center text-xs text-blush-200/75">Nhập tên của bạn và ngày sinh ở trên để xem Số chủ đạo, chỉ số Tên và gợi ý tên tiếng Anh bổ trợ.</div>';
         return;
       }
-      const res = MYSTIC_NUMEROLOGY.analyzeName(raw, activeNumSystem);
+      const res = gen.nameInfo;
       if (!res) {
         box.innerHTML = '<div class="sub-panel p-4 text-center text-xs text-rose-200">Vui lòng nhập tên chứa chữ cái hợp lệ.</div>';
         return;
       }
       box.innerHTML = `
         <div class="sub-panel p-4 space-y-3 border border-gold-300/30">
-          <div>
-            <span class="text-xs text-blush-200/80">Con số Định Mệnh (${activeNumSystem})</span>
-            <h4 class="font-display text-2xl font-bold text-gold-300">${res.destiny} — ${esc(res.info.title)}</h4>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs text-blush-200/80">Con số Định Mệnh từ tên (${activeNumSystem})</span>
+              <h4 class="font-display text-2xl font-bold text-gold-300">${res.destiny} — ${esc(res.info.title)}</h4>
+            </div>
+            ${gen.birthChart ? `<span class="px-3 py-1 rounded-full bg-mystic border border-gold-300/40 text-xs font-bold text-gold-200">Số chủ đạo ngày sinh: ${gen.birthChart.lifePath}</span>` : ''}
           </div>
           <p class="text-xs text-gold-200/90 leading-relaxed">${esc(res.info.desc)}</p>
           <div class="space-y-1 text-xs text-gold-200/85">
@@ -2668,7 +2689,11 @@
             <div class="grid grid-cols-3 gap-2">${[3, 6, 9, 2, 5, 8, 1, 4, 7].map(cell).join('')}</div>
           </div>
           ${res.arrows.length ? `<div class="sub-panel p-3.5 space-y-1 text-xs text-gold-200/90"><div class="font-bold text-gold-300">Mũi tên nổi bật:</div>${res.arrows.map(a => `<div>✦ ${esc(a)}</div>`).join('')}</div>` : ''}
-          <button type="button" onclick="saveBirthChartReport('${res.dateStr}', ${res.lifePath})" class="w-full py-3 rounded-full bg-gold-300 text-void font-bold text-xs sm:text-sm"><i class="fa-solid fa-bookmark mr-1.5"></i>Lưu báo cáo bản đồ ngày sinh</button>
+          ${res.missing.length ? `<div class="sub-panel p-3.5 text-xs text-blush-200/85"><strong class="text-gold-300">Các số còn thiếu (${res.missing.join(', ')}):</strong> Đây là những bài học bạn có thể bồi đắp thêm thông qua rèn luyện thói quen hoặc chọn tên tiếng Anh mang tần số bổ trợ.</div>` : ''}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" onclick="switchView('naming')" class="py-3 rounded-full bg-abyss border border-gold-300/45 text-gold-200 font-bold text-xs">Tìm tên tiếng Anh bổ trợ →</button>
+            <button type="button" onclick="saveBirthChartReport('${res.dateStr}', ${res.lifePath})" class="py-3 rounded-full bg-gold-300 text-void font-bold text-xs"><i class="fa-solid fa-bookmark mr-1.5"></i>Lưu báo cáo</button>
+          </div>
         </div>`;
     }
     function saveBirthChartReport(dateStr, lp) {
@@ -2747,6 +2772,7 @@
         if ($('birthdate-input')) { $('birthdate-input').value = prof.birth; updateEasternProfile(); }
         if ($('zodiac-birth-input')) $('zodiac-birth-input').value = prof.birth;
         if ($('birthchart-input')) $('birthchart-input').value = prof.birth;
+        if ($('naming-birth-input')) $('naming-birth-input').value = prof.birth;
         if ($('compat-b1')) $('compat-b1').value = prof.birth;
       }
       if (prof.zodiac) {
