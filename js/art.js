@@ -41,19 +41,7 @@
   }
 
   function getProphetCatSVG(sizeClass = 'w-20 h-20') {
-    return `
-      <svg viewBox="0 0 120 120" class="${sizeClass} card-svg-crisp" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <radialGradient id="catHalo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#D8B56D" stop-opacity="0.35"/><stop offset="100%" stop-color="#21152F" stop-opacity="0"/></radialGradient>
-        </defs>
-        <circle cx="60" cy="60" r="56" fill="url(#catHalo)"/>
-        <circle cx="60" cy="60" r="48" fill="none" stroke="#D8B56D" stroke-opacity="0.35" stroke-width="1.4" stroke-dasharray="4 4"/>
-        <path d="M36 98 C36 74 46 66 60 66 C74 66 84 74 84 98 Z" fill="#49316B" stroke="#D8B56D" stroke-width="2"/>
-        <circle cx="60" cy="84" r="6" fill="#D8B56D"/>
-        ${catFace(60, 56, 22, { secondary: '#C9A8E8', fur: '#F1E5CE', ink: '#17131D' }, { hat: true })}
-        <circle cx="24" cy="30" r="2.2" fill="#D8B56D"/><circle cx="96" cy="32" r="2.2" fill="#C9A8E8"/>
-        <path d="M90 88 A8 8 0 1 0 100 98 A6 6 0 1 1 90 88 Z" fill="#D8B56D"/>
-      </svg>`;
+    return `<img src="./assets/mystic-cat-mascot.svg" alt="Mystic Cat" class="${sizeClass} object-contain select-none pointer-events-none" />`;
   }
 
   function getHomeFeatureArt(kind) {
