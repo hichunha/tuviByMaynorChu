@@ -279,11 +279,59 @@
     return { reply: safe.text, notes: safe.notes, steps };
   }
 
+  function getCombinedCompatibility({ name1, birth1, zodiac1, name2, birth2, zodiac2 }) {
+    const KB = global.MYSTIC_KB;
+    const NUM = global.MYSTIC_NUMEROLOGY;
+    let z1Id = zodiac1, z2Id = zodiac2;
+    if (birth1 && /^\d{4}-\d{2}-\d{2}$/.test(birth1)) {
+      const [, m, d] = birth1.split('-').map(Number);
+      z1Id = KB.getZodiacByDate(m, d).id;
+    }
+    if (birth2 && /^\d{4}-\d{2}-\d{2}$/.test(birth2)) {
+      const [, m, d] = birth2.split('-').map(Number);
+      z2Id = KB.getZodiacByDate(m, d).id;
+    }
+    const zRes = KB.getZodiacCompatibility(z1Id, z2Id);
+
+    const b1 = NUM && birth1 ? NUM.analyzeBirthChart(birth1) : null;
+    const b2 = NUM && birth2 ? NUM.analyzeBirthChart(birth2) : null;
+    const n1 = NUM && name1 ? NUM.analyzeName(name1) : null;
+    const n2 = NUM && name2 ? NUM.analyzeName(name2) : null;
+
+    let numScore = null, numDesc = '';
+    if (b1 && b2) {
+      const lp = NUM.getNumerologyCompatibility(b1.lifePath, b2.lifePath);
+      numScore = lp.score;
+      numDesc = `Số chủ đạo ${b1.lifePath} & ${b2.lifePath}: ${lp.desc}`;
+    } else if (n1 && n2) {
+      const nm = NUM.getNumerologyCompatibility(n1.destiny, n2.destiny);
+      numScore = nm.score;
+      numDesc = `Tên (${n1.destiny}) & (${n2.destiny}): ${nm.desc}`;
+    }
+    if (b1 && b2 && n1 && n2) {
+      const nm = NUM.getNumerologyCompatibility(n1.destiny, n2.destiny);
+      numScore = Math.round((numScore + nm.score) / 2);
+      numDesc += ` Tên gọi (${n1.destiny} & ${n2.destiny}) tạo thêm sự cộng hưởng về giao tiếp.`;
+    }
+
+    const finalScore = numScore !== null ? Math.round(zRes.score * 0.55 + numScore * 0.45) : zRes.score;
+    const finalLabel = finalScore >= 88 ? 'Cực kỳ hòa hợp' : finalScore >= 75 ? 'Rất hòa hợp' : finalScore >= 64 ? 'Cân bằng & Bù trừ' : 'Cần kiên nhẫn thấu hiểu';
+
+    return {
+      z1: zRes.z1, z2: zRes.z2,
+      zScore: zRes.score, zDesc: zRes.desc,
+      numScore, numDesc,
+      b1, b2, n1, n2,
+      score: finalScore, label: finalLabel
+    };
+  }
+
   global.MYSTIC_ORACLE = {
     shuffleDeckControlled,
     analyzeTeaPhoto,
     buildTeaReading,
     askOracleChat,
+    getCombinedCompatibility,
     safetyCheck
   };
 })(window);

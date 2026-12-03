@@ -1,6 +1,7 @@
 // ============================================================================
 // MYSTIC CAT NUMEROLOGY ENGINE (js/numerology.js)
-// Pythagorean & Chaldean Name Analysis + 3x3 Birth Chart (Biểu đồ ngày sinh)
+// Accurate Pythagorean & Chaldean, Master 11/22/33, Personal Year, 3x3 Grid,
+// Complementary Western Name Suggestions
 // ============================================================================
 (function (global) {
   const PYTH_MAP = {
@@ -13,57 +14,166 @@
     d: 4, m: 4, t: 4, e: 5, h: 5, n: 5, x: 5, u: 6, v: 6, w: 6,
     o: 7, z: 7, f: 8, p: 8
   };
-  const VOWELS = new Set(['a', 'e', 'i', 'o', 'u', 'y']);
+  const BASE_VOWELS = new Set(['a', 'e', 'i', 'o', 'u']);
+
+  function isVowelAt(word, idx) {
+    const ch = word[idx];
+    if (BASE_VOWELS.has(ch)) return true;
+    if (ch !== 'y') return false;
+    const prev = word[idx - 1], next = word[idx + 1];
+    const prevV = prev && BASE_VOWELS.has(prev);
+    const nextV = next && BASE_VOWELS.has(next);
+    return !prevV && !nextV;
+  }
 
   const NUM_MEANINGS = {
-    1: { title: 'Người Tiên Phong', desc: 'Độc lập, quyết đoán, giàu sáng kiến và có bản lĩnh dẫn dắt.', strength: 'Tự chủ, dám nghĩ dám làm, khởi xướng tốt.', growth: 'Học cách lắng nghe và hợp tác mềm dẻo hơn.' },
-    2: { title: 'Người Kết Nối', desc: 'Nhạy cảm, khéo léo, giàu lòng trắc ẩn và có tài hòa giải.', strength: 'Thấu cảm, tinh tế, giữ hòa khí tập thể.', growth: 'Xây dựng ranh giới cá nhân, tránh cả nể.' },
-    3: { title: 'Người Truyền Cảm Hứng', desc: 'Hoạt ngôn, sáng tạo, lạc quan và mang lại niềm vui cho mọi người.', strength: 'Giao tiếp cuốn hút, trí tưởng tượng phong phú.', growth: 'Giữ sự tập trung, tránh làm nhiều việc dở dang.' },
-    4: { title: 'Người Kiến Tạo', desc: 'Kỷ luật, thực tế, đáng tin cậy và giỏi xây dựng nền móng vững chắc.', strength: 'Tỉ mỉ, kiên trì, tổ chức hệ thống tốt.', growth: 'Linh hoạt hơn trước những thay đổi bất ngờ.' },
-    5: { title: 'Người Tự Do', desc: 'Năng động, yêu trải nghiệm, thích nghi nhanh và ghét sự gò bó.', strength: 'Linh hoạt, dũng cảm đổi mới, giao lưu rộng.', growth: 'Rèn tính kiên định để theo đuổi mục tiêu đến cùng.' },
-    6: { title: 'Người Chăm Sóc', desc: 'Ấm áp, có trách nhiệm, yêu cái đẹp và luôn hướng về gia đình.', strength: 'Bao dung, đáng tin, biết tạo sự bình yên.', growth: 'Chăm sóc bản thân trước khi lo cho tất cả mọi người.' },
-    7: { title: 'Người Tìm Kiếm Tri Thức', desc: 'Sâu sắc, thích chiêm nghiệm, trực giác mạnh và luôn tìm ý nghĩa cuộc sống.', strength: 'Tư duy phân tích sắc sảo, nội tâm phong phú.', growth: 'Mở lòng chia sẻ với người tin cậy thay vì thu mình.' },
-    8: { title: 'Người Điều Hành', desc: 'Tham vọng, thực tế, có tư duy tài chính và năng lực quản trị mạnh mẽ.', strength: 'Quyết đoán, nhìn xa, biến ý tưởng thành thành tựu.', growth: 'Cân bằng giữa vật chất và đời sống tinh thần.' },
-    9: { title: 'Người Nhân Ái', desc: 'Rộng lượng, lý tưởng cao đẹp, giàu lòng vị tha và hướng tới cộng đồng.', strength: 'Bao dung, có tầm nhìn rộng và sức lan tỏa.', growth: 'Học cách buông bỏ kỳ vọng hoàn hảo và thực tế hơn.' },
-    11: { title: 'Bậc Thầy Trực Giác (Master 11)', desc: 'Trực giác cực nhạy, giàu cảm hứng tâm linh và khả năng soi sáng cho người khác.', strength: 'Nhạy bén, sáng tạo nghệ thuật và truyền cảm hứng.', growth: 'Giữ tâm trí vững vàng để không bị quá tải cảm xúc.' },
-    22: { title: 'Kiến Trúc Sư Đại Tài (Master 22)', desc: 'Kết hợp giữa tầm nhìn lớn và năng lực thực thi kỷ luật phi thường.', strength: 'Xây dựng được những công trình/dự án có giá trị lâu dài.', growth: 'Tránh tự tạo áp lực quá lớn lên bản thân.' }
+    1: {
+      title: 'Người Tiên Phong (The Leader)',
+      desc: 'Mang năng lượng khởi nguyên của Mặt Trời: độc lập, quyết đoán, sáng tạo và có bản lĩnh mở đường.',
+      strength: 'Tự chủ cao, dám nghĩ dám làm, khả năng khởi xướng dự án và dẫn dắt người khác.',
+      growth: 'Học cách lắng nghe đa chiều, tránh nóng vội hoặc áp đặt cái tôi quá mạnh.',
+      career: 'Khởi nghiệp, quản lý điều hành, thiết kế sản phẩm, đạo diễn, chuyên gia độc lập.',
+      love: 'Chân thành và thích bảo vệ người thương; cần cho đối phương không gian chia sẻ bình đẳng.'
+    },
+    2: {
+      title: 'Người Kết Nối (The Peacemaker)',
+      desc: 'Mang năng lượng dịu dàng của Mặt Trăng: nhạy bén cảm xúc, tinh tế, ngoại giao giỏi và giàu lòng trắc ẩn.',
+      strength: 'Thấu cảm sâu sắc, giữ hòa khí tập thể, làm việc nhóm và lắng nghe tuyệt vời.',
+      growth: 'Xây dựng ranh giới cá nhân vững vàng, tránh cả nể hoặc tự tổn thương vì người khác.',
+      career: 'Tư vấn tâm lý, nhân sự, ngoại giao, giáo dục, nghệ thuật, chăm sóc khách hàng.',
+      love: 'Ngọt ngào, tận tụy và chung thủy; cần đối phương biết trân trọng sự tinh tế của mình.'
+    },
+    3: {
+      title: 'Người Truyền Cảm Hứng (The Creator)',
+      desc: 'Mang năng lượng rực rỡ của Sao Mộc: hoạt ngôn, hài hước, giàu trí tưởng tượng và lan tỏa niềm vui.',
+      strength: 'Giao tiếp cuốn hút, sáng tạo nghệ thuật, truyền động lực tích cực.',
+      growth: 'Rèn tính kỷ luật để hoàn thành kế hoạch đến cùng thay vì bỏ dở khi hết hứng.',
+      career: 'Truyền thông, viết lách, marketing, giảng dạy, giải trí, thiết kế sáng tạo.',
+      love: 'Lãng mạn, vui tươi và nhiều bất ngờ; cần sự lắng nghe sâu sắc khi có vấn đề nghiêm túc.'
+    },
+    4: {
+      title: 'Người Kiến Tạo (The Builder)',
+      desc: 'Mang năng lượng vững chãi của Sao Thổ / Đất: kỷ luật, thực tế, đáng tin cậy và tư duy hệ thống.',
+      strength: 'Tỉ mỉ, kiên trì, quản lý quy trình chặt chẽ và biến ý tưởng thành kết quả bền vững.',
+      growth: 'Mềm dẻo hơn trước thay đổi bất ngờ, tránh tự gò bó hoặc quá khắt khe với bản thân.',
+      career: 'Kỹ thuật, tài chính kế toán, kiến trúc, quản trị vận hành, công nghệ, pháp lý.',
+      love: 'Chậm mà chắc, thể hiện tình cảm qua hành động thực tế; hãy nói lời yêu thương nhiều hơn.'
+    },
+    5: {
+      title: 'Người Tự Do (The Explorer)',
+      desc: 'Mang năng lượng linh hoạt của Sao Thủy: yêu trải nghiệm, thông minh, thích nghi nhanh và ghét khuôn mẫu.',
+      strength: 'Tư duy mở, giao lưu rộng, xử lý tình huống bất ngờ cực nhanh.',
+      growth: 'Giữ sự kiên định với các cam kết quan trọng, tránh phân tán năng lượng quá nhiều hướng.',
+      career: 'Du lịch, kinh doanh quốc tế, báo chí, bán hàng, công nghệ, sáng tạo tự do.',
+      love: 'Hấp dẫn, thú vị và cần sự tôn trọng không gian riêng; hợp với người cởi mở.'
+    },
+    6: {
+      title: 'Người Chăm Sóc (The Nurturer)',
+      desc: 'Mang năng lượng ấm áp của Sao Kim: trách nhiệm, yêu thẩm mỹ, chữa lành và gắn bó gia đình.',
+      strength: 'Bao dung, đáng tin cậy, có gu thẩm mỹ tốt và luôn tạo cảm giác bình yên.',
+      growth: 'Chăm sóc nhu cầu của chính mình trước, tránh ôm đồm trách nhiệm thay người khác.',
+      career: 'Thiết kế nội thất, y tế, giáo dục, ẩm thực, cố vấn gia đình, nghệ thuật.',
+      love: 'Ấm áp, hết lòng vì mái ấm; cần học cách giao tiếp thẳng thắn thay vì hy sinh thầm lặng.'
+    },
+    7: {
+      title: 'Nhà Thông Thái (The Seeker)',
+      desc: 'Mang năng lượng chiêm nghiệm của Sao Hải Vương: sâu sắc, trực giác mạnh, thích phân tích và tìm chân lý.',
+      strength: 'Nghiên cứu chuyên sâu, nhìn thấu bản chất vấn đề, nội tâm phong phú và độc lập.',
+      growth: 'Mở lòng kết nối với người tin cậy, tránh cô lập bản thân hoặc suy nghĩ quá mức.',
+      career: 'Nghiên cứu khoa học, phân tích dữ liệu, tâm lý học, triết học, lập trình, viết chuyên sâu.',
+      love: 'Yêu bằng chiều sâu tâm hồn, cần sự riêng tư và người bạn đời hiểu được thế giới nội tâm.'
+    },
+    8: {
+      title: 'Người Điều Hành (The Achiever)',
+      desc: 'Mang năng lượng quyền lực của Sao Thổ / Vật chất: tầm nhìn lớn, bản lĩnh tài chính và năng lực quản trị.',
+      strength: 'Quyết đoán, tổ chức quy mô lớn, biến tham vọng thành thành tựu thực tế.',
+      growth: 'Cân bằng giữa sự nghiệp vật chất và đời sống cảm xúc, giữ sự khiêm nhường và công tâm.',
+      career: 'Quản trị doanh nghiệp, đầu tư tài chính, bất động sản, luật, lãnh đạo cấp cao.',
+      love: 'Mạnh mẽ, bảo vệ người thương; cần dành thời gian chất lượng và lắng nghe dịu dàng.'
+    },
+    9: {
+      title: 'Người Nhân Ái (The Humanitarian)',
+      desc: 'Mang năng lượng bao dung của Sao Hỏa / Vũ trụ: lý tưởng cao đẹp, vị tha, sáng tạo và hướng cộng đồng.',
+      strength: 'Tầm nhìn rộng, lòng trắc ẩn lớn, truyền cảm hứng và khả năng hoàn thiện bản thân.',
+      growth: 'Học cách buông bỏ quá khứ, thực tế hơn trong ranh giới tài chính và cảm xúc.',
+      career: 'Giáo dục, nghệ thuật, hoạt động xã hội, trị liệu, truyền thông nhân văn.',
+      love: 'Chân thành, sâu sắc và bao dung; cần người đồng hành cùng lý tưởng sống.'
+    },
+    11: {
+      title: 'Bậc Thầy Trực Giác (Master 11)',
+      desc: 'Số Bậc Thầy mang trực giác nhạy bén gấp đôi số 2: tầm nhìn tâm linh, cảm hứng nghệ thuật và sức lan tỏa.',
+      strength: 'Linh cảm sắc sảo, sáng tạo tinh tế, truyền cảm hứng mạnh mẽ cho tập thể.',
+      growth: 'Giữ cân bằng thần kinh và nghỉ ngơi đủ để không bị quá tải cảm xúc.',
+      career: 'Nghệ thuật, cố vấn, thiết kế, giảng dạy truyền cảm hứng, tâm lý học.',
+      love: 'Khao khát sự đồng điệu linh hồn sâu sắc; cần sự bình yên và tin tưởng tuyệt đối.'
+    },
+    22: {
+      title: 'Kiến Trúc Sư Đại Tài (Master 22)',
+      desc: 'Số Bậc Thầy kết hợp tầm nhìn lớn của 11 và kỷ luật thực thi của 4: biến ước mơ vĩ đại thành hiện thực.',
+      strength: 'Tư duy chiến lược, năng lực xây dựng công trình/hệ thống có giá trị lâu dài.',
+      growth: 'Chia nhỏ mục tiêu lớn thành từng bước, tránh tự tạo áp lực hoàn hảo.',
+      career: 'Kiến trúc, lãnh đạo tổ chức, công nghệ quy mô lớn, hoạch định chiến lược.',
+      love: 'Chín chắn, thủy chung và định hướng tương lai rõ ràng; cần chia sẻ cảm xúc nhiều hơn.'
+    },
+    33: {
+      title: 'Bậc Thầy Chữa Lành (Master 33)',
+      desc: 'Số Bậc Thầy hiếm gặp của tình yêu thương vô điều kiện, sự phụng sự và năng lượng chữa lành.',
+      strength: 'Trái tim ấm áp, truyền năng lượng bình an và nâng đỡ tinh thần người khác.',
+      growth: 'Giữ năng lượng tự chăm sóc mình vững vàng trước khi gánh vác cho cộng đồng.',
+      career: 'Giáo dục, y tế, trị liệu tinh thần, nghệ thuật nhân văn, thiện nguyện.',
+      love: 'Dịu dàng, bao dung và sâu nặng; cần người biết trân quý sự tử tế của mình.'
+    }
   };
 
-  const SUGGESTED_NAMES = [
-    { name: 'Minh Anh', num: 1, note: 'Sáng suốt, tự chủ' },
-    { name: 'Thiên Ân', num: 7, note: 'Sâu sắc, tri thức' },
-    { name: 'Tuệ Linh', num: 9, note: 'Trí tuệ, nhân ái' },
-    { name: 'Gia Bảo', num: 6, note: 'Ấm áp, bình an' },
-    { name: 'Khánh Vy', num: 3, note: 'Tươi vui, sáng tạo' },
-    { name: 'Hoàng Minh', num: 8, note: 'Vững vàng, thành đạt' }
+  // Curated Western-style / International names carrying distinct Numerology energies
+  const WESTERN_NAMES = [
+    { name: 'Liam', note: 'Mạnh mẽ, tiên phong' },
+    { name: 'Clara', note: 'Sáng suốt, dịu dàng' },
+    { name: 'Julian', note: 'Trí tuệ, sâu sắc' },
+    { name: 'Evelyn', note: 'Thanh lịch, hài hòa' },
+    { name: 'Marcus', note: 'Vững vàng, bản lĩnh' },
+    { name: 'Aria', note: 'Tự do, nghệ thuật' },
+    { name: 'Oliver', note: 'Ấm áp, tin cậy' },
+    { name: 'Luna', note: 'Trực giác, huyền bí' },
+    { name: 'Ethan', note: 'Kiên định, thực tế' },
+    { name: 'Sophia', note: 'Thông thái, nhân ái' },
+    { name: 'Adrian', note: 'Lịch lãm, sáng tạo' },
+    { name: 'Stella', note: 'Tỏa sáng, dẫn lối' },
+    { name: 'Victor', note: 'Quyết đoán, thành đạt' },
+    { name: 'Elena', note: 'Tươi sáng, kết nối' },
+    { name: 'Nathan', note: 'Cân bằng, chân thành' },
+    { name: 'Iris', note: 'Tinh tế, cảm hứng' }
   ];
 
-  function normalizeLetters(str) {
+  function normalizeWords(str) {
     return String(str || '').toLowerCase()
       .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd')
-      .replace(/[^a-z]/g, '');
+      .replace(/[^a-z\s]/g, ' ').trim().split(/\s+/).filter(Boolean);
   }
 
   function reduceNum(n, keepMaster = true) {
     while (n > 9) {
-      if (keepMaster && (n === 11 || n === 22)) return n;
+      if (keepMaster && (n === 11 || n === 22 || n === 33)) return n;
       n = String(n).split('').reduce((s, d) => s + Number(d), 0);
     }
     return n;
   }
 
   function analyzeName(rawName, system = 'pythagorean') {
-    const clean = normalizeLetters(rawName);
-    if (!clean) return null;
+    const words = normalizeWords(rawName);
+    if (!words.length) return null;
     const map = system === 'chaldean' ? CHALD_MAP : PYTH_MAP;
     let total = 0, vowels = 0, consonants = 0;
     const letters = [];
-    for (const ch of clean) {
-      const val = map[ch] || 0;
-      total += val;
-      if (VOWELS.has(ch)) vowels += val;
-      else consonants += val;
-      letters.push({ ch: ch.toUpperCase(), val });
+    for (const w of words) {
+      for (let i = 0; i < w.length; i++) {
+        const ch = w[i];
+        const val = map[ch] || 0;
+        total += val;
+        if (isVowelAt(w, i)) vowels += val;
+        else consonants += val;
+        letters.push({ ch: ch.toUpperCase(), val });
+      }
     }
     const destiny = reduceNum(total, true);
     const soul = reduceNum(vowels || total, true);
@@ -89,12 +199,15 @@
     const grid = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 };
     digits.forEach(n => grid[n]++);
 
-    const lifeRaw = `${d}${m}${y}`.split('').reduce((s, c) => s + Number(c), 0);
-    const lifePath = reduceNum(lifeRaw, true);
+    // Standard Life Path: reduce Month + Day + Year separately then sum
+    const rm = reduceNum(m, true), rd = reduceNum(d, true);
+    const ry = reduceNum(String(y).split('').reduce((s, c) => s + Number(c), 0), true);
+    const lifePath = reduceNum(rm + rd + ry, true);
     const birthdayNum = reduceNum(d, true);
     const attitudeNum = reduceNum(d + m, false);
+    const curYear = new Date().getFullYear();
+    const personalYear = reduceNum(reduceNum(d, false) + reduceNum(m, false) + reduceNum(String(curYear).split('').reduce((s, c) => s + Number(c), 0), false), false);
 
-    // Check classic Pythagorean 3x3 arrows
     const has = n => grid[n] > 0;
     const arrows = [];
     if (has(1) && has(2) && has(3)) arrows.push('Mũi tên Kế Hoạch (1-2-3): Tư duy trật tự, thích sắp xếp rõ ràng.');
@@ -111,15 +224,46 @@
 
     return {
       dateStr, y, m, d,
-      grid, lifePath, birthdayNum, attitudeNum,
+      grid, lifePath, birthdayNum, attitudeNum, personalYear,
       info, arrows, missing
     };
   }
 
+  function getComplementaryWesternNames(birthChart, system = 'pythagorean') {
+    const analyzed = WESTERN_NAMES.map(w => {
+      const a = analyzeName(w.name, system);
+      return { ...w, destiny: a.destiny, soul: a.soul, personality: a.personality };
+    });
+    if (!birthChart) return analyzed.slice(0, 6);
+    const missingSet = new Set(birthChart.missing || []);
+    const scored = analyzed.map(item => {
+      let priority = 0;
+      if (missingSet.has(item.destiny)) priority += 3;
+      if (missingSet.has(item.soul)) priority += 2;
+      if (item.destiny === birthChart.lifePath) priority += 1;
+      return { ...item, priority, reason: missingSet.has(item.destiny) ? `Bổ trợ số ${item.destiny} còn thiếu` : `Cộng hưởng số ${item.destiny}` };
+    });
+    return scored.sort((a, b) => b.priority - a.priority).slice(0, 6);
+  }
+
+  function getNumerologyCompatibility(num1, num2) {
+    const a = reduceNum(num1, false), b = reduceNum(num2, false);
+    const HARMONY = {
+      1: [1, 3, 5, 9], 2: [2, 4, 6, 8], 3: [1, 3, 5, 6, 9],
+      4: [2, 4, 6, 7, 8], 5: [1, 3, 5, 7, 9], 6: [2, 3, 4, 6, 9],
+      7: [4, 5, 7, 9], 8: [2, 4, 8], 9: [1, 3, 5, 6, 7, 9]
+    };
+    if (a === b) return { score: 88, desc: `Cùng tần số số ${a}: dễ đồng cảm sâu sắc về nhịp sống và giá trị cốt lõi.` };
+    if ((HARMONY[a] || []).includes(b)) return { score: 90, desc: `Tần số số ${a} và ${b} cộng hưởng tự nhiên, hỗ trợ lẫn nhau phát triển.` };
+    return { score: 70, desc: `Tần số số ${a} và ${b} mang màu sắc khác biệt, cần sự lắng nghe để bù trừ khéo léo.` };
+  }
+
   global.MYSTIC_NUMEROLOGY = {
     NUM_MEANINGS,
-    SUGGESTED_NAMES,
+    WESTERN_NAMES,
     analyzeName,
-    analyzeBirthChart
+    analyzeBirthChart,
+    getComplementaryWesternNames,
+    getNumerologyCompatibility
   };
 })(window);
