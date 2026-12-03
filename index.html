@@ -21,7 +21,7 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { display: ['Cinzel', 'Cormorant Garamond', 'serif'], serif: ['Cormorant Garamond', 'serif'], sans: ['Nunito', 'sans-serif'] },
+          fontFamily: { display: ['Cormorant Garamond', 'serif'], serif: ['Cormorant Garamond', 'serif'], sans: ['Nunito', 'sans-serif'] },
           colors: {
             void: '#160D27', abyss: '#291642', mystic: '#633A91',
             gold: { 200: '#F8F0E8', 300: '#E7C477', 400: '#E7C477', 500: '#d4ae5e', 600: '#b38d41' },
@@ -2620,12 +2620,17 @@
       }
       box.innerHTML = `
         <div class="sub-panel p-4 space-y-3 border border-gold-300/30">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="text-xs text-blush-200/80">Con số Định Mệnh từ tên (${activeNumSystem})</span>
-              <h4 class="font-display text-2xl font-bold text-gold-300">${res.destiny} — ${esc(res.info.title)}</h4>
-            </div>
-            ${gen.birthChart ? `<span class="px-3 py-1 rounded-full bg-mystic border border-gold-300/40 text-xs font-bold text-gold-200">Số chủ đạo ngày sinh: ${gen.birthChart.lifePath}</span>` : ''}
+          ${gen.birthChart ? `
+            <div class="p-3 rounded-2xl bg-mystic/55 border border-gold-300/45 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] text-gold-300 font-bold uppercase tracking-wide">Số chủ đạo (từ Ngày sinh)</div>
+                <div class="font-display text-xl font-bold text-gold-200">${gen.birthChart.lifePath} — ${esc(gen.birthChart.info.title)}</div>
+              </div>
+              <span class="w-10 h-10 rounded-full bg-gold-300 text-void font-display font-bold text-xl flex items-center justify-center shrink-0">${gen.birthChart.lifePath}</span>
+            </div>` : ''}
+          <div>
+            <span class="text-xs text-blush-200/80">Chỉ số Tên gọi (${esc(raw)} • ${activeNumSystem})</span>
+            <h4 class="font-display text-2xl font-bold text-gold-300">${res.destiny} — ${esc(res.info.title)}</h4>
           </div>
           <p class="text-xs text-gold-200/90 leading-relaxed">${esc(res.info.desc)}</p>
           <div class="space-y-1 text-xs text-gold-200/85">
