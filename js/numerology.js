@@ -285,32 +285,57 @@
     const birthChart = birthDate ? analyzeBirthChart(birthDate) : null;
     const nameInfo = fullName ? analyzeName(fullName, system) : null;
     const words = normalizeWords(fullName);
-    const surname = words.length ? words[0].charAt(0).toUpperCase() + words[0].slice(1) : '';
-    const englishRoots = ['Maynor', 'Liam', 'Ethan', 'Julian', 'Leo', 'Lucas', 'Noah', 'Oliver', 'Marcus', 'Victor', 'Adrian', 'Nathan', 'Clara', 'Luna', 'Aria', 'Sophia', 'Stella', 'Elena', 'Evelyn', 'Iris', 'Chloe', 'Maya'];
+    const surnameRaw = words.length ? words[0] : '';
+    const surname = surnameRaw ? surnameRaw.charAt(0).toUpperCase() + surnameRaw.slice(1) : '';
+    const englishRoots = [
+      'Maynor', 'Liam', 'Ethan', 'Julian', 'Leo', 'Lucas', 'Noah', 'Oliver',
+      'Marcus', 'Victor', 'Adrian', 'Nathan', 'Dylan', 'Caleb', 'Owen', 'Felix',
+      'Clara', 'Luna', 'Aria', 'Sophia', 'Stella', 'Elena', 'Evelyn', 'Iris',
+      'Chloe', 'Maya', 'Nora', 'Hazel', 'Vera', 'Sienna', 'Theo', 'Mila'
+    ];
 
     const candidates = [];
     englishRoots.forEach(r => {
       candidates.push({ name: r, isBlend: false });
       if (surname && surname.length >= 2 && surname.toLowerCase() !== r.toLowerCase()) {
-        candidates.push({ name: `${r}${surname}`, isBlend: true });
+        const blended = surname.length <= 5 ? `${r}${surname}` : `${r} ${surname}`;
+        if (blended.replace(/\s+/g, '').length <= 13) {
+          candidates.push({ name: blended, isBlend: true });
+        }
       }
     });
 
     const missingSet = new Set(birthChart ? birthChart.missing : []);
     const lp = birthChart ? birthChart.lifePath : (nameInfo ? nameInfo.destiny : 1);
+    const lpInfo = NUM_MEANINGS[lp] || NUM_MEANINGS[reduceNum(lp, false)] || NUM_MEANINGS[1];
 
     const scored = candidates.map(c => {
       const a = analyzeName(c.name, system);
       if (!a) return null;
       const compat = getNumerologyCompatibility(lp, a.destiny);
+      const cleanLen = c.name.replace(/\s+/g, '').length;
       let score = compat.score;
       if (missingSet.has(a.destiny)) score += 18;
       if (missingSet.has(a.soul)) score += 8;
       if (c.isBlend) score += 6;
+      if (!c.isBlend && cleanLen >= 4 && cleanLen <= 7) score += 10;
+      else if (c.isBlend && cleanLen >= 7 && cleanLen <= 11) score += 9;
+      else if (cleanLen > 12) score -= 10;
+
       const formula = a.letters.map(l => `${l.ch}(${l.val})`).join('+') + ` = ${a.letters.reduce((s, l) => s + l.val, 0)} → ${a.destiny}`;
+      const shortTitle = a.info.title.split('(')[0].trim();
       const reason = missingSet.has(a.destiny)
-        ? `Bổ trợ số ${a.destiny} còn thiếu trong ngày sinh & hợp Số chủ đạo ${lp}`
-        : `Mang năng lượng số ${a.destiny} (${a.info.title.split('(')[0].trim()}) cộng hưởng với Số ${lp}`;
+        ? `Bổ trợ trực tiếp số ${a.destiny} còn thiếu trong ngày sinh & cộng hưởng Số chủ đạo ${lp}`
+        : `Mang tần số số ${a.destiny} (${shortTitle}) cộng hưởng hài hòa với Số chủ đạo ${lp}`;
+
+      const missingNote = missingSet.has(a.destiny)
+        ? `Tên "${c.name}" giúp lấp đầy trường năng lượng số ${a.destiny} đang vắng mặt trong biểu đồ ngày sinh, tạo sự cân bằng tự nhiên hơn cho hành trình của bạn.`
+        : `Tần số ${a.destiny} của tên "${c.name}" đồng điệu với nền tảng Số chủ đạo ${lp} (${lpInfo.title.split('(')[0].trim()}), giúp khuếch đại điểm mạnh sẵn có.`;
+
+      const life = `${missingNote} ${a.info.desc} Điểm sáng nổi bật khi dùng tên này là ${a.info.strength.toLowerCase()} Đồng thời nhắc bạn chú ý ${a.info.growth.toLowerCase()}`;
+      const love = `Trong tình cảm, năng lượng Định mệnh ${a.destiny} mang lại sắc thái: ${a.info.love} Kết hợp cùng chỉ số Linh hồn ${a.soul} (${a.soulInfo.title.split('(')[0].trim()}), tên này giúp bạn ${a.soul === 2 || a.soul === 6 || a.soul === 9 ? 'dễ kết nối sâu sắc, lắng nghe và nuôi dưỡng sự gắn bó bền vững' : 'thể hiện sức hút rõ nét, chủ động và giữ sự tươi mới trong các mối quan hệ'}.`;
+      const career = `Về công việc & sự nghiệp, tên "${c.name}" kích hoạt thế mạnh: ${a.info.career} Với chỉ số Nhân cách ${a.personality} (${a.persInfo.title.split('(')[0].trim()}), ấn tượng ban đầu bạn tạo ra với đồng nghiệp và đối tác là sự ${a.persInfo.strength.toLowerCase()}`;
+
       return {
         name: c.name,
         isBlend: c.isBlend,
@@ -321,11 +346,14 @@
         desc: a.info.desc,
         formula,
         reason,
+        compatDesc: compat.desc,
+        life,
+        love,
+        career,
         score
       };
     }).filter(Boolean);
 
-    // Pick diverse top matches (mix of blended surname names and pure English names)
     scored.sort((a, b) => b.score - a.score);
     const picked = [];
     const seenNum = new Set();
