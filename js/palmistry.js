@@ -14,20 +14,76 @@
   let imageUrl = '';
   let landmarkerPromise = null;
   let initialized = false;
+  let imageQualityIssues = [];
 
   const $ = id => document.getElementById(id);
   const showStatus = (message, kind = 'info') => {
     const el = $('palm-status');
     if (!el) return;
     const colors = {
-      info: 'border-white/10 text-purple-100/85',
-      warn: 'border-amber-300/30 text-amber-100',
-      error: 'border-rose-300/30 text-rose-100',
-      good: 'border-emerald-300/30 text-emerald-100'
+      info: { icon: 'fa-circle-info', title: 'Đang xử lý ảnh' },
+      warn: { icon: 'fa-triangle-exclamation', title: 'Chất lượng ảnh chưa tốt' },
+      error: { icon: 'fa-circle-xmark', title: 'Chưa thể phân tích ảnh' },
+      good: { icon: 'fa-circle-check', title: 'Đã nhận ảnh' }
     };
-    el.className = `rounded-2xl border bg-void/65 p-3 text-xs leading-relaxed ${colors[kind] || colors.info}`;
-    el.textContent = message;
+    const style = colors[kind] || colors.info;
+    el.className = `palm-status-card palm-status-${colors[kind] ? kind : 'info'}`;
+    el.replaceChildren();
+    const icon = document.createElement('span');
+    icon.className = 'palm-status-icon';
+    icon.innerHTML = `<i class="fa-solid ${style.icon}" aria-hidden="true"></i>`;
+    const body = document.createElement('div');
+    body.className = 'palm-status-body';
+    const title = document.createElement('div');
+    title.className = 'palm-status-title';
+    title.textContent = style.title;
+    const detail = document.createElement('p');
+    detail.className = 'palm-status-detail';
+    detail.textContent = message;
+    body.append(title, detail);
+    el.append(icon, body);
   };
+
+  function assessImageQuality(image, width, height) {
+    const issues = [];
+    if (Math.min(width, height) < 240 || Math.max(width, height) < 360) {
+      issues.push('Ảnh có độ phân giải thấp; bàn tay có thể thiếu chi tiết để nhận diện.');
+    }
+    const probe = document.createElement('canvas');
+    const scale = Math.min(1, 180 / Math.max(width, height));
+    probe.width = Math.max(3, Math.round(width * scale));
+    probe.height = Math.max(3, Math.round(height * scale));
+    const ctx = probe.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(image, 0, 0, probe.width, probe.height);
+    const { data } = ctx.getImageData(0, 0, probe.width, probe.height);
+    const gray = new Uint8Array(probe.width * probe.height);
+    let sum = 0, sumSq = 0, clipped = 0;
+    for (let i = 0, p = 0; i < data.length; i += 4, p++) {
+      const lum = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
+      gray[p] = lum; sum += lum; sumSq += lum * lum;
+      if (lum > 250) clipped++;
+    }
+    const count = gray.length;
+    const mean = sum / count;
+    const contrast = Math.sqrt(Math.max(0, sumSq / count - mean * mean));
+    let edgeEnergy = 0, edgeCount = 0;
+    for (let y = 1; y < probe.height - 1; y += 2) {
+      for (let x = 1; x < probe.width - 1; x += 2) {
+        const i = y * probe.width + x;
+        edgeEnergy += Math.abs(gray[i] - gray[i + 1]) + Math.abs(gray[i] - gray[i + probe.width]);
+        edgeCount += 2;
+      }
+    }
+    const sharpness = edgeCount ? edgeEnergy / edgeCount : 0;
+    if (mean < 48 || (mean > 248 && clipped / count > 0.7)) issues.push('Ánh sáng quá tối hoặc bị cháy sáng, làm mờ các nếp tay.');
+    if (contrast < 16) issues.push('Độ tương phản thấp, đường nét lòng bàn tay khó tách khỏi vùng da xung quanh.');
+    if (sharpness < 3.2) issues.push('Ảnh có dấu hiệu mờ hoặc thiếu nét.');
+    return issues;
+  }
+
+  function qualityWarning() {
+    return `Chất lượng hình ảnh chưa tốt: ${imageQualityIssues.join(' ')} Hãy chụp gần hơn, giữ máy ổn định, đủ sáng và để trọn lòng bàn tay trong khung. Chức năng xem chỉ tay vẫn đang trong giai đoạn phát triển nên kết quả có thể thiếu hoặc chưa chính xác.`;
+  }
 
   async function getLandmarker() {
     if (!landmarkerPromise) {
@@ -57,13 +113,15 @@
     }
     if (imageUrl) URL.revokeObjectURL(imageUrl);
     sourceImage = null;
+    imageQualityIssues = [];
     $('palm-analyze-btn').disabled = true;
     showStatus('Đang mở ảnh trên thiết bị…', 'info');
     imageUrl = URL.createObjectURL(file);
     const img = new Image();
     img.onload = () => {
       sourceImage = img;
-      const maxSide = 1100, scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+      const maxSide = 1100, sourceSide = Math.max(img.naturalWidth, img.naturalHeight);
+      const scale = Math.min(3, maxSide / sourceSide);
       const canvas = $('palm-preview'), ctx = canvas.getContext('2d');
       canvas.width = Math.round(img.naturalWidth * scale);
       canvas.height = Math.round(img.naturalHeight * scale);
@@ -72,7 +130,9 @@
       $('palm-analyze-btn').disabled = false;
       $('palm-clear-btn').classList.remove('hidden');
       $('palm-result').classList.add('hidden');
-      showStatus(`Đã chọn ảnh ${canvas.width} × ${canvas.height}. Nhấn “Nhận diện & luận giải” để bắt đầu. Ảnh vẫn nằm trên thiết bị của bạn.`);
+      imageQualityIssues = assessImageQuality(img, img.naturalWidth, img.naturalHeight);
+      if (imageQualityIssues.length) showStatus(`${qualityWarning()} Bạn vẫn có thể thử nhận diện ảnh này.`, 'warn');
+      else showStatus(`Ảnh ${canvas.width} × ${canvas.height} đã sẵn sàng. Nhấn “Nhận diện & luận giải” để bắt đầu; ảnh vẫn nằm trên thiết bị của bạn.`, 'good');
     };
     img.onerror = () => showStatus('Không mở được ảnh này. Hãy thử chọn ảnh khác.', 'error');
     img.src = imageUrl;
@@ -209,17 +269,17 @@
     $('palm-result').classList.add('hidden');
     const canvas = $('palm-preview'), ctx = canvas.getContext('2d');
     try {
-      showStatus('Đang tải mô hình nhận diện bàn tay để chạy trong trình duyệt. Lần đầu cần kết nối Internet; ảnh không được gửi lên máy chủ.', 'info');
+      showStatus(imageQualityIssues.length ? `${qualityWarning()} Đang thử nhận diện ảnh…` : 'Đang tải mô hình nhận diện bàn tay để chạy trong trình duyệt. Lần đầu cần kết nối Internet; ảnh không được gửi lên máy chủ.', imageQualityIssues.length ? 'warn' : 'info');
       const landmarker = await getLandmarker();
       ctx.drawImage(sourceImage, 0, 0, canvas.width, canvas.height);
       showStatus('Đang tìm bàn tay và phân tích tương phản các nếp trên lòng bàn tay…', 'info');
       const result = landmarker.detect(canvas);
       if (!result.landmarks || result.landmarks.length === 0) {
-        showStatus('Chưa nhận diện được bàn tay. Hãy đặt lòng bàn tay gần giữa ảnh, đủ sáng và không bị che.', 'warn');
+        showStatus(imageQualityIssues.length ? qualityWarning() : 'Chưa nhận diện được bàn tay. Hãy đặt lòng bàn tay gần giữa ảnh, đủ sáng và không bị che. Chức năng vẫn đang trong giai đoạn phát triển; ảnh có bàn tay nhỏ hoặc thiếu nét có thể chưa nhận diện được.', 'warn');
         return;
       }
       if (result.landmarks.length > 1) {
-        showStatus('Ảnh có nhiều hơn một bàn tay. Hãy chụp riêng một lòng bàn tay để kết quả dễ kiểm tra.', 'warn');
+        showStatus('Ảnh có nhiều hơn một bàn tay. Hãy chụp riêng một lòng bàn tay để kết quả dễ kiểm tra. Chức năng vẫn đang trong giai đoạn phát triển.', 'warn');
         return;
       }
       const landmarks = result.landmarks[0];
@@ -227,8 +287,9 @@
       const lines = findPalmLines(source, landmarks, canvas);
       drawLandmarks(canvas, landmarks);
       renderReading(lines, lines.map(line => line.key));
-      if (lines.length) showStatus(`Đã đánh dấu ${lines.length} đường có tín hiệu ảnh đủ rõ. Hãy đối chiếu với ảnh gốc; các đoạn không chắc đã được lược bỏ.`, 'good');
-      else showStatus('Đã nhận diện bàn tay nhưng chưa tìm thấy nếp nào đủ rõ để vẽ. Thử chụp gần hơn, đủ sáng và vuông góc với lòng bàn tay.', 'warn');
+      if (lines.length && !imageQualityIssues.length) showStatus(`Đã đánh dấu ${lines.length} đường có tín hiệu ảnh đủ rõ. Hãy đối chiếu với ảnh gốc; các đoạn không chắc đã được lược bỏ.`, 'good');
+      else if (imageQualityIssues.length) showStatus(`${qualityWarning()} Đã đánh dấu ${lines.length} đường; hãy đối chiếu trực tiếp với ảnh gốc.`, 'warn');
+      else showStatus('Đã nhận diện bàn tay nhưng chưa tìm thấy nếp nào đủ rõ để vẽ. Ảnh có thể thiếu nét hoặc tương phản; chức năng đang trong giai đoạn phát triển. Hãy thử chụp gần hơn, đủ sáng và vuông góc với lòng bàn tay.', 'warn');
     } catch (error) {
       console.error('Palm analysis failed', error);
       showStatus('Không tải được mô hình nhận diện. Kiểm tra kết nối Internet rồi thử lại. Ảnh chưa được gửi đi phân tích.', 'error');
@@ -238,6 +299,7 @@
   }
   function clear() {
     sourceImage = null;
+    imageQualityIssues = [];
     if (imageUrl) URL.revokeObjectURL(imageUrl);
     imageUrl = '';
     const input = $('palm-image-input'); if (input) input.value = '';
@@ -247,11 +309,15 @@
     $('palm-analyze-btn').disabled = true;
     $('palm-status').className = 'hidden';
   }
+  function chooseAnother() {
+    const input = $('palm-image-input');
+    if (!input) return;
+    input.value = '';
+    input.click();
+  }
   function init() {
     if (initialized) return;
     initialized = true;
-    const input = $('palm-image-input');
-    if (input) input.addEventListener('change', event => loadImage(event.target.files && event.target.files[0]));
   }
-  global.PALM_READER = { init, loadImage, analyze, clear };
+  global.PALM_READER = { init, loadImage, analyze, clear, chooseAnother };
 })(window);
