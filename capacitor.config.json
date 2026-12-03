@@ -1,0 +1,22 @@
+{
+  "appId": "com.chutuananh.huyenhoccac",
+  "appName": "Huyền Học Các",
+  "webDir": "www",
+  "backgroundColor": "#120f24",
+  "android": {
+    "backgroundColor": "#120f24",
+    "allowMixedContent": true
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1600,
+      "backgroundColor": "#120f24",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#120f24"
+    }
+  }
+}

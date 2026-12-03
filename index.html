@@ -2,8 +2,12 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Huyền Học Các — Tarot, Bài Trà & Tử Vi | Luận giải bởi Chu Tuấn Anh</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#120f24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Huyền Học Các — Mèo Tiên Tri Tarot, Bài Trà & Tử Vi | Chu Tuấn Anh</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,8 +34,14 @@
       color: #f4f0ff;
       font-family: 'Nunito', sans-serif;
       overflow-x: hidden;
+      overscroll-behavior-y: contain;
+      -webkit-tap-highlight-color: transparent;
       -webkit-font-smoothing: antialiased;
+      padding-bottom: env(safe-area-inset-bottom);
     }
+    header { padding-top: env(safe-area-inset-top); }
+    button, .pool-tile, .card-face { user-select: none; -webkit-user-select: none; }
+    .reading-prose, input, textarea { user-select: text; -webkit-user-select: text; }
     #starfield { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.75; }
     .aurora {
       position: fixed; inset: 0; z-index: 0; pointer-events: none;
@@ -135,6 +145,9 @@
     .tone-mid { background: rgba(196,181,253,.16); color: #ede9fe; border: 1px solid rgba(196,181,253,.35); }
     .tone-neg { background: rgba(251,113,133,.16); color: #fecdd3; border: 1px solid rgba(251,113,133,.35); }
     .el-bar { height: 7px; border-radius: 9999px; transition: width .9s ease; }
+    .cat-float { animation: catFloat 3.6s ease-in-out infinite; }
+    @keyframes catFloat { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(1.5deg); } }
+    .card-svg-crisp { shape-rendering: geometricPrecision; }
     ::-webkit-scrollbar { width: 8px; height: 8px; } ::-webkit-scrollbar-thumb { background: rgba(249,168,212,.3); border-radius: 8px; } ::-webkit-scrollbar-track { background: transparent; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
   </style>
@@ -150,17 +163,29 @@
       <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-3 pb-3">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-400/25 via-purple-500/25 to-amber-300/25 border border-pink-300/45 flex items-center justify-center shadow-[0_0_18px_rgba(244,114,182,0.22)]">
-              <i class="fa-solid fa-moon text-gold-300 text-lg"></i>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-400/25 via-purple-500/25 to-amber-300/25 border border-pink-300/45 flex items-center justify-center shadow-[0_0_20px_rgba(244,114,182,0.28)] cat-float">
+              <svg viewBox="0 0 64 64" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M18 24 L24 8 L32 16 L40 8 L46 24 Z" fill="#312e81" stroke="#fde68a" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M12 24 L52 24" stroke="#f9a8d4" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="32" cy="39" r="14" fill="#fef3c7" stroke="#fde68a" stroke-width="1.5"/>
+                <polygon points="19,31 21,21 28,27" fill="#fef3c7" stroke="#fde68a" stroke-width="1.2"/>
+                <polygon points="45,31 43,21 36,27" fill="#fef3c7" stroke="#fde68a" stroke-width="1.2"/>
+                <circle cx="26.5" cy="38" r="2.2" fill="#1e1b4b"/><circle cx="37.5" cy="38" r="2.2" fill="#1e1b4b"/>
+                <circle cx="27.2" cy="37.3" r="0.8" fill="#fff"/><circle cx="38.2" cy="37.3" r="0.8" fill="#fff"/>
+                <path d="M30 42 Q32 44 34 42" stroke="#f472b6" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                <polygon points="32,39.5 30.5,41.5 33.5,41.5" fill="#f472b6"/>
+                <path d="M15 39 H21 M15 42 H21 M43 39 H49 M43 42 H49" stroke="#f9a8d4" stroke-width="1.3" stroke-linecap="round"/>
+                <polygon points="32,29 33,31.5 35.5,32 33,32.8 32,35 31,32.8 28.5,32 31,31.5" fill="#f59e0b"/>
+              </svg>
             </div>
             <div>
               <div class="flex flex-wrap items-center gap-2">
                 <h1 class="font-display text-lg sm:text-2xl font-bold tracking-wide cute-gradient-text leading-tight">Huyền Học Các</h1>
                 <span class="px-2.5 py-0.5 rounded-full bg-pink-400/15 border border-pink-300/35 text-[11px] font-semibold text-pink-200">
-                  ✨ Luận giải bởi Chu Tuấn Anh
+                  🐾 Mèo Tiên Tri • Chu Tuấn Anh
                 </span>
               </div>
-              <p class="text-[11px] text-purple-200/70 mt-0.5">Tarot 78 Lá • Bài Trà Đạo • Tử Vi Ngũ Hành</p>
+              <p class="text-[11px] text-purple-200/75 mt-0.5">Tarot Mèo Huyền Học 78 Lá • Bài Trà Đạo • Tử Vi Ngũ Hành</p>
             </div>
           </div>
           <div class="flex items-center gap-2">
@@ -302,10 +327,10 @@
 
         <div id="shuffle-visual" class="py-10 flex flex-col items-center justify-center gap-5">
           <div class="relative w-28 h-44">
-            <div class="absolute inset-0 rounded-2xl deck-back-rws animate-shuffle-l flex items-center justify-center"><i class="fa-solid fa-sun text-gold-300/70 text-3xl"></i></div>
-            <div class="absolute inset-0 rounded-2xl deck-back-rws animate-shuffle-r flex items-center justify-center"><i class="fa-solid fa-moon text-pink-200 text-3xl"></i></div>
+            <div class="absolute inset-0 rounded-2xl deck-back-rws animate-shuffle-l flex flex-col items-center justify-center gap-1"><i class="fa-solid fa-cat text-gold-300/90 text-3xl"></i><span class="text-[10px] text-pink-200/80 font-bold">✦ ✧ ✦</span></div>
+            <div class="absolute inset-0 rounded-2xl deck-back-rws animate-shuffle-r flex flex-col items-center justify-center gap-1"><i class="fa-solid fa-moon text-pink-200 text-3xl"></i><i class="fa-solid fa-paw text-gold-300/80 text-xs"></i></div>
           </div>
-          <p class="font-serif italic text-xl text-gold-200 animate-pulse">Đang xào trộn năng lượng bộ bài...</p>
+          <p class="font-serif italic text-xl text-gold-200 animate-pulse">🐾 Mèo Tiên Tri đang vẫy đuôi xào trộn năng lượng bộ bài...</p>
         </div>
 
         <div id="card-pool-container" class="hidden space-y-3">
@@ -342,15 +367,15 @@
       <section id="ai-reading-section" class="hidden glass-panel rounded-3xl p-5 sm:p-8 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-400/25 to-amber-300/25 border border-pink-300/50 flex items-center justify-center text-gold-200 shadow-[0_0_18px_rgba(244,114,182,0.25)]">
-              <i class="fa-solid fa-sparkles text-lg text-pink-300"></i>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-400/25 to-amber-300/25 border border-pink-300/50 flex items-center justify-center text-gold-200 shadow-[0_0_18px_rgba(244,114,182,0.25)] cat-float">
+              <i class="fa-solid fa-cat text-xl text-gold-200"></i>
             </div>
             <div>
               <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-bold text-pink-300">✨ Luận giải bởi Chu Tuấn Anh</span>
+                <span class="text-xs font-bold text-pink-300">🐾 Mèo Huyền Học • Luận giải bởi Chu Tuấn Anh</span>
                 <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-300/30 text-[11px] text-emerald-200 font-semibold">Phân Tích Chuyên Sâu</span>
               </div>
-              <h3 class="font-display text-xl sm:text-2xl text-white font-bold mt-0.5">Thông điệp & định hướng dành cho bạn</h3>
+              <h3 class="font-display text-xl sm:text-2xl text-white font-bold mt-0.5">Thông điệp &amp; định hướng dành cho bạn</h3>
             </div>
           </div>
           <div id="reading-actions" class="hidden flex items-center gap-2">
@@ -363,7 +388,7 @@
         <div id="ai-loading" class="space-y-4">
           <div class="flex items-center gap-3">
             <div class="relative w-9 h-9 shrink-0"><div class="absolute inset-0 rounded-full border-2 border-pink-300/20"></div><div class="absolute inset-0 rounded-full border-t-2 border-pink-300 animate-spin"></div></div>
-            <p class="font-display text-gold-200 text-sm sm:text-base font-bold">Chu Tuấn Anh đang phân tích từng lớp ý nghĩa...</p>
+            <p class="font-display text-gold-200 text-sm sm:text-base font-bold">🐾 Mèo Tiên Tri Chu Tuấn Anh đang soi cầu thủy tinh &amp; giải mã từng lớp bài...</p>
             <button type="button" onclick="skipThinking()" class="ml-auto text-xs text-purple-200/75 hover:text-pink-200 underline underline-offset-2">Xem ngay</button>
           </div>
           <ul id="think-steps" class="space-y-1.5"></ul>
@@ -599,15 +624,37 @@
     const TEA_LEAF_DECK = TEA_RAW.map((r, i) => ({ id: 'tea_' + (i + 1), sym: r[0], name: r[1], vi: r[2], time: r[3], meaning: r[4] }));
 
     // =========================================================================
-    // 2. SVG ARTWORK
+    // 2. SVG ARTWORK (Crisp Mystical Cat Edition)
     // =========================================================================
     function getDeckPalette(deckStyle) {
       switch (deckStyle) {
-        case 'marseilles': return { bg1: '#3b1525', bg2: '#161b33', primary: '#fde68a', secondary: '#fda4af', accent: '#93c5fd' };
-        case 'wild': return { bg1: '#232329', bg2: '#101014', primary: '#fafafa', secondary: '#a1a1aa', accent: '#6ee7b7' };
-        case 'shadowscapes': return { bg1: '#155054', bg2: '#361459', primary: '#a7f3d0', secondary: '#fbcfe8', accent: '#fef08a' };
-        default: return { bg1: '#251e54', bg2: '#120f26', primary: '#fef08a', secondary: '#f9a8d4', accent: '#c4b5fd' };
+        case 'marseilles': return { bg1: '#42162b', bg2: '#151a36', primary: '#fde68a', secondary: '#fda4af', accent: '#93c5fd', fur: '#fef3c7', fur2: '#fed7aa', ink: '#17102a' };
+        case 'wild': return { bg1: '#23232c', bg2: '#0f0f15', primary: '#f8fafc', secondary: '#cbd5e1', accent: '#6ee7b7', fur: '#f1f5f9', fur2: '#cbd5e1', ink: '#09090d' };
+        case 'shadowscapes': return { bg1: '#144c52', bg2: '#321354', primary: '#a7f3d0', secondary: '#fbcfe8', accent: '#fef08a', fur: '#fdf4ff', fur2: '#ddd6fe', ink: '#160d2e' };
+        default: return { bg1: '#281f5c', bg2: '#110d29', primary: '#fef08a', secondary: '#f9a8d4', accent: '#c4b5fd', fur: '#fff7ed', fur2: '#fde68a', ink: '#140f2d' };
       }
+    }
+    function catFace(cx, cy, r, p, opts = {}) {
+      const fur = opts.fur || p.fur, ear = opts.ear || p.secondary, ink = p.ink;
+      const eyes = opts.sleep
+        ? `<path d="M${cx - r * .48} ${cy - r * .05} q${r * .18} ${r * .16} ${r * .34} 0 M${cx + r * .14} ${cy - r * .05} q${r * .18} ${r * .16} ${r * .34} 0" stroke="${ink}" stroke-width="2" fill="none" stroke-linecap="round"/>`
+        : `<circle cx="${cx - r * .34}" cy="${cy - r * .06}" r="${r * .14}" fill="${ink}"/><circle cx="${cx + r * .34}" cy="${cy - r * .06}" r="${r * .14}" fill="${ink}"/><circle cx="${cx - r * .30}" cy="${cy - r * .10}" r="${r * .05}" fill="#fff"/><circle cx="${cx + r * .38}" cy="${cy - r * .10}" r="${r * .05}" fill="#fff"/>`;
+      const hat = opts.hat ? `<path d="M${cx - r * .82} ${cy - r * .72} L${cx} ${cy - r * 1.78} L${cx + r * .82} ${cy - r * .72} Z" fill="${p.accent}" stroke="${p.primary}" stroke-width="1.6" stroke-linejoin="round"/><path d="M${cx - r * 1.05} ${cy - r * .72} L${cx + r * 1.05} ${cy - r * .72}" stroke="${p.primary}" stroke-width="2.4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy - r * 1.08}" r="${r * .13}" fill="${p.primary}"/>` : '';
+      const halo = opts.halo ? `<circle cx="${cx}" cy="${cy}" r="${r * 1.48}" fill="none" stroke="${p.primary}" stroke-width="1.8" stroke-dasharray="4 3"/>` : '';
+      return `
+        ${halo}
+        <polygon points="${cx - r * .82},${cy - r * .28} ${cx - r * .92},${cy - r * 1.12} ${cx - r * .22},${cy - r * .76}" fill="${fur}" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/>
+        <polygon points="${cx + r * .82},${cy - r * .28} ${cx + r * .92},${cy - r * 1.12} ${cx + r * .22},${cy - r * .76}" fill="${fur}" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/>
+        <polygon points="${cx - r * .70},${cy - r * .38} ${cx - r * .78},${cy - r * .90} ${cx - r * .34},${cy - r * .68}" fill="${ear}" opacity="0.85"/>
+        <polygon points="${cx + r * .70},${cy - r * .38} ${cx + r * .78},${cy - r * .90} ${cx + r * .34},${cy - r * .68}" fill="${ear}" opacity="0.85"/>
+        <ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r * .88}" fill="${fur}" stroke="${ink}" stroke-width="2"/>
+        ${eyes}
+        <ellipse cx="${cx - r * .55}" cy="${cy + r * .16}" rx="${r * .15}" ry="${r * .09}" fill="#f472b6" opacity="0.55"/>
+        <ellipse cx="${cx + r * .55}" cy="${cy + r * .16}" rx="${r * .15}" ry="${r * .09}" fill="#f472b6" opacity="0.55"/>
+        <polygon points="${cx},${cy + r * .10} ${cx - r * .11},${cy + r * .24} ${cx + r * .11},${cy + r * .24}" fill="#f472b6"/>
+        <path d="M${cx - r * .20} ${cy + r * .32} Q${cx - r * .08} ${cy + r * .44} ${cx} ${cy + r * .28} Q${cx + r * .08} ${cy + r * .44} ${cx + r * .20} ${cy + r * .32}" stroke="${ink}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <path d="M${cx - r * 1.12} ${cy + r * .06} H${cx - r * .62} M${cx - r * 1.12} ${cy + r * .22} H${cx - r * .62} M${cx + r * .62} ${cy + r * .06} H${cx + r * 1.12} M${cx + r * .62} ${cy + r * .22} H${cx + r * 1.12}" stroke="${ink}" stroke-width="1.2" stroke-linecap="round" opacity="0.75"/>
+        ${hat}`;
     }
     function generateCardSVG(card, isTea = false, deckStyle = 'rws') {
       const uid = `${card.id}_${deckStyle}_${Math.random().toString(36).slice(2, 6)}`;
@@ -615,114 +662,187 @@
       const pal = getDeckPalette(deckStyle);
       const scene = card.category === 'major' ? getMajorArcanaScene(card.idx, pal) : getMinorArcanaScene(card, pal);
       return `
-        <svg viewBox="0 0 160 210" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(card.name)}">
+        <svg viewBox="0 0 200 280" class="w-full h-full card-svg-crisp" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(card.name)}">
           <defs>
             <linearGradient id="bg_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${pal.bg1}"/><stop offset="100%" stop-color="${pal.bg2}"/></linearGradient>
-            <radialGradient id="halo_${uid}" cx="50%" cy="48%" r="48%"><stop offset="0%" stop-color="${pal.primary}" stop-opacity="0.22"/><stop offset="100%" stop-color="${pal.bg2}" stop-opacity="0"/></radialGradient>
+            <radialGradient id="halo_${uid}" cx="50%" cy="46%" r="48%"><stop offset="0%" stop-color="${pal.primary}" stop-opacity="0.28"/><stop offset="100%" stop-color="${pal.bg2}" stop-opacity="0"/></radialGradient>
           </defs>
-          <rect x="2" y="2" width="156" height="206" rx="12" fill="url(#bg_${uid})" stroke="${pal.secondary}" stroke-opacity="0.6" stroke-width="1.5"/>
-          <circle cx="80" cy="102" r="64" fill="url(#halo_${uid})"/>
+          <rect x="3" y="3" width="194" height="274" rx="14" fill="url(#bg_${uid})" stroke="${pal.primary}" stroke-opacity="0.75" stroke-width="2"/>
+          <rect x="9" y="9" width="182" height="262" rx="10" fill="none" stroke="${pal.secondary}" stroke-opacity="0.45" stroke-width="1.2"/>
+          <circle cx="100" cy="134" r="78" fill="url(#halo_${uid})"/>
+          <circle cx="20" cy="20" r="2.2" fill="${pal.primary}" opacity="0.8"/><circle cx="180" cy="20" r="2.2" fill="${pal.primary}" opacity="0.8"/>
+          <circle cx="20" cy="260" r="2.2" fill="${pal.primary}" opacity="0.8"/><circle cx="180" cy="260" r="2.2" fill="${pal.primary}" opacity="0.8"/>
+          <path d="M96 20 L100 13 L104 20 L100 27 Z" fill="${pal.primary}" opacity="0.75"/>
+          <path d="M96 260 L100 253 L104 260 L100 267 Z" fill="${pal.primary}" opacity="0.75"/>
           ${scene}
         </svg>`;
     }
     function getMajorArcanaScene(idx, p) {
+      const cloak = (cx, cy, w, h, fill) => `<path d="M${cx} ${cy} C${cx - w * .6} ${cy + h * .25} ${cx - w * .5} ${cy + h} ${cx - w * .5} ${cy + h} H${cx + w * .5} C${cx + w * .5} ${cy + h} ${cx + w * .6} ${cy + h * .25} ${cx} ${cy} Z" fill="${fill}" stroke="${p.ink}" stroke-width="2" stroke-linejoin="round"/>`;
       const scenes = {
-        0: `<circle cx="122" cy="38" r="16" fill="${p.primary}" opacity="0.85"/><path d="M122 16v6M122 54v6M100 38h6M138 38h6M107 23l4 4M133 49l4 4M137 23l-4 4M107 53l4-4" stroke="${p.primary}" stroke-width="1.5"/><path d="M10 185 L95 140 L115 198 L10 198 Z" fill="${p.secondary}" opacity="0.35"/><circle cx="72" cy="68" r="10" fill="${p.primary}"/><path d="M72 80 L65 125 L52 152 M72 82 L86 122 L92 145 M72 88 L46 72 M72 88 L98 76" stroke="${p.primary}" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="42" cy="68" r="6" fill="${p.accent}"/><path d="M98 136 q8-10 16 0 l-4 12 h-10 z" fill="#fff" opacity="0.9"/>`,
-        1: `<path d="M62 28 c-10-10 -22 10 0 0 c22-10 10 10 0 0 M80 28 c-12-10 -24 10 0 0 c24-10 12 10 0 0" stroke="${p.primary}" stroke-width="2.2" fill="none" transform="translate(8,0)"/><circle cx="80" cy="56" r="10" fill="${p.primary}"/><path d="M80 68 L64 128 L96 128 Z" fill="${p.secondary}" opacity="0.7"/><path d="M68 82 L50 52 M92 82 L110 112" stroke="${p.primary}" stroke-width="3" stroke-linecap="round"/><line x1="50" y1="38" x2="50" y2="62" stroke="#fff" stroke-width="2.5"/><rect x="34" y="132" width="92" height="8" rx="2" fill="${p.secondary}"/><circle cx="48" cy="126" r="4" fill="${p.primary}"/><polygon points="68,122 72,130 64,130" fill="${p.accent}"/><path d="M88 122 h8 l-2 8 h-4 z" fill="#38bdf8"/><line x1="110" y1="120" x2="110" y2="130" stroke="#f87171" stroke-width="2"/>`,
-        2: `<rect x="24" y="32" width="16" height="145" fill="#1e293b" stroke="${p.primary}" stroke-width="1.2"/><rect x="120" y="32" width="16" height="145" fill="#f8fafc" stroke="${p.primary}" stroke-width="1.2"/><text x="32" y="105" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">B</text><text x="128" y="105" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">J</text><path d="M40 42 Q80 65 120 42 L120 165 Q80 150 40 165 Z" fill="${p.accent}" opacity="0.25"/><path d="M72 34 A12 12 0 1 0 88 34 A9 9 0 1 1 72 34 Z" fill="${p.primary}"/><circle cx="80" cy="64" r="10" fill="${p.primary}"/><path d="M80 76 L56 162 L104 162 Z" fill="${p.primary}" opacity="0.85"/><path d="M68 166 A14 14 0 0 0 92 166" stroke="${p.primary}" stroke-width="2.5" fill="none"/>`,
-        3: `<circle cx="80" cy="40" r="22" fill="none" stroke="${p.primary}" stroke-width="1.2" stroke-dasharray="3 4"/><circle cx="80" cy="58" r="11" fill="${p.primary}"/><path d="M80 71 C55 85 50 145 50 165 L110 165 C110 145 105 85 80 71 Z" fill="${p.secondary}" opacity="0.75"/><circle cx="116" cy="138" r="14" fill="${p.primary}" opacity="0.9"/><circle cx="116" cy="134" r="5" fill="none" stroke="${p.bg2}" stroke-width="1.8"/><line x1="116" y1="139" x2="116" y2="147" stroke="${p.bg2}" stroke-width="1.8"/><line x1="112" y1="143" x2="120" y2="143" stroke="${p.bg2}" stroke-width="1.8"/><path d="M28 168 Q34 135 42 118 M36 168 Q42 140 50 124" stroke="${p.primary}" stroke-width="2" fill="none"/>`,
-        4: `<rect x="34" y="42" width="92" height="128" rx="8" fill="#334155" stroke="${p.secondary}" stroke-width="2"/><circle cx="34" cy="48" r="9" fill="${p.primary}"/><circle cx="126" cy="48" r="9" fill="${p.primary}"/><circle cx="80" cy="64" r="11" fill="${p.primary}"/><path d="M72 48 L80 36 L88 48 Z" fill="${p.secondary}"/><path d="M62 80 H98 L104 155 H56 Z" fill="${p.secondary}"/><circle cx="114" cy="92" r="6" fill="none" stroke="${p.primary}" stroke-width="2"/><line x1="114" y1="98" x2="114" y2="116" stroke="${p.primary}" stroke-width="2"/><line x1="108" y1="104" x2="120" y2="104" stroke="${p.primary}" stroke-width="2"/>`,
-        5: `<rect x="22" y="30" width="12" height="150" fill="${p.secondary}" opacity="0.5"/><rect x="126" y="30" width="12" height="150" fill="${p.secondary}" opacity="0.5"/><polygon points="80,22 68,46 92,46" fill="${p.primary}"/><circle cx="80" cy="60" r="10" fill="${p.primary}"/><path d="M60 76 H100 L108 156 H52 Z" fill="${p.secondary}" opacity="0.85"/><line x1="68" y1="164" x2="92" y2="184" stroke="${p.primary}" stroke-width="2.5"/><line x1="92" y1="164" x2="68" y2="184" stroke="${p.primary}" stroke-width="2.5"/>`,
-        6: `<circle cx="80" cy="36" r="14" fill="${p.primary}"/><path d="M40 52 Q65 36 80 56 Q95 36 120 52 Q95 72 80 64 Q65 72 40 52 Z" fill="${p.accent}" opacity="0.7"/><circle cx="54" cy="106" r="9" fill="${p.primary}"/><path d="M54 117 L44 166 H64 Z" fill="${p.secondary}"/><circle cx="106" cy="106" r="9" fill="${p.primary}"/><path d="M106 117 L96 166 H116 Z" fill="${p.accent}"/><path d="M80 128 C74 120 64 126 80 140 C96 126 86 120 80 128 Z" fill="#f43f5e"/>`,
-        7: `<rect x="38" y="32" width="84" height="16" rx="4" fill="${p.accent}" opacity="0.6" stroke="${p.primary}"/><circle cx="80" cy="62" r="10" fill="${p.primary}"/><rect x="50" y="76" width="60" height="52" rx="4" fill="${p.secondary}" stroke="${p.primary}" stroke-width="1.5"/><path d="M30 142 h36 v26 h-36 z" fill="#0f172a" stroke="${p.primary}"/><path d="M94 142 h36 v26 h-36 z" fill="#f8fafc" stroke="${p.primary}"/>`,
-        8: `<path d="M68 32 c-8-8 -18 8 0 0 c18-8 8 8 0 0 M82 32 c-10-8 -20 8 0 0 c20-8 10 8 0 0" stroke="${p.primary}" stroke-width="2" fill="none" transform="translate(5,0)"/><circle cx="66" cy="58" r="10" fill="${p.primary}"/><path d="M66 70 L50 155 H82 Z" fill="#f8fafc" opacity="0.9"/><circle cx="104" cy="122" r="18" fill="${p.secondary}"/><circle cx="104" cy="122" r="11" fill="${p.primary}"/><path d="M74 96 Q92 108 98 118" stroke="${p.primary}" stroke-width="3" fill="none"/>`,
-        9: `<polygon points="20,185 80,125 140,185" fill="#1e293b" stroke="${p.primary}" stroke-opacity="0.4"/><path d="M76 46 C58 55 54 115 54 155 H96 C96 115 92 55 76 46 Z" fill="${p.secondary}" opacity="0.8"/><line x1="106" y1="68" x2="106" y2="155" stroke="${p.primary}" stroke-width="2.5"/><polygon points="106,54 114,68 98,68" fill="#fde047"/><polygon points="106,72 114,58 98,58" fill="#fde047"/><circle cx="106" cy="63" r="14" fill="#fde047" opacity="0.25"/>`,
-        10: `<circle cx="80" cy="102" r="46" fill="none" stroke="${p.primary}" stroke-width="3"/><circle cx="80" cy="102" r="30" fill="none" stroke="${p.secondary}" stroke-width="2"/><circle cx="80" cy="102" r="10" fill="${p.primary}"/><line x1="80" y1="56" x2="80" y2="148" stroke="${p.primary}" stroke-width="1.5"/><line x1="34" y1="102" x2="126" y2="102" stroke="${p.primary}" stroke-width="1.5"/><line x1="48" y1="70" x2="112" y2="134" stroke="${p.secondary}" stroke-width="1.5"/><line x1="112" y1="70" x2="48" y2="134" stroke="${p.secondary}" stroke-width="1.5"/><circle cx="26" cy="32" r="7" fill="${p.accent}" opacity="0.7"/><circle cx="134" cy="32" r="7" fill="${p.accent}" opacity="0.7"/><circle cx="26" cy="172" r="7" fill="${p.accent}" opacity="0.7"/><circle cx="134" cy="172" r="7" fill="${p.accent}" opacity="0.7"/>`,
-        11: `<circle cx="80" cy="54" r="10" fill="${p.primary}"/><path d="M58 70 H102 L108 162 H52 Z" fill="${p.secondary}"/><line x1="40" y1="42" x2="40" y2="112" stroke="#e2e8f0" stroke-width="3"/><line x1="32" y1="92" x2="48" y2="92" stroke="${p.primary}" stroke-width="2.5"/><line x1="104" y1="86" x2="136" y2="86" stroke="${p.primary}" stroke-width="2"/><path d="M104 86 L98 104 H110 Z M136 86 L130 104 H142 Z" fill="${p.primary}"/>`,
-        12: `<rect x="26" y="32" width="108" height="10" rx="4" fill="#78350f" stroke="${p.primary}"/><rect x="75" y="32" width="10" height="155" fill="#78350f" opacity="0.5"/><line x1="80" y1="42" x2="80" y2="125" stroke="${p.primary}" stroke-width="3.5"/><path d="M80 76 L62 96 L80 108" stroke="${p.accent}" stroke-width="3" fill="none"/><circle cx="80" cy="136" r="10" fill="${p.primary}"/><circle cx="80" cy="136" r="18" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="3 2"/>`,
-        13: `<circle cx="124" cy="148" r="22" fill="#fde047" opacity="0.8"/><line x1="46" y1="36" x2="46" y2="174" stroke="${p.primary}" stroke-width="2.5"/><path d="M46 40 H112 V82 H46 Z" fill="#0f172a" stroke="${p.primary}"/><circle cx="79" cy="61" r="12" fill="none" stroke="#fff" stroke-width="2"/><circle cx="79" cy="61" r="5" fill="#fff"/><path d="M74 110 C60 125 60 155 74 172" stroke="${p.primary}" stroke-width="3" fill="none"/>`,
-        14: `<path d="M36 68 Q62 46 80 72 Q98 46 124 68 Q98 88 80 80 Q62 88 36 68 Z" fill="#fff" opacity="0.85"/><circle cx="80" cy="56" r="10" fill="${p.primary}"/><path d="M64 72 H96 L104 162 H56 Z" fill="${p.accent}" opacity="0.6"/><path d="M46 106 h14 l-3 14 h-8 z" fill="${p.primary}"/><path d="M100 132 h14 l-3 14 h-8 z" fill="${p.primary}"/><path d="M56 112 Q80 116 104 136" stroke="#38bdf8" stroke-width="2.5" fill="none"/>`,
-        15: `<polygon points="80,58 64,26 96,26" fill="none" stroke="#ef4444" stroke-width="2"/><circle cx="80" cy="76" r="14" fill="#ef4444" opacity="0.85"/><path d="M68 64 L58 48 M92 64 L102 48" stroke="${p.primary}" stroke-width="3" stroke-linecap="round"/><rect x="52" y="96" width="56" height="44" rx="6" fill="#1f2937" stroke="#ef4444"/><path d="M56 140 Q80 162 104 140" stroke="${p.primary}" stroke-width="2.5" stroke-dasharray="4 3" fill="none"/><circle cx="48" cy="164" r="7" fill="${p.secondary}"/><circle cx="112" cy="164" r="7" fill="${p.secondary}"/>`,
-        16: `<rect x="58" y="64" width="44" height="118" fill="#334155" stroke="${p.primary}" stroke-width="1.5"/><polygon points="54,64 80,38 106,64" fill="${p.secondary}" transform="rotate(14 80 52)"/><polyline points="26,24 66,64 52,72 98,118" fill="none" stroke="#fde047" stroke-width="3.5"/><circle cx="42" cy="112" r="4" fill="#f97316"/><circle cx="118" cy="126" r="4" fill="#f97316"/>`,
-        17: `<polygon points="80,22 85,38 102,42 85,46 80,62 75,46 58,42 75,38" fill="#fde047"/><circle cx="42" cy="36" r="2.5" fill="${p.primary}"/><circle cx="118" cy="36" r="2.5" fill="${p.primary}"/><circle cx="34" cy="58" r="2.5" fill="${p.primary}"/><circle cx="126" cy="58" r="2.5" fill="${p.primary}"/><circle cx="80" cy="84" r="9" fill="${p.primary}"/><path d="M80 95 L66 135 M80 98 L54 118 M80 98 L106 118" stroke="${p.primary}" stroke-width="2.5"/><path d="M52 120 Q42 145 36 168 M108 120 Q118 145 124 168" stroke="#38bdf8" stroke-width="2.5" fill="none"/><ellipse cx="80" cy="174" rx="54" ry="12" fill="#38bdf8" opacity="0.35"/>`,
-        18: `<circle cx="80" cy="48" r="20" fill="#fde047" opacity="0.9"/><circle cx="73" cy="44" r="16" fill="${p.bg1}"/><rect x="24" y="88" width="18" height="62" fill="#334155" stroke="${p.primary}"/><rect x="118" y="88" width="18" height="62" fill="#334155" stroke="${p.primary}"/><path d="M46 146 l10-18 l10 18 z M94 146 l10-18 l10 18 z" fill="${p.secondary}"/><ellipse cx="80" cy="174" rx="52" ry="14" fill="#1d4ed8" opacity="0.45"/><circle cx="80" cy="172" r="7" fill="#f97316"/>`,
-        19: `<circle cx="80" cy="56" r="26" fill="#fde047"/><circle cx="80" cy="56" r="33" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 4"/><circle cx="34" cy="108" r="10" fill="#f59e0b"/><circle cx="126" cy="108" r="10" fill="#f59e0b"/><circle cx="80" cy="116" r="10" fill="${p.primary}"/><path d="M80 128 L64 166 M80 128 L96 166 M56 124 L104 124" stroke="${p.primary}" stroke-width="3" stroke-linecap="round"/>`,
-        20: `<circle cx="80" cy="42" r="12" fill="${p.primary}"/><path d="M36 48 Q64 32 80 54 Q96 32 124 48" stroke="#fff" stroke-width="3" fill="none"/><polygon points="80,58 68,94 92,94" fill="#fde047"/><line x1="68" y1="80" x2="92" y2="80" stroke="#ef4444" stroke-width="2.5"/><circle cx="48" cy="138" r="7" fill="${p.primary}"/><path d="M48 146 v24" stroke="${p.primary}" stroke-width="2.5"/><circle cx="80" cy="132" r="8" fill="${p.primary}"/><path d="M80 142 v28" stroke="${p.primary}" stroke-width="2.5"/><circle cx="112" cy="138" r="7" fill="${p.primary}"/><path d="M112 146 v24" stroke="${p.primary}" stroke-width="2.5"/>`,
-        21: `<ellipse cx="80" cy="104" rx="42" ry="56" fill="none" stroke="#10b981" stroke-width="6" stroke-dasharray="8 3"/><ellipse cx="80" cy="104" rx="42" ry="56" fill="none" stroke="${p.primary}" stroke-width="1.2"/><circle cx="80" cy="76" r="9" fill="${p.primary}"/><path d="M80 87 L66 124 L84 142 M80 94 L58 84 M80 94 L102 84" stroke="${p.primary}" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M58 112 Q80 128 102 106" stroke="${p.accent}" stroke-width="3" fill="none"/><circle cx="24" cy="30" r="6" fill="${p.primary}" opacity="0.7"/><circle cx="136" cy="30" r="6" fill="${p.primary}" opacity="0.7"/><circle cx="24" cy="176" r="6" fill="${p.primary}" opacity="0.7"/><circle cx="136" cy="176" r="6" fill="${p.primary}" opacity="0.7"/>`
+        0: `<circle cx="152" cy="48" r="18" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.5"/><path d="M152 22v6M152 68v6M126 48h6M172 48h6M134 30l5 5M166 62l5 5M170 30l-5 5M134 62l5-5" stroke="${p.primary}" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 248 L118 192 L145 268 H12 Z" fill="${p.secondary}" opacity="0.45" stroke="${p.primary}" stroke-width="1.5"/>
+            ${cloak(92, 134, 48, 86, p.accent)}<path d="M62 152 L42 124" stroke="${p.ink}" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="118" r="9" fill="${p.secondary}" stroke="${p.ink}" stroke-width="1.8"/>
+            <path d="M114 156 L136 142" stroke="${p.fur}" stroke-width="6" stroke-linecap="round"/><circle cx="142" cy="138" r="6" fill="#fff" stroke="${p.ink}" stroke-width="1.5"/>
+            <path d="M138 206 q10-12 18 0 l-4 14 h-12 z" fill="#fff" stroke="${p.ink}" stroke-width="1.5"/>${catFace(92, 114, 22, p)}`,
+        1: `<path d="M84 42 c-12-10 -24 10 0 0 c24-10 12 10 0 0 M106 42 c-14-10 -26 10 0 0 c26-10 14 10 0 0" stroke="${p.primary}" stroke-width="2.5" fill="none" transform="translate(5,0)"/>
+            ${cloak(100, 128, 56, 78, p.secondary)}<line x1="60" y1="74" x2="60" y2="122" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="60" cy="70" r="5" fill="${p.primary}"/>
+            <rect x="40" y="206" width="120" height="12" rx="4" fill="${p.accent}" stroke="${p.ink}" stroke-width="1.8"/>
+            <circle cx="58" cy="197" r="6" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.5"/><polygon points="84,191 90,203 78,203" fill="#38bdf8" stroke="${p.ink}" stroke-width="1.3"/><path d="M108 191 h12 l-3 12 h-6 z" fill="#f472b6" stroke="${p.ink}" stroke-width="1.3"/><line x1="138" y1="186" x2="138" y2="204" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+            ${catFace(100, 108, 22, p, { hat: true })}`,
+        2: `<rect x="24" y="42" width="22" height="202" rx="3" fill="#1e293b" stroke="${p.primary}" stroke-width="1.6"/><rect x="154" y="42" width="22" height="202" rx="3" fill="#f8fafc" stroke="${p.primary}" stroke-width="1.6"/>
+            <text x="35" y="142" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">B</text><text x="165" y="142" fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle">J</text>
+            <path d="M46 56 Q100 84 154 56 L154 224 Q100 202 46 224 Z" fill="${p.accent}" opacity="0.25"/>
+            <path d="M88 46 A16 16 0 1 0 112 46 A12 12 0 1 1 88 46 Z" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.4"/>
+            ${cloak(100, 134, 62, 92, p.accent)}<path d="M84 234 A18 18 0 0 0 116 234" stroke="${p.primary}" stroke-width="3" fill="none"/>${catFace(100, 112, 22, p, { sleep: true })}`,
+        3: `<circle cx="100" cy="56" r="28" fill="none" stroke="${p.primary}" stroke-width="1.5" stroke-dasharray="4 4"/>
+            ${cloak(100, 134, 72, 94, p.secondary)}<circle cx="144" cy="196" r="18" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.8"/>
+            <circle cx="144" cy="191" r="6" fill="none" stroke="${p.ink}" stroke-width="2"/><line x1="144" y1="197" x2="144" y2="207" stroke="${p.ink}" stroke-width="2"/><line x1="139" y1="202" x2="149" y2="202" stroke="${p.ink}" stroke-width="2"/>
+            <path d="M36 228 Q42 184 52 162 M46 228 Q52 190 62 168" stroke="${p.primary}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            ${catFace(100, 112, 23, p)}<polygon points="84,84 92,70 100,82 108,70 116,84" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.5"/>`,
+        4: `<rect x="42" y="64" width="116" height="164" rx="10" fill="#334155" stroke="${p.primary}" stroke-width="2"/><circle cx="42" cy="72" r="11" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.5"/><circle cx="158" cy="72" r="11" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.5"/>
+            ${cloak(100, 132, 62, 88, p.secondary)}<polygon points="80,82 88,62 100,76 112,62 120,82" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.5"/>
+            <circle cx="142" cy="134" r="8" fill="none" stroke="${p.primary}" stroke-width="2.5"/><line x1="142" y1="142" x2="142" y2="168" stroke="${p.primary}" stroke-width="2.5"/><line x1="134" y1="152" x2="150" y2="152" stroke="${p.primary}" stroke-width="2.5"/>
+            ${catFace(100, 108, 22, p, { fur: p.fur2 })}`,
+        5: `<rect x="26" y="42" width="16" height="196" rx="2" fill="${p.secondary}" opacity="0.65" stroke="${p.ink}" stroke-width="1.5"/><rect x="158" y="42" width="16" height="196" rx="2" fill="${p.secondary}" opacity="0.65" stroke="${p.ink}" stroke-width="1.5"/>
+            ${cloak(100, 132, 64, 90, p.secondary)}<polygon points="86,84 100,56 114,84" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.6"/>
+            <line x1="84" y1="226" x2="116" y2="250" stroke="${p.primary}" stroke-width="3.2" stroke-linecap="round"/><line x1="116" y1="226" x2="84" y2="250" stroke="${p.primary}" stroke-width="3.2" stroke-linecap="round"/>
+            ${catFace(100, 110, 22, p)}`,
+        6: `<circle cx="100" cy="54" r="18" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.5"/><path d="M46 74 Q78 52 100 80 Q122 52 154 74 Q122 100 100 88 Q78 100 46 74 Z" fill="${p.accent}" opacity="0.85" stroke="${p.ink}" stroke-width="1.6"/>
+            ${cloak(66, 152, 38, 72, p.secondary)}${cloak(134, 152, 38, 72, p.accent)}
+            <path d="M100 182 C90 170 76 178 100 200 C124 178 110 170 100 182 Z" fill="#f43f5e" stroke="${p.ink}" stroke-width="1.6"/>
+            ${catFace(66, 134, 18, p)}${catFace(134, 134, 18, p, { fur: p.fur2 })}`,
+        7: `<rect x="44" y="44" width="112" height="20" rx="6" fill="${p.accent}" stroke="${p.primary}" stroke-width="1.8"/>
+            <rect x="60" y="136" width="80" height="62" rx="8" fill="${p.secondary}" stroke="${p.ink}" stroke-width="2"/>
+            <rect x="34" y="204" width="48" height="34" rx="6" fill="#0f172a" stroke="${p.primary}" stroke-width="1.8"/><rect x="118" y="204" width="48" height="34" rx="6" fill="#f8fafc" stroke="${p.primary}" stroke-width="1.8"/>
+            ${catFace(100, 108, 22, p)}<polygon points="86,82 100,68 114,82" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.5"/>`,
+        8: `<path d="M84 44 c-10-10 -22 10 0 0 c22-10 10 10 0 0 M104 44 c-12-10 -24 10 0 0 c24-10 12 10 0 0" stroke="${p.primary}" stroke-width="2.4" fill="none" transform="translate(5,0)"/>
+            ${cloak(76, 130, 48, 92, '#f8fafc')}<circle cx="136" cy="176" r="24" fill="${p.secondary}" stroke="${p.ink}" stroke-width="2"/><circle cx="136" cy="176" r="14" fill="${p.primary}"/>
+            <path d="M90 156 Q116 168 124 180" stroke="${p.primary}" stroke-width="3.5" fill="none" stroke-linecap="round"/>${catFace(76, 110, 20, p, { sleep: true })}`,
+        9: `<polygon points="22,248 100,168 178,248" fill="#1e293b" stroke="${p.primary}" stroke-opacity="0.55" stroke-width="1.8"/>
+            ${cloak(94, 116, 56, 114, p.secondary)}<line x1="140" y1="98" x2="140" y2="230" stroke="${p.primary}" stroke-width="3" stroke-linecap="round"/>
+            <polygon points="140,78 150,96 130,96" fill="#fde047" stroke="${p.ink}" stroke-width="1.2"/><polygon points="140,102 150,84 130,84" fill="#fde047" stroke="${p.ink}" stroke-width="1.2"/>
+            <circle cx="140" cy="90" r="20" fill="#fde047" opacity="0.28"/>${catFace(94, 96, 20, p, { sleep: true })}`,
+        10: `<circle cx="100" cy="140" r="58" fill="none" stroke="${p.primary}" stroke-width="4"/><circle cx="100" cy="140" r="38" fill="none" stroke="${p.secondary}" stroke-width="2.5"/><circle cx="100" cy="140" r="14" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.8"/>
+            <line x1="100" y1="82" x2="100" y2="198" stroke="${p.primary}" stroke-width="2"/><line x1="42" y1="140" x2="158" y2="140" stroke="${p.primary}" stroke-width="2"/>
+            <line x1="59" y1="99" x2="141" y2="181" stroke="${p.secondary}" stroke-width="2"/><line x1="141" y1="99" x2="59" y2="181" stroke="${p.secondary}" stroke-width="2"/>
+            ${catFace(100, 62, 16, p)}<circle cx="34" cy="48" r="9" fill="${p.accent}" opacity="0.85"/><circle cx="166" cy="48" r="9" fill="${p.accent}" opacity="0.85"/><circle cx="34" cy="232" r="9" fill="${p.accent}" opacity="0.85"/><circle cx="166" cy="232" r="9" fill="${p.accent}" opacity="0.85"/>`,
+        11: `${cloak(100, 130, 62, 96, p.secondary)}<line x1="46" y1="62" x2="46" y2="162" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/><line x1="34" y1="136" x2="58" y2="136" stroke="${p.primary}" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="132" y1="126" x2="170" y2="126" stroke="${p.primary}" stroke-width="2.5"/><path d="M132 126 L124 150 H140 Z M170 126 L162 150 H178 Z" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.4"/>
+            ${catFace(100, 106, 22, p)}`,
+        12: `<rect x="30" y="42" width="140" height="14" rx="5" fill="#78350f" stroke="${p.primary}" stroke-width="1.8"/><rect x="94" y="42" width="12" height="202" fill="#78350f" opacity="0.65"/>
+            <line x1="100" y1="56" x2="100" y2="166" stroke="${p.primary}" stroke-width="4.5" stroke-linecap="round"/><path d="M100 104 L76 130 L100 146" stroke="${p.accent}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <g transform="rotate(180 100 184)">${catFace(100, 184, 21, p, { halo: true, sleep: true })}</g>`,
+        13: `<circle cx="152" cy="202" r="28" fill="#fde047" stroke="${p.ink}" stroke-width="1.5"/><line x1="54" y1="48" x2="54" y2="232" stroke="${p.primary}" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M54 54 H140 V110 H54 Z" fill="#0f172a" stroke="${p.primary}" stroke-width="1.8"/><circle cx="97" cy="82" r="16" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="97" cy="82" r="6" fill="#fff"/>
+            ${cloak(100, 152, 54, 82, '#1e293b')}${catFace(100, 134, 20, p, { fur: '#f8fafc' })}`,
+        14: `<path d="M40 88 Q74 60 100 94 Q126 60 160 88 Q126 116 100 104 Q74 116 40 88 Z" fill="#fff" opacity="0.92" stroke="${p.ink}" stroke-width="1.6"/>
+            ${cloak(100, 128, 56, 98, p.accent)}<path d="M54 146 h18 l-4 18 h-10 z" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.4"/><path d="M128 182 h18 l-4 18 h-10 z" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.4"/>
+            <path d="M68 154 Q100 162 132 188" stroke="#38bdf8" stroke-width="3.5" fill="none" stroke-linecap="round"/>${catFace(100, 104, 21, p, { sleep: true })}`,
+        15: `<polygon points="100,72 78,34 122,34" fill="none" stroke="#ef4444" stroke-width="2.5"/><rect x="64" y="138" width="72" height="58" rx="8" fill="#1f2937" stroke="#ef4444" stroke-width="2"/>
+            <path d="M68 196 Q100 226 132 196" stroke="${p.primary}" stroke-width="3" stroke-dasharray="5 3" fill="none"/>
+            <circle cx="58" cy="226" r="10" fill="${p.secondary}" stroke="${p.ink}" stroke-width="1.5"/><circle cx="142" cy="226" r="10" fill="${p.secondary}" stroke="${p.ink}" stroke-width="1.5"/>
+            ${catFace(100, 108, 22, p, { fur: '#fca5a5' })}`,
+        16: `<rect x="70" y="92" width="60" height="156" rx="4" fill="#334155" stroke="${p.primary}" stroke-width="2"/><polygon points="64,92 100,56 136,92" fill="${p.secondary}" stroke="${p.ink}" stroke-width="2" transform="rotate(15 100 76)"/>
+            <polyline points="30,30 82,86 64,96 124,158" fill="none" stroke="#fde047" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="48" cy="154" r="6" fill="#f97316"/><circle cx="154" cy="172" r="6" fill="#f97316"/>${catFace(100, 198, 17, p)}`,
+        17: `<polygon points="100,28 107,50 130,56 107,62 100,84 93,62 70,56 93,50" fill="#fde047" stroke="${p.ink}" stroke-width="1.4"/>
+            <circle cx="48" cy="48" r="3.5" fill="${p.primary}"/><circle cx="152" cy="48" r="3.5" fill="${p.primary}"/><circle cx="38" cy="78" r="3.5" fill="${p.primary}"/><circle cx="162" cy="78" r="3.5" fill="${p.primary}"/>
+            ${cloak(100, 146, 46, 62, p.accent)}<path d="M64 166 Q50 202 42 232 M136 166 Q150 202 158 232" stroke="#38bdf8" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="100" cy="240" rx="68" ry="15" fill="#38bdf8" opacity="0.4" stroke="${p.primary}" stroke-width="1.2"/>${catFace(100, 124, 20, p, { sleep: true })}`,
+        18: `<circle cx="100" cy="64" r="26" fill="#fde047" stroke="${p.ink}" stroke-width="1.5"/><circle cx="91" cy="59" r="20" fill="${p.bg1}"/>
+            <rect x="28" y="122" width="24" height="84" rx="3" fill="#334155" stroke="${p.primary}" stroke-width="1.6"/><rect x="148" y="122" width="24" height="84" rx="3" fill="#334155" stroke="${p.primary}" stroke-width="1.6"/>
+            <ellipse cx="100" cy="238" rx="66" ry="18" fill="#1d4ed8" opacity="0.5" stroke="${p.primary}" stroke-width="1.2"/>
+            ${catFace(68, 192, 14, p)}${catFace(132, 192, 14, p, { fur: p.fur2 })}`,
+        19: `<circle cx="100" cy="74" r="34" fill="#fde047" stroke="${p.ink}" stroke-width="1.6"/><circle cx="100" cy="74" r="44" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5 5"/>
+            <circle cx="42" cy="144" r="13" fill="#f59e0b" stroke="${p.ink}" stroke-width="1.4"/><circle cx="158" cy="144" r="13" fill="#f59e0b" stroke="${p.ink}" stroke-width="1.4"/>
+            ${cloak(100, 162, 54, 72, p.primary)}${catFace(100, 144, 23, p)}`,
+        20: `<path d="M44 68 Q78 44 100 76 Q122 44 156 68" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <polygon points="100,82 84,128 116,128" fill="#fde047" stroke="${p.ink}" stroke-width="1.6"/><line x1="84" y1="110" x2="116" y2="110" stroke="#ef4444" stroke-width="3"/>
+            ${catFace(100, 56, 18, p)}
+            ${catFace(56, 196, 15, p)}${catFace(100, 188, 17, p)}${catFace(144, 196, 15, p)}`,
+        21: `<ellipse cx="100" cy="140" rx="54" ry="74" fill="none" stroke="#10b981" stroke-width="8" stroke-dasharray="10 4"/><ellipse cx="100" cy="140" rx="54" ry="74" fill="none" stroke="${p.primary}" stroke-width="1.6"/>
+            ${cloak(100, 134, 44, 68, p.accent)}<path d="M70 152 Q100 172 130 144" stroke="${p.primary}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            ${catFace(100, 114, 21, p)}<circle cx="30" cy="40" r="8" fill="${p.primary}" opacity="0.8"/><circle cx="170" cy="40" r="8" fill="${p.primary}" opacity="0.8"/><circle cx="30" cy="240" r="8" fill="${p.primary}" opacity="0.8"/><circle cx="170" cy="240" r="8" fill="${p.primary}" opacity="0.8"/>`
       };
       return scenes[idx] || scenes[0];
     }
     function drawSuitSymbol(suit, cx, cy, scale, p) {
-      if (suit === 'wands') return `<g transform="translate(${cx},${cy}) scale(${scale})"><rect x="-3" y="-22" width="6" height="44" rx="3" fill="#b45309" stroke="${p.primary}" stroke-width="1.2"/><path d="M-3 -8 L-10 -14 M3 2 L10 -4 M-3 10 L-9 5" stroke="#22c55e" stroke-width="2" stroke-linecap="round"/><circle cx="0" cy="-24" r="3.5" fill="#fde047"/></g>`;
-      if (suit === 'cups') return `<g transform="translate(${cx},${cy}) scale(${scale})"><path d="M-13 -16 H13 L9 2 C7 8 -7 8 -9 2 Z" fill="${p.primary}" stroke="#38bdf8" stroke-width="1.2"/><rect x="-2.5" y="6" width="5" height="12" fill="${p.primary}"/><ellipse cx="0" cy="19" rx="10" ry="3" fill="${p.secondary}"/><path d="M-9 -12 Q0 -7 9 -12" stroke="#38bdf8" stroke-width="1.8" fill="none"/></g>`;
-      if (suit === 'swords') return `<g transform="translate(${cx},${cy}) scale(${scale})"><polygon points="0,-26 4,-18 3,10 -3,10 -4,-18" fill="#e2e8f0" stroke="#38bdf8" stroke-width="1"/><rect x="-11" y="9" width="22" height="3.5" rx="1.5" fill="${p.primary}"/><rect x="-2" y="12.5" width="4" height="9" fill="#78350f"/><circle cx="0" cy="23" r="3" fill="${p.primary}"/></g>`;
-      return `<g transform="translate(${cx},${cy}) scale(${scale})"><circle cx="0" cy="0" r="18" fill="${p.secondary}" stroke="${p.primary}" stroke-width="2"/><polygon points="0,-13 4,-4 13,-4 6,2 8,11 0,6 -8,11 -6,2 -13,-4 -4,-4" fill="none" stroke="${p.bg2}" stroke-width="1.6"/></g>`;
+      if (suit === 'wands') return `<g transform="translate(${cx},${cy}) scale(${scale})"><rect x="-4" y="-26" width="8" height="52" rx="4" fill="#d97706" stroke="${p.ink}" stroke-width="1.8"/><rect x="-1.5" y="-22" width="2" height="44" fill="#fbbf24" opacity="0.6"/><path d="M-4 -10 L-13 -18 M4 2 L13 -6 M-4 12 L-12 6" stroke="#22c55e" stroke-width="2.6" stroke-linecap="round"/><circle cx="0" cy="-28" r="4.5" fill="#fde047" stroke="${p.ink}" stroke-width="1.3"/></g>`;
+      if (suit === 'cups') return `<g transform="translate(${cx},${cy}) scale(${scale})"><path d="M-16 -19 H16 L11 3 C8 11 -8 11 -11 3 Z" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.8" stroke-linejoin="round"/><rect x="-3.5" y="9" width="7" height="14" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.4"/><ellipse cx="0" cy="24" rx="13" ry="4" fill="${p.secondary}" stroke="${p.ink}" stroke-width="1.5"/><path d="M-11 -13 Q0 -6 11 -13" stroke="#38bdf8" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>`;
+      if (suit === 'swords') return `<g transform="translate(${cx},${cy}) scale(${scale})"><polygon points="0,-32 5,-22 4,12 -4,12 -5,-22" fill="#f1f5f9" stroke="${p.ink}" stroke-width="1.6" stroke-linejoin="round"/><line x1="0" y1="-26" x2="0" y2="10" stroke="#94a3b8" stroke-width="1.4"/><rect x="-14" y="11" width="28" height="4.5" rx="2" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.4"/><rect x="-2.5" y="15.5" width="5" height="11" fill="#92400e" stroke="${p.ink}" stroke-width="1.2"/><circle cx="0" cy="28" r="3.8" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.3"/></g>`;
+      return `<g transform="translate(${cx},${cy}) scale(${scale})"><circle cx="0" cy="0" r="21" fill="${p.primary}" stroke="${p.ink}" stroke-width="2"/><circle cx="0" cy="0" r="16" fill="${p.secondary}" stroke="${p.ink}" stroke-width="1.2"/><polygon points="0,-13 4,-4 13,-4 6,2 8,11 0,6 -8,11 -6,2 -13,-4 -4,-4" fill="none" stroke="${p.ink}" stroke-width="2" stroke-linejoin="round"/></g>`;
     }
     function getMinorArcanaScene(card, p) {
       const n = card.numVal, suit = card.category;
       if (n >= 11) {
         const crowns = {
-          11: `<path d="M64 46 L72 36 L80 44 L88 36 L96 46 Z" fill="${p.accent}"/>`,
-          12: `<path d="M62 48 L80 28 L98 48 Z" fill="${p.secondary}" stroke="${p.primary}"/>`,
-          13: `<path d="M60 46 L68 32 L80 42 L92 32 L100 46 Z" fill="${p.primary}"/>`,
-          14: `<path d="M58 46 L65 28 L74 40 L80 24 L86 40 L95 28 L102 46 Z" fill="${p.primary}" stroke="#ef4444" stroke-width="0.8"/>`
+          11: `<path d="M78 62 Q100 44 122 62 Z" fill="${p.accent}" stroke="${p.ink}" stroke-width="1.6"/>`,
+          12: `<path d="M76 62 L86 42 L100 54 L114 42 L124 62 Z" fill="${p.secondary}" stroke="${p.ink}" stroke-width="1.6"/>`,
+          13: `<path d="M74 62 L84 38 L100 52 L116 38 L126 62 Z" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.6"/>`,
+          14: `<path d="M72 62 L80 34 L92 50 L100 30 L108 50 L120 34 L128 62 Z" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.8"/>`
         };
-        return `${crowns[n]}<circle cx="80" cy="64" r="13" fill="${p.primary}"/><path d="M46 168 C46 112 60 88 80 88 C100 88 114 112 114 168 Z" fill="${p.secondary}" opacity="0.85" stroke="${p.primary}" stroke-width="1.2"/>${drawSuitSymbol(suit, 80, 128, 1.15, p)}`;
+        return `<path d="M56 232 C56 154 74 122 100 122 C126 122 144 154 144 232 Z" fill="${p.secondary}" stroke="${p.ink}" stroke-width="2"/>
+                ${catFace(100, 92, 24, p, { fur: n === 14 ? p.fur2 : p.fur })}${crowns[n]}${drawSuitSymbol(suit, 100, 186, 1.25, p)}`;
       }
-      if (n === 1) return `<circle cx="80" cy="96" r="44" fill="none" stroke="${p.primary}" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M44 152 Q64 136 80 146 Q96 136 116 152 Q104 168 80 166 Q56 168 44 152 Z" fill="#fff" opacity="0.85"/>${drawSuitSymbol(suit, 80, 92, 1.65, p)}`;
+      if (n === 1) return `<circle cx="100" cy="126" r="56" fill="none" stroke="${p.primary}" stroke-width="1.6" stroke-dasharray="5 4"/>
+          <path d="M54 206 Q78 186 100 198 Q122 186 146 206 Q132 228 100 224 Q68 228 54 206 Z" fill="#fff" opacity="0.92" stroke="${p.ink}" stroke-width="1.8"/>
+          ${drawSuitSymbol(suit, 100, 122, 1.9, p)}`;
       const pip = {
-        2: [[80, 62], [80, 142]], 3: [[80, 52], [80, 102], [80, 152]],
-        4: [[52, 64], [108, 64], [52, 140], [108, 140]],
-        5: [[50, 60], [110, 60], [80, 102], [50, 144], [110, 144]],
-        6: [[52, 56], [108, 56], [52, 102], [108, 102], [52, 148], [108, 148]],
-        7: [[52, 54], [108, 54], [80, 78], [52, 106], [108, 106], [52, 150], [108, 150]],
-        8: [[52, 50], [108, 50], [52, 85], [108, 85], [52, 120], [108, 120], [52, 155], [108, 155]],
-        9: [[48, 50], [112, 50], [48, 85], [112, 85], [80, 102], [48, 120], [112, 120], [48, 155], [112, 155]],
-        10: [[48, 48], [112, 48], [80, 68], [48, 88], [112, 88], [48, 118], [112, 118], [80, 138], [48, 158], [112, 158]]
+        2: [[100, 84], [100, 192]], 3: [[100, 68], [100, 138], [100, 208]],
+        4: [[64, 86], [136, 86], [64, 190], [136, 190]],
+        5: [[62, 78], [138, 78], [100, 138], [62, 198], [138, 198]],
+        6: [[64, 72], [136, 72], [64, 138], [136, 138], [64, 204], [136, 204]],
+        7: [[64, 70], [136, 70], [100, 104], [64, 142], [136, 142], [64, 204], [136, 204]],
+        8: [[64, 64], [136, 64], [64, 112], [136, 112], [64, 160], [136, 160], [64, 208], [136, 208]],
+        9: [[60, 64], [140, 64], [60, 112], [140, 112], [100, 138], [60, 164], [140, 164], [60, 212], [140, 212]],
+        10: [[60, 60], [140, 60], [100, 88], [60, 116], [140, 116], [60, 158], [140, 158], [100, 186], [60, 214], [140, 214]]
       };
-      const scale = n <= 4 ? 0.85 : n <= 7 ? 0.65 : 0.54;
-      return (pip[n] || [[80, 102]]).map(([x, y]) => drawSuitSymbol(suit, x, y, scale, p)).join('');
+      const scale = n <= 4 ? 0.95 : n <= 7 ? 0.74 : 0.62;
+      return (pip[n] || [[100, 138]]).map(([x, y]) => drawSuitSymbol(suit, x, y, scale, p)).join('');
     }
     function generateTeaLeafSVG(card, uid) {
       const sym = {
-        clover: `<circle cx="72" cy="82" r="9" fill="#34d399"/><circle cx="88" cy="82" r="9" fill="#34d399"/><circle cx="72" cy="98" r="9" fill="#10b981"/><circle cx="88" cy="98" r="9" fill="#10b981"/><path d="M80 98 Q84 116 74 124" stroke="#34d399" stroke-width="2.5" fill="none"/>`,
-        ring: `<circle cx="80" cy="96" r="18" fill="none" stroke="#fbbf24" stroke-width="4"/><polygon points="80,66 88,76 80,82 72,76" fill="#38bdf8"/>`,
-        owl: `<ellipse cx="80" cy="96" rx="18" ry="22" fill="#d97706"/><circle cx="73" cy="88" r="5" fill="#fef08a"/><circle cx="87" cy="88" r="5" fill="#fef08a"/><circle cx="73" cy="88" r="2" fill="#000"/><circle cx="87" cy="88" r="2" fill="#000"/><polygon points="77,94 83,94 80,100" fill="#fbbf24"/>`,
-        mountain: `<polygon points="38,122 72,68 106,122" fill="#92400e"/><polygon points="66,122 96,76 124,122" fill="#d97706"/><polygon points="65,79 72,68 79,79" fill="#fff"/>`,
-        ship: `<path d="M46 106 H114 L102 122 H58 Z" fill="#b45309"/><line x1="80" y1="64" x2="80" y2="106" stroke="#fde68a" stroke-width="2.5"/><polygon points="80,66 108,98 80,98" fill="#fef3c7"/><polygon points="78,72 56,98 78,98" fill="#fde68a"/>`,
-        key: `<circle cx="80" cy="74" r="12" fill="none" stroke="#fbbf24" stroke-width="3.5"/><line x1="80" y1="86" x2="80" y2="124" stroke="#fbbf24" stroke-width="3.5"/><path d="M80 110 H92 M80 120 H90" stroke="#fbbf24" stroke-width="3"/>`,
-        heart: `<path d="M80 118 C52 98 54 70 80 84 C106 70 108 98 80 118 Z" fill="#f43f5e"/>`,
-        butterfly: `<ellipse cx="64" cy="86" rx="14" ry="10" fill="#f59e0b"/><ellipse cx="96" cy="86" rx="14" ry="10" fill="#f59e0b"/><ellipse cx="66" cy="104" rx="11" ry="8" fill="#fbbf24"/><ellipse cx="94" cy="104" rx="11" ry="8" fill="#fbbf24"/><line x1="80" y1="74" x2="80" y2="114" stroke="#fff" stroke-width="2.5"/>`,
-        dragon: `<path d="M54 112 Q60 72 88 76 Q106 80 96 98 Q84 112 108 118" stroke="#f59e0b" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="92" cy="76" r="6" fill="#ef4444"/>`,
-        anchor: `<circle cx="80" cy="70" r="6" fill="none" stroke="#fbbf24" stroke-width="2.5"/><line x1="80" y1="76" x2="80" y2="118" stroke="#fbbf24" stroke-width="3"/><line x1="66" y1="86" x2="94" y2="86" stroke="#fbbf24" stroke-width="2.5"/><path d="M56 104 Q80 128 104 104" stroke="#fbbf24" stroke-width="3" fill="none"/>`,
-        cloud: `<path d="M54 108 H108 A12 12 0 0 0 104 86 A16 16 0 0 0 74 82 A13 13 0 0 0 54 108 Z" fill="#94a3b8"/>`,
-        sun: `<circle cx="80" cy="94" r="18" fill="#fde047"/><circle cx="80" cy="94" r="24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>`,
-        moon: `<path d="M74 72 A22 22 0 1 0 102 110 A17 17 0 1 1 74 72 Z" fill="#fde68a"/>`,
-        bridge: `<path d="M42 112 Q80 76 118 112" stroke="#fbbf24" stroke-width="4" fill="none"/><line x1="42" y1="114" x2="118" y2="114" stroke="#38bdf8" stroke-width="2.5"/>`,
-        compass: `<circle cx="80" cy="94" r="22" fill="none" stroke="#fbbf24" stroke-width="2"/><polygon points="80,74 85,94 80,114 75,94" fill="#ef4444"/>`,
-        crown: `<path d="M54 110 L60 80 L72 96 L80 74 L88 96 L100 80 L106 110 Z" fill="#fbbf24"/>`,
-        letter: `<rect x="52" y="78" width="56" height="36" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><polyline points="52,78 80,98 108,78" fill="none" stroke="#d97706" stroke-width="2"/>`,
-        tree: `<rect x="76" y="100" width="8" height="22" fill="#92400e"/><circle cx="80" cy="84" r="20" fill="#10b981"/><circle cx="66" cy="92" r="13" fill="#059669"/><circle cx="94" cy="92" r="13" fill="#059669"/>`,
-        hourglass: `<polygon points="62,70 98,70 80,94" fill="none" stroke="#fbbf24" stroke-width="2.5"/><polygon points="62,118 98,118 80,94" fill="#fbbf24" stroke="#fbbf24" stroke-width="2"/>`,
-        fox: `<polygon points="62,76 72,94 58,96" fill="#f97316"/><polygon points="98,76 88,94 102,96" fill="#f97316"/><polygon points="60,86 100,86 80,116" fill="#ea580c"/>`,
-        cup: `<path d="M58 82 H102 L96 110 C92 118 68 118 64 110 Z" fill="#fef3c7"/><path d="M102 88 C112 88 112 104 99 104" stroke="#fef3c7" stroke-width="3" fill="none"/>`,
-        feather: `<path d="M62 118 Q76 82 104 68 Q94 98 62 118 Z" fill="#f8fafc"/><line x1="58" y1="122" x2="98" y2="74" stroke="#fbbf24" stroke-width="1.5"/>`,
-        star: `<polygon points="80,68 86,86 106,86 90,98 96,116 80,104 64,116 70,98 54,86 74,86" fill="#fde047"/>`,
-        scales: `<line x1="80" y1="70" x2="80" y2="118" stroke="#fbbf24" stroke-width="2.5"/><line x1="56" y1="82" x2="104" y2="82" stroke="#fbbf24" stroke-width="2.5"/><polygon points="56,82 48,100 64,100" fill="#fde68a"/><polygon points="104,82 96,100 112,100" fill="#fde68a"/>`,
-        lotus: `<ellipse cx="80" cy="94" rx="8" ry="20" fill="#f472b6"/><ellipse cx="66" cy="98" rx="8" ry="16" transform="rotate(-28 66 98)" fill="#ec4899"/><ellipse cx="94" cy="98" rx="8" ry="16" transform="rotate(28 94 98)" fill="#ec4899"/>`,
-        book: `<rect x="52" y="76" width="28" height="36" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><rect x="80" y="76" width="28" height="36" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>`,
-        candle: `<rect x="72" y="88" width="16" height="32" rx="2" fill="#fef3c7"/><path d="M80 66 Q88 78 80 86 Q72 78 80 66 Z" fill="#f59e0b"/>`,
-        coins: `<circle cx="72" cy="100" r="13" fill="#f59e0b" stroke="#fef08a" stroke-width="1.5"/><circle cx="90" cy="92" r="13" fill="#fbbf24" stroke="#fff" stroke-width="1.5"/>`,
-        dove: `<path d="M56 96 Q74 78 96 86 Q88 102 106 108 Q78 116 56 96 Z" fill="#f8fafc"/>`,
-        crossroads: `<line x1="80" y1="68" x2="80" y2="122" stroke="#d97706" stroke-width="3"/><polygon points="54,80 96,80 102,85 96,90 54,90" fill="#fbbf24"/><polygon points="106,96 64,96 58,101 64,106 106,106" fill="#f59e0b"/>`
+        clover: `<circle cx="90" cy="112" r="12" fill="#34d399" stroke="#064e3b" stroke-width="1.5"/><circle cx="110" cy="112" r="12" fill="#34d399" stroke="#064e3b" stroke-width="1.5"/><circle cx="90" cy="132" r="12" fill="#10b981" stroke="#064e3b" stroke-width="1.5"/><circle cx="110" cy="132" r="12" fill="#10b981" stroke="#064e3b" stroke-width="1.5"/><path d="M100 132 Q105 156 92 168" stroke="#34d399" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+        ring: `<circle cx="100" cy="130" r="24" fill="none" stroke="#fbbf24" stroke-width="5"/><polygon points="100,88 112,102 100,112 88,102" fill="#38bdf8" stroke="#fff" stroke-width="1.2"/>`,
+        owl: `<ellipse cx="100" cy="130" rx="24" ry="28" fill="#d97706" stroke="#1b0c03" stroke-width="2"/><circle cx="90" cy="120" r="7" fill="#fef08a"/><circle cx="110" cy="120" r="7" fill="#fef08a"/><circle cx="90" cy="120" r="3" fill="#000"/><circle cx="110" cy="120" r="3" fill="#000"/><polygon points="96,128 104,128 100,136" fill="#fbbf24"/>`,
+        mountain: `<polygon points="46,164 90,90 134,164" fill="#92400e" stroke="#fbbf24" stroke-width="1.5"/><polygon points="82,164 122,100 158,164" fill="#d97706" stroke="#fde68a" stroke-width="1.5"/><polygon points="81,105 90,90 99,105" fill="#fff"/>`,
+        ship: `<path d="M56 144 H144 L128 164 H72 Z" fill="#b45309" stroke="#fde68a" stroke-width="1.5"/><line x1="100" y1="86" x2="100" y2="144" stroke="#fde68a" stroke-width="3"/><polygon points="100,88 138,132 100,132" fill="#fef3c7"/><polygon points="97,96 68,132 97,132" fill="#fde68a"/>`,
+        key: `<circle cx="100" cy="98" r="16" fill="none" stroke="#fbbf24" stroke-width="4.5"/><line x1="100" y1="114" x2="100" y2="166" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round"/><path d="M100 146 H116 M100 160 H112" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>`,
+        heart: `<path d="M100 160 C62 132 66 94 100 112 C134 94 138 132 100 160 Z" fill="#f43f5e" stroke="#fecdd3" stroke-width="1.8"/>`,
+        butterfly: `<ellipse cx="78" cy="116" rx="18" ry="13" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.3"/><ellipse cx="122" cy="116" rx="18" ry="13" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.3"/><ellipse cx="82" cy="140" rx="14" ry="10" fill="#fbbf24"/><ellipse cx="118" cy="140" rx="14" ry="10" fill="#fbbf24"/><line x1="100" y1="100" x2="100" y2="154" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
+        dragon: `<path d="M64 152 Q72 96 110 102 Q134 108 122 132 Q106 150 138 158" stroke="#f59e0b" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="116" cy="102" r="8" fill="#ef4444" stroke="#fde047" stroke-width="1.5"/>`,
+        anchor: `<circle cx="100" cy="94" r="8" fill="none" stroke="#fbbf24" stroke-width="3"/><line x1="100" y1="102" x2="100" y2="158" stroke="#fbbf24" stroke-width="4"/><line x1="82" y1="116" x2="118" y2="116" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/><path d="M68 140 Q100 172 132 140" stroke="#fbbf24" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+        cloud: `<path d="M66 146 H138 A16 16 0 0 0 132 116 A22 22 0 0 0 92 110 A18 18 0 0 0 66 146 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.8"/>`,
+        sun: `<circle cx="100" cy="128" r="24" fill="#fde047" stroke="#f59e0b" stroke-width="2"/><circle cx="100" cy="128" r="32" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5 4"/>`,
+        moon: `<path d="M92 98 A28 28 0 1 0 128 148 A22 22 0 1 1 92 98 Z" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5"/>`,
+        bridge: `<path d="M48 150 Q100 102 152 150" stroke="#fbbf24" stroke-width="5" fill="none" stroke-linecap="round"/><line x1="48" y1="154" x2="152" y2="154" stroke="#38bdf8" stroke-width="3"/>`,
+        compass: `<circle cx="100" cy="128" r="28" fill="none" stroke="#fbbf24" stroke-width="2.5"/><polygon points="100,100 107,128 100,156 93,128" fill="#ef4444" stroke="#fff" stroke-width="1.2"/>`,
+        crown: `<path d="M66 148 L74 108 L90 130 L100 100 L110 130 L126 108 L134 148 Z" fill="#fbbf24" stroke="#fef3c7" stroke-width="1.6" stroke-linejoin="round"/>`,
+        letter: `<rect x="64" y="104" width="72" height="48" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/><polyline points="64,104 100,132 136,104" fill="none" stroke="#d97706" stroke-width="2.2"/>`,
+        tree: `<rect x="94" y="136" width="12" height="28" fill="#92400e"/><circle cx="100" cy="114" r="26" fill="#10b981"/><circle cx="82" cy="126" r="17" fill="#059669"/><circle cx="118" cy="126" r="17" fill="#059669"/>`,
+        hourglass: `<polygon points="76,94 124,94 100,128" fill="none" stroke="#fbbf24" stroke-width="3"/><polygon points="76,162 124,162 100,128" fill="#fbbf24" stroke="#fbbf24" stroke-width="2.5"/>`,
+        fox: `<polygon points="76,100 90,124 70,126" fill="#f97316"/><polygon points="124,100 110,124 130,126" fill="#f97316"/><polygon points="74,114 126,114 100,156" fill="#ea580c" stroke="#fef3c7" stroke-width="1.2"/>`,
+        cup: `<path d="M70 110 H130 L122 148 C116 158 84 158 78 148 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/><path d="M130 118 C144 118 144 140 126 140" stroke="#fef3c7" stroke-width="3.5" fill="none"/>`,
+        feather: `<path d="M76 160 Q94 110 132 92 Q118 132 76 160 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><line x1="70" y1="166" x2="124" y2="100" stroke="#fbbf24" stroke-width="2"/>`,
+        star: `<polygon points="100,90 109,114 134,114 114,130 122,154 100,138 78,154 86,130 66,114 91,114" fill="#fde047" stroke="#f59e0b" stroke-width="1.5"/>`,
+        scales: `<line x1="100" y1="92" x2="100" y2="158" stroke="#fbbf24" stroke-width="3"/><line x1="68" y1="108" x2="132" y2="108" stroke="#fbbf24" stroke-width="3"/><polygon points="68,108 58,132 78,132" fill="#fde68a"/><polygon points="132,108 122,132 142,132" fill="#fde68a"/>`,
+        lotus: `<ellipse cx="100" cy="126" rx="11" ry="26" fill="#f472b6"/><ellipse cx="80" cy="132" rx="11" ry="22" transform="rotate(-28 80 132)" fill="#ec4899"/><ellipse cx="120" cy="132" rx="11" ry="22" transform="rotate(28 120 132)" fill="#ec4899"/>`,
+        book: `<rect x="64" y="102" width="36" height="48" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><rect x="100" y="102" width="36" height="48" fill="#fde68a" stroke="#d97706" stroke-width="2"/>`,
+        candle: `<rect x="88" y="118" width="24" height="44" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><path d="M100 88 Q112 104 100 114 Q88 104 100 88 Z" fill="#f59e0b"/>`,
+        coins: `<circle cx="90" cy="136" r="18" fill="#f59e0b" stroke="#fef08a" stroke-width="2"/><circle cx="114" cy="124" r="18" fill="#fbbf24" stroke="#fff" stroke-width="2"/>`,
+        dove: `<path d="M68 128 Q92 104 122 114 Q110 136 134 144 Q98 156 68 128 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>`,
+        crossroads: `<line x1="100" y1="90" x2="100" y2="164" stroke="#d97706" stroke-width="4"/><polygon points="66,106 122,106 130,113 122,120 66,120" fill="#fbbf24"/><polygon points="136,128 78,128 70,135 78,142 136,142" fill="#f59e0b"/>`
       };
       return `
-        <svg viewBox="0 0 160 210" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(card.name)}">
-          <defs><radialGradient id="teabg_${uid}" cx="50%" cy="46%" r="55%"><stop offset="0%" stop-color="#4d2208"/><stop offset="100%" stop-color="#1b0c03"/></radialGradient></defs>
-          <rect x="2" y="2" width="156" height="206" rx="12" fill="url(#teabg_${uid})" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="1.5"/>
-          <ellipse cx="80" cy="158" rx="52" ry="12" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.7"/>
-          <circle cx="80" cy="95" r="54" fill="#241106" stroke="#fbbf24" stroke-width="2"/>
-          <circle cx="80" cy="95" r="47" fill="none" stroke="#d97706" stroke-width="1" stroke-dasharray="3 3"/>
+        <svg viewBox="0 0 200 280" class="w-full h-full card-svg-crisp" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(card.name)}">
+          <defs><radialGradient id="teabg_${uid}" cx="50%" cy="46%" r="55%"><stop offset="0%" stop-color="#57270a"/><stop offset="100%" stop-color="#1a0b03"/></radialGradient></defs>
+          <rect x="3" y="3" width="194" height="274" rx="14" fill="url(#teabg_${uid})" stroke="#fbbf24" stroke-opacity="0.75" stroke-width="2"/>
+          <rect x="9" y="9" width="182" height="262" rx="10" fill="none" stroke="#d97706" stroke-opacity="0.45" stroke-width="1.2"/>
+          <path d="M88 42 Q82 32 88 22 M102 44 Q96 30 102 20 M116 42 Q110 32 116 22" stroke="#fde68a" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.55"/>
+          <ellipse cx="100" cy="212" rx="66" ry="15" fill="none" stroke="#d97706" stroke-width="2" opacity="0.75"/>
+          <circle cx="100" cy="128" r="68" fill="#261206" stroke="#fbbf24" stroke-width="2.5"/>
+          <circle cx="100" cy="128" r="60" fill="none" stroke="#d97706" stroke-width="1.3" stroke-dasharray="4 3"/>
           ${sym[card.sym] || sym.clover}
         </svg>`;
     }
@@ -928,10 +1048,10 @@
     function getDeckBackClass() { return state.systemMode === 'tealeaf' ? 'deck-back-tealeaf' : `deck-back-${state.deckStyle}`; }
     function renderFaceDownPool() {
       const back = getDeckBackClass();
-      const icon = state.systemMode === 'tealeaf' ? 'fa-mug-hot text-amber-300/75' : 'fa-moon text-gold-200/75';
+      const icon = state.systemMode === 'tealeaf' ? 'fa-mug-hot text-amber-300/80' : 'fa-cat text-gold-200/80';
       $('card-pool-grid').innerHTML = state.pool.map((_, i) => `
         <button type="button" id="pool-card-${i}" onclick="pickCardFromPool(${i})" aria-label="Chọn lá bài số ${i + 1}" style="animation-delay:${Math.min(i * 9, 450)}ms"
-          class="pool-tile ${back}"><i class="fa-solid ${icon} text-[10px]"></i></button>`).join('');
+          class="pool-tile ${back}"><i class="fa-solid ${icon} text-[11px]"></i></button>`).join('');
     }
     function renderSlots() {
       const sp = SPREADS.find(s => s.count === state.spreadCount);
@@ -1009,17 +1129,21 @@
           <div class="perspective-1000 w-full aspect-[2/3.15] cursor-pointer group mystic-card-glow rounded-2xl" role="button" tabindex="0" aria-label="Lật lá bài vị trí ${idx + 1}" onclick="toggleFlipMainCard(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFlipMainCard(${idx});}">
             <div id="main-card-inner-${idx}" class="card-inner ${item.flipped ? 'is-flipped' : ''}">
               <div class="card-face card-back ${getDeckBackClass()} flex items-center justify-center p-3 text-center">
-                <div class="w-full h-full border border-white/20 rounded-xl flex flex-col items-center justify-center gap-2.5 p-2 bg-black/15">
-                  <div class="w-11 h-11 rounded-full bg-pink-400/20 border border-pink-300/50 flex items-center justify-center group-hover:scale-110 transition"><i class="fa-solid ${isTea ? 'fa-mug-hot text-amber-300' : 'fa-sparkles text-gold-200'} text-base"></i></div>
+                <div class="w-full h-full border border-white/25 rounded-xl flex flex-col items-center justify-center gap-2 p-2 bg-black/20 relative overflow-hidden">
+                  <span class="text-[10px] text-gold-200/70 tracking-widest">✦ ☽ ✦</span>
+                  <div class="w-12 h-12 rounded-full bg-pink-400/20 border border-pink-300/50 flex items-center justify-center group-hover:scale-110 transition shadow-[0_0_14px_rgba(249,168,212,0.25)]">
+                    <i class="fa-solid ${isTea ? 'fa-mug-hot text-amber-300' : 'fa-cat text-gold-200'} text-lg"></i>
+                  </div>
                   <span class="font-display text-[11px] text-gold-200 font-bold">Chạm để lật</span>
+                  <span class="text-[9px] text-pink-200/65">🐾 Huyền Học Các</span>
                 </div>
               </div>
-              <div class="card-face card-front bg-void ${frontBorder} border-2 p-2.5 flex flex-col justify-between">
-                <div class="flex items-center justify-between px-0.5 pb-1.5 gap-1">
-                  <span class="font-display font-bold text-[11px] ${isTea ? 'text-amber-200' : theme.accent} flex items-center gap-1"><i class="fa-solid ${icon} text-[9px] opacity-85"></i>${isTea ? 'TRÀ ĐẠO' : esc(c.num)}</span>
+              <div class="card-face card-front bg-void ${frontBorder} border-2 p-2 flex flex-col justify-between">
+                <div class="flex items-center justify-between px-1 pb-1 gap-1">
+                  <span class="font-display font-bold text-[11px] ${isTea ? 'text-amber-200' : theme.accent} flex items-center gap-1"><i class="fa-solid ${icon} text-[9px] opacity-90"></i>${isTea ? 'TRÀ ĐẠO' : esc(c.num)}</span>
                   ${badge}
                 </div>
-                <div class="relative flex-1 flex items-center justify-center overflow-hidden rounded-xl bg-black/25">
+                <div class="relative flex-1 flex items-center justify-center overflow-hidden rounded-xl bg-void/60">
                   <div class="w-full h-full ${item.isReversed ? 'rotate-180' : ''}">${art}</div>
                 </div>
                 <div class="text-center mt-2 px-1.5 py-1.5 bg-mystic/90 border border-white/10 rounded-xl">
@@ -1174,15 +1298,58 @@
     }
 
     const ROLE_LINES = {
-      past: ['**Vai trò quá khứ:** Lá bài cho thấy nguyên nhân gốc rễ từ giai đoạn trước vẫn còn dư âm ảnh hưởng đến cách bạn nhìn nhận vấn đề hôm nay.', '**Vai trò nền tảng:** Đây là bài học hoặc sự kiện đã đặt viên gạch đầu tiên cho hoàn cảnh hiện tại.'],
-      present: ['**Vai trò hiện tại:** Đây là năng lượng thực tế nhất đang bao quanh bạn ngay lúc này, phản ánh đúng bản chất sự việc chứ không chỉ là mong muốn chủ quan.', '**Vai trò trọng tâm:** Mọi chuyển động lúc này đều xoay quanh thông điệp của lá bài này.'],
-      future: ['**Vai trò xu hướng tương lai:** Đây là kết quả tự nhiên đang thành hình nếu bạn giữ nhịp độ hiện tại. Bạn hoàn toàn có thể chủ động cải thiện nó bằng hành động đúng.', '**Vai trò đích đến:** Lá bài phác họa bức tranh sắp tới; sự chuẩn bị ngay từ bây giờ sẽ quyết định mức độ trọn vẹn.'],
-      obstacle: ['**Vai trò trở ngại:** Lá bài chỉ đích danh nút thắt cần tháo gỡ. Nhận diện đúng lực cản này giúp bạn không tốn công sức vào sai chỗ.', '**Vai trò thử thách:** Đây là bài kiểm tra lớn nhất của giai đoạn này; vượt qua được nó, cục diện sẽ mở ra rất thoáng.'],
-      advice: ['**Vai trò lời khuyên:** Đây là chiến lược khôn ngoan nhất trải bài gợi ý bạn áp dụng ngay trong thực tế.', '**Vai trò định hướng:** Hãy xem lá bài này như kim chỉ nam hành động cho 1–2 tuần tới.'],
-      other: ['**Vai trò đối phương / môi trường:** Lá bài phản chiếu tâm thế của người liên quan hoặc tác động bên ngoài lên câu chuyện của bạn.', '**Vai trò góc nhìn đối diện:** Để hiểu chính xác hơn, hãy lắng nghe và đối thoại nhẹ nhàng thay vì tự đoán.'],
-      hidden: ['**Vai trò tiềm thức / yếu tố ẩn:** Đây là kỳ vọng, cảm xúc hoặc nỗi lo thầm kín đang âm thầm chi phối quyết định của bạn.', '**Vai trò điều ẩn giấu:** Có một khía cạnh bên trong bạn hoặc tình huống chưa được nói ra thành lời.'],
-      self: ['**Vai trò bản thân:** Lá bài soi chiếu nội lực, thái độ và phần quyền lực mà bạn kiểm soát hoàn toàn.', '**Vai trò tâm thế:** Cách bạn giữ vững bình tĩnh và phản hồi sẽ định hình kết quả chung.'],
-      generic: ['**Vai trò liên kết:** Lá bài là mắt xích quan trọng nối liền nguyên nhân và kết quả trong toàn trải bài.', '**Vai trò bổ trợ:** Đặt cạnh các lá xung quanh, lá bài làm rõ thêm sắc thái của tình huống.']
+      past: ['**Vai trò quá khứ:** Lá bài cho thấy nguyên nhân gốc rễ từ giai đoạn trước vẫn còn dư âm ảnh hưởng đến cách bạn nhìn nhận vấn đề hôm nay. Nhìn lại bước đi cũ giúp bạn nhận ra bài học lặp lại.', '**Vai trò nền tảng:** Đây là viên gạch đầu tiên tạo nên bối cảnh hiện tại — dù ngọt ngào hay thử thách, nó đã rèn cho bạn tâm thế ngày hôm nay.'],
+      present: ['**Vai trò hiện tại:** Đây là năng lượng thực tế nhất đang bao quanh bạn ngay lúc này, phản ánh đúng bản chất sự việc chứ không chỉ là mong muốn chủ quan.', '**Vai trò trọng tâm:** Mọi chuyển động lúc này đều xoay quanh thông điệp của lá bài này — như chú mèo ngồi giữa giao lộ, bạn cần nhìn rõ cả bốn phía trước khi bật nhảy.'],
+      future: ['**Vai trò xu hướng tương lai:** Đây là kết quả tự nhiên đang thành hình nếu bạn giữ nhịp độ hiện tại. Bạn hoàn toàn có thể chủ động cải thiện nó bằng hành động đúng ngay từ hôm nay.', '**Vai trò đích đến:** Lá bài phác họa bức tranh sắp tới; sự chuẩn bị ngay từ bây giờ sẽ quyết định mức độ trọn vẹn của thành quả.'],
+      obstacle: ['**Vai trò trở ngại:** Lá bài chỉ đích danh nút thắt cần tháo gỡ. Nhận diện đúng lực cản này giúp bạn không tốn công sức vào sai chỗ hay tự làm mình mệt mỏi.', '**Vai trò thử thách:** Đây là bài kiểm tra lớn nhất của giai đoạn này; vượt qua được nó, cục diện sẽ mở ra rất thoáng như nắng sau mưa.'],
+      advice: ['**Vai trò lời khuyên:** Đây là chiến lược khôn ngoan nhất trải bài gợi ý bạn áp dụng ngay trong thực tế để xoay chuyển tình thế có lợi cho mình.', '**Vai trò định hướng:** Hãy xem lá bài này như chiếc la bàn hành động cho 1–2 tuần tới — làm đúng trọng tâm sẽ đỡ tốn sức gấp đôi.'],
+      other: ['**Vai trò đối phương / môi trường:** Lá bài phản chiếu tâm thế của người liên quan hoặc tác động bên ngoài lên câu chuyện của bạn, giúp bạn hiểu họ thay vì tự suy diễn.', '**Vai trò góc nhìn đối diện:** Để hiểu chính xác hơn, hãy lắng nghe và đối thoại nhẹ nhàng thay vì đoán mò qua vài dấu hiệu bề nổi.'],
+      hidden: ['**Vai trò tiềm thức / yếu tố ẩn:** Đây là kỳ vọng, cảm xúc hoặc nỗi lo thầm kín đang âm thầm chi phối quyết định của bạn mà đôi khi chính bạn cũng chưa gọi tên thành lời.', '**Vai trò điều ẩn giấu:** Có một khía cạnh bên trong bạn hoặc tình huống chưa được nói ra; soi sáng được phần này là bạn đã giải quyết được nửa vấn đề.'],
+      self: ['**Vai trò bản thân:** Lá bài soi chiếu nội lực, thái độ và phần quyền lực mà bạn kiểm soát hoàn toàn — không ai có thể lấy đi sự chủ động này khỏi bạn.', '**Vai trò tâm thế:** Cách bạn giữ vững bình tĩnh và phản hồi với hoàn cảnh sẽ định hình trực tiếp kết quả chung.'],
+      generic: ['**Vai trò liên kết:** Lá bài là mắt xích quan trọng nối liền nguyên nhân và kết quả trong toàn trải bài, tạo nên nhịp chuyển tiếp tự nhiên.', '**Vai trò bổ trợ:** Đặt cạnh các lá xung quanh, lá bài làm rõ thêm sắc thái tâm lý và hoàn cảnh thực tế của tình huống.']
+    };
+
+    const SUIT_DEEP_STORY = {
+      major: 'Thuộc bộ **Ẩn Chính (Major Arcana)** — đây không chỉ là chuyện nhỏ hằng ngày mà là một **bài học trưởng thành và bước ngoặt tâm thức** có sức nặng định hình chặng đường dài.',
+      wands: 'Thuộc **Bộ Gậy (Hành Hỏa)** — năng lượng của đam mê, ý chí tiên phong, cảm hứng sáng tạo và hành động trực diện. Lá bài nhắc tới ngọn lửa bên trong bạn: cần thắp sáng đúng chỗ để không bị cháy quá tay.',
+      cups: 'Thuộc **Bộ Cốc (Hành Thủy)** — năng lượng của trái tim, sự đồng cảm, trực giác, tình cảm và những kết nối sâu sắc giữa người với người.',
+      swords: 'Thuộc **Bộ Kiếm (Hành Kim / Khí)** — năng lượng của lý trí, sự thật, lời nói sắc bén, chiến lược và cả những cuộc đối thoại nội tâm đôi khi hơi căng thẳng.',
+      pentacles: 'Thuộc **Bộ Tiền (Hành Thổ)** — năng lượng của thực tế, công việc bền bỉ, tài chính, sức khỏe thể chất và những thành quả cầm nắm được theo thời gian.'
+    };
+
+    const RANK_DEEP_STAGE = {
+      1: 'Con số **1 (Át)** đánh dấu **hạt giống khởi nguyên**: một cơ hội tinh khôi vừa hé mở, mời bạn đưa tay đón lấy.',
+      2: 'Con số **2** nói về **điểm cân bằng và sự lựa chọn**: bạn đang đứng giữa hai luồng ý kiến, hai người hoặc hai hướng đi cần hài hòa.',
+      3: 'Con số **3** là **bước mở rộng đầu tiên**: ý tưởng bắt đầu có kết quả sơ khởi hoặc có sự chung tay của người khác.',
+      4: 'Con số **4** tượng trưng cho **nền móng và sự ổn định**: an toàn nhưng cũng dễ thành vùng an toàn khiến bạn ngại bước tiếp.',
+      5: 'Con số **5** mang **biến động và thử thách**: sự cọ xát cần thiết giúp bạn nhìn rõ đâu là điều thật sự vững bền.',
+      6: 'Con số **6** là **nhịp chuyển tiếp và chữa lành**: mọi thứ bắt đầu dịu lại, tìm thấy sự hỗ trợ hoặc hướng đi sáng hơn.',
+      7: 'Con số **7** đòi hỏi **chiêm nghiệm và kiên định**: bạn cần đứng vững trước nghi ngờ, đánh giá lại chiến lược thay vì bỏ cuộc.',
+      8: 'Con số **8** báo hiệu **chuyển động nhanh và rèn luyện**: năng lượng đang tăng tốc hoặc đòi hỏi sự tập trung cao độ.',
+      9: 'Con số **9** là **chặng nước rút trước đích**: bạn đã đi gần hết hành trình, điều cần nhất lúc này là giữ sức bền và sự tỉnh táo.',
+      10: 'Con số **10** khép lại **một chu kỳ trọn vẹn**: tổng kết toàn bộ thành quả hoặc gánh nặng để chuẩn bị sang trang mới.',
+      11: '**Tiểu Đồng (Page)** mang tâm thế **tò mò, học hỏi và tin tức mới**: giống chú mèo con vểnh tai khám phá thế giới, hãy giữ lòng cởi mở.',
+      12: '**Kỵ Sĩ (Knight)** đại diện cho **hành động mạnh mẽ và sự dịch chuyển**: tiến nhanh, nhiệt thành nhưng cần kiểm soát để khỏi hấp tấp.',
+      13: '**Hoàng Hậu (Queen)** thể hiện **sự trưởng thành nội tại, tinh tế và thấu cảm**: làm chủ bằng sự mềm dẻo và sức hút tự nhiên.',
+      14: '**Quốc Vương (King)** biểu trưng cho **bản lĩnh lãnh đạo và tầm nhìn bao quát**: giữ vững kỷ luật, trách nhiệm và uy tín lâu dài.'
+    };
+
+    const CAT_WHISPERS = {
+      pos: [
+        '🐾 Mèo Tiên Tri thì thầm: “Nắng đẹp đã chiếu tới bậu cửa rồi, cứ mạnh dạn vươn vai và bước tới một bước nhé!”',
+        '🐾 Mèo Tiên Tri thì thầm: “Meo~ Gió đang thuận chiều lắm, chỉ cần bạn giữ nhịp đều tay là cá tự tìm đến thôi!”',
+        '🐾 Mèo Tiên Tri thì thầm: “Đôi mắt mèo nhìn thấy tín hiệu rất sáng ở lá này — tin vào bản thân thêm một chút nào!”'
+      ],
+      mid: [
+        '🐾 Mèo Tiên Tri thì thầm: “Khoan vội phóng qua hàng rào nhé! Ngồi xuống liếm sạch bụi cũ rồi quan sát thêm một nhịp đã.”',
+        '🐾 Mèo Tiên Tri thì thầm: “Nửa nắng nửa mây là lúc tuyệt vời để xoay chuyển cục diện theo ý bạn đấy, đừng đứng yên quá lâu!”',
+        '🐾 Mèo Tiên Tri thì thầm: “Mọi thứ đang ở thế cân bằng — một cử chỉ nhỏ lúc này cũng đủ làm cán cân nghiêng hẳn về phía bạn.”'
+      ],
+      neg: [
+        '🐾 Mèo Tiên Tri thì thầm: “Đừng xù lông phòng thủ quá mức nhé! Lá bài này không dọa bạn đâu, nó chỉ nhắc bạn tránh giẫm phải hố nhỏ thôi.”',
+        '🐾 Mèo Tiên Tri thì thầm: “Khi trời nổi gió, mèo khôn sẽ cuộn tròn giữ ấm và chờ đúng khoảnh khắc mới ra tay — chậm lại một nhịp là thắng!”',
+        '🐾 Mèo Tiên Tri thì thầm: “Hãy tháo bớt chiếc chuông nặng trên cổ xuống. Bạn không cần tự gánh hết mọi áp lực một mình đâu.”'
+      ]
     };
 
     const PAIR_SYNERGIES = [
@@ -1203,31 +1370,47 @@
 
     function getTopicContextNote(card, isReversed, topic, subTheme) {
       if (subTheme === 'ex') {
-        if (card.category === 'cups') return isReversed ? 'Cảm xúc cũ vẫn còn vướng bận nhưng chưa đủ độ chín để hàn gắn ngay.' : 'Vẫn còn tình cảm và sự hoài niệm giữa hai người; cơ hội nói chuyện lại khá rõ.';
-        if (card.category === 'swords') return 'Cần đối diện thẳng thắn với nguyên nhân rạn nứt trước đây thay vì chỉ nhớ kỷ niệm đẹp.';
+        if (card.category === 'cups') return isReversed ? 'Cảm xúc cũ vẫn còn vướng bận nhưng cả hai đều còn phòng thủ; nếu vội hàn gắn ngay dễ lặp lại vết xước cũ.' : 'Vẫn còn tình cảm, sự hoài niệm và sợi dây kết nối mềm mại giữa hai người; một cuộc trò chuyện nhẹ nhàng rất dễ mở lại cánh cửa.';
+        if (card.category === 'swords') return 'Cần đối diện thẳng thắn với nguyên nhân rạn nứt trước đây bằng sự bình tĩnh thay vì chỉ nhớ kỷ niệm đẹp.';
+        return isReversed ? 'Chưa phải lúc quay lại vội; hãy cho cả hai thêm không gian để tự chữa lành trước.' : 'Có cơ hội tương tác lại, nhưng kết quả tùy thuộc vào việc hai người có thay đổi cách lắng nghe nhau hay không.';
+      } else if (subTheme === 'crush') {
+        if (card.category === 'cups' || card.id === 'maj_6' || card.id === 'maj_19') return isReversed ? 'Đối phương có chú ý đến bạn nhưng còn ngại ngùng hoặc chưa chắc chắn về tín hiệu từ bạn.' : 'Có rung động và thiện cảm rất rõ; một lời hỏi thăm tự nhiên hoặc gợi ý đi cà phê sẽ tạo bước tiến đáng kể.';
+        if (card.category === 'wands') return 'Sức hút ban đầu khá mạnh, nhưng hãy giữ nhịp độ tự nhiên để tình cảm kịp nảy nở bền vững.';
       } else if (subTheme === 'job_change') {
-        if (card.category === 'wands' || card.id === 'maj_0' || card.id === 'maj_7') return isReversed ? 'Chưa nên nhảy việc vội khi chưa chuẩn bị kỹ phương án dự phòng.' : 'Tín hiệu dịch chuyển rất rõ; hãy mạnh dạn nắm bắt cơ hội mới.';
-        if (card.category === 'pentacles') return 'Hãy cân nhắc kỹ chế độ đãi ngộ, tính ổn định và lộ trình dài hạn trước khi chuyển.';
+        if (card.category === 'wands' || card.id === 'maj_0' || card.id === 'maj_7') return isReversed ? 'Chưa nên nhảy việc vội khi chưa chuẩn bị kỹ quỹ dự phòng và kế hoạch 3 tháng đầu.' : 'Tín hiệu dịch chuyển rất rõ; hãy mạnh dạn cập nhật hồ sơ, phỏng vấn và nắm bắt cơ hội mới.';
+        if (card.category === 'pentacles') return 'Hãy cân nhắc kỹ chế độ đãi ngộ, văn hóa đội ngũ và lộ trình tăng trưởng dài hạn trước khi đặt bút ký.';
+      } else if (subTheme === 'career_growth') {
+        return isReversed ? 'Tiến độ thăng tiến hoặc dự án đang cần rà soát lại quy trình và chứng minh bằng số liệu cụ thể.' : 'Thời điểm tốt để đề xuất ý tưởng, nhận thêm đầu việc trọng tâm và khẳng định uy tín chuyên môn.';
+      } else if (subTheme === 'study') {
+        return isReversed ? 'Cần điều chỉnh lại phương pháp ôn tập, tránh học dàn trải hoặc thức khuya gây quá tải.' : 'Khả năng tiếp thu và sự tập trung đang lên cao; giữ kỷ luật đều đặn sẽ mang lại kết quả xứng đáng.';
       }
       if (topic === 'Tình yêu & Mối quan hệ') {
-        if (card.category === 'cups') return isReversed ? 'Cảm xúc đang hơi khép kín hoặc có hiểu lầm nhẹ cần được lắng nghe.' : 'Nhân duyên và sự thấu cảm là điểm sáng giúp hai người xích lại gần nhau.';
-        if (card.category === 'swords') return isReversed ? 'Nên hạ bớt cái tôi và tránh lời nói sắc nhọn gây tổn thương.' : 'Sự rõ ràng, thẳng thắn sẽ giúp tháo gỡ khúc mắc thay vì đoán ý nhau.';
-        if (card.category === 'pentacles') return 'Tình cảm cần được chứng minh bằng sự quan tâm thực tế và thời gian đồng hành.';
-        if (card.category === 'wands') return 'Sức hút và sự chủ động cao, nhưng cần giữ sự kiên nhẫn để bền lâu.';
+        if (card.category === 'cups') return isReversed ? 'Cảm xúc đang hơi khép kín hoặc có hiểu lầm nhẹ; đừng im lặng chờ đối phương tự hiểu.' : 'Nhân duyên và sự thấu cảm là điểm sáng giúp hai người xích lại gần nhau một cách tự nhiên.';
+        if (card.category === 'swords') return isReversed ? 'Nên hạ bớt cái tôi, tránh nói những lời sắc nhọn trong lúc nóng giận.' : 'Sự rõ ràng, thẳng thắn nhưng dịu dàng sẽ giúp tháo gỡ khúc mắc nhanh hơn nhiều so với đoán ý nhau.';
+        if (card.category === 'pentacles') return 'Tình cảm giai đoạn này cần được chứng minh bằng hành động thực tế, sự hiện diện và thời gian đồng hành.';
+        if (card.category === 'wands') return 'Sức hút và sự chủ động cao, nhưng cần giữ sự kiên nhẫn lắng nghe để ngọn lửa không bùng nhanh tắt vội.';
+        return isReversed ? 'Mối quan hệ đang nhắc bạn quay về chăm sóc ranh giới và cảm xúc thật của chính mình.' : 'Một chuyển biến mang tính định hình cho sự gắn kết và trưởng thành của cả hai.';
       } else if (topic === 'Sự nghiệp & Công danh') {
-        if (card.category === 'wands') return isReversed ? 'Động lực tạm chững hoặc kế hoạch cần sắp xếp lại thứ tự ưu tiên.' : 'Tinh thần tiên phong và sự chủ động sẽ giúp bạn ghi điểm rõ rệt.';
-        if (card.category === 'pentacles') return 'Công việc đòi hỏi sự tỉ mỉ, uy tín chuyên môn và tiến từng bước chắc chắn.';
-        if (card.category === 'swords') return 'Tư duy chiến lược, đàm phán và giấy tờ/hợp đồng là yếu tố quyết định.';
-        if (card.category === 'cups') return 'Sự hòa hợp với đồng đội và cảm hứng yêu nghề ảnh hưởng lớn tới hiệu suất.';
+        if (card.category === 'wands') return isReversed ? 'Động lực tạm chững hoặc kế hoạch đang bị phân tán; hãy cắt bớt việc phụ để tập trung mũi nhọn.' : 'Tinh thần tiên phong và sự chủ động đề xuất giải pháp sẽ giúp bạn ghi điểm rõ rệt với cấp trên hoặc đối tác.';
+        if (card.category === 'pentacles') return 'Công việc đòi hỏi sự tỉ mỉ, giữ chữ tín và tiến từng bước chắc chắn; thành quả đến chậm nhưng cực kỳ bền.';
+        if (card.category === 'swords') return 'Tư duy chiến lược, kỹ năng đàm phán và sự cẩn trọng với giấy tờ/hợp đồng là yếu tố quyết định lúc này.';
+        if (card.category === 'cups') return 'Sự hòa hợp với đồng đội, sếp và cảm hứng yêu nghề đang ảnh hưởng trực tiếp tới hiệu suất của bạn.';
+        return isReversed ? 'Đừng ôm đồm quá nhiều vai trò cùng lúc; hãy sắp xếp lại thứ tự ưu tiên.' : 'Đây là cột mốc quan trọng để bạn nâng tầm vị thế và mở rộng ảnh hưởng nghề nghiệp.';
       } else if (topic === 'Tài chính & Đầu tư') {
-        if (card.category === 'pentacles') return isReversed ? 'Cần rà soát lại dòng tiền, tránh chi tiêu hoặc đầu tư cảm tính.' : 'Tín hiệu thực tế rất tốt cho tích lũy, thu nhập và nền tảng tài sản.';
-        if (card.category === 'swords') return 'Hãy kiểm tra kỹ điều khoản, số liệu và tính pháp lý trước khi xuống tiền.';
-        if (card.category === 'cups') return 'Đừng để cảm xúc nhất thời hoặc sự cả nể chi phối quyết định tài chính.';
+        if (card.category === 'pentacles') return isReversed ? 'Cần rà soát lại dòng tiền, cắt các khoản chi nhỏ lẻ nhưng cộng dồn lớn và tránh đầu tư theo tin đồn.' : 'Tín hiệu thực tế rất tốt cho tích lũy, tăng thu nhập chính và củng cố nền tảng tài sản an toàn.';
+        if (card.category === 'swords') return 'Hãy kiểm tra thật kỹ điều khoản, số liệu, lãi suất và tính pháp lý trước khi xuống tiền.';
+        if (card.category === 'cups') return 'Đừng để cảm xúc nhất thời, tâm lý FOMO hoặc sự cả nể người quen chi phối quyết định tiền bạc.';
+        if (card.category === 'wands') return 'Có cơ hội kiếm thêm từ dự án mới hoặc nghề tay trái, nhưng cần tính toán điểm hòa vốn rõ ràng.';
+        return 'Cân bằng giữa sự táo bạo và quỹ dự phòng an toàn sẽ giúp ví tiền của bạn vững vàng hơn.';
+      } else if (topic === 'Phát triển bản thân & Tâm linh') {
+        return isReversed ? 'Tâm trí bạn đang hơi quá tải vì tự phán xét mình; hãy cho phép bản thân nghỉ ngơi và thả lỏng.' : 'Trực giác và khả năng tự nhận thức đang mở rộng; lắng nghe tiếng nói bên trong sẽ giúp bạn thấy rõ hướng đi.';
+      } else if (topic === 'Quyết định & Lựa chọn') {
+        return isReversed ? 'Nếu còn phân vân quá nhiều, đó là dấu hiệu bạn chưa có đủ thông tin — đừng ép mình chốt vội.' : 'Tiêu chí quan trọng nhất là phương án nào giúp bạn cảm thấy nhẹ lòng và tự chủ lâu dài hơn.';
       }
-      return '';
+      return isReversed ? 'Vận trình chung đang nhắc bạn chậm lại một nhịp để chỉnh sửa những chi tiết nhỏ bị bỏ sót.' : 'Vận trình chung đang mở ra khoảng không gian thuận lợi để bạn chủ động sắp xếp lại cuộc sống.';
     }
 
-    function interpretCard(item, topic, question = '') {
+    function interpretCard(item, topic, question = '', allItems = []) {
       const lens = TOPIC_LENS[topic] || TOPIC_LENS['Tổng quan vận trình'];
       const subTheme = detectSubTheme(question);
       const t = toneOf(item), cls = clsOfTone(t), role = posRole(item.position);
@@ -1235,22 +1418,45 @@
       const c = item.card;
       const lines = [];
       if (item.type === 'tealeaf') {
-        lines.push(`**Biểu tượng Trà Đạo:** **${c.vi}** báo hiệu ${lc(c.meaning)} Mốc thời gian gợi ý: **${c.time}**.`);
+        lines.push(`**Biểu tượng Trà Đạo:** Hình ảnh **${c.vi}** nổi lên trong tách trà báo hiệu *${lc(c.meaning)}* Đây là tín hiệu mang tính sự kiện khá rõ nét, thường ứng nghiệm vào khoảng **${c.time}**.`);
         lines.push(pickBy(ROLE_LINES[role], seed >> 3));
+        lines.push(`**Góc nhìn thực tế:** ${lens.ctx}, hãy chú ý tới ${lens.focus} và chuẩn bị sẵn sàng cho ${lens.act} để đón đúng nhịp.`);
+        lines.push(pickBy(CAT_WHISPERS[cls], seed >> 5));
         return { tone: t, cls, toneLabel: TONE_LABEL[cls], core: lc(c.meaning.replace(/[.;].*$/, '')), lines, role, weight: ROLE_W[role] };
       }
       const text = item.isReversed ? c.rev : c.up;
       const core = lc(text.split(',')[0]);
       const mainMsg = cls === 'pos'
-        ? `**Thông điệp chính:** ${lens.ctx}, **${c.vi}${item.isReversed ? ' (Ngược)' : ''}** mang đến tín hiệu thuận lợi: *${text}*. Điều này giúp ${lens.focus} có thêm điểm tựa vững vàng.`
+        ? `**Thông điệp cốt lõi:** ${lens.ctx}, lá **${c.vi}${item.isReversed ? ' (Ngược)' : ''}** mang tới luồng sinh khí thuận lợi: *${text}*. Điều này tạo điểm tựa vững vàng để ${lens.focus} phát triển tự nhiên.`
         : cls === 'mid'
-          ? `**Thông điệp chính:** ${lens.ctx}, **${c.vi}${item.isReversed ? ' (Ngược)' : ''}** mở ra trạng thái chuyển tiếp: *${text}*. Kết quả sẽ nghiêng về hướng bạn chủ động lựa chọn.`
-          : `**Thông điệp chính:** ${lens.ctx}, **${c.vi}${item.isReversed ? ' (Ngược)' : ''}** nhắc bạn lưu tâm đến nút thắt: *${text}*. Hãy cẩn trọng với ${lens.risk}.`;
+          ? `**Thông điệp cốt lõi:** ${lens.ctx}, lá **${c.vi}${item.isReversed ? ' (Ngược)' : ''}** mở ra trạng thái chuyển tiếp: *${text}*. Cục diện chưa đóng khung, kết quả sẽ nghiêng hẳn về hướng bạn chủ động lựa chọn.`
+          : `**Thông điệp cốt lõi:** ${lens.ctx}, lá **${c.vi}${item.isReversed ? ' (Ngược)' : ''}** bật đèn cảnh báo dịu dàng về nút thắt: *${text}*. Bạn cần tỉnh táo tránh sa vào ${lens.risk}.`;
       lines.push(mainMsg);
+
+      const suitStory = SUIT_DEEP_STORY[c.category] || '';
+      const rankStory = c.category !== 'major' && RANK_DEEP_STAGE[c.numVal] ? ' ' + RANK_DEEP_STAGE[c.numVal] : '';
+      if (suitStory) lines.push(`**Chiều sâu biểu tượng:** ${suitStory}${rankStory}`);
+
       const topicNote = getTopicContextNote(c, item.isReversed, topic, subTheme);
-      if (topicNote) lines.push(`**Góc nhìn chuyên sâu:** ${topicNote}`);
+      if (topicNote) lines.push(`**Ứng chiếu vào câu chuyện của bạn:** ${topicNote}`);
+
       lines.push(pickBy(ROLE_LINES[role], seed >> 3));
-      if (item.isReversed) lines.push('**Lưu ý chiều Ngược:** Năng lượng của lá bài đang đi chậm lại hoặc hướng vào nội tâm, nhắc bạn điều chỉnh cách tiếp cận cũ trước khi tiến tiếp.');
+
+      if (item.isReversed) {
+        lines.push('**Giải mã chiều Ngược:** Năng lượng của lá bài không mất đi mà đang **quay vào bên trong** hoặc tạm chậm nhịp — nhắc bạn tháo gỡ khúc mắc nội tâm, kiểm tra lại chi tiết cũ trước khi tăng tốc.');
+      }
+
+      if (allItems.length > 1) {
+        const idx = allItems.indexOf(item);
+        if (idx > 0) {
+          const prev = allItems[idx - 1];
+          const prevTone = toneOf(prev);
+          const trans = (prevTone < 0 && t >= 0.5) ? 'tín hiệu đảo chiều đi lên rõ rệt' : (prevTone >= 0.5 && t < 0) ? 'điểm chững cần cẩn trọng hơn' : 'nhịp nối tiếp tự nhiên';
+          lines.push(`**Mạch liên kết:** Nối tiếp sau lá **${prev.card.vi}**, vị trí này tạo nên ${trans} trong tổng thể câu chuyện.`);
+        }
+      }
+
+      lines.push(pickBy(CAT_WHISPERS[cls], seed >> 5));
       return { tone: t, cls, toneLabel: TONE_LABEL[cls], core, lines, role, weight: ROLE_W[role] };
     }
 
@@ -1306,7 +1512,7 @@
       const intentLabel = { timing: 'hỏi thời điểm', yesno: 'hỏi Có/Không', other: 'hỏi tâm ý người khác', choice: 'so sánh lựa chọn', general: 'luận tổng quát' }[intent];
       trace.push({ title: 'Đọc câu hỏi & nhận diện ngữ cảnh', result: `Chủ đề: ${topic}. Dạng câu hỏi: ${intentLabel}. Trải bài ${total} lá${state.systemMode === 'hybrid' ? ` + ${state.selectedTeaCards.length} lá Bài Trà` : ''}.` });
 
-      const interps = items.map(it => interpretCard(it, topic, question));
+      const interps = items.map(it => interpretCard(it, topic, question, items));
       let wSum = 0, tSum = 0;
       interps.forEach(ip => { wSum += ip.weight; tSum += ip.tone * ip.weight; });
       state.selectedTeaCards.forEach(tc => { const t = toneOf({ type: 'tealeaf', card: tc.card }); wSum += .55; tSum += t * .55; });
@@ -1323,9 +1529,10 @@
 
       // Storyline synthesis
       if (total >= 2) {
-        const first = items[0], last = items[total - 1];
-        const mid = total >= 3 ? items[Math.floor(total / 2)] : null;
-        overview.push(`**Mạch truyện tổng thể:** Câu chuyện bắt đầu từ nền tảng **${first.card.vi}** (*${interps[0].core}*)${mid ? `, đi qua điểm chuyển tiếp **${mid.card.vi}** (*${interps[Math.floor(total / 2)].core}*)` : ''} và đang hướng tới **${last.card.vi}** (*${interps[total - 1].core}*).`);
+        const chain = items.map((it, i) => `**${it.card.vi}${it.isReversed ? ' (ngược)' : ''}** (*${interps[i].core}*)`).join(' → ');
+        overview.push(`**Mạch truyện xuyên suốt:** Dòng chảy câu chuyện đi theo trình tự: ${chain}. Nhịp chuyển từ **${items[0].card.vi}** sang **${items[total - 1].card.vi}** cho thấy vấn đề không đứng yên mà đang dịch chuyển từng bước.`);
+      } else {
+        overview.push(`**Thông điệp tập trung:** Toàn bộ năng lượng trải bài dồn vào một lá duy nhất **${items[0].card.vi}${items[0].isReversed ? ' (ngược)' : ''}** — cho câu trả lời trực diện và rõ nét nhất cho câu hỏi của bạn.`);
       }
 
       if (tarotItems.length) {
@@ -1399,20 +1606,20 @@
       if (intent === 'yesno') {
         const s = score * .5 + outcomeTone * .5;
         const yn = s >= .65 ? 'Nghiêng rõ về CÓ' : s >= .12 ? 'CÓ, nhưng kèm điều kiện' : s >= -.35 ? 'CHƯA RÕ — nên chờ thêm dữ kiện' : 'Nghiêng về CHƯA NÊN vội';
-        const why = `Chỉ số năng lượng đạt ${pct}/100 với lá kết quả **${outcomeItem.card.vi}${outcomeItem.isReversed ? ' (ngược)' : ''}**.${obstacleItem ? ` Điều kiện cần lưu ý nằm ở **${obstacleItem.card.vi}**: ${interpretCard(obstacleItem, topic, question).core}.` : ''} Hãy đối chiếu thêm với thực tế trước khi chốt quyết định.`;
+        const why = `Chỉ số thuận lợi đạt **${pct}/100**, với lá trụ cột **${key.card.vi}** và lá kết quả **${outcomeItem.card.vi}${outcomeItem.isReversed ? ' (ngược)' : ''}** (*${interps[items.indexOf(outcomeItem)].core}*).${obstacleItem ? ` Nút thắt cần tháo nằm ở **${obstacleItem.card.vi}**: *${interpretCard(obstacleItem, topic, question).core}*.` : ''}\n🐾 *Mèo Tiên Tri nhắn nhỏ:* Nếu bạn đáp ứng được điều kiện thực tế và giữ nhịp ${lens.act}, cán cân sẽ nghiêng rất thuận về phía bạn.`;
         direct = { title: 'Kết luận cho câu hỏi Có / Không', headline: yn, text: why };
       } else if (intent === 'choice' && total >= 2) {
         const t0 = interps[0].tone, t1 = interps[1].tone;
         const win = Math.abs(t0 - t1) < 0.25 ? 'Hai phương án cân bằng nhau' : (t0 > t1 ? `Phương án 1 (${items[0].card.vi}) sáng hơn` : `Phương án 2 (${items[1].card.vi}) sáng hơn`);
-        direct = { title: 'So sánh hai hướng đi', headline: win, text: `Hướng 1 gắn với **${items[0].card.vi}** (${interps[0].core}), trong khi hướng 2 gắn với **${items[1].card.vi}** (${interps[1].core}). Hãy chọn hướng phù hợp với giá trị ưu tiên của bạn lúc này.` };
+        direct = { title: 'So sánh hai hướng đi', headline: win, text: `Hướng 1 gắn với **${items[0].card.vi}** (*${interps[0].core}*), trong khi hướng 2 gắn với **${items[1].card.vi}** (*${interps[1].core}*). Độ chênh lệch năng lượng cho thấy hướng sáng hơn sẽ giúp ${lens.focus} ít gặp ma sát hơn.\n🐾 *Mèo Tiên Tri nhắn nhỏ:* Hãy chọn phương án khiến bạn thấy bình tâm khi nghĩ về 6 tháng tới, chứ không chỉ vì áp lực nhất thời.` };
       } else if (intent === 'timing') {
-        direct = { title: 'Ước lượng thời điểm', headline: timeOf(outcomeItem), text: `Suy ra từ lá kết quả **${outcomeItem.card.vi}**${outcomeItem.isReversed ? ' (ngược, nhịp có thể chậm lại)' : ''}. Mốc thời gian mang tính tham khảo; sự chủ động của bạn có thể rút ngắn tiến trình.` };
+        direct = { title: 'Ước lượng thời điểm', headline: timeOf(outcomeItem), text: `Suy ra từ lá kết quả **${outcomeItem.card.vi}**${outcomeItem.isReversed ? ' (đang ngược nên nhịp có thể chậm lại một chút)' : ''} kết hợp với tốc độ của bộ bài.\n🐾 *Mèo Tiên Tri nhắn nhỏ:* Thời gian trong Tarot mang tính đàn hồi — sự chủ động thực hiện ${lens.act} có thể kéo mốc chuyển biến đến sớm hơn dự kiến.` };
       } else if (intent === 'other') {
         const oi = items.find(it => posRole(it.position) === 'other') || items[Math.min(1, total - 1)];
         const oc = interpretCard(oi, topic, question);
-        direct = { title: 'Về tâm thế đối phương', headline: oc.cls === 'pos' ? 'Thái độ cởi mở, có thiện chí' : oc.cls === 'neg' ? 'Còn dè dặt hoặc đang vướng bận riêng' : 'Đang cân nhắc, chưa bộc lộ hết', text: `Qua lá **${oi.card.vi}${oi.isReversed ? ' (ngược)' : ''}** ở vị trí *${oi.position.replace(/^\d+\.\s*/, '')}*: ${oc.core}. Sự chia sẻ thẳng thắn, dịu dàng vẫn là cầu nối chắc chắn nhất.` };
+        direct = { title: 'Về tâm thế đối phương', headline: oc.cls === 'pos' ? 'Thái độ cởi mở, có thiện chí' : oc.cls === 'neg' ? 'Còn dè dặt hoặc đang vướng bận riêng' : 'Đang cân nhắc, chưa bộc lộ hết', text: `Qua lá **${oi.card.vi}${oi.isReversed ? ' (ngược)' : ''}** ở vị trí *${oi.position.replace(/^\d+\.\s*/, '')}*: *${oc.core}*. Điều này cho thấy họ có góc nhìn và nhịp cảm xúc riêng chứ không hề thờ ơ.\n🐾 *Mèo Tiên Tri nhắn nhỏ:* Một câu hỏi thăm nhẹ nhàng, không ép buộc sẽ giúp đối phương hạ rào chắn nhanh hơn mọi suy đoán.` };
       } else {
-        direct = { title: 'Thông điệp trọng tâm từ Chu Tuấn Anh', headline: verdict.sum, text: `Lá then chốt là **${key.card.vi}${key.isReversed ? ' (ngược)' : ''}** tại vị trí *${key.position.replace(/^\d+\.\s*/, '')}*: ${interps[keyIdx].core}. Lá kết quả **${outcomeItem.card.vi}** hướng tới trạng thái ${clsOfTone(outcomeTone) === 'pos' ? 'thuận lợi và rộng mở' : clsOfTone(outcomeTone) === 'neg' ? 'thử thách cần chuẩn bị kỹ' : 'cân bằng tùy thuộc lựa chọn của bạn'}.` };
+        direct = { title: 'Thông điệp trọng tâm từ Mèo Tiên Tri Chu Tuấn Anh', headline: verdict.sum, text: `Lá then chốt giữ trục xoay của toàn trải bài là **${key.card.vi}${key.isReversed ? ' (ngược)' : ''}** tại vị trí *${key.position.replace(/^\d+\.\s*/, '')}* (*${interps[keyIdx].core}*). Trong khi đó, lá kết quả **${outcomeItem.card.vi}** đang mở ra xu hướng ${clsOfTone(outcomeTone) === 'pos' ? 'thuận lợi, sáng sủa và nhiều cơ hội' : clsOfTone(outcomeTone) === 'neg' ? 'thử thách đòi hỏi bạn chuẩn bị kỹ lưỡng' : 'cân bằng, hoàn toàn tùy thuộc vào bước đi tiếp theo của bạn'}.\n🐾 *Mèo Tiên Tri nhắn nhỏ:* Đừng cố giải quyết mọi thứ trong một đêm — chỉ cần làm tốt ${lens.act} là cục diện sẽ tự động xoay chuyển.` };
       }
       trace.push({ title: 'Chốt thông điệp trọng tâm', result: `Lá then chốt: ${key.card.vi}. Lá kết quả: ${outcomeItem.card.vi}. ${direct.title}: ${plain(direct.headline)}.` });
 
@@ -1446,19 +1653,35 @@
       }
       const timing = timeOf(outcomeItem);
       east.push(`Nhịp thời gian: theo lá kết quả **${outcomeItem.card.vi}**, chuyển biến rõ nét có thể hội tụ trong khoảng **${timing}**.`);
+      const EL_TIP = {
+        Hỏa: 'Mẹo cân bằng Mèo Huyền Học (Hỏa): thêm chút sắc xanh dương/nước mát hoặc dành 10 phút hít thở chậm để giữ lửa nhiệt huyết mà không bị nóng vội.',
+        Thủy: 'Mẹo cân bằng Mèo Huyền Học (Thủy): ưu tiên ánh sáng ấm áp, viết rõ ràng kế hoạch ra giấy để trực giác đi kèm tính thực tế.',
+        Kim: 'Mẹo cân bằng Mèo Huyền Học (Kim): thêm cây xanh nhỏ ở bàn làm việc và cho phép bản thân linh hoạt hơn với những chi tiết ngoài dự tính.',
+        Thổ: 'Mẹo cân bằng Mèo Huyền Học (Thổ): vận động nhẹ nhàng, sắp xếp lại góc bàn gọn gàng để dòng năng lượng mới dễ lưu thông.',
+        Mộc: 'Mẹo cân bằng Mèo Huyền Học (Mộc): giữ một điểm neo kỷ luật mỗi sáng để sức sáng tạo không bị phân tán.'
+      };
+      if (domEl && domEl[1] > 0 && EL_TIP[domEl[0]]) east.push(EL_TIP[domEl[0]]);
       trace.push({ title: 'Đối chiếu Tử Vi Can Chi, Nạp Âm & Ngũ Hành', result: state.easternProfile ? `${state.easternProfile.canChi} (${state.easternProfile.napAm}), năm ${yr.label} (${yr.napAm}).` : `Chưa có ngày sinh; đối chiếu năm ${yr.label}.` });
 
       let best = items[0], bestT = -9, worst = items[0], worstT = 9;
       items.forEach((it, i) => { if (interps[i].tone > bestT) { bestT = interps[i].tone; best = it; } if (interps[i].tone < worstT) { worstT = interps[i].tone; worst = it; } });
       const bestIp = interps[items.indexOf(best)], worstIp = interps[items.indexOf(worst)];
-      const doList = [bestT >= .5 ? `Phát huy điểm sáng của **${best.card.vi}** (${best.position.replace(/^\d+\.\s*/, '')}): ${bestIp.core}.` : `Ưu tiên giữ nhịp độ ổn định và củng cố nền tảng thay vì mạo hiểm lớn.`, `Chuyển hóa thông điệp lá kết quả **${outcomeItem.card.vi}** thành hành động cụ thể: ${lens.act}.`];
-      const avoidList = [worstT <= -.5 ? `Cẩn trọng với **${worst.card.vi}${worst.isReversed ? ' (ngược)' : ''}**: ${worstIp.core}. Tránh sa vào ${lens.risk}.` : `Tránh chủ quan khi mọi thứ đang thuận lợi; giữ kỷ luật đều đặn.`, `Không quyết định vội vàng chỉ dựa vào cảm xúc nhất thời; luôn đối chiếu dữ kiện thực tế.`];
+      const doList = [
+        bestT >= .5 ? `Phát huy tối đa điểm sáng của **${best.card.vi}** (*${best.position.replace(/^\d+\.\s*/, '')}*): ${bestIp.core}.` : `Ưu tiên giữ nhịp độ ổn định, ngủ đủ giấc và củng cố nền tảng thay vì mạo hiểm lớn.`,
+        `Tập trung vào lá then chốt **${key.card.vi}** (*${interps[keyIdx].core}*) như kim chỉ nam cho mọi quyết định tuần này.`,
+        `Chuyển hóa thông điệp lá kết quả **${outcomeItem.card.vi}** thành hành động cụ thể: ${lens.act}.`
+      ];
+      const avoidList = [
+        worstT <= -.5 ? `Cẩn trọng với điểm nghẽn từ **${worst.card.vi}${worst.isReversed ? ' (ngược)' : ''}**: ${worstIp.core}. Tránh sa vào ${lens.risk}.` : `Tránh chủ quan khi mọi thứ đang thuận lợi; giữ kỷ luật đều đặn mỗi ngày.`,
+        `Không quyết định vội vàng khi tâm trạng đang dao động mạnh; luôn kiểm tra lại dữ kiện thực tế.`,
+        reversed.length > 0 ? `Đừng cố ép tiến độ ở những việc đang có dấu hiệu chậm lại — hãy tháo nút thắt nội tâm trước.` : `Tránh ôm đồm quá nhiều mục tiêu cùng lúc làm loãng nguồn lực.`
+      ];
       const pastItem = items.find(it => posRole(it.position) === 'past') || items[0];
       const midItem = obstacleItem || items[Math.floor(total / 2)];
       const steps = [
-        { when: 'Ngày 1–3 · Củng cố nền tảng', text: `Nhìn lại bối cảnh **${pastItem.card.vi}**: ${interpretCard(pastItem, topic, question).core}. Chốt 1 mục tiêu ưu tiên duy nhất.` },
-        { when: 'Ngày 4–7 · Tháo gỡ nút thắt', text: `Xử lý điểm của **${midItem.card.vi}**: ${interpretCard(midItem, topic, question).core}. Thực hiện ${lens.act}.` },
-        { when: 'Tuần 2–4 · Đón chuyển biến', text: `Giữ tâm thế vững vàng hướng tới **${outcomeItem.card.vi}**. Đánh giá lại tiến độ sau khoảng ${timing}.` }
+        { when: 'Giai đoạn 1 (Ngày 1–3) · Củng cố nền tảng & dọn tâm trí', text: `Nhìn lại bối cảnh **${pastItem.card.vi}** (*${interpretCard(pastItem, topic, question).core}*). Chọn đúng 1 ưu tiên quan trọng nhất để tập trung, gác bớt việc gây nhiễu.` },
+        { when: 'Giai đoạn 2 (Ngày 4–7) · Tháo gỡ nút thắt & hành động', text: `Xử lý trực diện điểm của **${midItem.card.vi}** (*${interpretCard(midItem, topic, question).core}*). Áp dụng ngay ${lens.act} và quan sát phản hồi thực tế.` },
+        { when: 'Giai đoạn 3 (Tuần 2–4) · Đón chuyển biến & thu hoạch', text: `Giữ tâm thế vững vàng hướng tới **${outcomeItem.card.vi}**. Đánh giá lại tiến độ sau khoảng **${timing}** để điều chỉnh nhịp kịp thời.` }
       ];
       const prompt = pickBy(JOURNAL[topic], hash(items.map(i => i.card.id).join('')));
       trace.push({ title: 'Xây dựng lộ trình hành động 3 giai đoạn', result: `Phát huy ${best.card.vi}, kiểm soát ${worst.card.vi}.` });
@@ -1524,7 +1747,7 @@
         <div class="sub-panel p-5 border-pink-300/30 reading-prose fade-up">
           <span class="text-xs font-bold text-pink-300">${esc(r.direct.title)}</span>
           <h4 class="font-display text-lg sm:text-xl text-white font-bold my-1.5">${esc(plain(r.direct.headline))}</h4>
-          <p class="!mb-0">${md(r.direct.text)}</p>
+          ${r.direct.text.split('\n').map(p => `<p class="last:!mb-0">${md(p)}</p>`).join('')}
         </div>
         <div class="flex gap-2 overflow-x-auto pb-1" role="tablist">
           <button class="tab-btn active" data-tab="overview" onclick="showReadingTab('overview')">Tổng quan</button>
@@ -1601,7 +1824,7 @@
         renderFollowupChips(); $('chat-messages').innerHTML = '';
         $('followup-chat-box').classList.remove('hidden');
         saveHistory(r);
-        showToast('Chu Tuấn Anh đã hoàn tất luận giải!');
+        showToast('🐾 Mèo Tiên Tri Chu Tuấn Anh đã hoàn tất luận giải!');
       };
       state.thinkFinish = finish;
       const next = () => {
@@ -1691,7 +1914,7 @@
       box.insertAdjacentHTML('beforeend', `<div class="flex justify-end"><div class="max-w-[85%] rounded-2xl rounded-tr-sm bg-pink-400/20 border border-pink-300/35 px-4 py-2.5 text-sm text-gold-100">${esc(q)}</div></div>`);
       input.value = '';
       const tid = 'typing-' + Date.now();
-      box.insertAdjacentHTML('beforeend', `<div id="${tid}" class="flex justify-start"><div class="rounded-2xl rounded-tl-sm bg-mystic/95 border border-white/10 px-4 py-3 text-pink-200 text-xs font-semibold"><i class="fa-solid fa-sparkles fa-fade mr-1.5"></i>Chu Tuấn Anh đang đối chiếu các lá bài...</div></div>`);
+      box.insertAdjacentHTML('beforeend', `<div id="${tid}" class="flex justify-start"><div class="rounded-2xl rounded-tl-sm bg-mystic/95 border border-white/10 px-4 py-3 text-pink-200 text-xs font-semibold"><i class="fa-solid fa-cat fa-bounce mr-1.5"></i>Mèo Tiên Tri Chu Tuấn Anh đang đối chiếu các lá bài...</div></div>`);
       box.scrollTop = box.scrollHeight;
       setTimeout(() => {
         const t = $(tid); if (t) t.remove();
@@ -1702,7 +1925,7 @@
           return acc;
         }, { out: [], inList: false });
         if (html.inList) html.out.push('</ul>');
-        box.insertAdjacentHTML('beforeend', `<div class="flex justify-start fade-up"><div class="max-w-[92%] rounded-2xl rounded-tl-sm bg-mystic/95 border border-white/10 px-4 py-3.5 text-sm text-purple-100 reading-prose"><div class="text-[11px] text-pink-300 font-bold mb-1">✨ Chu Tuấn Anh</div>${html.out.join('')}</div></div>`);
+        box.insertAdjacentHTML('beforeend', `<div class="flex justify-start fade-up"><div class="max-w-[92%] rounded-2xl rounded-tl-sm bg-mystic/95 border border-white/10 px-4 py-3.5 text-sm text-purple-100 reading-prose"><div class="text-[11px] text-pink-300 font-bold mb-1">🐾 Mèo Tiên Tri • Chu Tuấn Anh</div>${html.out.join('')}</div></div>`);
         box.scrollTop = box.scrollHeight;
       }, 450);
     }
@@ -1799,9 +2022,41 @@
       window.addEventListener('resize', resize); resize(); if (!still) animate();
     }
 
+    function initNativeMobileApp() {
+      const cap = window.Capacitor;
+      if (!cap || !cap.Plugins) return;
+      if (cap.Plugins.StatusBar) {
+        cap.Plugins.StatusBar.setStyle({ style: 'DARK' }).catch(() => {});
+        cap.Plugins.StatusBar.setBackgroundColor({ color: '#120f24' }).catch(() => {});
+      }
+      if (cap.Plugins.App) {
+        cap.Plugins.App.addListener('backButton', () => {
+          const openModal = ['card-detail-modal', 'library-modal', 'history-modal'].find(id => !$(id).classList.contains('hidden'));
+          if (openModal) { hideModal(openModal); return; }
+          if (!$('ai-reading-section').classList.contains('hidden')) {
+            $('ai-reading-section').classList.add('hidden');
+            updateStepper(3);
+            $('spread-board').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+          }
+          if (!$('spread-board').classList.contains('hidden')) {
+            $('spread-board').classList.add('hidden');
+            $('picking-stage').classList.remove('hidden');
+            updateStepper(2);
+            return;
+          }
+          if (!$('picking-stage').classList.contains('hidden')) {
+            resetAll();
+            return;
+          }
+          cap.Plugins.App.exitApp();
+        });
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       initStarfield(); renderTopicChips(); renderDeckGrid(); initSpreadButtons();
-      setSystemMode('tarot'); updateHistoryBadge(); updateStepper(1);
+      setSystemMode('tarot'); updateHistoryBadge(); updateStepper(1); initNativeMobileApp();
       document.addEventListener('keydown', e => { if (e.key === 'Escape') ['card-detail-modal', 'library-modal', 'history-modal'].forEach(hideModal); });
     });
   </script>

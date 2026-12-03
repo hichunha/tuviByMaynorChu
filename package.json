@@ -1,0 +1,22 @@
+{
+  "name": "huyen-hoc-cac",
+  "version": "1.0.0",
+  "description": "Huyền Học Các — Mèo Tiên Tri Tarot, Bài Trà Đạo & Tử Vi Ngũ Hành",
+  "private": true,
+  "scripts": {
+    "wifi": "node scripts/wifi-serve.js",
+    "build:www": "node scripts/sync-www.js",
+    "android:sync": "npm run build:www && npx cap sync android",
+    "android:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/splash-screen": "^7.0.0",
+    "@capacitor/status-bar": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0"
+  }
+}

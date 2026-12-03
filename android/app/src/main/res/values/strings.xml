@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Huyền Học Các</string>
+    <string name="title_activity_main">Huyền Học Các</string>
+    <string name="package_name">com.chutuananh.huyenhoccac</string>
+    <string name="custom_url_scheme">com.chutuananh.huyenhoccac</string>
+</resources>
