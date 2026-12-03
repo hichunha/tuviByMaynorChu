@@ -352,12 +352,128 @@
     };
   }
 
+  const ENCOURAGEMENT_POOL = [
+    'Mỗi giai đoạn chững lại đều có lý do dịu dàng của riêng nó: đó là lúc vũ trụ giữ bạn lại một nhịp để tránh những bước đi vội vàng chưa thật sự dành cho bạn.',
+    'Hôm nay không cần phải hoàn hảo hay giải quyết hết mọi chuyện cùng lúc. Chỉ cần bạn giữ cho mình một khoảng thở bình yên và làm trọn vẹn một việc nhỏ thôi là đã rất đáng quý rồi.',
+    'Những lá bài hay con số thử thách không mang ý nghĩa bi quan — chúng chỉ giống như tấm bản đồ báo trước đoạn đường nhiều sỏi đá để bạn đi chậm lại, vững vàng hơn.',
+    'Đừng quá khắt khe với bản thân nếu mọi thứ chưa diễn ra nhanh như kỳ vọng. Có những hạt mầm cần thêm thời gian âm thầm dưới lòng đất trước khi vươn lên đón nắng.',
+    'Bạn đã đi qua nhiều ngày khó khăn trước đây rồi, và lần này cũng vậy. Hãy tin vào sức bền âm thầm bên trong mình — mọi nút thắt rồi sẽ có cách tháo gỡ.',
+    'Khi tâm trí mệt mỏi, câu trả lời tốt nhất đôi khi không nằm ở việc cố nghĩ thêm, mà là cho phép bản thân nghỉ ngơi một chút, uống một ly nước ấm và ngủ đủ giấc.',
+    'Sự nhạy cảm và trăn trở của bạn cho thấy bạn thật sự quan tâm đến cuộc sống của mình. Hãy biến sự lo âu ấy thành một bước chuẩn bị nhẹ nhàng thay vì áp lực nhé.',
+    'Không có cơn mưa nào kéo dài mãi mãi. Sau những ngày trời nhiều mây, sự sáng rõ và bình an sẽ quay trở lại đúng lúc bạn cần nhất.',
+    'Hãy đối xử với chính mình như cách bạn vẫn dịu dàng an ủi một người bạn thân đang mệt. Bạn xứng đáng được lắng nghe và bao dung ngay cả trong những ngày chưa suôn sẻ.',
+    'Mọi sự chậm lại hôm nay có thể đang bảo vệ bạn khỏi một lựa chọn chưa phù hợp. Cứ bình tĩnh quan sát thêm một nhịp, cánh cửa đúng sẽ tự mở khi bạn sẵn sàng.',
+    'Thành công không phải lúc nào cũng là tiến thật nhanh về phía trước; đôi khi đó là biết dừng lại đúng lúc để giữ trọn năng lượng và niềm tin cho chặng đường dài.',
+    'Dù hôm nay có vài điều chưa như ý, vẫn luôn có ít nhất một điều nhỏ bé đang âm thầm nâng đỡ bạn. Hãy trân trọng từng bước tiến nhỏ của chính mình nhé.'
+  ];
+
+  function pickEncouragement(seedStr) {
+    let h = 2166136261;
+    const s = String(seedStr || Date.now());
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return ENCOURAGEMENT_POOL[(h >>> 0) % ENCOURAGEMENT_POOL.length];
+  }
+
+  function generateZodiacHoroscope({ signId, period = 'today', refreshNonce = 0 }) {
+    const KB = global.MYSTIC_KB;
+    const signs = KB.ZODIAC_SIGNS;
+    const sign = signs.find(z => z.id === signId) || signs[0];
+    const now = new Date();
+    const y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+
+    const startOfYear = new Date(y, 0, 1);
+    const weekNum = Math.ceil((((now - startOfYear) / 86400000) + startOfYear.getDay() + 1) / 7);
+    const timeKey = period === 'month' ? `${y}-${m}` : period === 'week' ? `${y}-W${weekNum}` : `${y}-${m}-${d}`;
+    const periodLabel = period === 'month'
+      ? `Tháng ${String(m).padStart(2, '0')}/${y}`
+      : period === 'week'
+        ? `Tuần ${weekNum} (${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')})`
+        : `Hôm nay (${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y})`;
+
+    const seedStr = `${sign.id}|${timeKey}|${refreshNonce}`;
+    let h = 2166136261;
+    for (let i = 0; i < seedStr.length; i++) {
+      h ^= seedStr.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    h = h >>> 0;
+    const pick = (arr, salt) => arr[(h + salt * 7919) % arr.length];
+
+    const openings = {
+      today: [
+        `Hôm nay ${sign.name} có xu hướng thận trọng và quan sát kỹ hơn thường lệ. Nếu có lúc bạn hơi chần chừ trước kế hoạch đã ấp ủ vài ngày trước, đừng quá khắt khe với mình — chỉ cần tin vào trực giác và bước từng bước chắc chắn.`,
+        `Năng lượng từ ${sign.ruler} mang lại cho ${sign.name} một ngày khá sáng rõ về cảm nhận. Những điều tưởng như nhỏ nhặt hôm nay lại chứa manh mối giúp bạn tháo gỡ một băn khoăn kéo dài.`,
+        `Hôm nay là nhịp để ${sign.name} giữ sự điềm tĩnh giữa nhiều luồng thông tin. Khi bạn không chạy theo sự vội vã của người khác, vào cuối ngày rất dễ đón nhận một tin vui về tài chính hoặc công việc.`
+      ],
+      week: [
+        `Tuần này mở ra một nhịp chuyển nhẹ nhàng nhưng rõ nét cho ${sign.name}. Nửa đầu tuần thích hợp để sắp xếp lại ưu tiên và hoàn tất việc còn dang dở; từ giữa tuần trở đi, các cuộc trò chuyện quan trọng sẽ trở nên suôn sẻ hơn.`,
+        `Trong tuần này, điểm mạnh ${sign.quality.toLowerCase()} của ${sign.name} được kích hoạt mạnh mẽ. Hãy dành năng lượng cho một mục tiêu trọng tâm thay vì dàn trải quá nhiều hướng cùng lúc.`,
+        `Tuần mới mang đến cơ hội để ${sign.name} nhìn lại các mối quan hệ xung quanh và điều chỉnh nhịp làm việc. Sự kiên nhẫn và cởi mở sẽ giúp bạn nhận được sự hỗ trợ bất ngờ.`
+      ],
+      month: [
+        `Tháng ${String(m).padStart(2, '0')} là giai đoạn ${sign.name} dần định hình lại hướng đi dài hạn dưới sự dẫn dắt của ${sign.ruler}. Những nỗ lực âm thầm trước đó bắt đầu cho thấy tín hiệu phản hồi tích cực.`,
+        `Bước sang tháng mới, dòng năng lượng nguyên tố ${sign.element} giúp ${sign.name} lấy lại sự tự tin và cảm hứng sáng tạo. Đây là lúc phù hợp để mở rộng kết nối và thử một hướng tiếp cận mới mẻ hơn.`,
+        `Trong tháng này, bài học lớn nhất của ${sign.name} là cân bằng giữa kỳ vọng cá nhân và thực tế. Khi bạn giữ được sự linh hoạt và biết nói "không" đúng lúc, mọi kế hoạch sẽ vận hành nhẹ nhàng hơn hẳn.`
+      ]
+    };
+
+    const pText = period === 'month' ? 'tháng này' : period === 'week' ? 'tuần này' : 'hôm nay';
+    const lovePool = [
+      `${sign.love} Trong ${pText}, bạn có thể gặp được người đồng điệu hoặc có cuộc trò chuyện chạm sâu vào cảm xúc tại một không gian quen mà ít ngờ tới.`,
+      `Chuyện tình cảm cần sự lắng nghe dịu dàng hơn là cố chứng minh ai đúng ai sai. Nếu đang độc thân, việc tham gia một nhóm sở thích chung hoặc mở lòng chia sẻ chân thành sẽ giúp kết nối tự nhiên nảy nở.`,
+      `Với người đang trong mối quan hệ, một cử chỉ quan tâm nhỏ nhưng đúng lúc sẽ giá trị hơn ngàn lời giải thích. Hãy nói rõ điều bạn mong muốn thay vì để đối phương tự đoán nhé.`
+    ];
+
+    const careerPool = [
+      `${sign.career} Không phải ai cũng nhìn nhận mọi việc theo cách của bạn, nên thay vì thúc ép người khác theo kịp tốc độ của mình, hãy cởi mở lắng nghe góc nhìn mới — bạn sẽ tìm thấy giải pháp thông minh hơn.`,
+      `Trong công việc và học tập, sự tập trung vào chi tiết sẽ giúp ${sign.name} ghi điểm rõ rệt. Nếu có đề xuất hoặc kế hoạch tài chính, hãy kiểm tra lại số liệu một lượt trước khi chốt.`,
+      `Cơ hội hợp tác đang mở ra, đặc biệt khi bạn biết tận dụng thế mạnh giao tiếp và giữ chữ tín. Cuối ${period === 'month' ? 'tháng' : period === 'week' ? 'tuần' : 'ngày'} có tín hiệu tích cực về tiến độ hoặc thu nhập.`
+    ];
+
+    const charmStars = 3 + (h % 3); // 3..5
+    const moodStars = 2 + ((h >>> 3) % 4); // 2..5
+    const successStars = 3 + ((h >>> 6) % 3); // 3..5
+
+    const sameOrSupport = signs.filter(z => z.id !== sign.id && (z.elementKey === sign.elementKey || KB.getZodiacCompatibility(sign.id, z.id).score >= 85));
+    const match1 = sameOrSupport[(h >>> 2) % sameOrSupport.length] || signs[0];
+    const match2 = sameOrSupport[((h >>> 5) + 1) % sameOrSupport.length] || signs[1];
+    const colors = ['Vàng ánh kim', 'Tím thạch anh', 'Xanh ngọc lam', 'Trắng ngà', 'Hồng phấn', 'Xanh sapphire'];
+    const hours = ['08:00 - 10:00', '10:30 - 12:00', '14:00 - 16:00', '19:00 - 21:00'];
+
+    const isLowDay = moodStars <= 2 || (charmStars + successStars <= 6);
+
+    return {
+      sign,
+      period,
+      periodLabel,
+      updatedAt: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+      overview: pick(openings[period] || openings.today, 1),
+      love: pick(lovePool, 2),
+      career: pick(careerPool, 3),
+      encouragement: isLowDay ? pickEncouragement(`${seedStr}|horo`) : '',
+      ratings: {
+        charm: charmStars,
+        mood: moodStars,
+        success: successStars
+      },
+      matches: [match1, match2].filter((v, idx, arr) => v && arr.findIndex(x => x.id === v.id) === idx),
+      luckyNumber: 1 + (h % 9),
+      luckyColor: pick(colors, 4),
+      luckyHour: pick(hours, 5)
+    };
+  }
+
   global.MYSTIC_ORACLE = {
     shuffleDeckControlled,
     analyzeTeaPhoto,
     buildTeaReading,
     askOracleChat,
     getCombinedCompatibility,
+    generateZodiacHoroscope,
+    pickEncouragement,
     safetyCheck
   };
 })(window);

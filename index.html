@@ -15,7 +15,7 @@
   <script src="./js/art.js"></script>
   <script src="./js/oracle.js"></script>
   <script src="./js/numerology.js"></script>
-  <script src="./js/palmistry.js?v=3"></script>
+  <script src="./js/palmistry.js?v=4"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -225,8 +225,10 @@
       box-shadow: 0 14px 30px rgba(231,196,119,.45); z-index: 20;
     }
 
-    .pool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 7px; }
+    .pool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; }
+    @media (min-width: 640px) { .pool-grid { grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; } }
     .pool-tile { aspect-ratio: 2 / 3.1; border-radius: .75rem; position: relative; transition: transform .2s, box-shadow .2s, opacity .25s; animation: tileIn .38s ease both; display:flex; align-items:center; justify-content:center; }
+    .pool-tile:active:not(:disabled), .mode-btn:active, .spread-btn:active, .topic-card:active { transform: scale(.95); }
     @keyframes tileIn { from { opacity: 0; transform: translateY(12px) scale(.9); } to { opacity: 1; transform: none; } }
     .pool-tile:hover:not(:disabled) { transform: translateY(-6px) scale(1.06); box-shadow: 0 10px 22px rgba(249,168,212,.35); z-index: 5; }
     .pool-tile:focus-visible, .tarot-fan-card:focus-visible, .daily-fan-card:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
@@ -266,10 +268,10 @@
     .palm-status-good .palm-status-icon { color:#a7f3d0; }
 
     /* ---------- Board layouts ---------- */
-    .board-wrap, .celtic { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-    .bcard { width: 158px; }
+    .board-wrap, .celtic { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .bcard { width: calc(50% - 6px); max-width: 172px; min-width: 136px; }
     .bcard-lg { width: 224px; }
-    @media (min-width: 640px) { .board-wrap, .celtic { gap: 20px; } .bcard { width: 196px; } .bcard-lg { width: 244px; } }
+    @media (min-width: 640px) { .board-wrap, .celtic { gap: 20px; } .bcard { width: 196px; max-width: none; } .bcard-lg { width: 244px; } }
     @media (min-width: 1024px) {
       .celtic { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); gap: 16px; justify-items: center; max-width: 1040px; margin: 0 auto; }
       .celtic .bcard { width: 100%; max-width: 184px; }
@@ -311,7 +313,7 @@
   <div id="toast-container" class="fixed top-20 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Premium Welcome Splash Screen -->
-  <div id="welcome-splash" onclick="dismissWelcomeSplash()" class="fixed inset-0 z-[100] bg-[#120d21] flex items-center justify-center p-3 sm:p-6 transition-opacity duration-500 cursor-pointer">
+  <div id="welcome-splash" role="dialog" aria-modal="true" aria-label="Chào mừng đến Mystic Cat" class="fixed inset-0 z-[100] bg-[#120d21] flex items-center justify-center p-3 sm:p-6 transition-opacity duration-500">
     <div class="relative w-full max-w-[420px] h-full max-h-[820px] rounded-3xl overflow-hidden border-2 border-gold-300/60 shadow-[0_0_50px_rgba(231,196,119,0.28)] flex flex-col justify-between">
       <img src="./assets/splash-welcome.jpg" alt="Mystic Cat Tarot Welcome" class="absolute inset-0 w-full h-full object-cover object-center" />
       <div class="absolute inset-0 bg-gradient-to-b from-[#120d21]/75 via-[#120d21]/25 to-[#120d21]/95"></div>
@@ -324,7 +326,7 @@
         <p class="text-xs sm:text-sm text-purple-100/95 leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">Khám phá những thông điệp ẩn giấu qua từng lá bài</p>
         <p class="font-serif italic text-base text-pink-200 drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">Chúc bạn có những trải nghiệm thật thú vị!</p>
         <div class="pt-2">
-          <span class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gold-300 text-void font-display font-bold text-xs shadow-[0_6px_20px_rgba(231,196,119,0.4)]">Khám phá ngay <i class="fa-solid fa-sparkles"></i></span>
+          <button type="button" onclick="dismissWelcomeSplash()" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gold-300 text-void font-display font-bold text-xs shadow-[0_6px_20px_rgba(231,196,119,0.4)] hover:brightness-110 active:scale-95 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">Khám phá ngay <i class="fa-solid fa-sparkles"></i></button>
         </div>
       </div>
     </div>
@@ -353,7 +355,10 @@
             <i class="fa-solid fa-arrow-left"></i>
           </button>
           <h2 id="subscreen-title" class="font-display text-lg font-bold text-gold-200 truncate">Mystic Cat</h2>
-          <button type="button" onclick="openLibraryModal()" class="w-9 h-9 rounded-full bg-abyss/80 border border-white/10 flex items-center justify-center text-gold-300 hover:border-gold-300/50 transition" aria-label="Thư viện">
+          <button type="button" id="navbar-zodiac-bubble" onclick="toggleZodiacViewMode()" class="hidden px-3 py-1.5 rounded-full bg-gradient-to-r from-gold-300 via-amber-200 to-pink-200 text-void text-[11px] font-bold shadow-[0_4px_16px_rgba(231,196,119,0.4)] hover:brightness-105 transition flex items-center gap-1.5 shrink-0">
+            <i class="fa-solid fa-star-and-crescent"></i><span>Cung Hoàng Đạo</span>
+          </button>
+          <button type="button" id="subscreen-lib-btn" onclick="openLibraryModal()" class="w-9 h-9 rounded-full bg-abyss/80 border border-white/10 flex items-center justify-center text-gold-300 hover:border-gold-300/50 transition shrink-0" aria-label="Thư viện">
             <i id="subscreen-icon" class="fa-solid fa-star"></i>
           </button>
         </div>
@@ -399,7 +404,7 @@
           </button>
           <button type="button" onclick="switchView('zodiac')" class="home-tile">
             <div data-tile-icon="zodiac" class="w-11 h-11 rounded-xl bg-void/70 border border-gold-300/25 flex items-center justify-center"></div>
-            <span class="font-display text-xs font-bold text-gold-200 leading-tight">Cung<br>Hoàng Đạo</span>
+            <span class="font-display text-xs font-bold text-gold-200 leading-tight">Tử Vi &amp;<br>Hoàng Đạo</span>
           </button>
           <button type="button" onclick="switchView('compat')" class="home-tile">
             <div data-tile-icon="compat" class="w-11 h-11 rounded-xl bg-void/70 border border-gold-300/25 flex items-center justify-center"></div>
@@ -729,9 +734,28 @@
         <div id="tea-reading-result" class="hidden glass-panel rounded-3xl p-5 space-y-4"></div>
       </section>
 
-      <!-- E. CUNG HOÀNG ĐẠO -->
+      <!-- E. TỬ VI HẰNG NGÀY & CUNG HOÀNG ĐẠO -->
       <section id="view-zodiac" class="app-view hidden space-y-5 fade-up">
-        <div class="glass-panel rounded-3xl p-4 sm:p-6 space-y-5 overflow-hidden">
+        <!-- 1. TỬ VI HẰNG NGÀY (Default First View) -->
+        <div id="zodiac-horoscope-panel" class="glass-panel rounded-3xl overflow-hidden border border-gold-300/25">
+          <div id="horoscope-banner" class="relative p-5 bg-gradient-to-br from-[#2b174d] via-[#1c1035] to-[#120b24] border-b border-gold-300/20"></div>
+          <div class="p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <div class="flex items-center gap-1.5" role="tablist" aria-label="Chu kỳ tử vi">
+                <button type="button" onclick="setHoroscopePeriod('today')" id="hperiod-today" class="chip on">Hôm nay</button>
+                <button type="button" onclick="setHoroscopePeriod('week')" id="hperiod-week" class="chip">Tuần này</button>
+                <button type="button" onclick="setHoroscopePeriod('month')" id="hperiod-month" class="chip">Tháng này</button>
+              </div>
+              <button type="button" onclick="refreshHoroscope()" class="px-3 py-1.5 rounded-full bg-void/80 border border-gold-300/35 text-[11px] font-semibold text-gold-200 hover:border-gold-300 transition flex items-center gap-1.5">
+                <i class="fa-solid fa-rotate text-gold-300"></i><span>Cập nhật</span>
+              </button>
+            </div>
+            <div id="horoscope-content-box" class="space-y-4"></div>
+          </div>
+        </div>
+
+        <!-- 2. BẢN ĐỒ 12 CUNG HOÀNG ĐẠO -->
+        <div id="zodiac-encyclopedia-panel" class="hidden glass-panel rounded-3xl p-4 sm:p-6 space-y-5 overflow-hidden">
           <div class="text-center space-y-1">
             <h3 class="font-display text-2xl text-gold-200 font-bold">Bản đồ 12 cung</h3>
             <p class="text-xs text-purple-100/65">Chạm vào một biểu tượng để khám phá nét riêng của cung đó</p>
@@ -2368,8 +2392,14 @@
       trace.push({ title: 'Xây dựng lộ trình hành động 3 giai đoạn', result: `Phát huy ${best.card.vi}, kiểm soát ${worst.card.vi}.` });
 
       const caution = topic === 'Tài chính & Đầu tư' ? 'Lưu ý: luận giải mang tính tham khảo định hướng, không phải lời khuyên đầu tư tài chính.' : (/sức khỏe|bệnh|thuốc/.test(question.toLowerCase()) ? 'Lưu ý: Tarot không thay thế chẩn đoán y khoa; vấn đề sức khỏe hãy thăm khám bác sĩ.' : '');
+      const needsCare = pct < 55 || reversed.length > total / 2 || arc === 'down';
+      const encouragement = needsCare
+        ? (window.MYSTIC_ORACLE && MYSTIC_ORACLE.pickEncouragement
+          ? MYSTIC_ORACLE.pickEncouragement(`${qShown}|${items.map(i => i.card.id + (i.isReversed ? 'r' : 'u')).join(',')}|${new Date().toISOString().slice(0, 16)}`)
+          : 'Nếu trải bài hôm nay mang nhiều thử thách, đừng vội lo lắng nhé — hãy đi chậm lại một nhịp và chăm sóc tâm trí mình.')
+        : '';
 
-      const r = { question: qShown, topic, spread: sp.name, pct, verdict, direct, intro, overview, patterns, elemDist, tarotCount: tarotItems.length, cards, tea, east, actions: { doList, avoidList, steps, prompt }, trace, caution, intent, keyIdx, outcomeIdx: items.indexOf(outcomeItem), interps };
+      const r = { question: qShown, topic, spread: sp.name, pct, verdict, direct, intro, overview, patterns, elemDist, tarotCount: tarotItems.length, cards, tea, east, actions: { doList, avoidList, steps, prompt }, trace, caution, encouragement, intent, keyIdx, outcomeIdx: items.indexOf(outcomeItem), interps };
       r.headline = `${verdict.sum} ${arc === 'up' ? 'Mạch bài đi lên, nút thắt sẽ dần được tháo gỡ.' : arc === 'down' ? 'Hãy cẩn trọng ở chặng cuối để giữ trọn thành quả.' : ''}`.trim();
       return r;
     }
@@ -2430,6 +2460,7 @@
           <h4 class="font-display text-lg sm:text-xl text-white font-bold my-1.5">${esc(plain(r.direct.headline))}</h4>
           ${r.direct.text.split('\n').map(p => `<p class="last:!mb-0">${md(p)}</p>`).join('')}
         </div>
+        ${r.encouragement ? `<div class="sub-panel p-4 border border-gold-300/35 bg-mystic/30 space-y-1.5 fade-up"><div class="text-xs font-bold text-gold-300"><i class="fa-solid fa-hand-holding-heart mr-1.5 text-pink-300"></i>Lời động viên từ Mystic Cat</div><p class="text-xs sm:text-sm text-purple-100/95 leading-relaxed">${esc(r.encouragement)}</p></div>` : ''}
         <div class="flex gap-2 overflow-x-auto pb-1" role="tablist">
           <button class="tab-btn active" data-tab="overview" onclick="showReadingTab('overview')">Tổng quan</button>
           <button class="tab-btn" data-tab="cards" onclick="showReadingTab('cards')">Chi tiết từng lá (${r.cards.length})</button>
@@ -2637,7 +2668,7 @@
       daily: { title: 'Tarot Hằng Ngày', icon: 'fa-calendar-days' },
       tarot: { title: 'Xem Tarot', icon: 'fa-wand-sparkles' },
       tea: { title: 'Bài Trà Đạo', icon: 'fa-mug-hot' },
-      zodiac: { title: 'Cung Hoàng Đạo', icon: 'fa-star-and-crescent' },
+      zodiac: { title: 'Tử Vi Hằng Ngày & Hoàng Đạo', icon: 'fa-star-and-crescent' },
       compat: { title: 'Độ Tương Thích', icon: 'fa-heart' },
       naming: { title: 'Đặt Tên Thần Số Học', icon: 'fa-signature' },
       birthchart: { title: 'Giải Mã Bản Đồ Thần Số Học', icon: 'fa-compass' },
@@ -2663,6 +2694,8 @@
       }
       const stepper = $('tarot-stepper');
       if (stepper) stepper.classList.toggle('hidden', view !== 'tarot');
+      if ($('navbar-zodiac-bubble')) $('navbar-zodiac-bubble').classList.toggle('hidden', view !== 'zodiac');
+      if ($('subscreen-lib-btn')) $('subscreen-lib-btn').classList.toggle('hidden', view === 'zodiac');
       const backButton = $('subscreen-back-btn');
       if (backButton) backButton.classList.toggle('hidden', ['explore', 'history', 'profile'].includes(view));
       if (view === 'home') renderHomeView();
@@ -2671,7 +2704,7 @@
         else renderDailyView();
       }
       if (view === 'tea') initTeaView();
-      if (view === 'zodiac') renderZodiacView();
+      if (view === 'zodiac') setZodiacViewMode('horoscope');
       if (view === 'compat') renderCompatView();
       if (view === 'naming') renderNamingView();
       if (view === 'birthchart') renderBirthChartView();
@@ -2863,6 +2896,11 @@
             <div class="text-xs font-bold text-gold-300"><i class="fa-solid fa-star mr-1"></i>Lời khuyên hành động</div>
             <p class="text-xs text-gold-200/85 leading-relaxed">${df.isReversed ? 'Chậm lại một nhịp để kiểm tra kỹ chi tiết trước khi quyết định.' : 'Chọn một việc quan trọng nhất hôm nay và hoàn thành trọn vẹn với tâm thế vững vàng.'} ${dailyFocus}</p>
           </div>
+          ${(df.isReversed || ['tower', 'death', 'devil', 'moon', 'swords_3', 'swords_5', 'swords_8', 'swords_9', 'swords_10', 'cups_5', 'pentacles_5'].includes(card.id)) ? `
+          <div class="sub-panel p-3.5 space-y-1 border border-gold-300/30 bg-mystic/30 fade-up">
+            <div class="text-xs font-bold text-gold-300"><i class="fa-solid fa-hand-holding-heart mr-1.5 text-pink-300"></i>Lời động viên hôm nay</div>
+            <p class="text-xs text-purple-100/90 leading-relaxed">${esc(window.MYSTIC_ORACLE && MYSTIC_ORACLE.pickEncouragement ? MYSTIC_ORACLE.pickEncouragement(`${df.date}|${card.id}|${df.isReversed}`) : 'Một lá bài thử thách chỉ là lời nhắc bạn đối xử dịu dàng với chính mình hơn và tin rằng mọi đám mây rồi sẽ tan.')}</p>
+          </div>` : ''}
           <div class="sub-panel p-3.5 space-y-1 border-pink-300/20">
             <div class="text-xs font-bold text-pink-200"><i class="fa-solid fa-feather-pointed mr-1"></i>Câu hỏi chiêm nghiệm</div>
             <p class="text-xs text-purple-100/85 leading-relaxed italic">${reflection}</p>
@@ -3080,7 +3118,118 @@
       'Kiên định': { style: 'Bạn có sức bền, giữ cam kết và giúp tập thể duy trì hướng đi.', watch: 'Linh hoạt điều chỉnh khi dữ kiện mới xuất hiện sẽ giúp sự bền bỉ phát huy tốt hơn.' },
       'Linh hoạt': { style: 'Bạn thích nghi nhanh, kết nối nhiều lựa chọn và xoay xở tốt khi hoàn cảnh đổi thay.', watch: 'Chọn một ưu tiên chính để sự linh hoạt không biến thành phân tán.' }
     };
+    let zodiacViewMode = 'horoscope'; // 'horoscope' | 'encyclopedia'
+    let horoscopePeriod = 'today';    // 'today' | 'week' | 'month'
+    let horoscopeNonce = 0;
+
+    function toggleZodiacViewMode() {
+      setZodiacViewMode(zodiacViewMode === 'horoscope' ? 'encyclopedia' : 'horoscope');
+    }
+
+    function setZodiacViewMode(mode) {
+      zodiacViewMode = mode;
+      const isHoro = mode === 'horoscope';
+      if ($('zodiac-horoscope-panel')) $('zodiac-horoscope-panel').classList.toggle('hidden', !isHoro);
+      if ($('zodiac-encyclopedia-panel')) $('zodiac-encyclopedia-panel').classList.toggle('hidden', isHoro);
+      if (activeView === 'zodiac' && $('subscreen-title')) {
+        $('subscreen-title').textContent = isHoro ? 'Tử Vi Hằng Ngày' : 'Cung Hoàng Đạo';
+      }
+      if ($('navbar-zodiac-bubble')) {
+        $('navbar-zodiac-bubble').innerHTML = isHoro
+          ? '<i class="fa-solid fa-star-and-crescent"></i><span>Cung Hoàng Đạo</span>'
+          : '<i class="fa-solid fa-moon"></i><span>Tử Vi</span>';
+      }
+      renderZodiacView();
+    }
+
+    function setHoroscopePeriod(p) {
+      horoscopePeriod = p;
+      ['today', 'week', 'month'].forEach(k => {
+        if ($('hperiod-' + k)) $('hperiod-' + k).classList.toggle('on', k === p);
+      });
+      renderHoroscopePanel();
+    }
+
+    function refreshHoroscope() {
+      horoscopeNonce++;
+      renderHoroscopePanel();
+      showToast('Đã cập nhật dự đoán tử vi mới nhất!');
+    }
+
+    function renderHoroscopePanel() {
+      if (!window.MYSTIC_ORACLE || !window.MYSTIC_KB) return;
+      const signs = MYSTIC_KB.ZODIAC_SIGNS;
+      const h = MYSTIC_ORACLE.generateZodiacHoroscope({
+        signId: selectedZodiacId,
+        period: horoscopePeriod,
+        refreshNonce: horoscopeNonce
+      });
+      const cur = h.sign;
+      const stars = n => Array.from({ length: 5 }, (_, i) => `<i class="fa-solid fa-star text-xs ${i < n ? 'text-amber-400' : 'text-white/15'}"></i>`).join(' ');
+      if ($('horoscope-banner')) {
+        $('horoscope-banner').innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 rounded-full flex items-center justify-center shrink-0 border-2" style="color:${cur.color};background:${cur.color}22;border-color:${cur.color}88;box-shadow:0 0 24px ${cur.color}35">
+                <span class="font-serif text-3xl font-bold leading-none">${cur.sym}</span>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="font-display text-xl font-bold text-gold-200">${esc(cur.name)}</h3>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-void/70 border border-gold-300/30 text-gold-300 font-semibold">${esc(cur.element)}</span>
+                </div>
+                <div class="text-xs text-blush-200/80 mt-0.5">${esc(cur.dates)} · ${esc(h.periodLabel)}</div>
+              </div>
+            </div>
+            <select aria-label="Chọn cung hoàng đạo" onchange="selectZodiac(this.value)" class="rounded-full bg-void/85 border border-gold-300/35 px-3 py-1.5 text-xs text-gold-200 font-semibold focus:outline-none">
+              ${signs.map(z => `<option value="${z.id}" ${z.id === cur.id ? 'selected' : ''}>${z.sym} ${esc(z.name)}</option>`).join('')}
+            </select>
+          </div>`;
+      }
+      if ($('horoscope-content-box')) {
+        $('horoscope-content-box').innerHTML = `
+          <div class="space-y-3 text-xs sm:text-sm leading-relaxed text-purple-100/95">
+            <div>
+              <h4 class="font-display text-base font-bold text-gold-200 mb-1">${esc(cur.name)} · Tổng quan</h4>
+              <p>${esc(h.overview)}</p>
+            </div>
+            <div class="sub-panel p-3.5 border border-pink-300/20">
+              <div class="text-xs font-bold text-pink-300 mb-1"><i class="fa-solid fa-heart mr-1.5"></i>Tình yêu</div>
+              <p class="text-xs sm:text-sm text-purple-100/90 leading-relaxed">${esc(h.love)}</p>
+            </div>
+            <div class="sub-panel p-3.5 border border-emerald-300/20">
+              <div class="text-xs font-bold text-emerald-300 mb-1"><i class="fa-solid fa-briefcase mr-1.5"></i>Sự nghiệp</div>
+              <p class="text-xs sm:text-sm text-purple-100/90 leading-relaxed">${esc(h.career)}</p>
+            </div>
+            ${h.encouragement ? `<div class="sub-panel p-3.5 border border-gold-300/30 bg-mystic/30"><div class="text-xs font-bold text-gold-300 mb-1"><i class="fa-solid fa-hand-holding-heart mr-1.5 text-pink-300"></i>Lời động viên dành cho bạn</div><p class="text-xs sm:text-sm text-purple-100/95 leading-relaxed">${esc(h.encouragement)}</p></div>` : ''}
+          </div>
+          <div class="sub-panel p-4 space-y-2.5 border border-gold-300/20">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display text-sm font-bold text-gold-200">Xếp hạng sao</h4>
+              <span class="text-[10px] text-blush-200/65">Cập nhật lúc ${esc(h.updatedAt)}</span>
+            </div>
+            <div class="space-y-2 text-xs">
+              <div class="flex items-center justify-between"><span class="text-purple-100/85 font-semibold">Bùa chú / May mắn</span><span class="flex items-center gap-1">${stars(h.ratings.charm)}</span></div>
+              <div class="flex items-center justify-between"><span class="text-purple-100/85 font-semibold">Tâm trạng</span><span class="flex items-center gap-1">${stars(h.ratings.mood)}</span></div>
+              <div class="flex items-center justify-between"><span class="text-purple-100/85 font-semibold">Thành công</span><span class="flex items-center gap-1">${stars(h.ratings.success)}</span></div>
+            </div>
+          </div>
+          <div class="sub-panel p-4 space-y-2.5 border border-gold-300/20">
+            <h4 class="font-display text-sm font-bold text-gold-200">Phù hợp &amp; Điểm sáng</h4>
+            <div class="flex flex-wrap gap-2">
+              ${h.matches.map(m => `<button type="button" onclick="selectZodiac('${m.id}')" class="px-3 py-1.5 rounded-full bg-void/75 border border-gold-300/30 text-xs text-gold-200 font-semibold hover:border-gold-300 transition">${m.sym} ${esc(m.name)}</button>`).join('')}
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-1 text-center text-[11px]">
+              <div class="rounded-xl bg-void/65 border border-white/10 p-2"><div class="text-blush-200/70">Số may mắn</div><div class="font-display font-bold text-sm text-gold-200 mt-0.5">${h.luckyNumber}</div></div>
+              <div class="rounded-xl bg-void/65 border border-white/10 p-2"><div class="text-blush-200/70">Màu sắc</div><div class="font-semibold text-gold-200 mt-0.5 truncate">${esc(h.luckyColor)}</div></div>
+              <div class="rounded-xl bg-void/65 border border-white/10 p-2"><div class="text-blush-200/70">Giờ đẹp</div><div class="font-semibold text-gold-200 mt-0.5">${esc(h.luckyHour)}</div></div>
+            </div>
+          </div>`;
+      }
+    }
+
     function renderZodiacView() {
+      renderHoroscopePanel();
       const signs = MYSTIC_KB.ZODIAC_SIGNS;
       if ($('zodiac-wheel-box') && window.MYSTIC_ART) {
         $('zodiac-wheel-box').innerHTML = MYSTIC_ART.getZodiacWheelSVG(signs, selectedZodiacId);
@@ -3840,7 +3989,6 @@
       setSystemMode('tarot'); updateHistoryBadge(); updateStepper(1);
       syncProfileToAllViews(); renderHomeView(); initTeaView(); renderZodiacView();
       switchView('home'); initNativeMobileApp();
-      setTimeout(dismissWelcomeSplash, 3800);
       document.addEventListener('keydown', e => { if (e.key === 'Escape') ['card-detail-modal', 'library-modal', 'history-modal'].forEach(hideModal); });
     });
   </script>
