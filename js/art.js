@@ -256,12 +256,21 @@
       </svg>`;
   }
 
+  const MAJOR_ART_FILES = [
+    '0-TheFool.jpg', '1-TheMagician.jpg', '2-TheHighPriestess.jpg', '3-TheEmpress.jpg',
+    '4-TheEmperor.jpg', '5-TheHierophant.jpg', '6-TheLovers.png', '7-TheChariot.jpg',
+    '8-Strength.png', '9-TheHermit.png', '10-WheelofFortune.png', '11-Justice.png',
+    '12-TheHangedMan.png', '13-Death.png', '14-Temperance.png', '15-TheDevil.png',
+    '16-TheTower.png', '17-TheStar.png', '18-TheMoon.png', '19-TheSun.jpg',
+    '20-Judgement.jpg', '21-TheWorld.jpg'
+  ];
+
   function generateCardSVG(card, isTea = false, deckStyle = 'rws') {
     const uid = `${card.id}_${deckStyle}_${Math.random().toString(36).slice(2, 6)}`;
     if (isTea) return generateTeaLeafSVG(card, uid);
     const pal = getDeckPalette(deckStyle);
     const scene = card.category === 'major' ? getMajorArcanaScene(card.idx, pal) : getMinorArcanaScene(card, pal);
-    return `
+    const fallbackSvg = `
       <svg viewBox="0 0 200 280" class="w-full h-full card-svg-crisp" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(card.name)}">
         <defs>
           <linearGradient id="bg_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${pal.bg1}"/><stop offset="100%" stop-color="${pal.bg2}"/></linearGradient>
@@ -276,6 +285,11 @@
         <path d="M96 260 L100 253 L104 260 L100 267 Z" fill="${pal.primary}" opacity="0.8"/>
         ${scene}
       </svg>`;
+    if (card.category === 'major' && MAJOR_ART_FILES[card.idx]) {
+      const imgPath = `./assets/tarot-78card/major_arcana/${MAJOR_ART_FILES[card.idx]}`;
+      return `<div class="relative w-full h-full"><img src="${imgPath}" alt="${esc(card.name)}" class="w-full h-full object-cover" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" /><div class="hidden w-full h-full">${fallbackSvg}</div></div>`;
+    }
+    return fallbackSvg;
   }
 
   function getZodiacWheelSVG(signs, selectedId) {

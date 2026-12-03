@@ -947,6 +947,9 @@
         ${hat}`;
     }
     function generateCardSVG(card, isTea = false, deckStyle = 'rws') {
+      if (window.MYSTIC_ART && window.MYSTIC_ART.generateCardSVG) {
+        return window.MYSTIC_ART.generateCardSVG(card, isTea, deckStyle);
+      }
       const uid = `${card.id}_${deckStyle}_${Math.random().toString(36).slice(2, 6)}`;
       if (isTea) return generateTeaLeafSVG(card, uid);
       const pal = getDeckPalette(deckStyle);
@@ -1520,8 +1523,12 @@
             ${ic.lines.map(l => `<p class="!mb-2 !text-sm">${md(l)}</p>`).join('')}
           </div>
           ${isTea ? `<div class="p-4 rounded-2xl bg-void/70 border border-amber-300/25"><div class="font-bold text-amber-200 mb-1">Ý nghĩa truyền thống</div><p class="text-purple-100 leading-relaxed">${esc(c.meaning)}</p></div>` : `
-          <div class="p-4 rounded-2xl bg-void/70 border ${!item.isReversed ? 'border-emerald-400/45' : 'border-white/10'}"><div class="font-bold text-emerald-300 mb-1">Xuôi ${!item.isReversed ? '• Đang kích hoạt' : ''}</div><p class="text-purple-100 leading-relaxed">${esc(c.up)}</p></div>
-          <div class="p-4 rounded-2xl bg-void/70 border ${item.isReversed ? 'border-rose-400/45' : 'border-white/10'}"><div class="font-bold text-rose-300 mb-1">Ngược ${item.isReversed ? '• Đang kích hoạt' : ''}</div><p class="text-purple-100 leading-relaxed">${esc(c.rev)}</p></div>`}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3.5 rounded-2xl bg-void/70 border border-gold-300/25"><div class="font-bold text-gold-300 mb-1">Tình yêu &amp; Kết nối</div><p class="text-gold-200/90 leading-relaxed">${esc(getTopicContextNote(c, item.isReversed, 'Tình yêu & Mối quan hệ', ''))}</p></div>
+            <div class="p-3.5 rounded-2xl bg-void/70 border border-gold-300/25"><div class="font-bold text-gold-300 mb-1">Sự nghiệp &amp; Tài chính</div><p class="text-gold-200/90 leading-relaxed">${esc(getTopicContextNote(c, item.isReversed, 'Sự nghiệp & Công danh', ''))}</p></div>
+          </div>
+          <div class="p-4 rounded-2xl bg-void/70 border ${!item.isReversed ? 'border-emerald-400/45' : 'border-white/10'}"><div class="font-bold text-emerald-300 mb-1">Chiều Xuôi ${!item.isReversed ? '• Đang kích hoạt' : ''}</div><p class="text-purple-100 leading-relaxed">${esc(c.up)}</p></div>
+          <div class="p-4 rounded-2xl bg-void/70 border ${item.isReversed ? 'border-rose-400/45' : 'border-white/10'}"><div class="font-bold text-rose-300 mb-1">Chiều Ngược ${item.isReversed ? '• Đang kích hoạt' : ''}</div><p class="text-purple-100 leading-relaxed">${esc(c.rev)}</p></div>`}
         </div>`;
       showModal('card-detail-modal');
     }
@@ -1706,6 +1713,38 @@
       return isReversed ? 'Vận trình chung đang nhắc bạn chậm lại một nhịp để chỉnh sửa những chi tiết nhỏ bị bỏ sót.' : 'Vận trình chung đang mở ra khoảng không gian thuận lợi để bạn chủ động sắp xếp lại cuộc sống.';
     }
 
+    function getPsychologicalInsight(c, isReversed) {
+      const base = {
+        major: isReversed
+          ? 'Bài học Ẩn Chính đang ở trạng thái nội hóa: bạn có thể đang kháng cự một sự chuyển hóa tất yếu hoặc chưa tin hoàn toàn vào trực giác của mình.'
+          : 'Bài học Ẩn Chính đánh thức phần bản thể sâu sắc nhất — hoàn cảnh bên ngoài đang phản chiếu đúng điều bạn cần trưởng thành bên trong.',
+        wands: isReversed
+          ? 'Bên dưới sự chần chừ là nỗi sợ thất bại hoặc kỳ vọng quá cao khiến ngọn lửa nhiệt huyết tạm thời bị nghẽn lại.'
+          : 'Động lực bên trong bạn đang rất mạnh; điều cần giữ là hướng năng lượng vào đúng mục tiêu thay vì đốt sức cho việc phụ.',
+        cups: isReversed
+          ? 'Có một lớp phòng vệ cảm xúc đang được dựng lên để tránh tổn thương cũ, khiến bạn khó mở lòng trọn vẹn.'
+          : 'Trực giác và nhu cầu được kết nối chân thành đang dẫn dắt bạn; hãy tin vào cảm nhận tinh tế của trái tim.',
+        swords: isReversed
+          ? 'Tâm trí đang tự lặp lại những kịch bản lo âu hoặc tự phán xét khắt khe hơn thực tế đang diễn ra.'
+          : 'Lý trí đang tìm kiếm sự minh bạch tuyệt đối; chỉ khi gọi đúng tên sự thật, bạn mới thấy nhẹ lòng.',
+        pentacles: isReversed
+          ? 'Nỗi bất an về sự ổn định hoặc giá trị bản thân khiến bạn có xu hướng giữ chặt điều cũ hoặc ngại đầu tư sức lực.'
+          : 'Bạn đang khao khát kết quả hữu hình, bền vững và sẵn sàng đặt từng viên gạch kiên nhẫn để xây dựng nó.'
+      };
+      return base[c.category] || base.major;
+    }
+
+    function getCardMicroAction(c, isReversed, topic) {
+      const map = {
+        major: isReversed ? 'Dành 15 phút viết ra điều bạn đang né tránh đối diện và chọn 1 bước nhỏ nhất để xử lý.' : 'Ghi nhận dấu hiệu nổi bật nhất tuần này và hành động theo trực giác đầu tiên của bạn.',
+        wands: isReversed ? 'Cắt bỏ 1 đầu việc không ưu tiên để giải phóng năng lượng cho mục tiêu chính.' : 'Chủ động gửi 1 tin nhắn hoặc bắt đầu 1 hành động cụ thể ngay trong 24 giờ tới.',
+        cups: isReversed ? 'Cho phép bản thân nghỉ ngơi, không ép buộc cảm xúc và trò chuyện nhẹ nhàng với người tin cậy.' : 'Bày tỏ sự trân trọng hoặc cảm xúc thật của bạn một cách chân thành, không vòng vo.',
+        swords: isReversed ? 'Tạm dừng suy đoán; kiểm tra lại bằng chứng/số liệu thực tế trước khi kết luận.' : 'Viết rõ 3 gạch đầu dòng ưu – nhược điểm để chốt quyết định rạch ròi.',
+        pentacles: isReversed ? 'Rà soát lại lịch trình hoặc chi tiêu tuần qua để bịt kín những lỗ hổng nhỏ.' : 'Lập kế hoạch từng bước thực tế cho 7 ngày tới và giữ kỷ luật thực hiện đều đặn.'
+      };
+      return map[c.category] || map.major;
+    }
+
     function interpretCard(item, topic, question = '', allItems = []) {
       const lens = TOPIC_LENS[topic] || TOPIC_LENS['Tổng quan vận trình'];
       const subTheme = detectSubTheme(question);
@@ -1736,6 +1775,8 @@
       const topicNote = getTopicContextNote(c, item.isReversed, topic, subTheme);
       if (topicNote) lines.push(`**Ứng chiếu vào câu chuyện của bạn:** ${topicNote}`);
 
+      lines.push(`**Tâm lý ẩn sâu:** ${getPsychologicalInsight(c, item.isReversed)}`);
+
       lines.push(pickBy(ROLE_LINES[role], seed >> 3));
 
       if (item.isReversed) {
@@ -1752,6 +1793,7 @@
         }
       }
 
+      lines.push(`**Hành động gợi ý (24–48h):** ${getCardMicroAction(c, item.isReversed, topic)}`);
       lines.push(pickBy(CAT_WHISPERS[cls], seed >> 5));
       return { tone: t, cls, toneLabel: TONE_LABEL[cls], core, lines, role, weight: ROLE_W[role] };
     }
@@ -2649,12 +2691,14 @@
       if (activeExploreTab === 'tarot') {
         const items = FULL_TAROT_DECK.filter(c => !q || nd(c.vi).includes(q) || nd(c.name).includes(q) || nd(c.up).includes(q));
         listEl.innerHTML = items.map(c => `
-          <div class="sub-panel p-3 flex gap-3 items-start">
-            <div class="w-12 h-[68px] shrink-0 rounded-lg overflow-hidden">${generateCardSVG(c, false, state.deckStyle)}</div>
+          <div class="sub-panel p-3.5 flex gap-3 items-start">
+            <div class="w-14 h-[78px] shrink-0 rounded-lg overflow-hidden">${generateCardSVG(c, false, state.deckStyle)}</div>
             <div class="min-w-0 flex-1 space-y-1 text-xs">
               <div class="font-display font-bold text-gold-200">${esc(c.vi)} <span class="font-serif italic text-blush-200 font-normal">(${esc(c.name)})</span></div>
+              <div class="text-[11px] text-gold-300 font-semibold">${esc(c.suitVi)} • ${esc(c.elementFull)}</div>
               <p class="text-emerald-300/90"><strong>Xuôi:</strong> ${esc(c.up)}</p>
               <p class="text-rose-300/90"><strong>Ngược:</strong> ${esc(c.rev)}</p>
+              <p class="text-blush-200/80 italic">✦ ${esc(getCardMicroAction(c, false, 'Tổng quan vận trình'))}</p>
             </div>
           </div>`).join('') || '<p class="text-xs text-blush-200/70 text-center py-6">Không tìm thấy lá bài phù hợp.</p>';
       } else if (activeExploreTab === 'tea') {

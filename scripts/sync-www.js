@@ -19,12 +19,14 @@ if (fs.existsSync(jsSrc)) {
     if (f.endsWith('.js')) fs.copyFileSync(path.join(jsSrc, f), path.join(jsDest, f));
   }
 }
-const assetsSrc = path.join(root, 'assets');
-const assetsDest = path.join(wwwDir, 'assets');
-if (fs.existsSync(assetsSrc)) {
-  fs.mkdirSync(assetsDest, { recursive: true });
-  for (const f of fs.readdirSync(assetsSrc)) {
-    fs.copyFileSync(path.join(assetsSrc, f), path.join(assetsDest, f));
+function copyDirRecursive(src, dest) {
+  if (!fs.existsSync(src)) return;
+  fs.mkdirSync(dest, { recursive: true });
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    const s = path.join(src, entry.name), d = path.join(dest, entry.name);
+    if (entry.isDirectory()) copyDirRecursive(s, d);
+    else fs.copyFileSync(s, d);
   }
 }
+copyDirRecursive(path.join(root, 'assets'), path.join(wwwDir, 'assets'));
 console.log('Synced index.html, manifest.json, icon.svg, js/ & assets/ -> www/');

@@ -1,0 +1,29 @@
+<svg viewBox="0 0 200 280" class="w-full h-full card-svg-crisp" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The World">
+        <defs>
+          <linearGradient id="bg_maj_21_rws_w5nd" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#49316B"/><stop offset="100%" stop-color="#17131D"/></linearGradient>
+          <radialGradient id="halo_maj_21_rws_w5nd" cx="50%" cy="46%" r="48%"><stop offset="0%" stop-color="#D8B56D" stop-opacity="0.28"/><stop offset="100%" stop-color="#17131D" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect x="3" y="3" width="194" height="274" rx="14" fill="url(#bg_maj_21_rws_w5nd)" stroke="#D8B56D" stroke-opacity="0.85" stroke-width="2"/>
+        <rect x="9" y="9" width="182" height="262" rx="10" fill="none" stroke="#C9A8E8" stroke-opacity="0.45" stroke-width="1.2"/>
+        <circle cx="100" cy="134" r="78" fill="url(#halo_maj_21_rws_w5nd)"/>
+        <circle cx="20" cy="20" r="2.2" fill="#D8B56D" opacity="0.85"/><circle cx="180" cy="20" r="2.2" fill="#D8B56D" opacity="0.85"/>
+        <circle cx="20" cy="260" r="2.2" fill="#D8B56D" opacity="0.85"/><circle cx="180" cy="260" r="2.2" fill="#D8B56D" opacity="0.85"/>
+        <path d="M96 20 L100 13 L104 20 L100 27 Z" fill="#D8B56D" opacity="0.8"/>
+        <path d="M96 260 L100 253 L104 260 L100 267 Z" fill="#D8B56D" opacity="0.8"/>
+        <ellipse cx="100" cy="140" rx="54" ry="74" fill="none" stroke="#10b981" stroke-width="8" stroke-dasharray="10 4"/><ellipse cx="100" cy="140" rx="54" ry="74" fill="none" stroke="#D8B56D" stroke-width="1.6"/>
+          <path d="M100 134 C73.6 151 78 202 78 202 H122 C122 202 126.4 151 100 134 Z" fill="#a78bfa" stroke="#17131D" stroke-width="2" stroke-linejoin="round"/><path d="M70 152 Q100 172 130 144" stroke="#D8B56D" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          
+      
+      <polygon points="82.78,108.12 80.68,90.47999999999999 95.38,98.03999999999999" fill="#F1E5CE" stroke="#17131D" stroke-width="1.8" stroke-linejoin="round"/>
+      <polygon points="117.22,108.12 119.32,90.47999999999999 104.62,98.03999999999999" fill="#F1E5CE" stroke="#17131D" stroke-width="1.8" stroke-linejoin="round"/>
+      <polygon points="85.3,106.02 83.62,95.1 92.86,99.72" fill="#C9A8E8" opacity="0.85"/>
+      <polygon points="114.7,106.02 116.38,95.1 107.14,99.72" fill="#C9A8E8" opacity="0.85"/>
+      <ellipse cx="100" cy="114" rx="21" ry="18.48" fill="#F1E5CE" stroke="#17131D" stroke-width="2"/>
+      <circle cx="92.86" cy="112.74" r="2.9400000000000004" fill="#17131D"/><circle cx="107.14" cy="112.74" r="2.9400000000000004" fill="#17131D"/><circle cx="93.7" cy="111.9" r="1.05" fill="#fff"/><circle cx="107.98" cy="111.9" r="1.05" fill="#fff"/>
+      <ellipse cx="88.45" cy="117.36" rx="3.15" ry="1.89" fill="#f472b6" opacity="0.5"/>
+      <ellipse cx="111.55" cy="117.36" rx="3.15" ry="1.89" fill="#f472b6" opacity="0.5"/>
+      <polygon points="100,116.1 97.69,119.04 102.31,119.04" fill="#f472b6"/>
+      <path d="M95.8 120.72 Q98.32 123.24 100 119.88 Q101.68 123.24 104.2 120.72" stroke="#17131D" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M76.47999999999999 115.26 H86.98 M76.47999999999999 118.62 H86.98 M113.02 115.26 H123.52000000000001 M113.02 118.62 H123.52000000000001" stroke="#17131D" stroke-width="1.2" stroke-linecap="round" opacity="0.72"/>
+      <circle cx="30" cy="40" r="8" fill="#D8B56D" opacity="0.8"/><circle cx="170" cy="40" r="8" fill="#D8B56D" opacity="0.8"/><circle cx="30" cy="240" r="8" fill="#D8B56D" opacity="0.8"/><circle cx="170" cy="240" r="8" fill="#D8B56D" opacity="0.8"/>
+      </svg>
