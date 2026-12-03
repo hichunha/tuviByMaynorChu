@@ -11,4 +11,12 @@ if (fs.existsSync(path.join(root, 'manifest.json'))) {
 if (fs.existsSync(path.join(root, 'icon.svg'))) {
   fs.copyFileSync(path.join(root, 'icon.svg'), path.join(wwwDir, 'icon.svg'));
 }
-console.log('Synced index.html -> www/index.html');
+const jsSrc = path.join(root, 'js');
+const jsDest = path.join(wwwDir, 'js');
+if (fs.existsSync(jsSrc)) {
+  fs.mkdirSync(jsDest, { recursive: true });
+  for (const f of fs.readdirSync(jsSrc)) {
+    if (f.endsWith('.js')) fs.copyFileSync(path.join(jsSrc, f), path.join(jsDest, f));
+  }
+}
+console.log('Synced index.html, manifest.json, icon.svg & js/ -> www/');

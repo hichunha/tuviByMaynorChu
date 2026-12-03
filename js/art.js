@@ -1,0 +1,297 @@
+// ============================================================================
+// MYSTIC CAT SVG ARTWORK & ILLUSTRATIONS (js/art.js)
+// Palette: Deep Purple #21152F | Mystic Purple #49316B | Gold #D8B56D
+//          Lavender #C9A8E8 | Cream #F1E5CE | Dark #17131D
+// ============================================================================
+(function (global) {
+  function esc(s) {
+    return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function getDeckPalette(deckStyle) {
+    switch (deckStyle) {
+      case 'marseilles': return { bg1: '#3b1936', bg2: '#17131D', primary: '#D8B56D', secondary: '#C9A8E8', accent: '#93c5fd', fur: '#F1E5CE', fur2: '#e9d5b5', ink: '#17131D' };
+      case 'wild': return { bg1: '#282236', bg2: '#17131D', primary: '#F1E5CE', secondary: '#C9A8E8', accent: '#6ee7b7', fur: '#F1E5CE', fur2: '#d6d3d1', ink: '#17131D' };
+      case 'shadowscapes': return { bg1: '#1e3a4c', bg2: '#21152F', primary: '#a7f3d0', secondary: '#C9A8E8', accent: '#D8B56D', fur: '#F1E5CE', fur2: '#ddd6fe', ink: '#17131D' };
+      default: return { bg1: '#49316B', bg2: '#17131D', primary: '#D8B56D', secondary: '#C9A8E8', accent: '#a78bfa', fur: '#F1E5CE', fur2: '#e6d2aa', ink: '#17131D' };
+    }
+  }
+
+  function catFace(cx, cy, r, p, opts = {}) {
+    const fur = opts.fur || p.fur, ear = opts.ear || p.secondary, ink = p.ink || '#17131D';
+    const eyes = opts.sleep
+      ? `<path d="M${cx - r * .48} ${cy - r * .05} q${r * .18} ${r * .16} ${r * .34} 0 M${cx + r * .14} ${cy - r * .05} q${r * .18} ${r * .16} ${r * .34} 0" stroke="${ink}" stroke-width="2" fill="none" stroke-linecap="round"/>`
+      : `<circle cx="${cx - r * .34}" cy="${cy - r * .06}" r="${r * .14}" fill="${ink}"/><circle cx="${cx + r * .34}" cy="${cy - r * .06}" r="${r * .14}" fill="${ink}"/><circle cx="${cx - r * .30}" cy="${cy - r * .10}" r="${r * .05}" fill="#fff"/><circle cx="${cx + r * .38}" cy="${cy - r * .10}" r="${r * .05}" fill="#fff"/>`;
+    const hat = opts.hat ? `<path d="M${cx - r * .84} ${cy - r * .72} L${cx} ${cy - r * 1.82} L${cx + r * .84} ${cy - r * .72} Z" fill="#21152F" stroke="#D8B56D" stroke-width="1.8" stroke-linejoin="round"/><path d="M${cx - r * 1.08} ${cy - r * .72} L${cx + r * 1.08} ${cy - r * .72}" stroke="#D8B56D" stroke-width="2.6" stroke-linecap="round"/><circle cx="${cx}" cy="${cy - r * 1.12}" r="${r * .13}" fill="#D8B56D"/>` : '';
+    const halo = opts.halo ? `<circle cx="${cx}" cy="${cy}" r="${r * 1.48}" fill="none" stroke="#D8B56D" stroke-width="1.8" stroke-dasharray="4 3"/>` : '';
+    return `
+      ${halo}
+      <polygon points="${cx - r * .82},${cy - r * .28} ${cx - r * .92},${cy - r * 1.12} ${cx - r * .22},${cy - r * .76}" fill="${fur}" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/>
+      <polygon points="${cx + r * .82},${cy - r * .28} ${cx + r * .92},${cy - r * 1.12} ${cx + r * .22},${cy - r * .76}" fill="${fur}" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/>
+      <polygon points="${cx - r * .70},${cy - r * .38} ${cx - r * .78},${cy - r * .90} ${cx - r * .34},${cy - r * .68}" fill="${ear}" opacity="0.85"/>
+      <polygon points="${cx + r * .70},${cy - r * .38} ${cx + r * .78},${cy - r * .90} ${cx + r * .34},${cy - r * .68}" fill="${ear}" opacity="0.85"/>
+      <ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r * .88}" fill="${fur}" stroke="${ink}" stroke-width="2"/>
+      ${eyes}
+      <ellipse cx="${cx - r * .55}" cy="${cy + r * .16}" rx="${r * .15}" ry="${r * .09}" fill="#f472b6" opacity="0.5"/>
+      <ellipse cx="${cx + r * .55}" cy="${cy + r * .16}" rx="${r * .15}" ry="${r * .09}" fill="#f472b6" opacity="0.5"/>
+      <polygon points="${cx},${cy + r * .10} ${cx - r * .11},${cy + r * .24} ${cx + r * .11},${cy + r * .24}" fill="#f472b6"/>
+      <path d="M${cx - r * .20} ${cy + r * .32} Q${cx - r * .08} ${cy + r * .44} ${cx} ${cy + r * .28} Q${cx + r * .08} ${cy + r * .44} ${cx + r * .20} ${cy + r * .32}" stroke="${ink}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M${cx - r * 1.12} ${cy + r * .06} H${cx - r * .62} M${cx - r * 1.12} ${cy + r * .22} H${cx - r * .62} M${cx + r * .62} ${cy + r * .06} H${cx + r * 1.12} M${cx + r * .62} ${cy + r * .22} H${cx + r * 1.12}" stroke="${ink}" stroke-width="1.2" stroke-linecap="round" opacity="0.72"/>
+      ${hat}`;
+  }
+
+  function getProphetCatSVG(sizeClass = 'w-20 h-20') {
+    return `
+      <svg viewBox="0 0 120 120" class="${sizeClass} card-svg-crisp" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="catHalo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#D8B56D" stop-opacity="0.35"/><stop offset="100%" stop-color="#21152F" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="60" cy="60" r="56" fill="url(#catHalo)"/>
+        <circle cx="60" cy="60" r="48" fill="none" stroke="#D8B56D" stroke-opacity="0.35" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <path d="M36 98 C36 74 46 66 60 66 C74 66 84 74 84 98 Z" fill="#49316B" stroke="#D8B56D" stroke-width="2"/>
+        <circle cx="60" cy="84" r="6" fill="#D8B56D"/>
+        ${catFace(60, 56, 22, { secondary: '#C9A8E8', fur: '#F1E5CE', ink: '#17131D' }, { hat: true })}
+        <circle cx="24" cy="30" r="2.2" fill="#D8B56D"/><circle cx="96" cy="32" r="2.2" fill="#C9A8E8"/>
+        <path d="M90 88 A8 8 0 1 0 100 98 A6 6 0 1 1 90 88 Z" fill="#D8B56D"/>
+      </svg>`;
+  }
+
+  function getHomeFeatureArt(kind) {
+    const wrap = (inner) => `<svg viewBox="0 0 88 88" class="w-14 h-14 card-svg-crisp" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="4" width="80" height="80" rx="20" fill="#17131D" stroke="#D8B56D" stroke-opacity="0.55" stroke-width="1.6"/>${inner}</svg>`;
+    if (kind === 'tarot') return wrap(`<rect x="20" y="16" width="32" height="48" rx="6" transform="rotate(-10 36 40)" fill="#49316B" stroke="#C9A8E8" stroke-width="1.6"/><rect x="34" y="18" width="34" height="50" rx="6" transform="rotate(8 51 43)" fill="#21152F" stroke="#D8B56D" stroke-width="1.8"/><polygon points="51,32 54,40 62,42 54,44 51,52 48,44 40,42 48,40" fill="#D8B56D"/>`);
+    if (kind === 'tea') return wrap(`<path d="M22 42 H62 L57 62 C54 68 30 68 27 62 Z" fill="#F1E5CE" stroke="#D8B56D" stroke-width="1.8"/><path d="M62 46 C70 46 70 57 60 57" stroke="#F1E5CE" stroke-width="2.6" fill="none"/><ellipse cx="42" cy="70" rx="22" ry="4" fill="#D8B56D" opacity="0.6"/><path d="M34 32 Q30 24 35 18 M44 30 Q40 22 45 16 M54 32 Q50 24 55 18" stroke="#C9A8E8" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="42" cy="52" r="4" fill="#49316B"/>`);
+    if (kind === 'zodiac') return wrap(`<circle cx="44" cy="44" r="24" fill="none" stroke="#D8B56D" stroke-width="1.8"/><circle cx="44" cy="44" r="16" fill="none" stroke="#C9A8E8" stroke-width="1.2" stroke-dasharray="3 3"/><path d="M40 30 A14 14 0 1 0 56 52 A11 11 0 1 1 40 30 Z" fill="#D8B56D"/><circle cx="54" cy="30" r="3" fill="#C9A8E8"/>`);
+    if (kind === 'oracle') return wrap(`<circle cx="44" cy="40" r="20" fill="#49316B" stroke="#D8B56D" stroke-width="2"/><ellipse cx="44" cy="64" rx="16" ry="5" fill="#D8B56D"/><circle cx="38" cy="34" r="4" fill="#F1E5CE" opacity="0.65"/><polygon points="44,32 46,38 52,40 46,42 44,48 42,42 36,40 42,38" fill="#D8B56D"/>`);
+    return wrap(`<rect x="22" y="20" width="44" height="48" rx="6" fill="#49316B" stroke="#D8B56D" stroke-width="1.8"/><line x1="30" y1="20" x2="30" y2="68" stroke="#D8B56D" stroke-width="1.6"/><polygon points="48,32 50,38 56,40 50,42 48,48 46,42 40,40 46,38" fill="#F1E5CE"/>`);
+  }
+
+  function getZodiacCatSVG(sign) {
+    const p = { secondary: '#C9A8E8', fur: '#F1E5CE', ink: '#17131D' };
+    return `
+      <svg viewBox="0 0 140 140" class="w-full h-full card-svg-crisp" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(sign.name)}">
+        <defs><radialGradient id="zc_${sign.id}" cx="50%" cy="48%" r="50%"><stop offset="0%" stop-color="${sign.color}" stop-opacity="0.32"/><stop offset="100%" stop-color="#17131D" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="70" cy="70" r="64" fill="#21152F" stroke="#D8B56D" stroke-opacity="0.7" stroke-width="2"/>
+        <circle cx="70" cy="70" r="56" fill="url(#zc_${sign.id})" stroke="${sign.color}" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <path d="M40 118 C40 90 52 80 70 80 C88 80 100 90 100 118 Z" fill="#49316B" stroke="#D8B56D" stroke-width="1.8"/>
+        ${catFace(70, 68, 22, p, { hat: sign.elementKey === 'air' || sign.elementKey === 'water' })}
+        <circle cx="106" cy="34" r="14" fill="#17131D" stroke="#D8B56D" stroke-width="1.5"/>
+        <text x="106" y="39" fill="${sign.color}" font-size="14" font-weight="bold" text-anchor="middle">${sign.sym}</text>
+      </svg>`;
+  }
+
+  function getAnimatedTeacupSVG() {
+    return `
+      <svg viewBox="0 0 220 180" class="w-52 h-44 mx-auto card-svg-crisp" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><radialGradient id="teaGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#D8B56D" stop-opacity="0.28"/><stop offset="100%" stop-color="#21152F" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="110" cy="94" r="78" fill="url(#teaGlow)"/>
+        <path d="M76 52 Q68 34 78 18" stroke="#C9A8E8" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.65"><animate attributeName="opacity" values="0.25;0.85;0.25" dur="2.8s" repeatCount="indefinite"/></path>
+        <path d="M110 48 Q102 28 112 12" stroke="#D8B56D" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.75"><animate attributeName="opacity" values="0.3;0.95;0.3" dur="2.3s" repeatCount="indefinite"/></path>
+        <path d="M144 52 Q136 34 146 18" stroke="#C9A8E8" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.65"><animate attributeName="opacity" values="0.8;0.25;0.8" dur="3.1s" repeatCount="indefinite"/></path>
+        <ellipse cx="110" cy="146" rx="74" ry="14" fill="#49316B" stroke="#D8B56D" stroke-width="2"/>
+        <path d="M52 72 H164 L152 132 C146 146 70 146 64 132 Z" fill="#F1E5CE" stroke="#D8B56D" stroke-width="2.4"/>
+        <path d="M162 84 C186 84 186 116 156 116" stroke="#F1E5CE" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <ellipse cx="108" cy="72" rx="56" ry="12" fill="#3b1d0c" stroke="#D8B56D" stroke-width="2"/>
+        <circle cx="96" cy="72" r="3" fill="#D8B56D" opacity="0.7"/><circle cx="118" cy="74" r="2.5" fill="#C9A8E8" opacity="0.7"/><circle cx="108" cy="69" r="2" fill="#D8B56D" opacity="0.6"/>
+        <polygon points="110,96 113,104 121,106 113,108 110,116 107,108 99,106 107,104" fill="#49316B"/>
+      </svg>`;
+  }
+
+  function getMajorArcanaScene(idx, p) {
+    const cloak = (cx, cy, w, h, fill) => `<path d="M${cx} ${cy} C${cx - w * .6} ${cy + h * .25} ${cx - w * .5} ${cy + h} ${cx - w * .5} ${cy + h} H${cx + w * .5} C${cx + w * .5} ${cy + h} ${cx + w * .6} ${cy + h * .25} ${cx} ${cy} Z" fill="${fill}" stroke="${p.ink}" stroke-width="2" stroke-linejoin="round"/>`;
+    const scenes = {
+      0: `<circle cx="152" cy="48" r="18" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.5"/><path d="M152 22v6M152 68v6M126 48h6M172 48h6M134 30l5 5M166 62l5 5M170 30l-5 5M134 62l5-5" stroke="${p.primary}" stroke-width="2" stroke-linecap="round"/>
+          <path d="M12 248 L118 192 L145 268 H12 Z" fill="${p.secondary}" opacity="0.45" stroke="${p.primary}" stroke-width="1.5"/>
+          ${cloak(92, 134, 48, 86, p.accent)}<path d="M62 152 L42 124" stroke="${p.ink}" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="118" r="9" fill="${p.secondary}" stroke="${p.ink}" stroke-width="1.8"/>
+          <path d="M114 156 L136 142" stroke="${p.fur}" stroke-width="6" stroke-linecap="round"/><circle cx="142" cy="138" r="6" fill="#fff" stroke="${p.ink}" stroke-width="1.5"/>
+          <path d="M138 206 q10-12 18 0 l-4 14 h-12 z" fill="#fff" stroke="${p.ink}" stroke-width="1.5"/>${catFace(92, 114, 22, p)}`,
+      1: `<path d="M84 42 c-12-10 -24 10 0 0 c24-10 12 10 0 0 M106 42 c-14-10 -26 10 0 0 c26-10 14 10 0 0" stroke="${p.primary}" stroke-width="2.5" fill="none" transform="translate(5,0)"/>
+          ${cloak(100, 128, 56, 78, p.secondary)}<line x1="60" y1="74" x2="60" y2="122" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="60" cy="70" r="5" fill="${p.primary}"/>
+          <rect x="40" y="206" width="120" height="12" rx="4" fill="${p.accent}" stroke="${p.ink}" stroke-width="1.8"/>
+          <circle cx="58" cy="197" r="6" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.5"/><polygon points="84,191 90,203 78,203" fill="#38bdf8" stroke="${p.ink}" stroke-width="1.3"/><path d="M108 191 h12 l-3 12 h-6 z" fill="#f472b6" stroke="${p.ink}" stroke-width="1.3"/><line x1="138" y1="186" x2="138" y2="204" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+          ${catFace(100, 108, 22, p, { hat: true })}`,
+      2: `<rect x="24" y="42" width="22" height="202" rx="3" fill="#1e293b" stroke="${p.primary}" stroke-width="1.6"/><rect x="154" y="42" width="22" height="202" rx="3" fill="#f8fafc" stroke="${p.primary}" stroke-width="1.6"/>
+          <text x="35" y="142" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">B</text><text x="165" y="142" fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle">J</text>
+          <path d="M46 56 Q100 84 154 56 L154 224 Q100 202 46 224 Z" fill="${p.accent}" opacity="0.25"/>
+          <path d="M88 46 A16 16 0 1 0 112 46 A12 12 0 1 1 88 46 Z" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.4"/>
+          ${cloak(100, 134, 62, 92, p.accent)}<path d="M84 234 A18 18 0 0 0 116 234" stroke="${p.primary}" stroke-width="3" fill="none"/>${catFace(100, 112, 22, p, { sleep: true })}`,
+      3: `<circle cx="100" cy="56" r="28" fill="none" stroke="${p.primary}" stroke-width="1.5" stroke-dasharray="4 4"/>
+          ${cloak(100, 134, 72, 94, p.secondary)}<circle cx="144" cy="196" r="18" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.8"/>
+          <circle cx="144" cy="191" r="6" fill="none" stroke="${p.ink}" stroke-width="2"/><line x1="144" y1="197" x2="144" y2="207" stroke="${p.ink}" stroke-width="2"/><line x1="139" y1="202" x2="149" y2="202" stroke="${p.ink}" stroke-width="2"/>
+          <path d="M36 228 Q42 184 52 162 M46 228 Q52 190 62 168" stroke="${p.primary}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          ${catFace(100, 112, 23, p)}<polygon points="84,84 92,70 100,82 108,70 116,84" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.5"/>`,
+      4: `<rect x="42" y="64" width="116" height="164" rx="10" fill="#334155" stroke="${p.primary}" stroke-width="2"/><circle cx="42" cy="72" r="11" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.5"/><circle cx="158" cy="72" r="11" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.5"/>
+          ${cloak(100, 132, 62, 88, p.secondary)}<polygon points="80,82 88,62 100,76 112,62 120,82" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.5"/>
+          <circle cx="142" cy="134" r="8" fill="none" stroke="${p.primary}" stroke-width="2.5"/><line x1="142" y1="142" x2="142" y2="168" stroke="${p.primary}" stroke-width="2.5"/><line x1="134" y1="152" x2="150" y2="152" stroke="${p.primary}" stroke-width="2.5"/>
+          ${catFace(100, 108, 22, p, { fur: p.fur2 })}`,
+      5: `<rect x="26" y="42" width="16" height="196" rx="2" fill="${p.secondary}" opacity="0.65" stroke="${p.ink}" stroke-width="1.5"/><rect x="158" y="42" width="16" height="196" rx="2" fill="${p.secondary}" opacity="0.65" stroke="${p.ink}" stroke-width="1.5"/>
+          ${cloak(100, 132, 64, 90, p.secondary)}<polygon points="86,84 100,56 114,84" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.6"/>
+          <line x1="84" y1="226" x2="116" y2="250" stroke="${p.primary}" stroke-width="3.2" stroke-linecap="round"/><line x1="116" y1="226" x2="84" y2="250" stroke="${p.primary}" stroke-width="3.2" stroke-linecap="round"/>
+          ${catFace(100, 110, 22, p)}`,
+      6: `<circle cx="100" cy="54" r="18" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.5"/><path d="M46 74 Q78 52 100 80 Q122 52 154 74 Q122 100 100 88 Q78 100 46 74 Z" fill="${p.accent}" opacity="0.85" stroke="${p.ink}" stroke-width="1.6"/>
+          ${cloak(66, 152, 38, 72, p.secondary)}${cloak(134, 152, 38, 72, p.accent)}
+          <path d="M100 182 C90 170 76 178 100 200 C124 178 110 170 100 182 Z" fill="#f43f5e" stroke="${p.ink}" stroke-width="1.6"/>
+          ${catFace(66, 134, 18, p)}${catFace(134, 134, 18, p, { fur: p.fur2 })}`,
+      7: `<rect x="44" y="44" width="112" height="20" rx="6" fill="${p.accent}" stroke="${p.primary}" stroke-width="1.8"/>
+          <rect x="60" y="136" width="80" height="62" rx="8" fill="${p.secondary}" stroke="${p.ink}" stroke-width="2"/>
+          <rect x="34" y="204" width="48" height="34" rx="6" fill="#0f172a" stroke="${p.primary}" stroke-width="1.8"/><rect x="118" y="204" width="48" height="34" rx="6" fill="#f8fafc" stroke="${p.primary}" stroke-width="1.8"/>
+          ${catFace(100, 108, 22, p)}<polygon points="86,82 100,68 114,82" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.5"/>`,
+      8: `<path d="M84 44 c-10-10 -22 10 0 0 c22-10 10 10 0 0 M104 44 c-12-10 -24 10 0 0 c24-10 12 10 0 0" stroke="${p.primary}" stroke-width="2.4" fill="none" transform="translate(5,0)"/>
+          ${cloak(76, 130, 48, 92, '#f8fafc')}<circle cx="136" cy="176" r="24" fill="${p.secondary}" stroke="${p.ink}" stroke-width="2"/><circle cx="136" cy="176" r="14" fill="${p.primary}"/>
+          <path d="M90 156 Q116 168 124 180" stroke="${p.primary}" stroke-width="3.5" fill="none" stroke-linecap="round"/>${catFace(76, 110, 20, p, { sleep: true })}`,
+      9: `<polygon points="22,248 100,168 178,248" fill="#1e293b" stroke="${p.primary}" stroke-opacity="0.55" stroke-width="1.8"/>
+          ${cloak(94, 116, 56, 114, p.secondary)}<line x1="140" y1="98" x2="140" y2="230" stroke="${p.primary}" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="140,78 150,96 130,96" fill="#fde047" stroke="${p.ink}" stroke-width="1.2"/><polygon points="140,102 150,84 130,84" fill="#fde047" stroke="${p.ink}" stroke-width="1.2"/>
+          <circle cx="140" cy="90" r="20" fill="#fde047" opacity="0.28"/>${catFace(94, 96, 20, p, { sleep: true })}`,
+      10: `<circle cx="100" cy="140" r="58" fill="none" stroke="${p.primary}" stroke-width="4"/><circle cx="100" cy="140" r="38" fill="none" stroke="${p.secondary}" stroke-width="2.5"/><circle cx="100" cy="140" r="14" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.8"/>
+          <line x1="100" y1="82" x2="100" y2="198" stroke="${p.primary}" stroke-width="2"/><line x1="42" y1="140" x2="158" y2="140" stroke="${p.primary}" stroke-width="2"/>
+          <line x1="59" y1="99" x2="141" y2="181" stroke="${p.secondary}" stroke-width="2"/><line x1="141" y1="99" x2="59" y2="181" stroke="${p.secondary}" stroke-width="2"/>
+          ${catFace(100, 62, 16, p)}<circle cx="34" cy="48" r="9" fill="${p.accent}" opacity="0.85"/><circle cx="166" cy="48" r="9" fill="${p.accent}" opacity="0.85"/><circle cx="34" cy="232" r="9" fill="${p.accent}" opacity="0.85"/><circle cx="166" cy="232" r="9" fill="${p.accent}" opacity="0.85"/>`,
+      11: `${cloak(100, 130, 62, 96, p.secondary)}<line x1="46" y1="62" x2="46" y2="162" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/><line x1="34" y1="136" x2="58" y2="136" stroke="${p.primary}" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="132" y1="126" x2="170" y2="126" stroke="${p.primary}" stroke-width="2.5"/><path d="M132 126 L124 150 H140 Z M170 126 L162 150 H178 Z" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.4"/>
+          ${catFace(100, 106, 22, p)}`,
+      12: `<rect x="30" y="42" width="140" height="14" rx="5" fill="#78350f" stroke="${p.primary}" stroke-width="1.8"/><rect x="94" y="42" width="12" height="202" fill="#78350f" opacity="0.65"/>
+          <line x1="100" y1="56" x2="100" y2="166" stroke="${p.primary}" stroke-width="4.5" stroke-linecap="round"/><path d="M100 104 L76 130 L100 146" stroke="${p.accent}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <g transform="rotate(180 100 184)">${catFace(100, 184, 21, p, { halo: true, sleep: true })}</g>`,
+      13: `<circle cx="152" cy="202" r="28" fill="#fde047" stroke="${p.ink}" stroke-width="1.5"/><line x1="54" y1="48" x2="54" y2="232" stroke="${p.primary}" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M54 54 H140 V110 H54 Z" fill="#0f172a" stroke="${p.primary}" stroke-width="1.8"/><circle cx="97" cy="82" r="16" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="97" cy="82" r="6" fill="#fff"/>
+          ${cloak(100, 152, 54, 82, '#1e293b')}${catFace(100, 134, 20, p, { fur: '#f8fafc' })}`,
+      14: `<path d="M40 88 Q74 60 100 94 Q126 60 160 88 Q126 116 100 104 Q74 116 40 88 Z" fill="#fff" opacity="0.92" stroke="${p.ink}" stroke-width="1.6"/>
+          ${cloak(100, 128, 56, 98, p.accent)}<path d="M54 146 h18 l-4 18 h-10 z" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.4"/><path d="M128 182 h18 l-4 18 h-10 z" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.4"/>
+          <path d="M68 154 Q100 162 132 188" stroke="#38bdf8" stroke-width="3.5" fill="none" stroke-linecap="round"/>${catFace(100, 104, 21, p, { sleep: true })}`,
+      15: `<polygon points="100,72 78,34 122,34" fill="none" stroke="#ef4444" stroke-width="2.5"/><rect x="64" y="138" width="72" height="58" rx="8" fill="#1f2937" stroke="#ef4444" stroke-width="2"/>
+          <path d="M68 196 Q100 226 132 196" stroke="${p.primary}" stroke-width="3" stroke-dasharray="5 3" fill="none"/>
+          <circle cx="58" cy="226" r="10" fill="${p.secondary}" stroke="${p.ink}" stroke-width="1.5"/><circle cx="142" cy="226" r="10" fill="${p.secondary}" stroke="${p.ink}" stroke-width="1.5"/>
+          ${catFace(100, 108, 22, p, { fur: '#fca5a5' })}`,
+      16: `<rect x="70" y="92" width="60" height="156" rx="4" fill="#334155" stroke="${p.primary}" stroke-width="2"/><polygon points="64,92 100,56 136,92" fill="${p.secondary}" stroke="${p.ink}" stroke-width="2" transform="rotate(15 100 76)"/>
+          <polyline points="30,30 82,86 64,96 124,158" fill="none" stroke="#fde047" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="48" cy="154" r="6" fill="#f97316"/><circle cx="154" cy="172" r="6" fill="#f97316"/>${catFace(100, 198, 17, p)}`,
+      17: `<polygon points="100,28 107,50 130,56 107,62 100,84 93,62 70,56 93,50" fill="#fde047" stroke="${p.ink}" stroke-width="1.4"/>
+          <circle cx="48" cy="48" r="3.5" fill="${p.primary}"/><circle cx="152" cy="48" r="3.5" fill="${p.primary}"/><circle cx="38" cy="78" r="3.5" fill="${p.primary}"/><circle cx="162" cy="78" r="3.5" fill="${p.primary}"/>
+          ${cloak(100, 146, 46, 62, p.accent)}<path d="M64 166 Q50 202 42 232 M136 166 Q150 202 158 232" stroke="#38bdf8" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="100" cy="240" rx="68" ry="15" fill="#38bdf8" opacity="0.4" stroke="${p.primary}" stroke-width="1.2"/>${catFace(100, 124, 20, p, { sleep: true })}`,
+      18: `<circle cx="100" cy="64" r="26" fill="#fde047" stroke="${p.ink}" stroke-width="1.5"/><circle cx="91" cy="59" r="20" fill="${p.bg1}"/>
+          <rect x="28" y="122" width="24" height="84" rx="3" fill="#334155" stroke="${p.primary}" stroke-width="1.6"/><rect x="148" y="122" width="24" height="84" rx="3" fill="#334155" stroke="${p.primary}" stroke-width="1.6"/>
+          <ellipse cx="100" cy="238" rx="66" ry="18" fill="#1d4ed8" opacity="0.5" stroke="${p.primary}" stroke-width="1.2"/>
+          ${catFace(68, 192, 14, p)}${catFace(132, 192, 14, p, { fur: p.fur2 })}`,
+      19: `<circle cx="100" cy="74" r="34" fill="#fde047" stroke="${p.ink}" stroke-width="1.6"/><circle cx="100" cy="74" r="44" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5 5"/>
+          <circle cx="42" cy="144" r="13" fill="#f59e0b" stroke="${p.ink}" stroke-width="1.4"/><circle cx="158" cy="144" r="13" fill="#f59e0b" stroke="${p.ink}" stroke-width="1.4"/>
+          ${cloak(100, 162, 54, 72, p.primary)}${catFace(100, 144, 23, p)}`,
+      20: `<path d="M44 68 Q78 44 100 76 Q122 44 156 68" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <polygon points="100,82 84,128 116,128" fill="#fde047" stroke="${p.ink}" stroke-width="1.6"/><line x1="84" y1="110" x2="116" y2="110" stroke="#ef4444" stroke-width="3"/>
+          ${catFace(100, 56, 18, p)}${catFace(56, 196, 15, p)}${catFace(100, 188, 17, p)}${catFace(144, 196, 15, p)}`,
+      21: `<ellipse cx="100" cy="140" rx="54" ry="74" fill="none" stroke="#10b981" stroke-width="8" stroke-dasharray="10 4"/><ellipse cx="100" cy="140" rx="54" ry="74" fill="none" stroke="${p.primary}" stroke-width="1.6"/>
+          ${cloak(100, 134, 44, 68, p.accent)}<path d="M70 152 Q100 172 130 144" stroke="${p.primary}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          ${catFace(100, 114, 21, p)}<circle cx="30" cy="40" r="8" fill="${p.primary}" opacity="0.8"/><circle cx="170" cy="40" r="8" fill="${p.primary}" opacity="0.8"/><circle cx="30" cy="240" r="8" fill="${p.primary}" opacity="0.8"/><circle cx="170" cy="240" r="8" fill="${p.primary}" opacity="0.8"/>`
+    };
+    return scenes[idx] || scenes[0];
+  }
+
+  function drawSuitSymbol(suit, cx, cy, scale, p) {
+    if (suit === 'wands') return `<g transform="translate(${cx},${cy}) scale(${scale})"><rect x="-4" y="-26" width="8" height="52" rx="4" fill="#d97706" stroke="${p.ink}" stroke-width="1.8"/><rect x="-1.5" y="-22" width="2" height="44" fill="#fbbf24" opacity="0.6"/><path d="M-4 -10 L-13 -18 M4 2 L13 -6 M-4 12 L-12 6" stroke="#22c55e" stroke-width="2.6" stroke-linecap="round"/><circle cx="0" cy="-28" r="4.5" fill="#fde047" stroke="${p.ink}" stroke-width="1.3"/></g>`;
+    if (suit === 'cups') return `<g transform="translate(${cx},${cy}) scale(${scale})"><path d="M-16 -19 H16 L11 3 C8 11 -8 11 -11 3 Z" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.8" stroke-linejoin="round"/><rect x="-3.5" y="9" width="7" height="14" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.4"/><ellipse cx="0" cy="24" rx="13" ry="4" fill="${p.secondary}" stroke="${p.ink}" stroke-width="1.5"/><path d="M-11 -13 Q0 -6 11 -13" stroke="#38bdf8" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>`;
+    if (suit === 'swords') return `<g transform="translate(${cx},${cy}) scale(${scale})"><polygon points="0,-32 5,-22 4,12 -4,12 -5,-22" fill="#f1f5f9" stroke="${p.ink}" stroke-width="1.6" stroke-linejoin="round"/><line x1="0" y1="-26" x2="0" y2="10" stroke="#94a3b8" stroke-width="1.4"/><rect x="-14" y="11" width="28" height="4.5" rx="2" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.4"/><rect x="-2.5" y="15.5" width="5" height="11" fill="#92400e" stroke="${p.ink}" stroke-width="1.2"/><circle cx="0" cy="28" r="3.8" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.3"/></g>`;
+    return `<g transform="translate(${cx},${cy}) scale(${scale})"><circle cx="0" cy="0" r="21" fill="${p.primary}" stroke="${p.ink}" stroke-width="2"/><circle cx="0" cy="0" r="16" fill="${p.secondary}" stroke="${p.ink}" stroke-width="1.2"/><polygon points="0,-13 4,-4 13,-4 6,2 8,11 0,6 -8,11 -6,2 -13,-4 -4,-4" fill="none" stroke="${p.ink}" stroke-width="2" stroke-linejoin="round"/></g>`;
+  }
+
+  function getMinorArcanaScene(card, p) {
+    const n = card.numVal, suit = card.category;
+    if (n >= 11) {
+      const crowns = {
+        11: `<path d="M78 62 Q100 44 122 62 Z" fill="${p.accent}" stroke="${p.ink}" stroke-width="1.6"/>`,
+        12: `<path d="M76 62 L86 42 L100 54 L114 42 L124 62 Z" fill="${p.secondary}" stroke="${p.ink}" stroke-width="1.6"/>`,
+        13: `<path d="M74 62 L84 38 L100 52 L116 38 L126 62 Z" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.6"/>`,
+        14: `<path d="M72 62 L80 34 L92 50 L100 30 L108 50 L120 34 L128 62 Z" fill="${p.primary}" stroke="${p.ink}" stroke-width="1.8"/>`
+      };
+      return `<path d="M56 232 C56 154 74 122 100 122 C126 122 144 154 144 232 Z" fill="${p.secondary}" stroke="${p.ink}" stroke-width="2"/>
+              ${catFace(100, 92, 24, p, { fur: n === 14 ? p.fur2 : p.fur })}${crowns[n]}${drawSuitSymbol(suit, 100, 186, 1.25, p)}`;
+    }
+    if (n === 1) return `<circle cx="100" cy="126" r="56" fill="none" stroke="${p.primary}" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <path d="M54 206 Q78 186 100 198 Q122 186 146 206 Q132 228 100 224 Q68 228 54 206 Z" fill="#fff" opacity="0.92" stroke="${p.ink}" stroke-width="1.8"/>
+        ${drawSuitSymbol(suit, 100, 122, 1.9, p)}`;
+    const pip = {
+      2: [[100, 84], [100, 192]], 3: [[100, 68], [100, 138], [100, 208]],
+      4: [[64, 86], [136, 86], [64, 190], [136, 190]],
+      5: [[62, 78], [138, 78], [100, 138], [62, 198], [138, 198]],
+      6: [[64, 72], [136, 72], [64, 138], [136, 138], [64, 204], [136, 204]],
+      7: [[64, 70], [136, 70], [100, 104], [64, 142], [136, 142], [64, 204], [136, 204]],
+      8: [[64, 64], [136, 64], [64, 112], [136, 112], [64, 160], [136, 160], [64, 208], [136, 208]],
+      9: [[60, 64], [140, 64], [60, 112], [140, 112], [100, 138], [60, 164], [140, 164], [60, 212], [140, 212]],
+      10: [[60, 60], [140, 60], [100, 88], [60, 116], [140, 116], [60, 158], [140, 158], [100, 186], [60, 214], [140, 214]]
+    };
+    const scale = n <= 4 ? 0.95 : n <= 7 ? 0.74 : 0.62;
+    return (pip[n] || [[100, 138]]).map(([x, y]) => drawSuitSymbol(suit, x, y, scale, p)).join('');
+  }
+
+  function generateTeaLeafSVG(card, uid) {
+    const sym = {
+      clover: `<circle cx="90" cy="112" r="12" fill="#34d399" stroke="#064e3b" stroke-width="1.5"/><circle cx="110" cy="112" r="12" fill="#34d399" stroke="#064e3b" stroke-width="1.5"/><circle cx="90" cy="132" r="12" fill="#10b981" stroke="#064e3b" stroke-width="1.5"/><circle cx="110" cy="132" r="12" fill="#10b981" stroke="#064e3b" stroke-width="1.5"/><path d="M100 132 Q105 156 92 168" stroke="#34d399" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+      ring: `<circle cx="100" cy="130" r="24" fill="none" stroke="#D8B56D" stroke-width="5"/><polygon points="100,88 112,102 100,112 88,102" fill="#38bdf8" stroke="#fff" stroke-width="1.2"/>`,
+      owl: `<ellipse cx="100" cy="130" rx="24" ry="28" fill="#d97706" stroke="#17131D" stroke-width="2"/><circle cx="90" cy="120" r="7" fill="#F1E5CE"/><circle cx="110" cy="120" r="7" fill="#F1E5CE"/><circle cx="90" cy="120" r="3" fill="#000"/><circle cx="110" cy="120" r="3" fill="#000"/><polygon points="96,128 104,128 100,136" fill="#D8B56D"/>`,
+      mountain: `<polygon points="46,164 90,90 134,164" fill="#92400e" stroke="#D8B56D" stroke-width="1.5"/><polygon points="82,164 122,100 158,164" fill="#d97706" stroke="#F1E5CE" stroke-width="1.5"/><polygon points="81,105 90,90 99,105" fill="#fff"/>`,
+      ship: `<path d="M56 144 H144 L128 164 H72 Z" fill="#b45309" stroke="#D8B56D" stroke-width="1.5"/><line x1="100" y1="86" x2="100" y2="144" stroke="#F1E5CE" stroke-width="3"/><polygon points="100,88 138,132 100,132" fill="#F1E5CE"/><polygon points="97,96 68,132 97,132" fill="#D8B56D"/>`,
+      key: `<circle cx="100" cy="98" r="16" fill="none" stroke="#D8B56D" stroke-width="4.5"/><line x1="100" y1="114" x2="100" y2="166" stroke="#D8B56D" stroke-width="4.5" stroke-linecap="round"/><path d="M100 146 H116 M100 160 H112" stroke="#D8B56D" stroke-width="4" stroke-linecap="round"/>`,
+      heart: `<path d="M100 160 C62 132 66 94 100 112 C134 94 138 132 100 160 Z" fill="#f43f5e" stroke="#fecdd3" stroke-width="1.8"/>`,
+      butterfly: `<ellipse cx="78" cy="116" rx="18" ry="13" fill="#C9A8E8" stroke="#F1E5CE" stroke-width="1.3"/><ellipse cx="122" cy="116" rx="18" ry="13" fill="#C9A8E8" stroke="#F1E5CE" stroke-width="1.3"/><ellipse cx="82" cy="140" rx="14" ry="10" fill="#D8B56D"/><ellipse cx="118" cy="140" rx="14" ry="10" fill="#D8B56D"/><line x1="100" y1="100" x2="100" y2="154" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
+      dragon: `<path d="M64 152 Q72 96 110 102 Q134 108 122 132 Q106 150 138 158" stroke="#D8B56D" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="116" cy="102" r="8" fill="#ef4444" stroke="#F1E5CE" stroke-width="1.5"/>`,
+      anchor: `<circle cx="100" cy="94" r="8" fill="none" stroke="#D8B56D" stroke-width="3"/><line x1="100" y1="102" x2="100" y2="158" stroke="#D8B56D" stroke-width="4"/><line x1="82" y1="116" x2="118" y2="116" stroke="#D8B56D" stroke-width="3.5" stroke-linecap="round"/><path d="M68 140 Q100 172 132 140" stroke="#D8B56D" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+      cloud: `<path d="M66 146 H138 A16 16 0 0 0 132 116 A22 22 0 0 0 92 110 A18 18 0 0 0 66 146 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.8"/>`,
+      sun: `<circle cx="100" cy="128" r="24" fill="#D8B56D" stroke="#F1E5CE" stroke-width="2"/><circle cx="100" cy="128" r="32" fill="none" stroke="#D8B56D" stroke-width="2.5" stroke-dasharray="5 4"/>`,
+      moon: `<path d="M92 98 A28 28 0 1 0 128 148 A22 22 0 1 1 92 98 Z" fill="#F1E5CE" stroke="#D8B56D" stroke-width="1.5"/>`,
+      bridge: `<path d="M48 150 Q100 102 152 150" stroke="#D8B56D" stroke-width="5" fill="none" stroke-linecap="round"/><line x1="48" y1="154" x2="152" y2="154" stroke="#38bdf8" stroke-width="3"/>`,
+      compass: `<circle cx="100" cy="128" r="28" fill="none" stroke="#D8B56D" stroke-width="2.5"/><polygon points="100,100 107,128 100,156 93,128" fill="#ef4444" stroke="#fff" stroke-width="1.2"/>`,
+      crown: `<path d="M66 148 L74 108 L90 130 L100 100 L110 130 L126 108 L134 148 Z" fill="#D8B56D" stroke="#F1E5CE" stroke-width="1.6" stroke-linejoin="round"/>`,
+      letter: `<rect x="64" y="104" width="72" height="48" rx="4" fill="#F1E5CE" stroke="#D8B56D" stroke-width="2.2"/><polyline points="64,104 100,132 136,104" fill="none" stroke="#49316B" stroke-width="2.2"/>`,
+      tree: `<rect x="94" y="136" width="12" height="28" fill="#92400e"/><circle cx="100" cy="114" r="26" fill="#10b981"/><circle cx="82" cy="126" r="17" fill="#059669"/><circle cx="118" cy="126" r="17" fill="#059669"/>`,
+      hourglass: `<polygon points="76,94 124,94 100,128" fill="none" stroke="#D8B56D" stroke-width="3"/><polygon points="76,162 124,162 100,128" fill="#D8B56D" stroke="#D8B56D" stroke-width="2.5"/>`,
+      fox: `<polygon points="76,100 90,124 70,126" fill="#f97316"/><polygon points="124,100 110,124 130,126" fill="#f97316"/><polygon points="74,114 126,114 100,156" fill="#ea580c" stroke="#F1E5CE" stroke-width="1.2"/>`,
+      cup: `<path d="M70 110 H130 L122 148 C116 158 84 158 78 148 Z" fill="#F1E5CE" stroke="#D8B56D" stroke-width="1.8"/><path d="M130 118 C144 118 144 140 126 140" stroke="#F1E5CE" stroke-width="3.5" fill="none"/>`,
+      feather: `<path d="M76 160 Q94 110 132 92 Q118 132 76 160 Z" fill="#F1E5CE" stroke="#C9A8E8" stroke-width="1.5"/><line x1="70" y1="166" x2="124" y2="100" stroke="#D8B56D" stroke-width="2"/>`,
+      star: `<polygon points="100,90 109,114 134,114 114,130 122,154 100,138 78,154 86,130 66,114 91,114" fill="#D8B56D" stroke="#F1E5CE" stroke-width="1.5"/>`,
+      scales: `<line x1="100" y1="92" x2="100" y2="158" stroke="#D8B56D" stroke-width="3"/><line x1="68" y1="108" x2="132" y2="108" stroke="#D8B56D" stroke-width="3"/><polygon points="68,108 58,132 78,132" fill="#F1E5CE"/><polygon points="132,108 122,132 142,132" fill="#F1E5CE"/>`,
+      lotus: `<ellipse cx="100" cy="126" rx="11" ry="26" fill="#C9A8E8"/><ellipse cx="80" cy="132" rx="11" ry="22" transform="rotate(-28 80 132)" fill="#f472b6"/><ellipse cx="120" cy="132" rx="11" ry="22" transform="rotate(28 120 132)" fill="#f472b6"/>`,
+      book: `<rect x="64" y="102" width="36" height="48" fill="#F1E5CE" stroke="#D8B56D" stroke-width="2"/><rect x="100" y="102" width="36" height="48" fill="#C9A8E8" stroke="#D8B56D" stroke-width="2"/>`,
+      candle: `<rect x="88" y="118" width="24" height="44" rx="3" fill="#F1E5CE" stroke="#D8B56D" stroke-width="1.5"/><path d="M100 88 Q112 104 100 114 Q88 104 100 88 Z" fill="#D8B56D"/>`,
+      coins: `<circle cx="90" cy="136" r="18" fill="#D8B56D" stroke="#F1E5CE" stroke-width="2"/><circle cx="114" cy="124" r="18" fill="#fbbf24" stroke="#fff" stroke-width="2"/>`,
+      dove: `<path d="M68 128 Q92 104 122 114 Q110 136 134 144 Q98 156 68 128 Z" fill="#F1E5CE" stroke="#C9A8E8" stroke-width="1.5"/>`,
+      crossroads: `<line x1="100" y1="90" x2="100" y2="164" stroke="#D8B56D" stroke-width="4"/><polygon points="66,106 122,106 130,113 122,120 66,120" fill="#D8B56D"/><polygon points="136,128 78,128 70,135 78,142 136,142" fill="#C9A8E8"/>`
+    };
+    return `
+      <svg viewBox="0 0 200 280" class="w-full h-full card-svg-crisp" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(card.name)}">
+        <defs><radialGradient id="teabg_${uid}" cx="50%" cy="46%" r="55%"><stop offset="0%" stop-color="#49316B"/><stop offset="100%" stop-color="#17131D"/></radialGradient></defs>
+        <rect x="3" y="3" width="194" height="274" rx="14" fill="url(#teabg_${uid})" stroke="#D8B56D" stroke-opacity="0.8" stroke-width="2"/>
+        <rect x="9" y="9" width="182" height="262" rx="10" fill="none" stroke="#C9A8E8" stroke-opacity="0.45" stroke-width="1.2"/>
+        <path d="M88 42 Q82 32 88 22 M102 44 Q96 30 102 20 M116 42 Q110 32 116 22" stroke="#D8B56D" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+        <ellipse cx="100" cy="212" rx="66" ry="15" fill="none" stroke="#D8B56D" stroke-width="2" opacity="0.7"/>
+        <circle cx="100" cy="128" r="68" fill="#21152F" stroke="#D8B56D" stroke-width="2.5"/>
+        <circle cx="100" cy="128" r="60" fill="none" stroke="#C9A8E8" stroke-width="1.3" stroke-dasharray="4 3"/>
+        ${sym[card.sym] || sym.clover}
+      </svg>`;
+  }
+
+  function generateCardSVG(card, isTea = false, deckStyle = 'rws') {
+    const uid = `${card.id}_${deckStyle}_${Math.random().toString(36).slice(2, 6)}`;
+    if (isTea) return generateTeaLeafSVG(card, uid);
+    const pal = getDeckPalette(deckStyle);
+    const scene = card.category === 'major' ? getMajorArcanaScene(card.idx, pal) : getMinorArcanaScene(card, pal);
+    return `
+      <svg viewBox="0 0 200 280" class="w-full h-full card-svg-crisp" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(card.name)}">
+        <defs>
+          <linearGradient id="bg_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${pal.bg1}"/><stop offset="100%" stop-color="${pal.bg2}"/></linearGradient>
+          <radialGradient id="halo_${uid}" cx="50%" cy="46%" r="48%"><stop offset="0%" stop-color="${pal.primary}" stop-opacity="0.28"/><stop offset="100%" stop-color="${pal.bg2}" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect x="3" y="3" width="194" height="274" rx="14" fill="url(#bg_${uid})" stroke="${pal.primary}" stroke-opacity="0.85" stroke-width="2"/>
+        <rect x="9" y="9" width="182" height="262" rx="10" fill="none" stroke="${pal.secondary}" stroke-opacity="0.45" stroke-width="1.2"/>
+        <circle cx="100" cy="134" r="78" fill="url(#halo_${uid})"/>
+        <circle cx="20" cy="20" r="2.2" fill="${pal.primary}" opacity="0.85"/><circle cx="180" cy="20" r="2.2" fill="${pal.primary}" opacity="0.85"/>
+        <circle cx="20" cy="260" r="2.2" fill="${pal.primary}" opacity="0.85"/><circle cx="180" cy="260" r="2.2" fill="${pal.primary}" opacity="0.85"/>
+        <path d="M96 20 L100 13 L104 20 L100 27 Z" fill="${pal.primary}" opacity="0.8"/>
+        <path d="M96 260 L100 253 L104 260 L100 267 Z" fill="${pal.primary}" opacity="0.8"/>
+        ${scene}
+      </svg>`;
+  }
+
+  global.MYSTIC_ART = {
+    getDeckPalette, getProphetCatSVG, getHomeFeatureArt, getZodiacCatSVG,
+    getAnimatedTeacupSVG, generateCardSVG, generateTeaLeafSVG
+  };
+})(window);
