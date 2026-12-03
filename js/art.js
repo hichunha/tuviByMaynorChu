@@ -287,7 +287,7 @@
       </svg>`;
     if (card.category === 'major' && MAJOR_ART_FILES[card.idx]) {
       const imgPath = `./assets/tarot-78card/major_arcana/${MAJOR_ART_FILES[card.idx]}`;
-      return `<div class="relative w-full h-full"><img src="${imgPath}" alt="${esc(card.name)}" class="w-full h-full object-cover" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" /><div class="hidden w-full h-full">${fallbackSvg}</div></div>`;
+      return `<div class="relative w-full h-full bg-[#160D27] flex items-center justify-center"><img src="${imgPath}" alt="${esc(card.name)}" loading="eager" decoding="sync" class="w-full h-full object-contain card-img-crisp" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" /><div class="hidden w-full h-full">${fallbackSvg}</div></div>`;
     }
     return fallbackSvg;
   }

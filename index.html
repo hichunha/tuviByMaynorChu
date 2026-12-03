@@ -179,6 +179,7 @@
     .cat-float { animation: catFloat 3.6s ease-in-out infinite; }
     @keyframes catFloat { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(1.5deg); } }
     .card-svg-crisp { shape-rendering: geometricPrecision; }
+    .card-img-crisp { image-rendering: -webkit-optimize-contrast; filter: contrast(1.08) saturate(1.06); transform: translateZ(0); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
     ::-webkit-scrollbar { width: 8px; height: 8px; } ::-webkit-scrollbar-thumb { background: rgba(249,168,212,.3); border-radius: 8px; } ::-webkit-scrollbar-track { background: transparent; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
   </style>
