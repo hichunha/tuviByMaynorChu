@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Huyền Học Các — Tarot, Bài Trà & Tử Vi | Luận giải bởi Chu Tuấn Anh</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { display: ['Quicksand', 'sans-serif'], serif: ['Cormorant Garamond', 'serif'], sans: ['Nunito', 'sans-serif'] },
+          colors: {
+            void: '#120f24', abyss: '#191530', mystic: '#231d42',
+            gold: { 200: '#fef0c7', 300: '#fde68a', 400: '#fcd34d', 500: '#f5b841', 600: '#d99a26' },
+            blush: { 200: '#fbcfe8', 300: '#f9a8d4', 400: '#f472b6' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #120f24;
+      color: #f4f0ff;
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    #starfield { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.75; }
+    .aurora {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 45% at 12% 8%, rgba(167, 139, 250, 0.20), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 88% 15%, rgba(244, 114, 182, 0.14), transparent 70%),
+        radial-gradient(ellipse 70% 45% at 50% 100%, rgba(251, 191, 36, 0.10), transparent 70%);
+    }
+
+    /* ---------- Stepper ---------- */
+    .step-item { display: flex; align-items: center; gap: .5rem; color: rgba(226,216,250,.48); transition: color .25s; }
+    .step-dot { width: 1.7rem; height: 1.7rem; border-radius: 9999px; display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; border: 1.5px solid rgba(196,181,253,.28); background: rgba(25,21,48,.85); transition: all .25s; }
+    .step-item.active { color: #fde68a; font-weight: 700; }
+    .step-item.active .step-dot { border-color: #f9a8d4; background: linear-gradient(135deg, rgba(244,114,182,.25), rgba(251,191,36,.22)); box-shadow: 0 0 14px rgba(249,168,212,.35); color: #fef0c7; }
+    .step-item.done { color: rgba(253,230,138,.85); }
+    .step-item.done .step-dot { background: #fcd34d; border-color: #fcd34d; color: #120f24; }
+    .step-line { flex: 1; height: 2px; border-radius: 9999px; background: linear-gradient(90deg, rgba(249,168,212,.35), rgba(196,181,253,.15)); min-width: 14px; }
+
+    /* ---------- Panels & Controls ---------- */
+    .glass-panel {
+      background: linear-gradient(165deg, rgba(33, 27, 64, 0.88) 0%, rgba(20, 16, 40, 0.94) 100%);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 50px rgba(8, 6, 20, 0.5), inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    .sub-panel { background: rgba(18, 15, 36, 0.62); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 1.25rem; }
+    .field-label { font-size: .78rem; letter-spacing: .04em; color: #e9d5ff; font-weight: 700; display: flex; align-items: center; }
+    .section-num { display:inline-flex; width:1.45rem; height:1.45rem; border-radius:9999px; align-items:center; justify-content:center; font-size:.72rem; font-weight:700; background: linear-gradient(135deg, rgba(249,168,212,.25), rgba(253,230,138,.25)); color:#fef0c7; border:1px solid rgba(249,168,212,.45); margin-right:.55rem; }
+    .chip { padding: .48rem .95rem; border-radius: 9999px; border: 1px solid rgba(255,255,255,.12); background: rgba(18,15,36,.65); color: #e2d9f3; font-size: .78rem; font-weight: 600; transition: all .2s; cursor: pointer; }
+    .chip:hover { border-color: rgba(249,168,212,.55); color: #fef0c7; transform: translateY(-1px); }
+    .chip.on { background: linear-gradient(135deg, rgba(244,114,182,.25), rgba(251,191,36,.2)); border-color: #f9a8d4; color: #fef0c7; box-shadow: 0 4px 14px rgba(244,114,182,.18); }
+    .cute-gradient-text { background: linear-gradient(120deg, #fef0c7 0%, #f9a8d4 50%, #c4b5fd 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .fade-up { animation: fadeUp .45s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+    /* ---------- Deck backs (Clean & Cute) ---------- */
+    .deck-back-rws { background: linear-gradient(145deg, #2d2459 0%, #1a1438 100%); border: 2px solid #fcd34d; box-shadow: inset 0 0 14px rgba(252,211,77,.2); }
+    .deck-back-marseilles { background: linear-gradient(145deg, #4c1d2e 0%, #1e294d 100%); border: 2px solid #fbbf24; box-shadow: inset 0 0 14px rgba(251,191,36,.2); }
+    .deck-back-wild { background: linear-gradient(145deg, #272730 0%, #141418 100%); border: 2px solid #d6d3d1; box-shadow: inset 0 0 14px rgba(255,255,255,.1); }
+    .deck-back-shadowscapes { background: linear-gradient(145deg, #164e52 0%, #3b195c 100%); border: 2px solid #99f6e4; box-shadow: inset 0 0 14px rgba(153,246,228,.22); }
+    .deck-back-tealeaf { background: linear-gradient(145deg, #452815 0%, #1f1108 100%); border: 2px solid #fbbf24; box-shadow: inset 0 0 14px rgba(251,191,36,.25); }
+
+    /* ---------- Shuffle ---------- */
+    @keyframes shuffleLeft { 0%,100% { transform: translateX(0) rotate(0); } 50% { transform: translateX(-48px) rotate(-10deg) scale(1.03); } }
+    @keyframes shuffleRight { 0%,100% { transform: translateX(0) rotate(0); } 50% { transform: translateX(48px) rotate(10deg) scale(1.03); } }
+    .animate-shuffle-l { animation: shuffleLeft .55s ease-in-out infinite; }
+    .animate-shuffle-r { animation: shuffleRight .55s ease-in-out infinite; }
+
+    /* ---------- Pool tiles ---------- */
+    .pool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; }
+    .pool-tile { aspect-ratio: 2 / 3.1; border-radius: .75rem; position: relative; transition: transform .2s, box-shadow .2s, opacity .25s; animation: tileIn .38s ease both; display:flex; align-items:center; justify-content:center; }
+    @keyframes tileIn { from { opacity: 0; transform: translateY(12px) scale(.9); } to { opacity: 1; transform: none; } }
+    .pool-tile:hover:not(:disabled) { transform: translateY(-6px) scale(1.06); box-shadow: 0 10px 22px rgba(249,168,212,.35); z-index: 5; }
+    .pool-tile:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+    .pool-tile.picked { opacity: .22; transform: scale(.86); pointer-events: none; }
+    .slot { border: 1.5px dashed rgba(249,168,212,.35); border-radius: .9rem; background: rgba(18,15,36,.5); transition: all .25s; }
+    .slot.filled { border-style: solid; border-color: #fcd34d; background: rgba(252,211,77,.12); box-shadow: 0 4px 12px rgba(252,211,77,.15); }
+
+    /* ---------- 3D Card ---------- */
+    .perspective-1000 { perspective: 1200px; }
+    .card-inner { position: relative; width: 100%; height: 100%; transition: transform .72s cubic-bezier(.22,1,.36,1); transform-style: preserve-3d; -webkit-transform-style: preserve-3d; }
+    .card-inner.is-flipped { transform: rotateY(180deg); }
+    .card-face { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 1.15rem; overflow: hidden; transition: opacity .2s ease, visibility .2s ease; }
+    .card-back { transform: rotateY(0); z-index: 2; }
+    .card-front { transform: rotateY(180deg); z-index: 1; }
+    .card-inner.is-flipped .card-back { opacity: 0; visibility: hidden; pointer-events: none; }
+    .card-inner.is-flipped .card-front { opacity: 1; visibility: visible; z-index: 3; }
+    .mystic-card-glow { box-shadow: 0 12px 26px -6px rgba(8,6,20,.65), 0 0 0 1px rgba(255,255,255,.12); transition: transform .25s, box-shadow .25s; }
+    .mystic-card-glow:hover { transform: translateY(-4px); box-shadow: 0 16px 32px -6px rgba(8,6,20,.75), 0 0 20px rgba(249,168,212,.28); }
+    .mystic-card-glow:focus-visible { outline: 2px solid #fde68a; outline-offset: 3px; }
+
+    /* ---------- Board layouts ---------- */
+    .board-wrap, .celtic { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+    .bcard { width: 176px; }
+    .bcard-lg { width: 244px; }
+    @media (min-width: 640px) { .bcard { width: 202px; } }
+    @media (min-width: 1024px) {
+      .celtic { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); gap: 16px; justify-items: center; max-width: 1040px; margin: 0 auto; }
+      .celtic .bcard { width: 100%; max-width: 184px; }
+      .cc-1 { grid-column: 2; grid-row: 2; } .cc-2 { grid-column: 3; grid-row: 2; } .cc-3 { grid-column: 2; grid-row: 3; }
+      .cc-4 { grid-column: 1; grid-row: 2; } .cc-5 { grid-column: 2; grid-row: 1; } .cc-6 { grid-column: 4; grid-row: 2; }
+      .cc-7 { grid-column: 5; grid-row: 4; } .cc-8 { grid-column: 5; grid-row: 3; } .cc-9 { grid-column: 5; grid-row: 2; } .cc-10 { grid-column: 5; grid-row: 1; }
+    }
+
+    /* ---------- Reading (Clean & Easy to Read) ---------- */
+    .tab-btn { padding: .6rem 1.1rem; border-radius: 9999px; font-size: .82rem; font-weight: 700; color: #d8cef0; border: 1px solid rgba(255,255,255,.12); background: rgba(18,15,36,.6); transition: all .2s; white-space: nowrap; }
+    .tab-btn:hover { color: #fef0c7; border-color: rgba(249,168,212,.45); }
+    .tab-btn.active { background: linear-gradient(135deg, rgba(244,114,182,.26), rgba(252,211,77,.22)); color: #fef0c7; border-color: #f9a8d4; box-shadow: 0 4px 14px rgba(244,114,182,.18); }
+    .reading-prose p { color: #efeaff; line-height: 1.85; margin-bottom: .85rem; font-size: .98rem; }
+    .reading-prose strong { color: #fde68a; font-weight: 700; }
+    .reading-prose em { color: #f9a8d4; font-style: italic; }
+    .reading-prose ul { list-style: none; padding: 0; margin: 0 0 .95rem; }
+    .reading-prose li { position: relative; padding-left: 1.5rem; margin-bottom: .7rem; color: #eae3fc; line-height: 1.78; font-size: .95rem; }
+    .reading-prose li::before { content: "✦"; position: absolute; left: 0; color: #f9a8d4; font-size: .82rem; top: .12rem; }
+    .gauge-track { height: .8rem; border-radius: 9999px; background: rgba(255,255,255,.1); overflow: hidden; }
+    .gauge-fill { height: 100%; border-radius: inherit; transition: width 1.1s cubic-bezier(.22,1,.36,1); }
+    .think-item { display: flex; gap: .75rem; align-items: flex-start; padding: .65rem .9rem; border-radius: 1rem; border: 1px solid transparent; opacity: .38; transition: all .3s; }
+    .think-item.active { opacity: 1; border-color: rgba(249,168,212,.4); background: rgba(249,168,212,.08); }
+    .think-item.done { opacity: .95; }
+    .tone-pos { background: rgba(52,211,153,.16); color: #a7f3d0; border: 1px solid rgba(52,211,153,.35); }
+    .tone-mid { background: rgba(196,181,253,.16); color: #ede9fe; border: 1px solid rgba(196,181,253,.35); }
+    .tone-neg { background: rgba(251,113,133,.16); color: #fecdd3; border: 1px solid rgba(251,113,133,.35); }
+    .el-bar { height: 7px; border-radius: 9999px; transition: width .9s ease; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; } ::-webkit-scrollbar-thumb { background: rgba(249,168,212,.3); border-radius: 8px; } ::-webkit-scrollbar-track { background: transparent; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-pink-400/30 selection:text-gold-200">
+  <canvas id="starfield"></canvas>
+  <div class="aurora"></div>
+  <div id="toast-container" class="fixed top-20 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <div class="relative z-10 min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="border-b border-white/10 bg-void/85 backdrop-blur-md sticky top-0 z-40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-3 pb-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-400/25 via-purple-500/25 to-amber-300/25 border border-pink-300/45 flex items-center justify-center shadow-[0_0_18px_rgba(244,114,182,0.22)]">
+              <i class="fa-solid fa-moon text-gold-300 text-lg"></i>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 class="font-display text-lg sm:text-2xl font-bold tracking-wide cute-gradient-text leading-tight">Huyền Học Các</h1>
+                <span class="px-2.5 py-0.5 rounded-full bg-pink-400/15 border border-pink-300/35 text-[11px] font-semibold text-pink-200">
+                  ✨ Luận giải bởi Chu Tuấn Anh
+                </span>
+              </div>
+              <p class="text-[11px] text-purple-200/70 mt-0.5">Tarot 78 Lá • Bài Trà Đạo • Tử Vi Ngũ Hành</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="openLibraryModal()" class="px-3.5 py-2 rounded-full bg-mystic/90 hover:bg-purple-800/60 border border-white/15 text-gold-200 text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+              <i class="fa-solid fa-book-open text-pink-300"></i><span class="hidden sm:inline">Thư Viện</span>
+            </button>
+            <button onclick="openHistoryModal()" class="px-3.5 py-2 rounded-full bg-mystic/90 hover:bg-purple-800/60 border border-white/15 text-gold-200 text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+              <i class="fa-solid fa-clock-rotate-left text-pink-300"></i><span class="hidden sm:inline">Nhật Ký</span>
+              <span id="history-count" class="hidden px-1.5 rounded-full bg-pink-400/25 text-[10px]"></span>
+            </button>
+            <button onclick="resetAll()" class="px-3.5 py-2 rounded-full bg-void/90 hover:bg-mystic border border-white/15 text-purple-200 text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+              <i class="fa-solid fa-rotate-right"></i><span class="hidden sm:inline">Trải Mới</span>
+            </button>
+          </div>
+        </div>
+        <!-- Stepper -->
+        <nav class="mt-3 flex items-center gap-2 text-xs font-semibold" aria-label="Tiến trình">
+          <div class="step-item active" id="step-ind-1"><span class="step-dot">1</span><span class="hidden sm:inline">Thiết lập</span></div><div class="step-line"></div>
+          <div class="step-item" id="step-ind-2"><span class="step-dot">2</span><span class="hidden sm:inline">Chọn bài</span></div><div class="step-line"></div>
+          <div class="step-item" id="step-ind-3"><span class="step-dot">3</span><span class="hidden sm:inline">Mở bài</span></div><div class="step-line"></div>
+          <div class="step-item" id="step-ind-4"><span class="step-dot">4</span><span class="hidden sm:inline">Luận giải</span></div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+      <!-- STEP 1: Setup -->
+      <section id="setup-panel" class="glass-panel rounded-3xl p-5 sm:p-8 space-y-7 relative overflow-hidden">
+        <div class="relative flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-white/10 pb-4">
+          <div>
+            <span class="text-xs font-bold text-pink-300">Bước 1 • Chuẩn Bị Trải Bài</span>
+            <h2 class="font-display text-xl sm:text-3xl text-white font-bold mt-1">Đặt tâm niệm & chọn kiểu trải bài</h2>
+          </div>
+          <div id="numerology-badge" class="hidden px-3.5 py-2 rounded-full bg-pink-400/15 border border-pink-300/35 text-xs text-gold-200 font-semibold items-center gap-2">
+            <i class="fa-solid fa-sparkles text-pink-300"></i><span id="numerology-text"></span>
+          </div>
+        </div>
+
+        <!-- 1. System -->
+        <div class="space-y-3">
+          <div class="field-label"><span class="section-num">1</span>Chọn hệ thống</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button type="button" onclick="setSystemMode('tarot')" id="mode-tarot" class="mode-btn p-4 rounded-2xl border text-left transition-all flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-2xl bg-amber-300/15 border border-amber-300/35 flex items-center justify-center shrink-0 text-gold-300"><i class="fa-solid fa-wand-sparkles text-lg"></i></div>
+              <div><div class="font-display font-bold text-gold-200 text-base">Tarot 78 Lá</div><p class="text-xs text-purple-200/75 mt-1 leading-relaxed">Soi chiếu chiều sâu tâm thức, cảm xúc và vận trình.</p></div>
+            </button>
+            <button type="button" onclick="setSystemMode('tealeaf')" id="mode-tealeaf" class="mode-btn p-4 rounded-2xl border text-left transition-all flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-2xl bg-orange-300/15 border border-orange-300/35 flex items-center justify-center shrink-0 text-amber-300"><i class="fa-solid fa-mug-hot text-lg"></i></div>
+              <div><div class="font-display font-bold text-amber-200 text-base">Bài Trà Đạo</div><p class="text-xs text-purple-200/75 mt-1 leading-relaxed">30 biểu tượng trà đạo gắn với sự kiện & mốc thời gian.</p></div>
+            </button>
+            <button type="button" onclick="setSystemMode('hybrid')" id="mode-hybrid" class="mode-btn p-4 rounded-2xl border text-left transition-all flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-2xl bg-pink-400/15 border border-pink-300/35 flex items-center justify-center shrink-0 text-pink-300"><i class="fa-solid fa-star-and-crescent text-lg"></i></div>
+              <div><div class="font-display font-bold text-pink-200 text-base">Kết Hợp Song Hệ</div><p class="text-xs text-purple-200/75 mt-1 leading-relaxed">Tarot làm trụ cột + 1–3 lá Bài Trà chốt thời điểm.</p></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Intention -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-8 space-y-3">
+            <div class="field-label"><span class="section-num">2</span>Câu hỏi của bạn</div>
+            <div id="topic-chips" class="flex flex-wrap gap-2"></div>
+            <textarea id="user-question" rows="3" maxlength="300" placeholder="Viết câu hỏi càng cụ thể, Chu Tuấn Anh sẽ luận giải càng sát nhé! Ví dụ: Người ấy đang nghĩ gì về mình và hai đứa có tiến triển hơn trong 3 tháng tới không?" class="w-full rounded-2xl bg-void/75 border border-white/15 px-4 py-3 text-sm sm:text-base text-white placeholder-purple-300/45 focus:border-pink-300 focus:outline-none resize-none transition"></textarea>
+            <div class="flex flex-wrap items-center gap-2" id="sample-chips"></div>
+          </div>
+          <div class="lg:col-span-4 space-y-3">
+            <div class="field-label"><span class="section-num">·</span>Ngày sinh <span class="font-normal text-purple-300/65 ml-1">(tùy chọn)</span></div>
+            <div class="sub-panel p-4 space-y-2.5">
+              <input type="date" id="birthdate-input" onchange="updateEasternProfile()" class="w-full rounded-xl bg-void/90 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:border-pink-300 focus:outline-none">
+              <div id="birth-preview" class="hidden text-xs text-purple-100/90 space-y-1 pt-2 border-t border-white/10 leading-relaxed"></div>
+              <p id="birth-note" class="text-[11px] text-amber-200/85 hidden"></p>
+              <p class="text-xs text-purple-200/60 leading-relaxed">Giúp đối chiếu thêm Can Chi, Nạp Âm Ngũ Hành & Thần Số Học (chỉ lưu cục bộ trên máy bạn).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Deck -->
+        <div id="tarot-deck-wrapper" class="space-y-3 transition-opacity">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="field-label"><span class="section-num">3</span>Chọn phong cách bộ bài</div>
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="inline-flex items-center gap-2.5 cursor-pointer select-none bg-void/65 px-4 py-2 rounded-full border border-white/15 hover:border-pink-300/40 transition">
+                <input type="checkbox" id="allow-reversed" checked class="accent-pink-400 w-4 h-4 rounded">
+                <span class="text-xs font-semibold text-purple-100">Cho phép <strong>Bài Ngược</strong></span>
+              </label>
+              <div id="hybrid-tea-count-box" class="hidden items-center gap-2 bg-void/65 px-3.5 py-1.5 rounded-full border border-amber-300/30">
+                <span class="text-xs text-amber-200 font-semibold"><i class="fa-solid fa-mug-saucer mr-1"></i>Lá Trà:</span>
+                <select id="hybrid-tea-count" class="bg-mystic text-amber-200 text-xs font-bold rounded-full px-2.5 py-1 border border-amber-300/30 focus:outline-none">
+                  <option value="1">1 lá</option><option value="2" selected>2 lá</option><option value="3">3 lá</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3" id="deck-grid"></div>
+        </div>
+
+        <!-- 4. Spread -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <div class="field-label"><span class="section-num">4</span>Kiểu trải bài (1–10 lá)</div>
+            <span id="selected-spread-badge" class="text-xs text-gold-300 font-bold text-right"></span>
+          </div>
+          <div id="spread-grid" class="grid grid-cols-5 gap-2.5"></div>
+          <div class="sub-panel p-4 text-xs sm:text-sm text-purple-100/85 space-y-3">
+            <div class="flex items-start gap-2.5"><i class="fa-solid fa-compass text-pink-300 mt-1"></i><div id="spread-desc-text" class="leading-relaxed"></div></div>
+            <div id="spread-positions" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-4 pt-5 border-t border-white/10">
+          <div>
+            <p id="setup-summary" class="text-sm font-bold text-gold-200"></p>
+            <p class="text-xs text-purple-200/70 mt-1">Hít thở sâu, nghĩ về câu hỏi của bạn rồi nhấn nút bên cạnh nhé ✨</p>
+          </div>
+          <button type="button" onclick="startShuffleRitual()" class="w-full lg:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-pink-400 via-rose-300 to-amber-300 hover:brightness-105 text-void font-display font-bold text-sm sm:text-base shadow-[0_8px_25px_rgba(244,114,182,0.35)] transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+            <i class="fa-solid fa-sparkles"></i><span>XÀO BÀI & KHAI MỞ</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 2: Picking -->
+      <section id="picking-stage" class="hidden glass-panel rounded-3xl p-5 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-white/10 pb-4">
+          <div>
+            <span id="picking-phase-label" class="text-xs font-bold text-pink-300">Đang xào bài...</span>
+            <h3 id="picking-instruction" class="font-display text-lg sm:text-2xl text-white font-bold mt-1">Hãy tĩnh tâm và cảm nhận</h3>
+            <p id="ritual-question" class="font-serif italic text-gold-200 text-lg mt-1"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="pick-counter-badge" class="px-4 py-1.5 rounded-full bg-mystic border border-pink-300/35 text-xs sm:text-sm font-bold text-gold-200">Đã chọn: 0 / 3</span>
+            <button type="button" id="undo-btn" onclick="undoPick()" class="hidden px-3.5 py-1.5 rounded-full bg-void/80 hover:bg-mystic border border-white/15 text-xs font-semibold text-purple-100 transition"><i class="fa-solid fa-rotate-left mr-1"></i>Hoàn tác</button>
+            <button type="button" id="auto-pick-btn" onclick="autoPickRemaining()" class="hidden px-3.5 py-1.5 rounded-full bg-pink-400/20 hover:bg-pink-400/30 border border-pink-300/40 text-xs font-bold text-pink-100 transition"><i class="fa-solid fa-wand-magic-sparkles mr-1 text-gold-300"></i>Chọn nhanh</button>
+          </div>
+        </div>
+
+        <div id="pick-slots" class="hidden flex flex-wrap gap-2"></div>
+
+        <div id="shuffle-visual" class="py-10 flex flex-col items-center justify-center gap-5">
+          <div class="relative w-28 h-44">
+            <div class="absolute inset-0 rounded-2xl deck-back-rws animate-shuffle-l flex items-center justify-center"><i class="fa-solid fa-sun text-gold-300/70 text-3xl"></i></div>
+            <div class="absolute inset-0 rounded-2xl deck-back-rws animate-shuffle-r flex items-center justify-center"><i class="fa-solid fa-moon text-pink-200 text-3xl"></i></div>
+          </div>
+          <p class="font-serif italic text-xl text-gold-200 animate-pulse">Đang xào trộn năng lượng bộ bài...</p>
+        </div>
+
+        <div id="card-pool-container" class="hidden space-y-3">
+          <p class="text-xs text-purple-200/75 text-center">Chạm vào những lá bài khiến bạn có cảm giác thu hút nhất nhé.</p>
+          <div id="card-pool-grid" class="pool-grid max-h-[420px] overflow-y-auto p-3.5 sub-panel"></div>
+        </div>
+      </section>
+
+      <!-- STEP 3: Board -->
+      <section id="spread-board" class="hidden space-y-6">
+        <div class="glass-panel rounded-3xl p-5 sm:p-8 space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-3 border-b border-white/10 pb-4">
+            <div>
+              <span class="text-xs font-bold text-pink-300">Bước 3 • Trải Bài Đã Rút</span>
+              <h3 id="board-title" class="font-display text-lg sm:text-2xl text-white font-bold mt-0.5">Trải 3 Lá</h3>
+              <p id="board-question" class="font-serif italic text-gold-200 text-base mt-0.5"></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="flipAllCards()" class="px-4 py-2.5 rounded-full bg-mystic hover:bg-purple-800/70 border border-white/20 text-gold-200 text-xs sm:text-sm font-bold transition flex items-center gap-2"><i class="fa-solid fa-eye text-pink-300"></i><span>Lật tất cả</span></button>
+              <button type="button" id="trigger-ai-btn" onclick="requestAIInterpretation()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-pink-400 via-rose-300 to-amber-300 hover:brightness-105 text-void font-display font-bold text-xs sm:text-sm shadow-[0_6px_20px_rgba(244,114,182,0.35)] transition flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Xem Luận Giải Chi Tiết</span></button>
+            </div>
+          </div>
+          <p class="text-xs text-center text-purple-200/65">Chạm từng lá để lật, hoặc nhấn "Ý nghĩa" để xem giải mã riêng của lá bài đó.</p>
+          <div id="revealed-cards-grid" class="board-wrap"></div>
+
+          <div id="hybrid-tea-board" class="hidden pt-5 border-t border-white/10 space-y-4">
+            <div class="flex items-center gap-2"><i class="fa-solid fa-mug-hot text-amber-300"></i><h4 class="font-display text-base sm:text-lg text-amber-200 font-bold">Tín hiệu bổ trợ từ Bài Trà</h4></div>
+            <div id="revealed-tea-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 4: Reading -->
+      <section id="ai-reading-section" class="hidden glass-panel rounded-3xl p-5 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-400/25 to-amber-300/25 border border-pink-300/50 flex items-center justify-center text-gold-200 shadow-[0_0_18px_rgba(244,114,182,0.25)]">
+              <i class="fa-solid fa-sparkles text-lg text-pink-300"></i>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold text-pink-300">✨ Luận giải bởi Chu Tuấn Anh</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-300/30 text-[11px] text-emerald-200 font-semibold">Phân Tích Chuyên Sâu</span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl text-white font-bold mt-0.5">Thông điệp & định hướng dành cho bạn</h3>
+            </div>
+          </div>
+          <div id="reading-actions" class="hidden flex items-center gap-2">
+            <button type="button" onclick="copyReading()" class="px-3.5 py-2 rounded-full bg-mystic hover:bg-purple-800/60 border border-white/15 text-gold-200 text-xs font-semibold transition flex items-center gap-1.5"><i class="fa-regular fa-copy"></i><span>Sao chép</span></button>
+            <button type="button" onclick="downloadReading()" class="px-3.5 py-2 rounded-full bg-mystic hover:bg-purple-800/60 border border-white/15 text-gold-200 text-xs font-semibold transition flex items-center gap-1.5"><i class="fa-solid fa-download"></i><span>Tải .txt</span></button>
+          </div>
+        </div>
+
+        <!-- Thinking -->
+        <div id="ai-loading" class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="relative w-9 h-9 shrink-0"><div class="absolute inset-0 rounded-full border-2 border-pink-300/20"></div><div class="absolute inset-0 rounded-full border-t-2 border-pink-300 animate-spin"></div></div>
+            <p class="font-display text-gold-200 text-sm sm:text-base font-bold">Chu Tuấn Anh đang phân tích từng lớp ý nghĩa...</p>
+            <button type="button" onclick="skipThinking()" class="ml-auto text-xs text-purple-200/75 hover:text-pink-200 underline underline-offset-2">Xem ngay</button>
+          </div>
+          <ul id="think-steps" class="space-y-1.5"></ul>
+        </div>
+
+        <div id="ai-reading-content" class="hidden space-y-6"></div>
+
+        <!-- Follow-up -->
+        <div id="followup-chat-box" class="hidden pt-5 border-t border-white/10 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2"><i class="fa-solid fa-comments text-pink-300"></i><h4 class="font-display text-base sm:text-lg text-gold-200 font-bold">Hỏi sâu thêm cùng Chu Tuấn Anh</h4></div>
+            <span class="text-xs text-purple-200/65">Hỏi về lá bài cụ thể, cách hóa giải, người cũ/công việc hay mốc thời gian</span>
+          </div>
+          <div id="followup-chips" class="flex flex-wrap gap-2"></div>
+          <div id="chat-messages" class="space-y-3 max-h-[28rem] overflow-y-auto pr-1"></div>
+          <form onsubmit="sendFollowupQuestion(event)" class="flex gap-2.5">
+            <input type="text" id="followup-input" autocomplete="off" placeholder="Ví dụ: Cách hóa giải trở ngại trong trải bài này? Hoặc lá kết quả nói gì?" class="flex-1 rounded-full bg-void/85 border border-white/15 px-5 py-3 text-sm text-white placeholder-purple-300/45 focus:border-pink-300 focus:outline-none">
+            <button type="submit" class="px-6 py-3 rounded-full bg-gradient-to-r from-pink-400 to-amber-300 hover:brightness-105 text-void font-bold text-sm transition flex items-center gap-2 shrink-0"><span class="hidden sm:inline">Hỏi thêm</span><i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/10 bg-void/90 py-5 px-4 text-center text-xs text-purple-200/60 space-y-1">
+      <p><strong class="text-gold-200">Huyền Học Các</strong> — Luận giải bởi <strong class="text-pink-300">Chu Tuấn Anh</strong> • Tarot 78 Lá • Bài Trà Đạo • Tử Vi Ngũ Hành</p>
+      <p>Xử lý cục bộ ngay trên trình duyệt, mang tính chiêm nghiệm & định hướng tích cực.</p>
+    </footer>
+  </div>
+
+  <!-- Card Detail Modal -->
+  <div id="card-detail-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm items-center justify-center p-4" onclick="closeCardModal(event)">
+    <div class="bg-abyss border border-white/15 rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4 relative" onclick="event.stopPropagation()">
+      <button onclick="hideModal('card-detail-modal')" class="absolute top-4 right-4 text-purple-200/70 hover:text-pink-300 p-1.5" aria-label="Đóng"><i class="fa-solid fa-xmark text-lg"></i></button>
+      <div id="modal-card-body"></div>
+    </div>
+  </div>
+
+  <!-- Library Modal -->
+  <div id="library-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-3 sm:p-6" onclick="closeLibraryModal(event)">
+    <div class="bg-abyss border border-white/15 rounded-3xl max-w-5xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+      <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between gap-3 bg-mystic/60">
+        <div>
+          <h3 class="font-display text-lg sm:text-xl text-gold-200 font-bold">Thư viện 78 lá Tarot & 30 lá Bài Trà</h3>
+          <p class="text-xs text-purple-200/75">Tra cứu ý nghĩa xuôi/ngược, nguyên tố và tín hiệu trà đạo</p>
+        </div>
+        <button onclick="hideModal('library-modal')" class="text-purple-200 hover:text-pink-300 p-2" aria-label="Đóng"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div class="p-4 border-b border-white/10 flex flex-wrap gap-2 bg-void/60" id="lib-tabs"></div>
+      <div id="library-grid" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- History Modal -->
+  <div id="history-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-3 sm:p-6" onclick="if(event.target.id==='history-modal')hideModal('history-modal')">
+    <div class="bg-abyss border border-white/15 rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+      <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between gap-3 bg-mystic/60">
+        <div><h3 class="font-display text-lg sm:text-xl text-gold-200 font-bold">Nhật ký trải bài</h3><p class="text-xs text-purple-200/75">Lưu 20 lần gần nhất ngay trên máy của bạn</p></div>
+        <div class="flex items-center gap-2">
+          <button onclick="clearHistory()" class="text-xs px-3 py-1.5 rounded-full border border-rose-400/40 text-rose-200 hover:bg-rose-500/10 font-semibold">Xóa hết</button>
+          <button onclick="hideModal('history-modal')" class="text-purple-200 hover:text-pink-300 p-2" aria-label="Đóng"><i class="fa-solid fa-xmark text-xl"></i></button>
+        </div>
+      </div>
+      <div id="history-list" class="p-4 sm:p-5 overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 0. HELPERS
+    // =========================================================================
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+    const plain = s => String(s).replace(/\*\*?/g, '');
+    const lc = s => s ? s.charAt(0).toLowerCase() + s.slice(1) : s;
+    const nd = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+    function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+    const pickBy = (arr, seed) => arr[seed % arr.length];
+    function showModal(id) { const m = $(id); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function hideModal(id) { const m = $(id); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function showToast(message, type = 'info') {
+      const container = $('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'error' ? 'bg-rose-950/95 border-rose-400/50 text-rose-100' : 'bg-mystic/95 border-pink-300/45 text-gold-200';
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border ${colors} shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 backdrop-blur-md transition-all duration-300`;
+      toast.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation text-rose-400' : 'fa-sparkles text-pink-300'}"></i><span>${esc(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateX(20px)'; setTimeout(() => toast.remove(), 300); }, 3000);
+    }
+    function updateStepper(n) {
+      for (let i = 1; i <= 4; i++) {
+        const el = $('step-ind-' + i);
+        el.classList.toggle('active', i === n);
+        el.classList.toggle('done', i < n);
+        el.querySelector('.step-dot').innerHTML = i < n ? '<i class="fa-solid fa-check"></i>' : i;
+      }
+    }
+
+    // =========================================================================
+    // 1. TAROT & TEA LEAF DATABASE
+    // =========================================================================
+    const MAJOR_RAW = [
+      ['0', 'The Fool', 'Kẻ Khờ', 'Mộc', 'Khí / Tinh Thần Khởi Nguyên', 'Khởi đầu mới đầy tự do, niềm tin ngây thơ, bước nhảy vọt táo bạo vào hành trình chưa biết', 'Liều lĩnh thiếu tính toán, bốc đồng, chần chừ sợ hãi trước thay đổi'],
+      ['I', 'The Magician', 'Nhà Ảo Thuật', 'Kim', 'Khí / Ý Chí Sáng Tạo', 'Năng lực hiện thực hóa ước mơ, làm chủ nguồn lực, tự tin và khéo léo xoay chuyển cục diện', 'Thao túng, thiếu tập trung, lãng phí tài năng hoặc thiếu tự tin vào bản thân'],
+      ['II', 'The High Priestess', 'Nữ Tư Tế', 'Thủy', 'Nước / Trực Giác Sâu Thẳm', 'Trực giác nhạy bén, trí tuệ nội tâm, bí mật sắp hé lộ, sự tĩnh lặng đầy quyền năng', 'Bỏ qua tiếng nói bên trong, giấu giếm cảm xúc, thông tin bị che khuất'],
+      ['III', 'The Empress', 'Nữ Hoàng', 'Thổ', 'Đất / Trù Phú & Nuôi Dưỡng', 'Sự trù phú, tình yêu thương, sáng tạo nảy nở, vẻ đẹp và sự chăm sóc ấm áp', 'Phụ thuộc cảm xúc, kìm hãm sáng tạo, quá bao bọc hoặc bỏ bê bản thân'],
+      ['IV', 'The Emperor', 'Hoàng Đế', 'Hỏa', 'Lửa / Quyền Uy & Cấu Trúc', 'Kỷ luật vững vàng, lãnh đạo bản lĩnh, trật tự ổn định và nền tảng chắc chắn', 'Độc đoán, cứng nhắc, kiểm soát quá mức hoặc thiếu kỷ luật tự thân'],
+      ['V', 'The Hierophant', 'Giáo Hoàng', 'Thổ', 'Đất / Truyền Thống & Trí Tuệ', 'Học hỏi từ bậc thầy, giá trị truyền thống, cam kết chuẩn mực và niềm tin tinh thần', 'Phá vỡ khuôn mẫu cũ, tự tìm lối đi riêng, nghi ngờ giáo điều cứng nhắc'],
+      ['VI', 'The Lovers', 'Tình Nhân', 'Kim', 'Khí / Hòa Hợp & Lựa Chọn', 'Tình yêu sâu sắc, sự đồng điệu tâm hồn, lựa chọn xuất phát từ trái tim chân thành', 'Mất cân bằng trong quan hệ, do dự trước ngã rẽ, xung đột giá trị cá nhân'],
+      ['VII', 'The Chariot', 'Cỗ Xe Chiến Thắng', 'Thủy', 'Nước / Ý Chí & Tiến Bước', 'Chiến thắng nhờ quyết tâm cao độ, làm chủ cảm xúc đối nghịch, tiến lên mạnh mẽ', 'Mất phương hướng, nóng vội mất kiểm soát, bị phân tán năng lượng'],
+      ['VIII', 'Strength', 'Sức Mạnh Nội Tâm', 'Hỏa', 'Lửa / Lòng Dũng Cảm & Dịu Dàng', 'Bản lĩnh kiên cường, chế ngự bản năng bằng lòng bao dung, sự bền bỉ thầm lặng', 'Tự ti, dễ nổi nóng, kiệt sức vì gồng mình quá lâu'],
+      ['IX', 'The Hermit', 'Ẩn Sĩ', 'Thổ', 'Đất / Chiêm Nghiệm & Soi Sáng', 'Quay vào nội tâm tìm chân lý, sự tĩnh tâm cần thiết, ánh sáng trí tuệ dẫn đường', 'Cô lập bản thân quá mức, thu mình trốn tránh thực tại, cảm giác cô đơn'],
+      ['X', 'Wheel of Fortune', 'Bánh Xe Số Phận', 'Hỏa', 'Lửa / Chu Kỳ & Bước Ngoặt', 'Bước ngoặt may mắn, vận hội xoay chiều tích cực, nắm bắt thời cơ của vũ trụ', 'Chậm trễ ngoài ý muốn, kháng cự sự thay đổi, chu kỳ thử thách tạm thời'],
+      ['XI', 'Justice', 'Công Lý', 'Kim', 'Khí / Công Bằng & Nhân Quả', 'Sự thật sáng tỏ, quyết định công minh, luật nhân quả vận hành rõ ràng', 'Thiếu khách quan, né tránh trách nhiệm, trì hoãn phán quyết quan trọng'],
+      ['XII', 'The Hanged Man', 'Người Treo Ngược', 'Thủy', 'Nước / Buông Bỏ & Góc Nhìn Mới', 'Tạm dừng để nhìn nhận đa chiều, chấp nhận hy sinh nhỏ để đạt giác ngộ lớn', 'Bế tắc vì cố chấp, trì hoãn vô ích, chưa sẵn sàng buông bỏ cái cũ'],
+      ['XIII', 'Death', 'Sự Chuyển Hóa', 'Thủy', 'Nước / Kết Thúc & Tái Sinh', 'Khép lại một chương cũ hoàn toàn để mở ra bình minh tái sinh mạnh mẽ', 'Bám víu quá khứ, sợ hãi thay đổi khiến quá trình chuyển hóa kéo dài'],
+      ['XIV', 'Temperance', 'Sự Chừng Mực', 'Hỏa', 'Lửa / Cân Bằng & Chữa Lành', 'Hài hòa tuyệt vời, kiên nhẫn dung hòa các thái cực, dòng chảy chữa lành êm dịu', 'Mất cân bằng nhịp sống, thiếu kiên nhẫn, cực đoan trong phản ứng'],
+      ['XV', 'The Devil', 'Ác Quỷ Ràng Buộc', 'Thổ', 'Đất / Dục Vọng & Xiềng Xích Tâm Lý', 'Nhận diện nỗi sợ, thói quen hoặc mối ràng buộc đang kìm hãm tự do của bạn', 'Giải thoát khỏi xiềng xích tinh thần, thức tỉnh và lấy lại quyền làm chủ'],
+      ['XVI', 'The Tower', 'Tòa Tháp Sụp Đổ', 'Hỏa', 'Lửa / Đột Biến & Thức Tỉnh', 'Biến cố bất ngờ phá vỡ nền móng giả tạo để xây dựng lại sự thật vững bền', 'Trì hoãn sự thay đổi tất yếu, lo sợ khủng hoảng hoặc đang phục hồi sau cú sốc'],
+      ['XVII', 'The Star', 'Ngôi Sao Hy Vọng', 'Kim', 'Khí / Niềm Tin & Cảm Hứng', 'Hy vọng bừng sáng sau giông bão, bình an nội tâm, nguồn cảm hứng thanh khiết', 'Nghi ngờ bản thân, tạm thời mất niềm tin, cần chăm sóc lại tinh thần'],
+      ['XVIII', 'The Moon', 'Ánh Trăng Ảo Ảnh', 'Thủy', 'Nước / Tiềm Thức & Mơ Hồ', 'Những điều ẩn giấu trong tiềm thức, trực giác sâu sắc giữa màn sương mơ hồ', 'Sương mù dần tan, giải tỏa nỗi sợ vô hình, nhìn thấu sự thật ẩn khuất'],
+      ['XIX', 'The Sun', 'Mặt Trời Rực Rỡ', 'Hỏa', 'Lửa / Thành Công & Niềm Vui', 'Thành công rực rỡ, năng lượng tích cực tràn đầy, mọi việc sáng tỏ hanh thông', 'Niềm vui tạm thời bị che khuất, kỳ vọng hơi cao hoặc cần thêm kiên nhẫn'],
+      ['XX', 'Judgement', 'Sự Phán Xét & Thức Tỉnh', 'Hỏa', 'Lửa / Tiếng Gọi Tâm Thức', 'Tiếng gọi thức tỉnh, tổng kết bài học quá khứ để bước sang tầm cao mới', 'Tự phán xét bản thân khắt khe, chần chừ trước tiếng gọi thay đổi'],
+      ['XXI', 'The World', 'Thế Giới Viên Mãn', 'Thổ', 'Đất / Hoàn Thành & Trọn Vẹn', 'Hoàn thành viên mãn một chu kỳ lớn, thành tựu trọn vẹn và hòa hợp với vũ trụ', 'Còn thiếu một mảnh ghép nhỏ để khép lại hành trình, cần hoàn tất việc dang dở']
+    ];
+    const MAJOR_ARCANA = MAJOR_RAW.map((r, i) => ({ id: 'maj_' + i, idx: i, num: r[0], name: r[1], vi: r[2], category: 'major', suitVi: 'Ẩn Chính', element: r[3], elementFull: r[4], up: r[5], rev: r[6] }));
+
+    const SUIT_CONFIG = [
+      { key: 'wands', name: 'Wands', vi: 'Gậy', suitVi: 'Bộ Gậy (Hỏa)', element: 'Hỏa', elementFull: 'Hành Hỏa • Đam Mê & Hành Động', ranks: [
+        ['Ace', 'Ace of Wands', 'Át Gậy', 'Tia lửa sáng tạo bùng nổ, khởi đầu đầy nhiệt huyết và cảm hứng mới', 'Trì hoãn ý tưởng, thiếu động lực khởi động hoặc năng lượng bị phân tán'],
+        ['II', 'Two of Wands', '2 Gậy', 'Hoạch định tầm nhìn dài hạn, đứng trước ngưỡng cửa mở rộng chân trời mới', 'Ngần ngại rời vùng an toàn, thiếu kế hoạch cụ thể cho tương lai'],
+        ['III', 'Three of Wands', '3 Gậy', 'Những nỗ lực đầu tiên bắt đầu đơm hoa, mở rộng hợp tác và tầm nhìn xa', 'Chậm trễ tiến độ, kỳ vọng chưa khớp thực tế cần điều chỉnh chiến lược'],
+        ['IV', 'Four of Wands', '4 Gậy', 'Ăn mừng thành quả, nền tảng vững vàng, niềm vui sum họp và ổn định', 'Thiếu sự gắn kết nội bộ, niềm vui chưa trọn vẹn hoặc trì hoãn lễ kỷ niệm'],
+        ['V', 'Five of Wands', '5 Gậy', 'Cạnh tranh sôi nổi, va chạm quan điểm giúp mài giũa năng lực', 'Tránh né xung đột cần thiết hoặc căng thẳng nội bộ dần được hóa giải'],
+        ['VI', 'Six of Wands', '6 Gậy', 'Chiến thắng vẻ vang, được công nhận xứng đáng và sự tự tin tỏa sáng', 'Thiếu sự ghi nhận từ bên ngoài, tự mãn hoặc lo lắng về vị thế'],
+        ['VII', 'Seven of Wands', '7 Gậy', 'Kiên cường bảo vệ lập trường, giữ vững vị thế trước thử thách', 'Cảm thấy quá tải, phòng thủ thái quá hoặc dễ nhượng bộ trước áp lực'],
+        ['VIII', 'Eight of Wands', '8 Gậy', 'Tin tức đến nhanh chóng, tiến triển thần tốc và dòng chảy thuận lợi', 'Trì hoãn giao tiếp, vội vàng hấp tấp dễ gây hiểu lầm'],
+        ['IX', 'Nine of Wands', '9 Gậy', 'Bền bỉ kiên trì ở chặng cuối dù đã trải qua nhiều thử thách', 'Kiệt sức, cảnh giác quá mức, cần nghỉ ngơi để phục hồi sinh lực'],
+        ['X', 'Ten of Wands', '10 Gậy', 'Gánh vác trách nhiệm nặng nề khi sắp chạm đích thành công', 'Học cách buông bớt gánh nặng, san sẻ công việc thay vì ôm đồm'],
+        ['Page', 'Page of Wands', 'Tiểu Đồng Gậy', 'Tin vui khởi đầu, tinh thần khám phá háo hức và ý tưởng tươi mới', 'Thiếu kiên nhẫn, bốc đồng trong lời nói hoặc kế hoạch chưa chín muồi'],
+        ['Knight', 'Knight of Wands', 'Kỵ Sĩ Gậy', 'Hành động táo bạo, nhiệt huyết cuồng nhiệt và tinh thần tiên phong', 'Nóng nảy, thiếu kiên định, dễ bỏ dở giữa chừng khi hết hứng thú'],
+        ['Queen', 'Queen of Wands', 'Hoàng Hậu Gậy', 'Tự tin lôi cuốn, ấm áp độc lập và khả năng truyền cảm hứng mạnh mẽ', 'Ghen tuông, nóng tính hoặc tạm thời đánh mất sự tự tin vốn có'],
+        ['King', 'King of Wands', 'Quốc Vương Gậy', 'Tầm nhìn lãnh đạo xuất sắc, bản lĩnh tiên phong và quyết đoán', 'Độc đoán, thiếu kiên nhẫn với người khác hoặc áp đặt ý chí']
+      ] },
+      { key: 'cups', name: 'Cups', vi: 'Cốc', suitVi: 'Bộ Cốc (Thủy)', element: 'Thủy', elementFull: 'Hành Thủy • Cảm Xúc & Nhân Duyên', ranks: [
+        ['Ace', 'Ace of Cups', 'Át Cốc', 'Khởi đầu tình cảm thuần khiết, trái tim rộng mở và trực giác dạt dào', 'Kìm nén cảm xúc, tự khép lòng hoặc cần tự yêu thương bản thân trước'],
+        ['II', 'Two of Cups', '2 Cốc', 'Sự kết nối tri kỷ, hòa hợp đôi lứa và cam kết chân thành bình đẳng', 'Mất kết nối trong giao tiếp, hiểu lầm nhỏ cần lắng nghe thấu cảm'],
+        ['III', 'Three of Cups', '3 Cốc', 'Niềm vui hội ngộ, tình bạn chân thành và sự sẻ chia ấm áp', 'Cảm giác lạc lõng trong tập thể hoặc cần ranh giới rõ ràng trong quan hệ'],
+        ['IV', 'Four of Cups', '4 Cốc', 'Trầm tư nội tâm, tạm thời thờ ơ với cơ hội mới đang được trao tới', 'Thức tỉnh khỏi sự chán nản, sẵn sàng mở lòng đón nhận cơ hội mới'],
+        ['V', 'Five of Cups', '5 Cốc', 'Tiếc nuối điều đã qua mà chưa nhìn thấy những giá trị vẫn còn bên cạnh', 'Chấp nhận chữa lành, buông bỏ nỗi buồn cũ để hướng về phía trước'],
+        ['VI', 'Six of Cups', '6 Cốc', 'Ký ức đẹp đẽ, sự chân thành hồn nhiên hoặc tái ngộ người xưa', 'Sống quá nhiều trong hoài niệm, cần trở về với thực tại hiện hữu'],
+        ['VII', 'Seven of Cups', '7 Cốc', 'Nhiều lựa chọn và mơ mộng phong phú, cần tỉnh táo phân biệt thực ảo', 'Sáng suốt gạt bỏ ảo tưởng, tập trung vào mục tiêu thực tế nhất'],
+        ['VIII', 'Eight of Cups', '8 Cốc', 'Can đảm rời bỏ điều không còn phù hợp để tìm kiếm ý nghĩa sâu sắc hơn', 'Do dự chưa dám bước đi, sợ hãi sự trống trải khi rời vùng quen thuộc'],
+        ['IX', 'Nine of Cups', '9 Cốc', 'Ước nguyện thành hiện thực, sự hài lòng trọn vẹn và niềm vui nội tâm', 'Tìm kiếm hạnh phúc bền vững từ bên trong thay vì vẻ hào nhoáng bên ngoài'],
+        ['X', 'Ten of Cups', '10 Cốc', 'Hạnh phúc viên mãn, gia đạo bình an và sự hòa hợp trọn vẹn', 'Kỳ vọng lý tưởng hóa quá mức, cần vun đắp sự thấu hiểu thực tế'],
+        ['Page', 'Page of Cups', 'Tiểu Đồng Cốc', 'Thông điệp tình cảm ngọt ngào, trực giác tinh tế và tâm hồn nghệ sĩ', 'Nhạy cảm quá mức, dễ tổn thương hoặc mơ mộng thiếu thực tế'],
+        ['Knight', 'Knight of Cups', 'Kỵ Sĩ Cốc', 'Lời tỏ bày lãng mạn, hành động theo tiếng gọi trái tim và sự duyên dáng', 'Cảm xúc thất thường, hứa hẹn mơ hồ hoặc dễ bị chi phối bởi tâm trạng'],
+        ['Queen', 'Queen of Cups', 'Hoàng Hậu Cốc', 'Trái tim nhân hậu, thấu cảm sâu sắc và trực giác dẫn lối chuẩn xác', 'Quá tải cảm xúc vì lo cho người khác, cần thiết lập ranh giới bảo vệ mình'],
+        ['King', 'King of Cups', 'Quốc Vương Cốc', 'Làm chủ cảm xúc điềm tĩnh, bao dung trí tuệ và chỗ dựa vững chắc', 'Dồn nén cảm xúc bên trong, dễ dao động ngầm hoặc thiếu cởi mở']
+      ] },
+      { key: 'swords', name: 'Swords', vi: 'Kiếm', suitVi: 'Bộ Kiếm (Kim/Khí)', element: 'Kim', elementFull: 'Hành Kim/Khí • Trí Tuệ & Chân Lý', ranks: [
+        ['Ace', 'Ace of Swords', 'Át Kiếm', 'Đột phá tư duy sắc bén, sự thật sáng tỏ và quyết định dứt khoát', 'Rối rắm suy nghĩ, thiếu thông tin rõ ràng hoặc giao tiếp dễ hiểu lầm'],
+        ['II', 'Two of Swords', '2 Kiếm', 'Lưỡng lự trước hai lựa chọn, tạm thời đóng băng cảm xúc để cân nhắc', 'Tháo bỏ tấm che mắt, sẵn sàng đối diện sự thật để đưa ra quyết định'],
+        ['III', 'Three of Swords', '3 Kiếm', 'Nỗi buồn thức tỉnh, sự thật thẳng thắn giúp giải phóng tổn thương cũ', 'Quá trình hồi phục sau tổn thương, học cách tha thứ và chữa lành'],
+        ['IV', 'Four of Swords', '4 Kiếm', 'Nghỉ ngơi tĩnh dưỡng tâm trí, tạm lùi lại để phục hồi năng lượng', 'Sẵn sàng quay trở lại hành động sau thời gian nghỉ ngơi, hoặc kiệt sức vì thiếu nghỉ'],
+        ['V', 'Five of Swords', '5 Kiếm', 'Tranh luận thắng thua gây sứt mẻ, cần cân nhắc cái giá của chiến thắng', 'Hòa giải mâu thuẫn, buông bỏ cái tôi để tìm tiếng nói chung'],
+        ['VI', 'Six of Swords', '6 Kiếm', 'Rời xa vùng sóng gió để tiến tới bến bờ bình yên và sáng suốt hơn', 'Chưa thể dứt bỏ hẳn vướng bận cũ, quá trình chuyển giao diễn ra chậm rãi'],
+        ['VII', 'Seven of Swords', '7 Kiếm', 'Chiến thuật khéo léo, cần cảnh giác sự thiếu minh bạch hoặc hành động đơn độc', 'Sự thật phơi bày, thay đổi chiến lược thẳng thắn và minh bạch hơn'],
+        ['VIII', 'Eight of Swords', '8 Kiếm', 'Tự trói buộc bởi nỗi sợ và định kiến trong tâm trí dù lối thoát vẫn mở', 'Giải phóng khỏi giới hạn tâm lý, nhìn thấy hướng đi tự do rõ ràng'],
+        ['IX', 'Nine of Swords', '9 Kiếm', 'Lo âu suy nghĩ quá mức vào đêm khuya, nỗi sợ phóng đại hơn thực tế', 'Giải tỏa gánh nặng tâm lý, tìm được sự chia sẻ và bình tĩnh trở lại'],
+        ['X', 'Ten of Swords', '10 Kiếm', 'Chạm đáy của một chu kỳ khó khăn, từ đây mọi thứ chỉ có thể đi lên', 'Hồi phục ngoạn mục sau biến cố, từ chối đầu hàng trước nghịch cảnh'],
+        ['Page', 'Page of Swords', 'Tiểu Đồng Kiếm', 'Tư duy nhanh nhạy, ham học hỏi và sự quan sát sắc sảo', 'Nói năng vội vàng thiếu cân nhắc hoặc tin tức đến chưa được kiểm chứng'],
+        ['Knight', 'Knight of Swords', 'Kỵ Sĩ Kiếm', 'Hành động quyết liệt thần tốc, bảo vệ lý tưởng bằng trí tuệ sắc bén', 'Hấp tấp thiếu kiên nhẫn, lời nói sắc nhọn dễ gây tổn thương người khác'],
+        ['Queen', 'Queen of Swords', 'Hoàng Hậu Kiếm', 'Tư duy độc lập khách quan, ranh giới rõ ràng và sự thẳng thắn chân thành', 'Khắt khe lạnh lùng quá mức hoặc để trải nghiệm cũ làm mình khép kín'],
+        ['King', 'King of Swords', 'Quốc Vương Kiếm', 'Trí tuệ uyên bác, công tâm chuẩn mực và khả năng phân tích chiến lược', 'Lạm dụng lý trí khô khan, thiếu sự thấu cảm hoặc phán xét cứng nhắc']
+      ] },
+      { key: 'pentacles', name: 'Pentacles', vi: 'Tiền', suitVi: 'Bộ Tiền (Thổ)', element: 'Thổ', elementFull: 'Hành Thổ • Tài Lộc & Thực Tế', ranks: [
+        ['Ace', 'Ace of Pentacles', 'Át Tiền', 'Hạt giống tài lộc mới, cơ hội công việc và nền tảng thịnh vượng vững chắc', 'Bỏ lỡ cơ hội thực tế hoặc cần chuẩn bị kỹ nền tảng tài chính trước khi đầu tư'],
+        ['II', 'Two of Pentacles', '2 Tiền', 'Khéo léo cân bằng đa nhiệm, linh hoạt thích ứng với biến động dòng tiền', 'Quá tải vì ôm nhiều việc cùng lúc, cần sắp xếp lại thứ tự ưu tiên'],
+        ['III', 'Three of Pentacles', '3 Tiền', 'Hợp tác ăn ý, phát huy chuyên môn tay nghề và xây dựng thành quả chung', 'Thiếu sự phối hợp đồng bộ, cần lắng nghe góp ý để hoàn thiện chất lượng'],
+        ['IV', 'Four of Pentacles', '4 Tiền', 'Tích lũy giữ gìn tài sản, đề cao sự an toàn và kiểm soát chặt nguồn lực', 'Mở lòng chia sẻ hơn, tháo gỡ tâm lý lo sợ thiếu thốn để dòng tiền lưu thông'],
+        ['V', 'Five of Pentacles', '5 Tiền', 'Giai đoạn thắt chặt chi tiêu hoặc cảm giác đơn độc, sự giúp đỡ luôn ở rất gần', 'Khởi sắc sau khó khăn tài chính, tìm thấy sự hỗ trợ và niềm tin phục hồi'],
+        ['VI', 'Six of Pentacles', '6 Tiền', 'Sự hào phóng cân bằng giữa cho và nhận, quý nhân hỗ trợ đúng lúc', 'Mất cân bằng trong cho - nhận, cần xem xét kỹ điều kiện ràng buộc ngầm'],
+        ['VII', 'Seven of Pentacles', '7 Tiền', 'Kiên nhẫn chờ đợi thành quả chín muồi, đánh giá lại hiệu quả đầu tư dài hạn', 'Nóng vội muốn thấy kết quả ngay, cần điều chỉnh cách phân bổ công sức'],
+        ['VIII', 'Eight of Pentacles', '8 Tiền', 'Chăm chỉ rèn luyện kỹ năng, tỉ mỉ hoàn thiện từng chi tiết để đạt tinh hoa', 'Làm việc máy móc thiếu cảm hứng hoặc cầu toàn quá mức làm chậm tiến độ'],
+        ['IX', 'Nine of Pentacles', '9 Tiền', 'Độc lập tự chủ tài chính, tận hưởng thành quả lao động xứng đáng', 'Cần cân bằng giữa thành tựu vật chất và sự kết nối ấm áp với mọi người'],
+        ['X', 'Ten of Pentacles', '10 Tiền', 'Thịnh vượng bền vững, di sản gia đình vững vàng và an cư lạc nghiệp', 'Cần chú trọng củng cố nền tảng dài hạn và sự đồng thuận trong gia đình'],
+        ['Page', 'Page of Pentacles', 'Tiểu Đồng Tiền', 'Cơ hội học tập thực tiễn, khởi đầu dự án mới với sự chăm chỉ nghiêm túc', 'Thiếu tập trung vào kế hoạch cụ thể, dễ trì hoãn việc cần làm ngay'],
+        ['Knight', 'Knight of Pentacles', 'Kỵ Sĩ Tiền', 'Kiên định đáng tin cậy, tiến từng bước vững chắc và có trách nhiệm cao', 'Trì trệ bảo thủ, ngại thay đổi phương pháp cũ khiến tiến độ chậm lại'],
+        ['Queen', 'Queen of Pentacles', 'Hoàng Hậu Tiền', 'Khéo léo vun vén thực tế, ấm áp hào phóng và quản lý tài chính thông minh', 'Quá bận rộn lo toan vật chất mà quên dành thời gian chăm sóc bản thân'],
+        ['King', 'King of Pentacles', 'Quốc Vương Tiền', 'Thành đạt vững vàng, bản lĩnh kinh doanh sắc bén và chỗ dựa thịnh vượng', 'Quá chú trọng lợi ích vật chất hoặc cứng nhắc trong cách quản lý nguồn lực']
+      ] }
+    ];
+    const MINOR_ARCANA = SUIT_CONFIG.flatMap(suit => suit.ranks.map((r, i) => ({
+      id: `${suit.key}_${i + 1}`, numVal: i + 1, num: r[0], name: r[1], vi: r[2], category: suit.key,
+      suitVi: suit.suitVi, element: suit.element, elementFull: suit.elementFull, up: r[3], rev: r[4]
+    })));
+    const FULL_TAROT_DECK = [...MAJOR_ARCANA, ...MINOR_ARCANA];
+    const isCourt = c => c.category !== 'major' && c.numVal >= 11;
+
+    const TEA_RAW = [
+      ['clover', 'Four-Leaf Clover', 'Cỏ Bốn Lá', 'Trong 1–2 tuần tới', 'Vận may bất ngờ gõ cửa, một cơ hội thuận lợi xuất hiện giúp tháo gỡ bế tắc hiện tại.'],
+      ['ring', 'Golden Ring', 'Chiếc Nhẫn Vàng', 'Trong 1–3 tháng tới', 'Cam kết bền chặt trong tình yêu, đính ước hoặc ký kết hợp đồng hợp tác giá trị cao.'],
+      ['owl', 'Wise Owl', 'Chim Cú Thông Thái', 'Ngay lúc này', 'Lời khuyên từ bậc tiền bối hoặc trực giác sắc bén giúp bạn nhìn thấu điều người khác bỏ qua.'],
+      ['mountain', 'High Mountain', 'Ngọn Núi Cao', 'Trong 1–2 tháng tới', 'Thử thách lớn đòi hỏi sự kiên trì bền bỉ, nhưng phần thưởng trên đỉnh cao hoàn toàn xứng đáng.'],
+      ['ship', 'Sailing Ship', 'Con Thuyền Ra Khơi', 'Trong 3–6 tuần tới', 'Chuyến đi xa thuận lợi, mở rộng tầm nhìn hoặc tin vui từ phương xa mang tới cơ hội mới.'],
+      ['key', 'Silver Key', 'Chìa Khóa Bạc', 'Trong 7–14 ngày tới', 'Cánh cửa từng đóng kín sắp mở ra; bạn nắm giữ giải pháp then chốt để giải quyết vấn đề.'],
+      ['heart', 'Blooming Heart', 'Trái Tim Nở Hoa', 'Trong 2–4 tuần tới', 'Tình cảm chân thành được đáp lại, sự hòa giải ấm áp hoặc rung động mới đầy ngọt ngào.'],
+      ['butterfly', 'Monarch Butterfly', 'Cánh Bướm Chuyển Hóa', 'Trong 1 tháng tới', 'Sự lột xác tích cực về tâm thức và diện mạo, rời bỏ kén cũ để tự do bay cao.'],
+      ['dragon', 'Mystic Dragon', 'Rồng Thiêng Thức Tỉnh', 'Trong 1–3 tháng tới', 'Bước ngoặt quyền lực và bứt phá mạnh mẽ trong sự nghiệp, quý nhân phù trợ đúng thời điểm.'],
+      ['anchor', 'Iron Anchor', 'Mỏ Neo Vững Chắc', 'Trong 3–4 tuần tới', 'Sự ổn định an toàn sau giai đoạn biến động, nền tảng tài chính và tình cảm được củng cố.'],
+      ['cloud', 'Passing Clouds', 'Đám Mây Tan Dần', 'Trong vài ngày tới', 'Sự hiểu lầm hoặc lo âu tạm thời sắp qua đi, bầu trời quang đãng sẽ sớm trở lại.'],
+      ['sun', 'Radiant Sun', 'Mặt Trời Tỏa Sáng', 'Trong 2–3 tuần tới', 'Thành công rực rỡ, sức sống dồi dào và sự công nhận rõ ràng cho mọi nỗ lực của bạn.'],
+      ['moon', 'Crescent Moon', 'Vầng Trăng Khuyết', 'Chu kỳ trăng tới', 'Giai đoạn gieo hạt thầm lặng, lắng nghe giấc mơ và để mọi việc phát triển tự nhiên.'],
+      ['bridge', 'Arch Bridge', 'Cây Cầu Kết Nối', 'Trong 2–5 tuần tới', 'Cơ hội hàn gắn mối quan hệ hoặc bước qua giai đoạn chuyển tiếp quan trọng một cách êm đẹp.'],
+      ['compass', 'Golden Compass', 'La Bàn Vàng', 'Ngay tuần này', 'Định hướng rõ ràng giữa nhiều ngã rẽ; hãy tin vào la bàn giá trị cốt lõi bên trong bạn.'],
+      ['crown', 'Royal Crown', 'Vương Miện Vinh Quang', 'Trong 1–2 tháng tới', 'Thăng tiến vị thế, được tôn trọng và nắm quyền chủ động trong lĩnh vực bạn theo đuổi.'],
+      ['letter', 'Sealed Letter', 'Bức Thư Niêm Phong', 'Trong 3–10 ngày tới', 'Tin nhắn, email hoặc văn bản quan trọng sắp gửi tới làm thay đổi kế hoạch hiện tại.'],
+      ['tree', 'Ancient Oak Tree', 'Cây Cổ Thụ Xanh Tốt', 'Dài hạn 3–6 tháng', 'Sự phát triển bền vững, gia đạo bình an và thành quả lâu dài nhờ gốc rễ vững vàng.'],
+      ['hourglass', 'Sand Hourglass', 'Đồng Hồ Cát', 'Đúng thời điểm chín muồi', 'Kiên nhẫn chờ đúng thời cơ; đừng thúc ép kết quả khi các điều kiện chưa hội tụ đủ.'],
+      ['fox', 'Clever Fox', 'Cáo Tinh Anh', 'Ngay lúc này', 'Cần sự khéo léo, tỉnh táo quan sát động cơ của người xung quanh trước khi chia sẻ bí mật.'],
+      ['cup', 'Overflowing Cup', 'Chén Trà Đầy Tràn', 'Trong 2–3 tuần tới', 'Niềm vui dồi dào, lời mời gặp gỡ thân tình và sự đủ đầy về mặt tinh thần.'],
+      ['feather', 'White Feather', 'Lông Vũ Trắng', 'Trong 1–2 tuần tới', 'Sự nhẹ nhõm tâm hồn, dấu hiệu bình an từ vũ trụ nhắc bạn buông bỏ gánh nặng lo âu.'],
+      ['star', 'North Star', 'Sao Bắc Đẩu', 'Trong 1 tháng tới', 'Ước nguyện sâu thẳm được dẫn lối, tìm thấy lý tưởng và nguồn cảm hứng dẫn đường.'],
+      ['scales', 'Balanced Scales', 'Cán Cân Công Bằng', 'Trong 2–4 tuần tới', 'Sự công bằng được lập lại, giải quyết ổn thỏa các vấn đề pháp lý, tài chính hoặc tranh chấp.'],
+      ['lotus', 'Sacred Lotus', 'Hoa Sen Thanh Khiết', 'Trong 1–2 tháng tới', 'Vượt qua môi trường nhiều áp lực để tỏa sáng thanh cao, trưởng thành vượt bậc về tâm thức.'],
+      ['book', 'Open Book', 'Cuốn Sách Mở', 'Trong 1–3 tuần tới', 'Khám phá tri thức mới, học thêm kỹ năng giá trị hoặc một sự thật từng ẩn giấu được hé mở.'],
+      ['candle', 'Warm Candle', 'Ngọn Nến Ấm Áp', 'Trong vài ngày tới', 'Ánh sáng hy vọng soi rọi góc khuất, nhận được sự quan tâm ấm áp từ người chân thành.'],
+      ['coins', 'Gold Coins', 'Đồng Tiền Vàng', 'Trong 2–6 tuần tới', 'Khoản thu nhập bất ngờ, thưởng xứng đáng hoặc cơ hội sinh lời từ sự nhạy bén thực tế.'],
+      ['dove', 'Peace Dove', 'Chim Bồ Câu Hòa Bình', 'Trong 1–2 tuần tới', 'Chấm dứt căng thẳng, lời xin lỗi chân thành hoặc bầu không khí hòa thuận trở lại.'],
+      ['crossroads', 'Crossroads Sign', 'Ngã Tư Định Hướng', 'Trong 2–3 tuần tới', 'Đứng trước bước ngoặt lựa chọn quan trọng; hãy chọn con đường khiến lòng bạn bình an nhất.']
+    ];
+    const TEA_LEAF_DECK = TEA_RAW.map((r, i) => ({ id: 'tea_' + (i + 1), sym: r[0], name: r[1], vi: r[2], time: r[3], meaning: r[4] }));
+
+    // =========================================================================
+    // 2. SVG ARTWORK
+    // =========================================================================
+    function getDeckPalette(deckStyle) {
+      switch (deckStyle) {
+        case 'marseilles': return { bg1: '#3b1525', bg2: '#161b33', primary: '#fde68a', secondary: '#fda4af', accent: '#93c5fd' };
+        case 'wild': return { bg1: '#232329', bg2: '#101014', primary: '#fafafa', secondary: '#a1a1aa', accent: '#6ee7b7' };
+        case 'shadowscapes': return { bg1: '#155054', bg2: '#361459', primary: '#a7f3d0', secondary: '#fbcfe8', accent: '#fef08a' };
+        default: return { bg1: '#251e54', bg2: '#120f26', primary: '#fef08a', secondary: '#f9a8d4', accent: '#c4b5fd' };
+      }
+    }
+    function generateCardSVG(card, isTea = false, deckStyle = 'rws') {
+      const uid = `${card.id}_${deckStyle}_${Math.random().toString(36).slice(2, 6)}`;
+      if (isTea) return generateTeaLeafSVG(card, uid);
+      const pal = getDeckPalette(deckStyle);
+      const scene = card.category === 'major' ? getMajorArcanaScene(card.idx, pal) : getMinorArcanaScene(card, pal);
+      return `
+        <svg viewBox="0 0 160 210" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(card.name)}">
+          <defs>
+            <linearGradient id="bg_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${pal.bg1}"/><stop offset="100%" stop-color="${pal.bg2}"/></linearGradient>
+            <radialGradient id="halo_${uid}" cx="50%" cy="48%" r="48%"><stop offset="0%" stop-color="${pal.primary}" stop-opacity="0.22"/><stop offset="100%" stop-color="${pal.bg2}" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect x="2" y="2" width="156" height="206" rx="12" fill="url(#bg_${uid})" stroke="${pal.secondary}" stroke-opacity="0.6" stroke-width="1.5"/>
+          <circle cx="80" cy="102" r="64" fill="url(#halo_${uid})"/>
+          ${scene}
+        </svg>`;
+    }
+    function getMajorArcanaScene(idx, p) {
+      const scenes = {
+        0: `<circle cx="122" cy="38" r="16" fill="${p.primary}" opacity="0.85"/><path d="M122 16v6M122 54v6M100 38h6M138 38h6M107 23l4 4M133 49l4 4M137 23l-4 4M107 53l4-4" stroke="${p.primary}" stroke-width="1.5"/><path d="M10 185 L95 140 L115 198 L10 198 Z" fill="${p.secondary}" opacity="0.35"/><circle cx="72" cy="68" r="10" fill="${p.primary}"/><path d="M72 80 L65 125 L52 152 M72 82 L86 122 L92 145 M72 88 L46 72 M72 88 L98 76" stroke="${p.primary}" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="42" cy="68" r="6" fill="${p.accent}"/><path d="M98 136 q8-10 16 0 l-4 12 h-10 z" fill="#fff" opacity="0.9"/>`,
+        1: `<path d="M62 28 c-10-10 -22 10 0 0 c22-10 10 10 0 0 M80 28 c-12-10 -24 10 0 0 c24-10 12 10 0 0" stroke="${p.primary}" stroke-width="2.2" fill="none" transform="translate(8,0)"/><circle cx="80" cy="56" r="10" fill="${p.primary}"/><path d="M80 68 L64 128 L96 128 Z" fill="${p.secondary}" opacity="0.7"/><path d="M68 82 L50 52 M92 82 L110 112" stroke="${p.primary}" stroke-width="3" stroke-linecap="round"/><line x1="50" y1="38" x2="50" y2="62" stroke="#fff" stroke-width="2.5"/><rect x="34" y="132" width="92" height="8" rx="2" fill="${p.secondary}"/><circle cx="48" cy="126" r="4" fill="${p.primary}"/><polygon points="68,122 72,130 64,130" fill="${p.accent}"/><path d="M88 122 h8 l-2 8 h-4 z" fill="#38bdf8"/><line x1="110" y1="120" x2="110" y2="130" stroke="#f87171" stroke-width="2"/>`,
+        2: `<rect x="24" y="32" width="16" height="145" fill="#1e293b" stroke="${p.primary}" stroke-width="1.2"/><rect x="120" y="32" width="16" height="145" fill="#f8fafc" stroke="${p.primary}" stroke-width="1.2"/><text x="32" y="105" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">B</text><text x="128" y="105" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">J</text><path d="M40 42 Q80 65 120 42 L120 165 Q80 150 40 165 Z" fill="${p.accent}" opacity="0.25"/><path d="M72 34 A12 12 0 1 0 88 34 A9 9 0 1 1 72 34 Z" fill="${p.primary}"/><circle cx="80" cy="64" r="10" fill="${p.primary}"/><path d="M80 76 L56 162 L104 162 Z" fill="${p.primary}" opacity="0.85"/><path d="M68 166 A14 14 0 0 0 92 166" stroke="${p.primary}" stroke-width="2.5" fill="none"/>`,
+        3: `<circle cx="80" cy="40" r="22" fill="none" stroke="${p.primary}" stroke-width="1.2" stroke-dasharray="3 4"/><circle cx="80" cy="58" r="11" fill="${p.primary}"/><path d="M80 71 C55 85 50 145 50 165 L110 165 C110 145 105 85 80 71 Z" fill="${p.secondary}" opacity="0.75"/><circle cx="116" cy="138" r="14" fill="${p.primary}" opacity="0.9"/><circle cx="116" cy="134" r="5" fill="none" stroke="${p.bg2}" stroke-width="1.8"/><line x1="116" y1="139" x2="116" y2="147" stroke="${p.bg2}" stroke-width="1.8"/><line x1="112" y1="143" x2="120" y2="143" stroke="${p.bg2}" stroke-width="1.8"/><path d="M28 168 Q34 135 42 118 M36 168 Q42 140 50 124" stroke="${p.primary}" stroke-width="2" fill="none"/>`,
+        4: `<rect x="34" y="42" width="92" height="128" rx="8" fill="#334155" stroke="${p.secondary}" stroke-width="2"/><circle cx="34" cy="48" r="9" fill="${p.primary}"/><circle cx="126" cy="48" r="9" fill="${p.primary}"/><circle cx="80" cy="64" r="11" fill="${p.primary}"/><path d="M72 48 L80 36 L88 48 Z" fill="${p.secondary}"/><path d="M62 80 H98 L104 155 H56 Z" fill="${p.secondary}"/><circle cx="114" cy="92" r="6" fill="none" stroke="${p.primary}" stroke-width="2"/><line x1="114" y1="98" x2="114" y2="116" stroke="${p.primary}" stroke-width="2"/><line x1="108" y1="104" x2="120" y2="104" stroke="${p.primary}" stroke-width="2"/>`,
+        5: `<rect x="22" y="30" width="12" height="150" fill="${p.secondary}" opacity="0.5"/><rect x="126" y="30" width="12" height="150" fill="${p.secondary}" opacity="0.5"/><polygon points="80,22 68,46 92,46" fill="${p.primary}"/><circle cx="80" cy="60" r="10" fill="${p.primary}"/><path d="M60 76 H100 L108 156 H52 Z" fill="${p.secondary}" opacity="0.85"/><line x1="68" y1="164" x2="92" y2="184" stroke="${p.primary}" stroke-width="2.5"/><line x1="92" y1="164" x2="68" y2="184" stroke="${p.primary}" stroke-width="2.5"/>`,
+        6: `<circle cx="80" cy="36" r="14" fill="${p.primary}"/><path d="M40 52 Q65 36 80 56 Q95 36 120 52 Q95 72 80 64 Q65 72 40 52 Z" fill="${p.accent}" opacity="0.7"/><circle cx="54" cy="106" r="9" fill="${p.primary}"/><path d="M54 117 L44 166 H64 Z" fill="${p.secondary}"/><circle cx="106" cy="106" r="9" fill="${p.primary}"/><path d="M106 117 L96 166 H116 Z" fill="${p.accent}"/><path d="M80 128 C74 120 64 126 80 140 C96 126 86 120 80 128 Z" fill="#f43f5e"/>`,
+        7: `<rect x="38" y="32" width="84" height="16" rx="4" fill="${p.accent}" opacity="0.6" stroke="${p.primary}"/><circle cx="80" cy="62" r="10" fill="${p.primary}"/><rect x="50" y="76" width="60" height="52" rx="4" fill="${p.secondary}" stroke="${p.primary}" stroke-width="1.5"/><path d="M30 142 h36 v26 h-36 z" fill="#0f172a" stroke="${p.primary}"/><path d="M94 142 h36 v26 h-36 z" fill="#f8fafc" stroke="${p.primary}"/>`,
+        8: `<path d="M68 32 c-8-8 -18 8 0 0 c18-8 8 8 0 0 M82 32 c-10-8 -20 8 0 0 c20-8 10 8 0 0" stroke="${p.primary}" stroke-width="2" fill="none" transform="translate(5,0)"/><circle cx="66" cy="58" r="10" fill="${p.primary}"/><path d="M66 70 L50 155 H82 Z" fill="#f8fafc" opacity="0.9"/><circle cx="104" cy="122" r="18" fill="${p.secondary}"/><circle cx="104" cy="122" r="11" fill="${p.primary}"/><path d="M74 96 Q92 108 98 118" stroke="${p.primary}" stroke-width="3" fill="none"/>`,
+        9: `<polygon points="20,185 80,125 140,185" fill="#1e293b" stroke="${p.primary}" stroke-opacity="0.4"/><path d="M76 46 C58 55 54 115 54 155 H96 C96 115 92 55 76 46 Z" fill="${p.secondary}" opacity="0.8"/><line x1="106" y1="68" x2="106" y2="155" stroke="${p.primary}" stroke-width="2.5"/><polygon points="106,54 114,68 98,68" fill="#fde047"/><polygon points="106,72 114,58 98,58" fill="#fde047"/><circle cx="106" cy="63" r="14" fill="#fde047" opacity="0.25"/>`,
+        10: `<circle cx="80" cy="102" r="46" fill="none" stroke="${p.primary}" stroke-width="3"/><circle cx="80" cy="102" r="30" fill="none" stroke="${p.secondary}" stroke-width="2"/><circle cx="80" cy="102" r="10" fill="${p.primary}"/><line x1="80" y1="56" x2="80" y2="148" stroke="${p.primary}" stroke-width="1.5"/><line x1="34" y1="102" x2="126" y2="102" stroke="${p.primary}" stroke-width="1.5"/><line x1="48" y1="70" x2="112" y2="134" stroke="${p.secondary}" stroke-width="1.5"/><line x1="112" y1="70" x2="48" y2="134" stroke="${p.secondary}" stroke-width="1.5"/><circle cx="26" cy="32" r="7" fill="${p.accent}" opacity="0.7"/><circle cx="134" cy="32" r="7" fill="${p.accent}" opacity="0.7"/><circle cx="26" cy="172" r="7" fill="${p.accent}" opacity="0.7"/><circle cx="134" cy="172" r="7" fill="${p.accent}" opacity="0.7"/>`,
+        11: `<circle cx="80" cy="54" r="10" fill="${p.primary}"/><path d="M58 70 H102 L108 162 H52 Z" fill="${p.secondary}"/><line x1="40" y1="42" x2="40" y2="112" stroke="#e2e8f0" stroke-width="3"/><line x1="32" y1="92" x2="48" y2="92" stroke="${p.primary}" stroke-width="2.5"/><line x1="104" y1="86" x2="136" y2="86" stroke="${p.primary}" stroke-width="2"/><path d="M104 86 L98 104 H110 Z M136 86 L130 104 H142 Z" fill="${p.primary}"/>`,
+        12: `<rect x="26" y="32" width="108" height="10" rx="4" fill="#78350f" stroke="${p.primary}"/><rect x="75" y="32" width="10" height="155" fill="#78350f" opacity="0.5"/><line x1="80" y1="42" x2="80" y2="125" stroke="${p.primary}" stroke-width="3.5"/><path d="M80 76 L62 96 L80 108" stroke="${p.accent}" stroke-width="3" fill="none"/><circle cx="80" cy="136" r="10" fill="${p.primary}"/><circle cx="80" cy="136" r="18" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="3 2"/>`,
+        13: `<circle cx="124" cy="148" r="22" fill="#fde047" opacity="0.8"/><line x1="46" y1="36" x2="46" y2="174" stroke="${p.primary}" stroke-width="2.5"/><path d="M46 40 H112 V82 H46 Z" fill="#0f172a" stroke="${p.primary}"/><circle cx="79" cy="61" r="12" fill="none" stroke="#fff" stroke-width="2"/><circle cx="79" cy="61" r="5" fill="#fff"/><path d="M74 110 C60 125 60 155 74 172" stroke="${p.primary}" stroke-width="3" fill="none"/>`,
+        14: `<path d="M36 68 Q62 46 80 72 Q98 46 124 68 Q98 88 80 80 Q62 88 36 68 Z" fill="#fff" opacity="0.85"/><circle cx="80" cy="56" r="10" fill="${p.primary}"/><path d="M64 72 H96 L104 162 H56 Z" fill="${p.accent}" opacity="0.6"/><path d="M46 106 h14 l-3 14 h-8 z" fill="${p.primary}"/><path d="M100 132 h14 l-3 14 h-8 z" fill="${p.primary}"/><path d="M56 112 Q80 116 104 136" stroke="#38bdf8" stroke-width="2.5" fill="none"/>`,
+        15: `<polygon points="80,58 64,26 96,26" fill="none" stroke="#ef4444" stroke-width="2"/><circle cx="80" cy="76" r="14" fill="#ef4444" opacity="0.85"/><path d="M68 64 L58 48 M92 64 L102 48" stroke="${p.primary}" stroke-width="3" stroke-linecap="round"/><rect x="52" y="96" width="56" height="44" rx="6" fill="#1f2937" stroke="#ef4444"/><path d="M56 140 Q80 162 104 140" stroke="${p.primary}" stroke-width="2.5" stroke-dasharray="4 3" fill="none"/><circle cx="48" cy="164" r="7" fill="${p.secondary}"/><circle cx="112" cy="164" r="7" fill="${p.secondary}"/>`,
+        16: `<rect x="58" y="64" width="44" height="118" fill="#334155" stroke="${p.primary}" stroke-width="1.5"/><polygon points="54,64 80,38 106,64" fill="${p.secondary}" transform="rotate(14 80 52)"/><polyline points="26,24 66,64 52,72 98,118" fill="none" stroke="#fde047" stroke-width="3.5"/><circle cx="42" cy="112" r="4" fill="#f97316"/><circle cx="118" cy="126" r="4" fill="#f97316"/>`,
+        17: `<polygon points="80,22 85,38 102,42 85,46 80,62 75,46 58,42 75,38" fill="#fde047"/><circle cx="42" cy="36" r="2.5" fill="${p.primary}"/><circle cx="118" cy="36" r="2.5" fill="${p.primary}"/><circle cx="34" cy="58" r="2.5" fill="${p.primary}"/><circle cx="126" cy="58" r="2.5" fill="${p.primary}"/><circle cx="80" cy="84" r="9" fill="${p.primary}"/><path d="M80 95 L66 135 M80 98 L54 118 M80 98 L106 118" stroke="${p.primary}" stroke-width="2.5"/><path d="M52 120 Q42 145 36 168 M108 120 Q118 145 124 168" stroke="#38bdf8" stroke-width="2.5" fill="none"/><ellipse cx="80" cy="174" rx="54" ry="12" fill="#38bdf8" opacity="0.35"/>`,
+        18: `<circle cx="80" cy="48" r="20" fill="#fde047" opacity="0.9"/><circle cx="73" cy="44" r="16" fill="${p.bg1}"/><rect x="24" y="88" width="18" height="62" fill="#334155" stroke="${p.primary}"/><rect x="118" y="88" width="18" height="62" fill="#334155" stroke="${p.primary}"/><path d="M46 146 l10-18 l10 18 z M94 146 l10-18 l10 18 z" fill="${p.secondary}"/><ellipse cx="80" cy="174" rx="52" ry="14" fill="#1d4ed8" opacity="0.45"/><circle cx="80" cy="172" r="7" fill="#f97316"/>`,
+        19: `<circle cx="80" cy="56" r="26" fill="#fde047"/><circle cx="80" cy="56" r="33" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 4"/><circle cx="34" cy="108" r="10" fill="#f59e0b"/><circle cx="126" cy="108" r="10" fill="#f59e0b"/><circle cx="80" cy="116" r="10" fill="${p.primary}"/><path d="M80 128 L64 166 M80 128 L96 166 M56 124 L104 124" stroke="${p.primary}" stroke-width="3" stroke-linecap="round"/>`,
+        20: `<circle cx="80" cy="42" r="12" fill="${p.primary}"/><path d="M36 48 Q64 32 80 54 Q96 32 124 48" stroke="#fff" stroke-width="3" fill="none"/><polygon points="80,58 68,94 92,94" fill="#fde047"/><line x1="68" y1="80" x2="92" y2="80" stroke="#ef4444" stroke-width="2.5"/><circle cx="48" cy="138" r="7" fill="${p.primary}"/><path d="M48 146 v24" stroke="${p.primary}" stroke-width="2.5"/><circle cx="80" cy="132" r="8" fill="${p.primary}"/><path d="M80 142 v28" stroke="${p.primary}" stroke-width="2.5"/><circle cx="112" cy="138" r="7" fill="${p.primary}"/><path d="M112 146 v24" stroke="${p.primary}" stroke-width="2.5"/>`,
+        21: `<ellipse cx="80" cy="104" rx="42" ry="56" fill="none" stroke="#10b981" stroke-width="6" stroke-dasharray="8 3"/><ellipse cx="80" cy="104" rx="42" ry="56" fill="none" stroke="${p.primary}" stroke-width="1.2"/><circle cx="80" cy="76" r="9" fill="${p.primary}"/><path d="M80 87 L66 124 L84 142 M80 94 L58 84 M80 94 L102 84" stroke="${p.primary}" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M58 112 Q80 128 102 106" stroke="${p.accent}" stroke-width="3" fill="none"/><circle cx="24" cy="30" r="6" fill="${p.primary}" opacity="0.7"/><circle cx="136" cy="30" r="6" fill="${p.primary}" opacity="0.7"/><circle cx="24" cy="176" r="6" fill="${p.primary}" opacity="0.7"/><circle cx="136" cy="176" r="6" fill="${p.primary}" opacity="0.7"/>`
+      };
+      return scenes[idx] || scenes[0];
+    }
+    function drawSuitSymbol(suit, cx, cy, scale, p) {
+      if (suit === 'wands') return `<g transform="translate(${cx},${cy}) scale(${scale})"><rect x="-3" y="-22" width="6" height="44" rx="3" fill="#b45309" stroke="${p.primary}" stroke-width="1.2"/><path d="M-3 -8 L-10 -14 M3 2 L10 -4 M-3 10 L-9 5" stroke="#22c55e" stroke-width="2" stroke-linecap="round"/><circle cx="0" cy="-24" r="3.5" fill="#fde047"/></g>`;
+      if (suit === 'cups') return `<g transform="translate(${cx},${cy}) scale(${scale})"><path d="M-13 -16 H13 L9 2 C7 8 -7 8 -9 2 Z" fill="${p.primary}" stroke="#38bdf8" stroke-width="1.2"/><rect x="-2.5" y="6" width="5" height="12" fill="${p.primary}"/><ellipse cx="0" cy="19" rx="10" ry="3" fill="${p.secondary}"/><path d="M-9 -12 Q0 -7 9 -12" stroke="#38bdf8" stroke-width="1.8" fill="none"/></g>`;
+      if (suit === 'swords') return `<g transform="translate(${cx},${cy}) scale(${scale})"><polygon points="0,-26 4,-18 3,10 -3,10 -4,-18" fill="#e2e8f0" stroke="#38bdf8" stroke-width="1"/><rect x="-11" y="9" width="22" height="3.5" rx="1.5" fill="${p.primary}"/><rect x="-2" y="12.5" width="4" height="9" fill="#78350f"/><circle cx="0" cy="23" r="3" fill="${p.primary}"/></g>`;
+      return `<g transform="translate(${cx},${cy}) scale(${scale})"><circle cx="0" cy="0" r="18" fill="${p.secondary}" stroke="${p.primary}" stroke-width="2"/><polygon points="0,-13 4,-4 13,-4 6,2 8,11 0,6 -8,11 -6,2 -13,-4 -4,-4" fill="none" stroke="${p.bg2}" stroke-width="1.6"/></g>`;
+    }
+    function getMinorArcanaScene(card, p) {
+      const n = card.numVal, suit = card.category;
+      if (n >= 11) {
+        const crowns = {
+          11: `<path d="M64 46 L72 36 L80 44 L88 36 L96 46 Z" fill="${p.accent}"/>`,
+          12: `<path d="M62 48 L80 28 L98 48 Z" fill="${p.secondary}" stroke="${p.primary}"/>`,
+          13: `<path d="M60 46 L68 32 L80 42 L92 32 L100 46 Z" fill="${p.primary}"/>`,
+          14: `<path d="M58 46 L65 28 L74 40 L80 24 L86 40 L95 28 L102 46 Z" fill="${p.primary}" stroke="#ef4444" stroke-width="0.8"/>`
+        };
+        return `${crowns[n]}<circle cx="80" cy="64" r="13" fill="${p.primary}"/><path d="M46 168 C46 112 60 88 80 88 C100 88 114 112 114 168 Z" fill="${p.secondary}" opacity="0.85" stroke="${p.primary}" stroke-width="1.2"/>${drawSuitSymbol(suit, 80, 128, 1.15, p)}`;
+      }
+      if (n === 1) return `<circle cx="80" cy="96" r="44" fill="none" stroke="${p.primary}" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M44 152 Q64 136 80 146 Q96 136 116 152 Q104 168 80 166 Q56 168 44 152 Z" fill="#fff" opacity="0.85"/>${drawSuitSymbol(suit, 80, 92, 1.65, p)}`;
+      const pip = {
+        2: [[80, 62], [80, 142]], 3: [[80, 52], [80, 102], [80, 152]],
+        4: [[52, 64], [108, 64], [52, 140], [108, 140]],
+        5: [[50, 60], [110, 60], [80, 102], [50, 144], [110, 144]],
+        6: [[52, 56], [108, 56], [52, 102], [108, 102], [52, 148], [108, 148]],
+        7: [[52, 54], [108, 54], [80, 78], [52, 106], [108, 106], [52, 150], [108, 150]],
+        8: [[52, 50], [108, 50], [52, 85], [108, 85], [52, 120], [108, 120], [52, 155], [108, 155]],
+        9: [[48, 50], [112, 50], [48, 85], [112, 85], [80, 102], [48, 120], [112, 120], [48, 155], [112, 155]],
+        10: [[48, 48], [112, 48], [80, 68], [48, 88], [112, 88], [48, 118], [112, 118], [80, 138], [48, 158], [112, 158]]
+      };
+      const scale = n <= 4 ? 0.85 : n <= 7 ? 0.65 : 0.54;
+      return (pip[n] || [[80, 102]]).map(([x, y]) => drawSuitSymbol(suit, x, y, scale, p)).join('');
+    }
+    function generateTeaLeafSVG(card, uid) {
+      const sym = {
+        clover: `<circle cx="72" cy="82" r="9" fill="#34d399"/><circle cx="88" cy="82" r="9" fill="#34d399"/><circle cx="72" cy="98" r="9" fill="#10b981"/><circle cx="88" cy="98" r="9" fill="#10b981"/><path d="M80 98 Q84 116 74 124" stroke="#34d399" stroke-width="2.5" fill="none"/>`,
+        ring: `<circle cx="80" cy="96" r="18" fill="none" stroke="#fbbf24" stroke-width="4"/><polygon points="80,66 88,76 80,82 72,76" fill="#38bdf8"/>`,
+        owl: `<ellipse cx="80" cy="96" rx="18" ry="22" fill="#d97706"/><circle cx="73" cy="88" r="5" fill="#fef08a"/><circle cx="87" cy="88" r="5" fill="#fef08a"/><circle cx="73" cy="88" r="2" fill="#000"/><circle cx="87" cy="88" r="2" fill="#000"/><polygon points="77,94 83,94 80,100" fill="#fbbf24"/>`,
+        mountain: `<polygon points="38,122 72,68 106,122" fill="#92400e"/><polygon points="66,122 96,76 124,122" fill="#d97706"/><polygon points="65,79 72,68 79,79" fill="#fff"/>`,
+        ship: `<path d="M46 106 H114 L102 122 H58 Z" fill="#b45309"/><line x1="80" y1="64" x2="80" y2="106" stroke="#fde68a" stroke-width="2.5"/><polygon points="80,66 108,98 80,98" fill="#fef3c7"/><polygon points="78,72 56,98 78,98" fill="#fde68a"/>`,
+        key: `<circle cx="80" cy="74" r="12" fill="none" stroke="#fbbf24" stroke-width="3.5"/><line x1="80" y1="86" x2="80" y2="124" stroke="#fbbf24" stroke-width="3.5"/><path d="M80 110 H92 M80 120 H90" stroke="#fbbf24" stroke-width="3"/>`,
+        heart: `<path d="M80 118 C52 98 54 70 80 84 C106 70 108 98 80 118 Z" fill="#f43f5e"/>`,
+        butterfly: `<ellipse cx="64" cy="86" rx="14" ry="10" fill="#f59e0b"/><ellipse cx="96" cy="86" rx="14" ry="10" fill="#f59e0b"/><ellipse cx="66" cy="104" rx="11" ry="8" fill="#fbbf24"/><ellipse cx="94" cy="104" rx="11" ry="8" fill="#fbbf24"/><line x1="80" y1="74" x2="80" y2="114" stroke="#fff" stroke-width="2.5"/>`,
+        dragon: `<path d="M54 112 Q60 72 88 76 Q106 80 96 98 Q84 112 108 118" stroke="#f59e0b" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="92" cy="76" r="6" fill="#ef4444"/>`,
+        anchor: `<circle cx="80" cy="70" r="6" fill="none" stroke="#fbbf24" stroke-width="2.5"/><line x1="80" y1="76" x2="80" y2="118" stroke="#fbbf24" stroke-width="3"/><line x1="66" y1="86" x2="94" y2="86" stroke="#fbbf24" stroke-width="2.5"/><path d="M56 104 Q80 128 104 104" stroke="#fbbf24" stroke-width="3" fill="none"/>`,
+        cloud: `<path d="M54 108 H108 A12 12 0 0 0 104 86 A16 16 0 0 0 74 82 A13 13 0 0 0 54 108 Z" fill="#94a3b8"/>`,
+        sun: `<circle cx="80" cy="94" r="18" fill="#fde047"/><circle cx="80" cy="94" r="24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>`,
+        moon: `<path d="M74 72 A22 22 0 1 0 102 110 A17 17 0 1 1 74 72 Z" fill="#fde68a"/>`,
+        bridge: `<path d="M42 112 Q80 76 118 112" stroke="#fbbf24" stroke-width="4" fill="none"/><line x1="42" y1="114" x2="118" y2="114" stroke="#38bdf8" stroke-width="2.5"/>`,
+        compass: `<circle cx="80" cy="94" r="22" fill="none" stroke="#fbbf24" stroke-width="2"/><polygon points="80,74 85,94 80,114 75,94" fill="#ef4444"/>`,
+        crown: `<path d="M54 110 L60 80 L72 96 L80 74 L88 96 L100 80 L106 110 Z" fill="#fbbf24"/>`,
+        letter: `<rect x="52" y="78" width="56" height="36" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><polyline points="52,78 80,98 108,78" fill="none" stroke="#d97706" stroke-width="2"/>`,
+        tree: `<rect x="76" y="100" width="8" height="22" fill="#92400e"/><circle cx="80" cy="84" r="20" fill="#10b981"/><circle cx="66" cy="92" r="13" fill="#059669"/><circle cx="94" cy="92" r="13" fill="#059669"/>`,
+        hourglass: `<polygon points="62,70 98,70 80,94" fill="none" stroke="#fbbf24" stroke-width="2.5"/><polygon points="62,118 98,118 80,94" fill="#fbbf24" stroke="#fbbf24" stroke-width="2"/>`,
+        fox: `<polygon points="62,76 72,94 58,96" fill="#f97316"/><polygon points="98,76 88,94 102,96" fill="#f97316"/><polygon points="60,86 100,86 80,116" fill="#ea580c"/>`,
+        cup: `<path d="M58 82 H102 L96 110 C92 118 68 118 64 110 Z" fill="#fef3c7"/><path d="M102 88 C112 88 112 104 99 104" stroke="#fef3c7" stroke-width="3" fill="none"/>`,
+        feather: `<path d="M62 118 Q76 82 104 68 Q94 98 62 118 Z" fill="#f8fafc"/><line x1="58" y1="122" x2="98" y2="74" stroke="#fbbf24" stroke-width="1.5"/>`,
+        star: `<polygon points="80,68 86,86 106,86 90,98 96,116 80,104 64,116 70,98 54,86 74,86" fill="#fde047"/>`,
+        scales: `<line x1="80" y1="70" x2="80" y2="118" stroke="#fbbf24" stroke-width="2.5"/><line x1="56" y1="82" x2="104" y2="82" stroke="#fbbf24" stroke-width="2.5"/><polygon points="56,82 48,100 64,100" fill="#fde68a"/><polygon points="104,82 96,100 112,100" fill="#fde68a"/>`,
+        lotus: `<ellipse cx="80" cy="94" rx="8" ry="20" fill="#f472b6"/><ellipse cx="66" cy="98" rx="8" ry="16" transform="rotate(-28 66 98)" fill="#ec4899"/><ellipse cx="94" cy="98" rx="8" ry="16" transform="rotate(28 94 98)" fill="#ec4899"/>`,
+        book: `<rect x="52" y="76" width="28" height="36" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><rect x="80" y="76" width="28" height="36" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>`,
+        candle: `<rect x="72" y="88" width="16" height="32" rx="2" fill="#fef3c7"/><path d="M80 66 Q88 78 80 86 Q72 78 80 66 Z" fill="#f59e0b"/>`,
+        coins: `<circle cx="72" cy="100" r="13" fill="#f59e0b" stroke="#fef08a" stroke-width="1.5"/><circle cx="90" cy="92" r="13" fill="#fbbf24" stroke="#fff" stroke-width="1.5"/>`,
+        dove: `<path d="M56 96 Q74 78 96 86 Q88 102 106 108 Q78 116 56 96 Z" fill="#f8fafc"/>`,
+        crossroads: `<line x1="80" y1="68" x2="80" y2="122" stroke="#d97706" stroke-width="3"/><polygon points="54,80 96,80 102,85 96,90 54,90" fill="#fbbf24"/><polygon points="106,96 64,96 58,101 64,106 106,106" fill="#f59e0b"/>`
+      };
+      return `
+        <svg viewBox="0 0 160 210" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(card.name)}">
+          <defs><radialGradient id="teabg_${uid}" cx="50%" cy="46%" r="55%"><stop offset="0%" stop-color="#4d2208"/><stop offset="100%" stop-color="#1b0c03"/></radialGradient></defs>
+          <rect x="2" y="2" width="156" height="206" rx="12" fill="url(#teabg_${uid})" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="1.5"/>
+          <ellipse cx="80" cy="158" rx="52" ry="12" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.7"/>
+          <circle cx="80" cy="95" r="54" fill="#241106" stroke="#fbbf24" stroke-width="2"/>
+          <circle cx="80" cy="95" r="47" fill="none" stroke="#d97706" stroke-width="1" stroke-dasharray="3 3"/>
+          ${sym[card.sym] || sym.clover}
+        </svg>`;
+    }
+
+    // =========================================================================
+    // 3. SPREADS, TOPICS & DECKS
+    // =========================================================================
+    const SPREADS = [
+      { count: 1, name: '1 Lá — Thông Điệp Nhanh', short: 'Thông điệp', desc: 'Câu trả lời trực diện (Có/Không/Lời khuyên) hoặc năng lượng chủ đạo trong ngày.', positions: ['Thông Điệp Cốt Lõi & Lời Khuyên'] },
+      { count: 2, name: '2 Lá — Lựa Chọn & Đối Chiếu', short: 'Đối chiếu', desc: 'So sánh hai phương án A và B, hoặc Tình huống hiện tại và Hành động nên làm.', positions: ['Phương Án A / Tình Huống', 'Phương Án B / Hành Động'] },
+      { count: 3, name: '3 Lá — Quá Khứ • Hiện Tại • Tương Lai', short: 'Thời gian', desc: 'Dòng chảy thời gian kinh điển giúp nhìn rõ nguyên nhân, thực tại và xu hướng sắp tới.', positions: ['Quá Khứ (Nền tảng)', 'Hiện Tại (Trọng tâm)', 'Tương Lai (Xu hướng)'] },
+      { count: 4, name: '4 Lá — La Bàn Tứ Trụ', short: 'Tứ trụ', desc: 'Soi chiếu toàn diện 4 khía cạnh: Tình cảm, Sự nghiệp, Tài chính, Sức khỏe/Tinh thần.', positions: ['Tình Cảm & Nhân Duyên', 'Sự Nghiệp & Công Danh', 'Tài Chính & Vật Chất', 'Sức Khỏe & Tâm Thức'] },
+      { count: 5, name: '5 Lá — Ngôi Sao Ngũ Hành', short: 'Ngũ hành', desc: 'Phân tích sâu tình huống, chướng ngại, yếu tố tiềm thức ẩn giấu, lời khuyên và kết quả.', positions: ['Tình Hình Hiện Tại', 'Trở Ngại / Thử Thách', 'Tiềm Thức / Yếu Tố Ẩn', 'Lời Khuyên Định Hướng', 'Kết Quả Dự Kiến'] },
+      { count: 6, name: '6 Lá — Lục Giác Mối Quan Hệ', short: 'Quan hệ', desc: 'Chuyên sâu cho tình yêu hoặc hợp tác: bạn, đối phương, điểm chung, thử thách, lời khuyên, tương lai.', positions: ['Năng Lượng Của Bạn', 'Năng Lượng Đối Phương', 'Sợi Dây Kết Nối', 'Thử Thách Cần Vượt Qua', 'Lời Khuyên Cho Hai Người', 'Triển Vọng Tương Lai'] },
+      { count: 7, name: '7 Lá — Móng Ngựa', short: 'Móng ngựa', desc: 'Toàn cảnh 7 góc độ từ quá khứ, hiện tại, ảnh hưởng ẩn, môi trường đến kết quả cuối.', positions: ['Quá Khứ Ảnh Hưởng', 'Hiện Tại', 'Tương Lai Ẩn Giấu', 'Trở Ngại Chính', 'Môi Trường & Người Xung Quanh', 'Hành Động Tốt Nhất', 'Kết Quả Sau Cùng'] },
+      { count: 8, name: '8 Lá — Bát Quái Vận Mệnh', short: 'Bát quái', desc: '8 phương vị cuộc sống: Bản mệnh, Tài lộc, Giao tiếp, Gia đạo, Sáng tạo, Công việc, Đối tác, Chuyển hóa.', positions: ['1. Bản Mệnh & Nội Lực', '2. Tài Lộc & Giá Trị', '3. Giao Tiếp & Học Hỏi', '4. Gia Đạo & Gốc Rễ', '5. Tình Yêu & Sáng Tạo', '6. Công Việc & Sức Khỏe', '7. Đối Tác & Hôn Nhân', '8. Bước Ngoặt Chuyển Hóa'] },
+      { count: 9, name: '9 Lá — Ma Trận Tâm • Cảm • Hành', short: 'Ma trận', desc: 'Ma trận 3x3: 3 mốc thời gian (Quá khứ/Hiện tại/Tương lai) trên 3 tầng Tâm trí, Cảm xúc, Hành động.', positions: ['Quá Khứ: Tâm Trí', 'Hiện Tại: Tâm Trí', 'Tương Lai: Tâm Trí', 'Quá Khứ: Cảm Xúc', 'Hiện Tại: Cảm Xúc', 'Tương Lai: Cảm Xúc', 'Quá Khứ: Hành Động', 'Hiện Tại: Hành Động', 'Tương Lai: Hành Động'] },
+      { count: 10, name: '10 Lá — Thập Tự Celtic', short: 'Celtic', desc: 'Trải bài kinh điển và sâu sắc nhất của Tarot, giải mã toàn bộ vận mệnh, nội tâm và kết cục.', positions: ['1. Hiện Tại (Cốt lõi vấn đề)', '2. Thử Thách / Yếu Tố Chéo', '3. Nền Tảng Quá Khứ Xa', '4. Quá Khứ Gần (Vừa qua)', '5. Mục Tiêu / Ý Thức Cao Nhất', '6. Tương Lai Gần (Sắp tới)', '7. Thái Độ & Nội Tâm Của Bạn', '8. Môi Trường & Tác Động Bên Ngoài', '9. Hy Vọng & Nỗi Sợ Thầm Kín', '10. Kết Cục Tổng Thể'] }
+    ];
+
+    const TOPICS = [
+      { key: 'Tổng quan vận trình', icon: 'fa-globe', samples: ['Năng lượng tổng quan và điều tôi cần lưu tâm nhất trong 3 tháng tới là gì?', 'Tôi nên tập trung vào điều gì trong giai đoạn này?', 'Điều gì đang cản trở sự tiến triển của tôi?'] },
+      { key: 'Tình yêu & Mối quan hệ', icon: 'fa-heart', samples: ['Mối quan hệ hiện tại của tôi đang hướng tới đâu và tôi nên làm gì để hòa hợp hơn?', 'Người ấy đang nghĩ gì về tôi?', 'Người cũ có quay lại hay tôi nên mở lòng đón duyên mới?'] },
+      { key: 'Sự nghiệp & Công danh', icon: 'fa-briefcase', samples: ['Tôi có nên nắm bắt cơ hội thay đổi công việc hoặc dự án mới trong giai đoạn này không?', 'Con đường sự nghiệp của tôi sẽ ra sao trong 6 tháng tới?', 'Tôi cần cải thiện điều gì để được thăng tiến?'] },
+      { key: 'Tài chính & Đầu tư', icon: 'fa-coins', samples: ['Vận trình tài chính sắp tới của tôi có điểm sáng hay rủi ro nào cần đề phòng?', 'Tôi có nên đầu tư hoặc chi một khoản lớn trong thời gian tới không?', 'Làm sao để dòng tiền của tôi ổn định hơn?'] },
+      { key: 'Phát triển bản thân & Tâm linh', icon: 'fa-seedling', samples: ['Bài học tâm thức lớn nhất mà vũ trụ đang muốn gửi gắm cho tôi lúc này là gì?', 'Tôi cần buông bỏ điều gì để nhẹ lòng hơn?', 'Thế mạnh nội tại nào của tôi đang bị bỏ quên?'] },
+      { key: 'Quyết định & Lựa chọn', icon: 'fa-code-branch', samples: ['Giữa hai hướng đi hiện tại, lựa chọn nào phù hợp với bản mệnh và tương lai của tôi hơn?', 'Tôi có nên đồng ý với đề nghị này không?', 'Nếu tôi chọn đi tiếp, điều gì sẽ xảy ra?'] }
+    ];
+    const DECKS = [
+      { key: 'rws', name: 'Rider-Waite Smith', sub: 'Cổ điển, biểu tượng dễ hiểu', icon: 'fa-sun', color: 'text-gold-200' },
+      { key: 'marseilles', name: 'Tarot of Marseilles', sub: 'Hoàng gia Pháp cổ, hình học', icon: 'fa-crown', color: 'text-pink-200' },
+      { key: 'wild', name: 'The Wild Unknown', sub: 'Thiên nhiên, tối giản tinh tế', icon: 'fa-feather-pointed', color: 'text-stone-200' },
+      { key: 'shadowscapes', name: 'Shadowscapes', sub: 'Huyền ảo, màu nước dịu dàng', icon: 'fa-dove', color: 'text-teal-200' }
+    ];
+
+    // =========================================================================
+    // 4. STATE
+    // =========================================================================
+    const state = {
+      systemMode: 'tarot', deckStyle: 'rws', spreadCount: 3, allowReversed: true, hybridTeaCount: 2,
+      topic: TOPICS[0].key, pool: [], poolPicked: new Set(), teaPool: [],
+      selectedMainCards: [], selectedTeaCards: [], easternProfile: null,
+      reading: null, readingText: '', thinkTimer: null, thinkFinish: null
+    };
+
+    // =========================================================================
+    // 5. SETUP UI
+    // =========================================================================
+    function renderTopicChips() {
+      $('topic-chips').innerHTML = TOPICS.map(t => `<button type="button" class="chip ${t.key === state.topic ? 'on' : ''}" onclick="setTopic('${t.key.replace(/'/g, "\\'")}')"><i class="fa-solid ${t.icon} mr-1.5"></i>${esc(t.key)}</button>`).join('');
+      const topic = TOPICS.find(t => t.key === state.topic);
+      $('sample-chips').innerHTML = `<span class="text-xs text-purple-300/70 mr-1 font-semibold">Gợi ý:</span>` + topic.samples.map((s, i) => `<button type="button" class="chip" onclick="fillSampleQuestion(${i})">${esc(s.length > 52 ? s.slice(0, 50) + '…' : s)}</button>`).join('');
+    }
+    function setTopic(key) { state.topic = key; renderTopicChips(); updateSetupSummary(); }
+    function fillSampleQuestion(i) {
+      const topic = TOPICS.find(t => t.key === state.topic);
+      $('user-question').value = topic.samples[i] || topic.samples[0];
+    }
+    function renderDeckGrid() {
+      $('deck-grid').innerHTML = DECKS.map(d => `
+        <button type="button" onclick="setDeckStyle('${d.key}')" id="deck-${d.key}" class="deck-btn p-3.5 rounded-2xl border text-left transition flex items-center gap-3 ${d.key === state.deckStyle ? 'border-pink-300 bg-mystic shadow-[0_4px_16px_rgba(244,114,182,0.18)]' : 'border-white/10 bg-void/55 hover:border-pink-300/40'}">
+          <div class="w-8 h-12 rounded-lg deck-back-${d.key} shrink-0 flex items-center justify-center"><i class="fa-solid ${d.icon} ${d.color} text-xs"></i></div>
+          <div class="min-w-0"><div class="text-xs font-bold ${d.color} truncate">${d.name}</div><p class="text-[11px] text-purple-200/70 mt-0.5 leading-snug">${d.sub}</p></div>
+        </button>`).join('');
+    }
+    function setDeckStyle(style) { state.deckStyle = style; renderDeckGrid(); updateSetupSummary(); }
+    function initSpreadButtons() { renderSpreadButtons(); updateSpreadDescription(); }
+    function renderSpreadButtons() {
+      $('spread-grid').innerHTML = SPREADS.map(sp => {
+        const active = sp.count === state.spreadCount;
+        return `<button type="button" onclick="selectSpread(${sp.count})" id="spread-btn-${sp.count}" class="spread-btn p-2.5 rounded-2xl border text-center transition-all ${active ? 'bg-gradient-to-br from-pink-400/25 to-amber-300/20 border-pink-300 text-gold-200 shadow-[0_4px_14px_rgba(244,114,182,0.2)]' : 'bg-void/60 border-white/10 text-purple-200/80 hover:border-pink-300/40'}">
+          <div class="font-display font-bold text-base">${sp.count}</div><div class="text-[11px] truncate opacity-85 mt-0.5 font-semibold">${sp.short}</div></button>`;
+      }).join('');
+    }
+    function selectSpread(count) { state.spreadCount = count; renderSpreadButtons(); updateSpreadDescription(); updateSetupSummary(); }
+    function updateSpreadDescription() {
+      const sp = SPREADS.find(s => s.count === state.spreadCount);
+      $('selected-spread-badge').textContent = sp.name;
+      $('spread-desc-text').innerHTML = `<strong class="text-gold-200">${esc(sp.name)}</strong><br>${esc(sp.desc)}`;
+      $('spread-positions').innerHTML = sp.positions.map((p, i) => `<span class="px-2.5 py-1 rounded-full bg-mystic/90 border border-white/10 text-xs text-purple-100"><b class="text-pink-300 mr-1">${i + 1}.</b>${esc(p.replace(/^\d+\.\s*/, ''))}</span>`).join('');
+    }
+    function setSystemMode(mode) {
+      state.systemMode = mode;
+      const styles = {
+        on: 'mode-btn p-4 rounded-2xl border text-left transition-all flex items-start gap-3.5 bg-mystic/95 border-pink-300 shadow-[0_6px_20px_rgba(244,114,182,0.18)]',
+        off: 'mode-btn p-4 rounded-2xl border text-left transition-all flex items-start gap-3.5 bg-void/55 border-white/10 hover:border-pink-300/40'
+      };
+      ['tarot', 'tealeaf', 'hybrid'].forEach(m => { $('mode-' + m).className = m === mode ? styles.on : styles.off; });
+      const wrap = $('tarot-deck-wrapper'), box = $('hybrid-tea-count-box');
+      wrap.classList.toggle('opacity-40', mode === 'tealeaf');
+      wrap.classList.toggle('pointer-events-none', mode === 'tealeaf');
+      box.classList.toggle('hidden', mode !== 'hybrid');
+      box.classList.toggle('flex', mode === 'hybrid');
+      updateSetupSummary();
+    }
+    function updateSetupSummary() {
+      const sp = SPREADS.find(s => s.count === state.spreadCount);
+      const mode = { tarot: 'Tarot', tealeaf: 'Bài Trà', hybrid: 'Tarot + Bài Trà' }[state.systemMode];
+      const deck = state.systemMode === 'tealeaf' ? '' : ' · ' + DECKS.find(d => d.key === state.deckStyle).name;
+      $('setup-summary').textContent = `${mode} · ${sp.count} lá${deck} · ${state.topic}`;
+    }
+
+    // =========================================================================
+    // 6. EASTERN PROFILE (TỬ VI CAN CHI, NẠP ÂM & THẦN SỐ HỌC)
+    // =========================================================================
+    const CANS = ['Canh', 'Tân', 'Nhâm', 'Quý', 'Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ'];
+    const CHIS = ['Thân', 'Dậu', 'Tuất', 'Hợi', 'Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi'];
+    const NAP_AM_30 = {
+      'Giáp Tý': 'Hải Trung Kim', 'Ất Sửu': 'Hải Trung Kim', 'Bính Dần': 'Lư Trung Hỏa', 'Đinh Mão': 'Lư Trung Hỏa',
+      'Mậu Thìn': 'Đại Lâm Mộc', 'Kỷ Tỵ': 'Đại Lâm Mộc', 'Canh Ngọ': 'Lộ Bàng Thổ', 'Tân Mùi': 'Lộ Bàng Thổ',
+      'Nhâm Thân': 'Kiếm Phong Kim', 'Quý Dậu': 'Kiếm Phong Kim', 'Giáp Tuất': 'Sơn Đầu Hỏa', 'Ất Hợi': 'Sơn Đầu Hỏa',
+      'Bính Tý': 'Giản Hạ Thủy', 'Đinh Sửu': 'Giản Hạ Thủy', 'Mậu Dần': 'Thành Đầu Thổ', 'Kỷ Mão': 'Thành Đầu Thổ',
+      'Canh Thìn': 'Bạch Lạp Kim', 'Tân Tỵ': 'Bạch Lạp Kim', 'Nhâm Ngọ': 'Dương Liễu Mộc', 'Quý Mùi': 'Dương Liễu Mộc',
+      'Giáp Thân': 'Tuyền Trung Thủy', 'Ất Dậu': 'Tuyền Trung Thủy', 'Bính Tuất': 'Ốc Thượng Thổ', 'Đinh Hợi': 'Ốc Thượng Thổ',
+      'Mậu Tý': 'Tích Lịch Hỏa', 'Kỷ Sửu': 'Tích Lịch Hỏa', 'Canh Dần': 'Tùng Bách Mộc', 'Tân Mão': 'Tùng Bách Mộc',
+      'Nhâm Thìn': 'Trường Lưu Thủy', 'Quý Tỵ': 'Trường Lưu Thủy', 'Giáp Ngọ': 'Sa Trung Kim', 'Ất Mùi': 'Sa Trung Kim',
+      'Bính Thân': 'Sơn Hạ Hỏa', 'Đinh Dậu': 'Sơn Hạ Hỏa', 'Mậu Tuất': 'Bình Địa Mộc', 'Kỷ Hợi': 'Bình Địa Mộc',
+      'Canh Tý': 'Bích Thượng Thổ', 'Tân Sửu': 'Bích Thượng Thổ', 'Nhâm Dần': 'Kim Bạch Kim', 'Quý Mão': 'Kim Bạch Kim',
+      'Giáp Thìn': 'Phú Đăng Hỏa', 'Ất Tỵ': 'Phú Đăng Hỏa', 'Bính Ngọ': 'Thiên Hà Thủy', 'Đinh Mùi': 'Thiên Hà Thủy',
+      'Mậu Thân': 'Đại Trạch Thổ', 'Kỷ Dậu': 'Đại Trạch Thổ', 'Canh Tuất': 'Thoa Xuyến Kim', 'Tân Hợi': 'Thoa Xuyến Kim',
+      'Nhâm Tý': 'Tang Đố Mộc', 'Quý Sửu': 'Tang Đố Mộc', 'Giáp Dần': 'Đại Khê Thủy', 'Ất Mão': 'Đại Khê Thủy',
+      'Bính Thìn': 'Sa Trung Thổ', 'Đinh Tỵ': 'Sa Trung Thổ', 'Mậu Ngọ': 'Thiên Thượng Hỏa', 'Kỷ Mùi': 'Thiên Thượng Hỏa',
+      'Canh Thân': 'Thạch Lựu Mộc', 'Tân Dậu': 'Thạch Lựu Mộc', 'Nhâm Tuất': 'Đại Hải Thủy', 'Quý Hợi': 'Đại Hải Thủy'
+    };
+    const TAM_HOP = [['Thân', 'Tý', 'Thìn'], ['Dần', 'Ngọ', 'Tuất'], ['Tỵ', 'Dậu', 'Sửu'], ['Hợi', 'Mão', 'Mùi']];
+    const LUC_XUNG = { 'Tý': 'Ngọ', 'Ngọ': 'Tý', 'Sửu': 'Mùi', 'Mùi': 'Sửu', 'Dần': 'Thân', 'Thân': 'Dần', 'Mão': 'Dậu', 'Dậu': 'Mão', 'Thìn': 'Tuất', 'Tuất': 'Thìn', 'Tỵ': 'Hợi', 'Hợi': 'Tỵ' };
+    function canChiOf(year) {
+      const can = CANS[year % 10], chi = CHIS[year % 12];
+      const canVal = { 'Giáp': 1, 'Ất': 1, 'Bính': 2, 'Đinh': 2, 'Mậu': 3, 'Kỷ': 3, 'Canh': 4, 'Tân': 4, 'Nhâm': 5, 'Quý': 5 }[can];
+      const chiVal = { 'Tý': 0, 'Sửu': 0, 'Ngọ': 0, 'Mùi': 0, 'Dần': 1, 'Mão': 1, 'Thân': 1, 'Dậu': 1, 'Thìn': 2, 'Tỵ': 2, 'Tuất': 2, 'Hợi': 2 }[chi];
+      let sum = canVal + chiVal; if (sum > 5) sum -= 5;
+      const label = `${can} ${chi}`;
+      return { can, chi, label, napAm: NAP_AM_30[label] || '', menh: { 1: 'Kim', 2: 'Thủy', 3: 'Hỏa', 4: 'Thổ', 5: 'Mộc' }[sum] };
+    }
+    function chiRelation(c1, c2) {
+      if (c1 === c2) return 'Trùng tuổi (Thái Tuế bản mệnh): năm cần tự chủ và giữ bình tĩnh.';
+      if (LUC_XUNG[c1] === c2) return `Lục Xung (${c1} xung ${c2}): dễ có biến động lớn hoặc thay đổi môi trường.`;
+      if (TAM_HOP.some(g => g.includes(c1) && g.includes(c2))) return `Tam Hợp (${c1} – ${c2}): dễ gặp quý nhân đồng hành và thuận lợi hợp tác.`;
+      return '';
+    }
+    const LIFE_PATH = { 1: 'tiên phong, độc lập, thích tự mở đường', 2: 'hòa giải, tinh tế, giỏi lắng nghe', 3: 'sáng tạo, giao tiếp, truyền cảm hứng', 4: 'kỷ luật, thực tế, xây nền tảng bền', 5: 'tự do, linh hoạt, thích khám phá', 6: 'trách nhiệm, yêu thương, chăm lo', 7: 'chiêm nghiệm, phân tích, tìm chân lý', 8: 'quyền lực, thực tế, nhạy với tài lộc', 9: 'nhân ái, rộng lượng, hướng tới hoàn thiện', 11: 'trực giác mạnh, truyền cảm hứng (số bậc thầy)', 22: 'kiến tạo điều lớn lao (số bậc thầy)', 33: 'chữa lành và phụng sự (số bậc thầy)' };
+    function updateEasternProfile() {
+      const val = $('birthdate-input').value;
+      const badge = $('numerology-badge'), textEl = $('numerology-text'), note = $('birth-note'), prev = $('birth-preview');
+      if (!val) { state.easternProfile = null; badge.classList.add('hidden'); badge.classList.remove('flex'); note.classList.add('hidden'); prev.classList.add('hidden'); return; }
+      const [yStr, mStr, dStr] = val.split('-');
+      const year = parseInt(yStr, 10), month = parseInt(mStr, 10), day = parseInt(dStr, 10);
+      const cc = canChiOf(year);
+      const digits = `${year}${month}${day}`.split('').map(Number);
+      let lp = digits.reduce((a, b) => a + b, 0);
+      while (lp > 9 && lp !== 11 && lp !== 22 && lp !== 33) lp = String(lp).split('').map(Number).reduce((a, b) => a + b, 0);
+      state.easternProfile = { birthDate: `${dStr}/${mStr}/${yStr}`, canChi: cc.label, chi: cc.chi, napAm: cc.napAm, menh: cc.menh, lifePath: lp };
+      textEl.textContent = `${cc.label} • ${cc.napAm} (${cc.menh}) • Số ${lp}`;
+      badge.classList.remove('hidden'); badge.classList.add('flex');
+      prev.innerHTML = `<div><strong class="text-gold-200">Can Chi:</strong> ${esc(cc.label)} · <strong class="text-gold-200">Nạp Âm:</strong> ${esc(cc.napAm)}</div><div><strong class="text-gold-200">Số chủ đạo ${lp}:</strong> ${esc(LIFE_PATH[lp] || '')}</div>`;
+      prev.classList.remove('hidden');
+      const nearTet = month === 1 || (month === 2 && day <= 20);
+      note.classList.toggle('hidden', !nearTet);
+      if (nearTet) note.textContent = 'Lưu ý: ngày sinh gần Tết, tuổi Can Chi tính theo năm âm lịch có thể lệch 1 năm.';
+    }
+
+    // =========================================================================
+    // 7. SHUFFLE & PICK
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; }
+      return copy;
+    }
+    function getQuestion() { return $('user-question').value.trim(); }
+    function startShuffleRitual() {
+      cancelThinking();
+      state.allowReversed = $('allow-reversed').checked;
+      state.hybridTeaCount = parseInt($('hybrid-tea-count').value, 10) || 2;
+      state.selectedMainCards = []; state.selectedTeaCards = []; state.reading = null; state.poolPicked = new Set();
+      state.pool = shuffleArray(state.systemMode === 'tealeaf' ? TEA_LEAF_DECK : FULL_TAROT_DECK);
+      state.teaPool = shuffleArray(TEA_LEAF_DECK);
+
+      $('picking-stage').classList.remove('hidden');
+      $('spread-board').classList.add('hidden');
+      $('ai-reading-section').classList.add('hidden');
+      $('shuffle-visual').classList.remove('hidden');
+      $('card-pool-container').classList.add('hidden');
+      $('pick-slots').classList.add('hidden');
+      $('auto-pick-btn').classList.add('hidden'); $('undo-btn').classList.add('hidden');
+      $('picking-phase-label').textContent = 'Đang xào bài...';
+      $('picking-instruction').textContent = 'Tập trung tâm trí vào câu hỏi của bạn';
+      $('ritual-question').textContent = getQuestion() ? `“${getQuestion()}”` : '';
+      $('pick-counter-badge').textContent = `Đã chọn: 0 / ${state.spreadCount}`;
+      updateStepper(2);
+      $('picking-stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      setTimeout(() => {
+        $('shuffle-visual').classList.add('hidden');
+        $('card-pool-container').classList.remove('hidden');
+        $('pick-slots').classList.remove('hidden');
+        $('auto-pick-btn').classList.remove('hidden');
+        $('picking-phase-label').textContent = state.systemMode === 'tealeaf' ? 'Bộ Bài Trà đã sẵn sàng' : 'Bộ bài Tarot đã sẵn sàng';
+        $('picking-instruction').textContent = `Chạm chọn ${state.spreadCount} lá bài thu hút bạn nhất`;
+        renderFaceDownPool(); renderSlots();
+      }, 1050);
+    }
+    function getDeckBackClass() { return state.systemMode === 'tealeaf' ? 'deck-back-tealeaf' : `deck-back-${state.deckStyle}`; }
+    function renderFaceDownPool() {
+      const back = getDeckBackClass();
+      const icon = state.systemMode === 'tealeaf' ? 'fa-mug-hot text-amber-300/75' : 'fa-moon text-gold-200/75';
+      $('card-pool-grid').innerHTML = state.pool.map((_, i) => `
+        <button type="button" id="pool-card-${i}" onclick="pickCardFromPool(${i})" aria-label="Chọn lá bài số ${i + 1}" style="animation-delay:${Math.min(i * 9, 450)}ms"
+          class="pool-tile ${back}"><i class="fa-solid ${icon} text-[10px]"></i></button>`).join('');
+    }
+    function renderSlots() {
+      const sp = SPREADS.find(s => s.count === state.spreadCount);
+      $('pick-slots').innerHTML = sp.positions.map((p, i) => {
+        const filled = i < state.selectedMainCards.length;
+        return `<div class="slot ${filled ? 'filled' : ''} px-3 py-2 flex items-center gap-2 text-xs ${filled ? 'text-gold-200 font-semibold' : 'text-purple-200/65'}">
+          <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${filled ? 'bg-gold-400 text-void' : 'bg-white/10'}">${filled ? '<i class="fa-solid fa-check"></i>' : i + 1}</span>
+          <span class="max-w-[9rem] truncate">${esc(p.replace(/^\d+\.\s*/, ''))}</span></div>`;
+      }).join('');
+      $('undo-btn').classList.toggle('hidden', state.selectedMainCards.length === 0);
+    }
+    function pickCardFromPool(index) {
+      if (state.selectedMainCards.length >= state.spreadCount || state.poolPicked.has(index)) return;
+      const sp = SPREADS.find(s => s.count === state.spreadCount);
+      const posIndex = state.selectedMainCards.length;
+      const card = state.pool[index];
+      const isTea = state.systemMode === 'tealeaf';
+      state.poolPicked.add(index);
+      state.selectedMainCards.push({
+        type: isTea ? 'tealeaf' : 'tarot', card, isReversed: isTea ? false : (state.allowReversed && Math.random() < 0.35),
+        position: sp.positions[posIndex] || `Vị trí ${posIndex + 1}`, flipped: false, poolIndex: index
+      });
+      const btn = $('pool-card-' + index);
+      if (btn) { btn.classList.add('picked'); btn.disabled = true; btn.innerHTML = `<span class="font-display font-bold text-gold-200 text-sm">${posIndex + 1}</span>`; }
+      $('pick-counter-badge').textContent = `Đã chọn: ${state.selectedMainCards.length} / ${state.spreadCount}`;
+      renderSlots();
+      if (state.selectedMainCards.length === state.spreadCount) finalizeCardSelection();
+    }
+    function undoPick() {
+      const last = state.selectedMainCards.pop();
+      if (!last) return;
+      state.poolPicked.delete(last.poolIndex);
+      const btn = $('pool-card-' + last.poolIndex);
+      if (btn) { btn.classList.remove('picked'); btn.disabled = false; btn.innerHTML = `<i class="fa-solid ${state.systemMode === 'tealeaf' ? 'fa-mug-hot text-amber-300/75' : 'fa-moon text-gold-200/75'} text-[10px]"></i>`; }
+      $('pick-counter-badge').textContent = `Đã chọn: ${state.selectedMainCards.length} / ${state.spreadCount}`;
+      renderSlots();
+    }
+    function autoPickRemaining() {
+      const free = shuffleArray(state.pool.map((_, i) => i).filter(i => !state.poolPicked.has(i)));
+      while (state.selectedMainCards.length < state.spreadCount && free.length) pickCardFromPool(free.pop());
+    }
+    function finalizeCardSelection() {
+      if (state.systemMode === 'hybrid') state.selectedTeaCards = state.teaPool.slice(0, state.hybridTeaCount).map(c => ({ card: c, flipped: false }));
+      setTimeout(() => { $('picking-stage').classList.add('hidden'); renderSpreadBoard(); }, 400);
+    }
+
+    // =========================================================================
+    // 8. BOARD & CARDS
+    // =========================================================================
+    function getDeckThemeStyles() {
+      switch (state.deckStyle) {
+        case 'marseilles': return { border: 'border-pink-300/70', accent: 'text-pink-200' };
+        case 'wild': return { border: 'border-stone-300/70', accent: 'text-stone-100' };
+        case 'shadowscapes': return { border: 'border-teal-300/70', accent: 'text-teal-200' };
+        default: return { border: 'border-gold-300/70', accent: 'text-gold-200' };
+      }
+    }
+    const SUIT_ICON = { major: 'fa-star', wands: 'fa-fire', cups: 'fa-droplet', swords: 'fa-wind', pentacles: 'fa-mountain' };
+    function cardHTML(item, idx, sizeClass, extraClass = '') {
+      const isTea = item.type === 'tealeaf', c = item.card, theme = getDeckThemeStyles();
+      const art = generateCardSVG(c, isTea, state.deckStyle);
+      const badge = isTea
+        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/20 text-amber-200 truncate max-w-[6.5rem]">${esc(c.time)}</span>`
+        : item.isReversed
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-400/20 text-rose-200">🌙 Ngược</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-400/20 text-emerald-200">✨ Xuôi</span>`;
+      const frontBorder = isTea ? 'border-amber-300/70' : theme.border;
+      const icon = isTea ? 'fa-mug-hot' : SUIT_ICON[c.category];
+      return `
+        <div class="bcard ${sizeClass} ${extraClass} flex flex-col gap-2 fade-up" style="animation-delay:${idx * 60}ms">
+          <div class="flex items-center gap-2 px-1">
+            <span class="w-5 h-5 rounded-full bg-pink-400/20 border border-pink-300/40 text-gold-200 text-[11px] font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+            <span class="text-xs font-bold text-purple-100 truncate" title="${esc(item.position)}">${esc(item.position.replace(/^\d+\.\s*/, ''))}</span>
+          </div>
+          <div class="perspective-1000 w-full aspect-[2/3.15] cursor-pointer group mystic-card-glow rounded-2xl" role="button" tabindex="0" aria-label="Lật lá bài vị trí ${idx + 1}" onclick="toggleFlipMainCard(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFlipMainCard(${idx});}">
+            <div id="main-card-inner-${idx}" class="card-inner ${item.flipped ? 'is-flipped' : ''}">
+              <div class="card-face card-back ${getDeckBackClass()} flex items-center justify-center p-3 text-center">
+                <div class="w-full h-full border border-white/20 rounded-xl flex flex-col items-center justify-center gap-2.5 p-2 bg-black/15">
+                  <div class="w-11 h-11 rounded-full bg-pink-400/20 border border-pink-300/50 flex items-center justify-center group-hover:scale-110 transition"><i class="fa-solid ${isTea ? 'fa-mug-hot text-amber-300' : 'fa-sparkles text-gold-200'} text-base"></i></div>
+                  <span class="font-display text-[11px] text-gold-200 font-bold">Chạm để lật</span>
+                </div>
+              </div>
+              <div class="card-face card-front bg-void ${frontBorder} border-2 p-2.5 flex flex-col justify-between">
+                <div class="flex items-center justify-between px-0.5 pb-1.5 gap-1">
+                  <span class="font-display font-bold text-[11px] ${isTea ? 'text-amber-200' : theme.accent} flex items-center gap-1"><i class="fa-solid ${icon} text-[9px] opacity-85"></i>${isTea ? 'TRÀ ĐẠO' : esc(c.num)}</span>
+                  ${badge}
+                </div>
+                <div class="relative flex-1 flex items-center justify-center overflow-hidden rounded-xl bg-black/25">
+                  <div class="w-full h-full ${item.isReversed ? 'rotate-180' : ''}">${art}</div>
+                </div>
+                <div class="text-center mt-2 px-1.5 py-1.5 bg-mystic/90 border border-white/10 rounded-xl">
+                  <h4 class="font-display font-bold text-[13px] text-white leading-snug truncate">${esc(c.vi)}</h4>
+                  <p class="text-[10px] font-serif italic text-purple-200/80 truncate">${esc(c.name)}</p>
+                  <button type="button" onclick="event.stopPropagation(); openMainCardDetail(${idx})" class="mt-1 text-[11px] text-pink-200 hover:text-gold-200 font-bold underline decoration-pink-300/40 underline-offset-2">Xem ý nghĩa</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+    function renderSpreadBoard() {
+      $('spread-board').classList.remove('hidden');
+      updateStepper(3);
+      const sp = SPREADS.find(s => s.count === state.spreadCount);
+      const modeLabel = state.systemMode === 'tealeaf' ? 'Bài Trà Đạo' : state.systemMode === 'hybrid' ? 'Tarot & Bài Trà' : 'Tarot';
+      $('board-title').textContent = `${sp.name} (${modeLabel})`;
+      $('board-question').textContent = getQuestion() ? `“${getQuestion()}”` : state.topic;
+      const grid = $('revealed-cards-grid');
+      const celtic = state.spreadCount === 10;
+      grid.className = celtic ? 'celtic' : 'board-wrap';
+      const size = state.spreadCount === 1 ? 'bcard-lg' : '';
+      grid.innerHTML = state.selectedMainCards.map((item, idx) => cardHTML(item, idx, size, celtic ? `cc-${idx + 1}` : '')).join('');
+      renderTeaBoard();
+      $('spread-board').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function renderTeaBoard() {
+      const board = $('hybrid-tea-board');
+      if (state.systemMode !== 'hybrid' || !state.selectedTeaCards.length) { board.classList.add('hidden'); return; }
+      board.classList.remove('hidden');
+      $('revealed-tea-grid').innerHTML = state.selectedTeaCards.map((item, idx) => {
+        const c = item.card;
+        return `
+          <div role="button" tabindex="0" onclick="toggleFlipTeaCard(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFlipTeaCard(${idx});}" class="cursor-pointer bg-mystic/90 border border-amber-300/35 hover:border-amber-300 rounded-2xl p-3.5 flex items-center gap-3.5 transition shadow-lg">
+            <div class="w-16 h-[84px] shrink-0 rounded-xl overflow-hidden border border-amber-300/35 flex items-center justify-center bg-void">
+              ${item.flipped ? generateCardSVG(c, true, state.deckStyle) : `<i class="fa-solid fa-mug-hot text-amber-300 text-2xl animate-pulse"></i>`}
+            </div>
+            <div class="min-w-0 flex-1">
+              ${item.flipped ? `
+                <div class="flex items-center justify-between gap-2"><h5 class="font-display font-bold text-amber-200 text-sm truncate">${esc(c.vi)}</h5><span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 shrink-0 font-semibold">${esc(c.time)}</span></div>
+                <p class="text-xs text-purple-100/90 mt-1 leading-relaxed">${esc(c.meaning)}</p>` : `
+                <div class="font-display font-bold text-amber-200 text-sm">Lá Trà bổ trợ #${idx + 1}</div>
+                <p class="text-xs text-amber-200/75 mt-0.5">Chạm để mở tín hiệu trà đạo...</p>`}
+            </div>
+          </div>`;
+      }).join('');
+    }
+    function toggleFlipMainCard(idx) {
+      const it = state.selectedMainCards[idx]; it.flipped = !it.flipped;
+      const el = $('main-card-inner-' + idx); if (el) el.classList.toggle('is-flipped', it.flipped);
+    }
+    function toggleFlipTeaCard(idx) { state.selectedTeaCards[idx].flipped = !state.selectedTeaCards[idx].flipped; renderTeaBoard(); }
+    function flipAllCards() {
+      state.selectedMainCards.forEach((c, idx) => {
+        if (c.flipped) return;
+        c.flipped = true;
+        setTimeout(() => { const el = $('main-card-inner-' + idx); if (el) el.classList.add('is-flipped'); }, idx * 100);
+      });
+      if (state.systemMode === 'hybrid') { state.selectedTeaCards.forEach(c => (c.flipped = true)); renderTeaBoard(); }
+    }
+    function openMainCardDetail(idx) {
+      const item = state.selectedMainCards[idx], c = item.card, isTea = item.type === 'tealeaf';
+      const ic = interpretCard(item, state.topic, getQuestion());
+      $('modal-card-body').innerHTML = `
+        <div class="flex flex-col sm:flex-row items-center gap-4">
+          <div class="w-28 h-[147px] shrink-0 rounded-2xl overflow-hidden shadow-lg ${item.isReversed ? 'rotate-180' : ''}">${generateCardSVG(c, isTea, state.deckStyle)}</div>
+          <div class="text-center sm:text-left">
+            <span class="text-xs font-bold text-pink-300">${esc(item.position)}</span>
+            <h4 class="font-display text-xl font-bold text-white mt-0.5">${esc(c.vi)} — ${esc(c.name)}</h4>
+            <p class="text-xs text-purple-200/80 mt-1">${isTea ? 'Thời gian ứng nghiệm: ' + esc(c.time) : esc(c.suitVi) + ' • ' + esc(c.elementFull)}</p>
+            <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold tone-${ic.cls}">${ic.toneLabel}</span>
+          </div>
+        </div>
+        <div class="space-y-3 pt-3 border-t border-white/10 text-sm">
+          <div class="p-4 rounded-2xl bg-mystic/90 border border-pink-300/25 reading-prose">
+            <div class="font-bold text-gold-200 mb-2 text-xs uppercase tracking-wider">Luận giải chi tiết · ${esc(state.topic)}</div>
+            ${ic.lines.map(l => `<p class="!mb-2 !text-sm">${md(l)}</p>`).join('')}
+          </div>
+          ${isTea ? `<div class="p-4 rounded-2xl bg-void/70 border border-amber-300/25"><div class="font-bold text-amber-200 mb-1">Ý nghĩa truyền thống</div><p class="text-purple-100 leading-relaxed">${esc(c.meaning)}</p></div>` : `
+          <div class="p-4 rounded-2xl bg-void/70 border ${!item.isReversed ? 'border-emerald-400/45' : 'border-white/10'}"><div class="font-bold text-emerald-300 mb-1">Xuôi ${!item.isReversed ? '• Đang kích hoạt' : ''}</div><p class="text-purple-100 leading-relaxed">${esc(c.up)}</p></div>
+          <div class="p-4 rounded-2xl bg-void/70 border ${item.isReversed ? 'border-rose-400/45' : 'border-white/10'}"><div class="font-bold text-rose-300 mb-1">Ngược ${item.isReversed ? '• Đang kích hoạt' : ''}</div><p class="text-purple-100 leading-relaxed">${esc(c.rev)}</p></div>`}
+        </div>`;
+      showModal('card-detail-modal');
+    }
+    function closeCardModal(e) { if (e.target.id === 'card-detail-modal') hideModal('card-detail-modal'); }
+
+    // =========================================================================
+    // 9. HIGH-ACCURACY AI ENGINE (LUẬN GIẢI BỞI CHU TUẤN ANH)
+    // =========================================================================
+    const SINH = { 'Kim': 'Thủy', 'Thủy': 'Mộc', 'Mộc': 'Hỏa', 'Hỏa': 'Thổ', 'Thổ': 'Kim' };
+    const KHAC = { 'Kim': 'Mộc', 'Mộc': 'Thổ', 'Thổ': 'Thủy', 'Thủy': 'Hỏa', 'Hỏa': 'Kim' };
+    function analyzeNguHanhCompatibility(userMenh, el) {
+      if (!userMenh || !el) return '';
+      if (userMenh === el) return `Tương hòa (${userMenh} gặp ${el}): năng lượng đồng điệu, bạn rất dễ phát huy thế mạnh tự nhiên.`;
+      if (SINH[el] === userMenh) return `Tương sinh cát lợi (${el} sinh ${userMenh}): hoàn cảnh và quý nhân đang nâng đỡ bản mệnh của bạn.`;
+      if (SINH[userMenh] === el) return `Bản mệnh xuất sinh (${userMenh} sinh ${el}): thành quả tỷ lệ thuận với sự chủ động và công sức bạn bỏ ra.`;
+      if (KHAC[userMenh] === el) return `Bạn chế ngự được (${userMenh} khắc ${el}): đủ bản lĩnh làm chủ tình thế nếu giữ được kỷ luật.`;
+      if (KHAC[el] === userMenh) return `Áp lực tôi luyện (${el} khắc ${userMenh}): có lực cản khách quan, nên mềm dẻo và kiên nhẫn hơn.`;
+      return '';
+    }
+
+    const MAJOR_TONE = [1, 1.5, 1, 1.5, 1, .5, 1.5, 1.5, 1.5, 0, 1, 1, -.5, -.5, 1, -1.5, -2, 2, -1, 2, 1, 2];
+    const MINOR_TONE = {
+      wands: [2, 1, 1.5, 1.5, -.5, 2, .5, 1.5, .5, -.5, 1, .5, 1.5, 1.5],
+      cups: [2, 2, 1.5, -.5, -1, 1, 0, 0, 2, 2, 1, 1, 1.5, 1],
+      swords: [1.5, -.5, -2, 0, -1, .5, -1, -1.5, -1.5, -2, .5, 0, .5, 1],
+      pentacles: [2, 1, 1.5, 0, -1, 1.5, .5, 1, 2, 2, 1, 1, 1.5, 1.5]
+    };
+    const TEA_TONE = { tea_11: -.3, tea_4: .4, tea_19: 0, tea_20: .2, tea_30: 0, tea_13: .5 };
+    function toneOf(item) {
+      if (item.type === 'tealeaf') { const o = TEA_TONE[item.card.id]; return o !== undefined ? o : 1.4; }
+      const c = item.card;
+      const up = c.category === 'major' ? MAJOR_TONE[c.idx] : MINOR_TONE[c.category][c.numVal - 1];
+      if (!item.isReversed) return up;
+      return up > 0 ? -Math.min(up, 2) * .35 : -up * .42;
+    }
+    const clsOfTone = t => t >= .75 ? 'pos' : t <= -.75 ? 'neg' : 'mid';
+    const TONE_LABEL = { pos: '✨ Thuận lợi', mid: '🌸 Chuyển tiếp', neg: '🌙 Cần lưu tâm' };
+
+    function posRole(p) {
+      p = p.toLowerCase();
+      if (/trở ngại|thử thách|chéo/.test(p)) return 'obstacle';
+      if (/lời khuyên|hành động|nên làm/.test(p)) return 'advice';
+      if (/đối phương|môi trường|đối tác|người xung quanh/.test(p)) return 'other';
+      if (/tiềm thức|ẩn|hy vọng|nỗi sợ/.test(p)) return 'hidden';
+      if (/kết quả|kết cục|sau cùng|triển vọng|tương lai/.test(p)) return 'future';
+      if (/quá khứ|nền tảng/.test(p)) return 'past';
+      if (/hiện tại|cốt lõi|trọng tâm|tình hình/.test(p)) return 'present';
+      if (/bạn|bản mệnh|nội tâm|thái độ|mục tiêu/.test(p)) return 'self';
+      return 'generic';
+    }
+    const ROLE_W = { future: 1.55, present: 1.25, advice: 1.35, obstacle: .75, other: 1.0, hidden: .9, past: .8, self: 1.05, generic: 1.0 };
+
+    const TOPIC_LENS = {
+      'Tổng quan vận trình': { ctx: 'Nhìn tổng thể vận trình', focus: 'nhịp sống chung của bạn', risk: 'sự phân tán và lo xa', act: 'một ưu tiên rõ ràng trong tuần này' },
+      'Tình yêu & Mối quan hệ': { ctx: 'Trong chuyện tình cảm', focus: 'sự gắn kết giữa hai người', risk: 'suy diễn và im lặng kéo dài', act: 'một cuộc trò chuyện chân thành và dịu dàng' },
+      'Sự nghiệp & Công danh': { ctx: 'Về công việc và sự nghiệp', focus: 'năng lực và lộ trình công danh', risk: 'ôm đồm hoặc nóng vội', act: 'một mục tiêu công việc đo lường được trong 14 ngày' },
+      'Tài chính & Đầu tư': { ctx: 'Về tài chính và dòng tiền', focus: 'tài sản và nền tảng vật chất', risk: 'quyết định theo cảm tính nhất thời', act: 'một bảng ngân sách và quy tắc kiểm soát rủi ro' },
+      'Phát triển bản thân & Tâm linh': { ctx: 'Trên hành trình nội tâm', focus: 'sự bình an và trưởng thành bên trong', risk: 'tự trách bản thân quá khắt khe', act: '15 phút tĩnh tâm hoặc viết nhật ký mỗi tối' },
+      'Quyết định & Lựa chọn': { ctx: 'Trước ngã rẽ lựa chọn', focus: 'tiêu chí lựa chọn phù hợp nhất', risk: 'trì hoãn quá lâu vì sợ sai', act: 'một bảng chấm điểm ưu – nhược điểm thực tế' }
+    };
+
+    function detectSubTheme(q) {
+      const s = nd(q);
+      if (/(nguoi cu|quay lai|tai hop|chia tay)/.test(s)) return 'ex';
+      if (/(crush|to tinh|thich|don phuong|hen ho)/.test(s)) return 'crush';
+      if (/(chuyen viec|nhay viec|nghi viec|doi viec|xin viec|phong van)/.test(s)) return 'job_change';
+      if (/(thang chuc|tang luong|du an|kinh doanh|khoi nghiep)/.test(s)) return 'career_growth';
+      if (/(thi cu|hoc tap|hoc bong|do dat)/.test(s)) return 'study';
+      return '';
+    }
+
+    const ROLE_LINES = {
+      past: ['**Vai trò quá khứ:** Lá bài cho thấy nguyên nhân gốc rễ từ giai đoạn trước vẫn còn dư âm ảnh hưởng đến cách bạn nhìn nhận vấn đề hôm nay.', '**Vai trò nền tảng:** Đây là bài học hoặc sự kiện đã đặt viên gạch đầu tiên cho hoàn cảnh hiện tại.'],
+      present: ['**Vai trò hiện tại:** Đây là năng lượng thực tế nhất đang bao quanh bạn ngay lúc này, phản ánh đúng bản chất sự việc chứ không chỉ là mong muốn chủ quan.', '**Vai trò trọng tâm:** Mọi chuyển động lúc này đều xoay quanh thông điệp của lá bài này.'],
+      future: ['**Vai trò xu hướng tương lai:** Đây là kết quả tự nhiên đang thành hình nếu bạn giữ nhịp độ hiện tại. Bạn hoàn toàn có thể chủ động cải thiện nó bằng hành động đúng.', '**Vai trò đích đến:** Lá bài phác họa bức tranh sắp tới; sự chuẩn bị ngay từ bây giờ sẽ quyết định mức độ trọn vẹn.'],
+      obstacle: ['**Vai trò trở ngại:** Lá bài chỉ đích danh nút thắt cần tháo gỡ. Nhận diện đúng lực cản này giúp bạn không tốn công sức vào sai chỗ.', '**Vai trò thử thách:** Đây là bài kiểm tra lớn nhất của giai đoạn này; vượt qua được nó, cục diện sẽ mở ra rất thoáng.'],
+      advice: ['**Vai trò lời khuyên:** Đây là chiến lược khôn ngoan nhất trải bài gợi ý bạn áp dụng ngay trong thực tế.', '**Vai trò định hướng:** Hãy xem lá bài này như kim chỉ nam hành động cho 1–2 tuần tới.'],
+      other: ['**Vai trò đối phương / môi trường:** Lá bài phản chiếu tâm thế của người liên quan hoặc tác động bên ngoài lên câu chuyện của bạn.', '**Vai trò góc nhìn đối diện:** Để hiểu chính xác hơn, hãy lắng nghe và đối thoại nhẹ nhàng thay vì tự đoán.'],
+      hidden: ['**Vai trò tiềm thức / yếu tố ẩn:** Đây là kỳ vọng, cảm xúc hoặc nỗi lo thầm kín đang âm thầm chi phối quyết định của bạn.', '**Vai trò điều ẩn giấu:** Có một khía cạnh bên trong bạn hoặc tình huống chưa được nói ra thành lời.'],
+      self: ['**Vai trò bản thân:** Lá bài soi chiếu nội lực, thái độ và phần quyền lực mà bạn kiểm soát hoàn toàn.', '**Vai trò tâm thế:** Cách bạn giữ vững bình tĩnh và phản hồi sẽ định hình kết quả chung.'],
+      generic: ['**Vai trò liên kết:** Lá bài là mắt xích quan trọng nối liền nguyên nhân và kết quả trong toàn trải bài.', '**Vai trò bổ trợ:** Đặt cạnh các lá xung quanh, lá bài làm rõ thêm sắc thái của tình huống.']
+    };
+
+    const PAIR_SYNERGIES = [
+      [['maj_0', 'maj_21'], 'Cặp **The Fool & The World**: một chu kỳ cũ khép lại trọn vẹn để mở ra hành trình hoàn toàn mới ở tầm cao hơn.'],
+      [['maj_6', 'cups_2'], 'Cặp **The Lovers & 2 Cốc**: nhân duyên và sự đồng điệu sâu sắc, rất thuận cho cam kết hoặc hợp tác chân thành.'],
+      [['maj_16', 'maj_17'], 'Cặp **The Tower & The Star**: sau biến cố hoặc sự thật bất ngờ là ánh sáng hy vọng và chữa lành rõ rệt.'],
+      [['maj_2', 'maj_18'], 'Cặp **High Priestess & The Moon**: trực giác đang rất nhạy bén, nhưng vẫn còn thông tin ẩn; hãy quan sát thêm trước khi vội kết luận.'],
+      [['maj_13', 'maj_19'], 'Cặp **Death & The Sun**: khép lại dứt khoát điều cũ kỹ sẽ mở đường trực tiếp tới thành công và sự sáng tỏ.'],
+      [['maj_15', 'maj_6'], 'Cặp **The Devil & The Lovers**: sức hút rất mạnh nhưng cần tỉnh táo trước sự ràng buộc hoặc phụ thuộc cảm xúc.'],
+      [['maj_9', 'swords_9'], 'Cặp **The Hermit & 9 Kiếm**: suy nghĩ quá nhiều khi ở một mình dễ khuếch đại nỗi lo; nên chia sẻ với người tin cậy.'],
+      [['maj_1', 'wands_1'], 'Cặp **The Magician & Át Gậy**: ý chí và cảm hứng hội tụ cùng lúc — thời điểm rất đẹp để bắt tay hành động.'],
+      [['maj_10', 'pentacles_10'], 'Cặp **Wheel of Fortune & 10 Tiền**: vận hội xoay chiều tích cực gắn với nền tảng tài chính và gia đình bền vững.']
+    ];
+    function detectSynergies(items) {
+      const ids = new Set(items.map(i => i.card.id));
+      return PAIR_SYNERGIES.filter(([pair]) => pair.every(id => ids.has(id))).map(([, msg]) => msg);
+    }
+
+    function getTopicContextNote(card, isReversed, topic, subTheme) {
+      if (subTheme === 'ex') {
+        if (card.category === 'cups') return isReversed ? 'Cảm xúc cũ vẫn còn vướng bận nhưng chưa đủ độ chín để hàn gắn ngay.' : 'Vẫn còn tình cảm và sự hoài niệm giữa hai người; cơ hội nói chuyện lại khá rõ.';
+        if (card.category === 'swords') return 'Cần đối diện thẳng thắn với nguyên nhân rạn nứt trước đây thay vì chỉ nhớ kỷ niệm đẹp.';
+      } else if (subTheme === 'job_change') {
+        if (card.category === 'wands' || card.id === 'maj_0' || card.id === 'maj_7') return isReversed ? 'Chưa nên nhảy việc vội khi chưa chuẩn bị kỹ phương án dự phòng.' : 'Tín hiệu dịch chuyển rất rõ; hãy mạnh dạn nắm bắt cơ hội mới.';
+        if (card.category === 'pentacles') return 'Hãy cân nhắc kỹ chế độ đãi ngộ, tính ổn định và lộ trình dài hạn trước khi chuyển.';
+      }
+      if (topic === 'Tình yêu & Mối quan hệ') {
+        if (card.category === 'cups') return isReversed ? 'Cảm xúc đang hơi khép kín hoặc có hiểu lầm nhẹ cần được lắng nghe.' : 'Nhân duyên và sự thấu cảm là điểm sáng giúp hai người xích lại gần nhau.';
+        if (card.category === 'swords') return isReversed ? 'Nên hạ bớt cái tôi và tránh lời nói sắc nhọn gây tổn thương.' : 'Sự rõ ràng, thẳng thắn sẽ giúp tháo gỡ khúc mắc thay vì đoán ý nhau.';
+        if (card.category === 'pentacles') return 'Tình cảm cần được chứng minh bằng sự quan tâm thực tế và thời gian đồng hành.';
+        if (card.category === 'wands') return 'Sức hút và sự chủ động cao, nhưng cần giữ sự kiên nhẫn để bền lâu.';
+      } else if (topic === 'Sự nghiệp & Công danh') {
+        if (card.category === 'wands') return isReversed ? 'Động lực tạm chững hoặc kế hoạch cần sắp xếp lại thứ tự ưu tiên.' : 'Tinh thần tiên phong và sự chủ động sẽ giúp bạn ghi điểm rõ rệt.';
+        if (card.category === 'pentacles') return 'Công việc đòi hỏi sự tỉ mỉ, uy tín chuyên môn và tiến từng bước chắc chắn.';
+        if (card.category === 'swords') return 'Tư duy chiến lược, đàm phán và giấy tờ/hợp đồng là yếu tố quyết định.';
+        if (card.category === 'cups') return 'Sự hòa hợp với đồng đội và cảm hứng yêu nghề ảnh hưởng lớn tới hiệu suất.';
+      } else if (topic === 'Tài chính & Đầu tư') {
+        if (card.category === 'pentacles') return isReversed ? 'Cần rà soát lại dòng tiền, tránh chi tiêu hoặc đầu tư cảm tính.' : 'Tín hiệu thực tế rất tốt cho tích lũy, thu nhập và nền tảng tài sản.';
+        if (card.category === 'swords') return 'Hãy kiểm tra kỹ điều khoản, số liệu và tính pháp lý trước khi xuống tiền.';
+        if (card.category === 'cups') return 'Đừng để cảm xúc nhất thời hoặc sự cả nể chi phối quyết định tài chính.';
+      }
+      return '';
+    }
+
+    function interpretCard(item, topic, question = '') {
+      const lens = TOPIC_LENS[topic] || TOPIC_LENS['Tổng quan vận trình'];
+      const subTheme = detectSubTheme(question);
+      const t = toneOf(item), cls = clsOfTone(t), role = posRole(item.position);
+      const seed = hash(item.card.id + item.position + topic);
+      const c = item.card;
+      const lines = [];
+      if (item.type === 'tealeaf') {
+        lines.push(`**Biểu tượng Trà Đạo:** **${c.vi}** báo hiệu ${lc(c.meaning)} Mốc thời gian gợi ý: **${c.time}**.`);
+        lines.push(pickBy(ROLE_LINES[role], seed >> 3));
+        return { tone: t, cls, toneLabel: TONE_LABEL[cls], core: lc(c.meaning.replace(/[.;].*$/, '')), lines, role, weight: ROLE_W[role] };
+      }
+      const text = item.isReversed ? c.rev : c.up;
+      const core = lc(text.split(',')[0]);
+      const mainMsg = cls === 'pos'
+        ? `**Thông điệp chính:** ${lens.ctx}, **${c.vi}${item.isReversed ? ' (Ngược)' : ''}** mang đến tín hiệu thuận lợi: *${text}*. Điều này giúp ${lens.focus} có thêm điểm tựa vững vàng.`
+        : cls === 'mid'
+          ? `**Thông điệp chính:** ${lens.ctx}, **${c.vi}${item.isReversed ? ' (Ngược)' : ''}** mở ra trạng thái chuyển tiếp: *${text}*. Kết quả sẽ nghiêng về hướng bạn chủ động lựa chọn.`
+          : `**Thông điệp chính:** ${lens.ctx}, **${c.vi}${item.isReversed ? ' (Ngược)' : ''}** nhắc bạn lưu tâm đến nút thắt: *${text}*. Hãy cẩn trọng với ${lens.risk}.`;
+      lines.push(mainMsg);
+      const topicNote = getTopicContextNote(c, item.isReversed, topic, subTheme);
+      if (topicNote) lines.push(`**Góc nhìn chuyên sâu:** ${topicNote}`);
+      lines.push(pickBy(ROLE_LINES[role], seed >> 3));
+      if (item.isReversed) lines.push('**Lưu ý chiều Ngược:** Năng lượng của lá bài đang đi chậm lại hoặc hướng vào nội tâm, nhắc bạn điều chỉnh cách tiếp cận cũ trước khi tiến tiếp.');
+      return { tone: t, cls, toneLabel: TONE_LABEL[cls], core, lines, role, weight: ROLE_W[role] };
+    }
+
+    function detectIntent(q) {
+      const s = ' ' + q.toLowerCase() + ' ';
+      if (/(khi nào|bao giờ|lúc nào|mấy tháng|bao lâu|thời điểm nào)/.test(s)) return 'timing';
+      if (/(có nên|liệu|được không|có thể|nên hay không|phải không|có .{0,25} không)/.test(s)) return 'yesno';
+      if (/(anh ấy|cô ấy|người ấy|đối phương|crush|người yêu|người đó|họ nghĩ|nghĩ gì về tôi|nghĩ gì về mình)/.test(s)) return 'other';
+      if (/(chọn|giữa|hay là|phương án|hướng đi|a hay b)/.test(s)) return 'choice';
+      return 'general';
+    }
+    function timeOf(item) {
+      if (item.type === 'tealeaf') return item.card.time.toLowerCase();
+      const cat = item.card.category;
+      const base = { major: '1–3 tháng, gắn với một bước ngoặt lớn', wands: 'vài ngày đến 3 tuần', swords: '1–4 tuần', cups: '1–3 tháng', pentacles: '2–6 tháng' }[cat];
+      return item.isReversed ? `${base}, có thể chậm hơn dự kiến` : base;
+    }
+
+    const RANK_MEANING = { 1: 'khởi đầu mới', 2: 'lựa chọn và thế cân bằng', 3: 'hợp tác và mở rộng', 4: 'ổn định (hoặc đình trệ)', 5: 'xung đột và thử thách', 6: 'chuyển tiếp và hòa hợp', 7: 'đánh giá và kiên trì', 8: 'chuyển động và rèn luyện', 9: 'sắp hoàn tất, sức bền', 10: 'kết thúc một chu kỳ' };
+    const SUIT_ELEM_TEXT = {
+      wands: 'Bộ Gậy (Hỏa) áp đảo: nhiệt huyết, hành động và tham vọng là động cơ chính; cần kiểm soát sự nóng vội.',
+      cups: 'Bộ Cốc (Thủy) áp đảo: cảm xúc, trực giác và nhân duyên đang dẫn dắt câu chuyện.',
+      swords: 'Bộ Kiếm (Kim/Khí) áp đảo: tư duy, lời nói và các quyết định lý trí chiếm vai trò chính; tránh tự gây áp lực tinh thần.',
+      pentacles: 'Bộ Tiền (Thổ) áp đảo: vấn đề xoay quanh thực tế, công việc, tiền bạc và sự kiên nhẫn tích lũy.'
+    };
+    const SUIT_MISSING = { wands: 'thiếu lửa hành động', cups: 'thiếu tiếng nói cảm xúc', swords: 'thiếu sự rạch ròi lý trí', pentacles: 'thiếu nền tảng thực tế' };
+
+    function verdictOf(pct) {
+      if (pct >= 75) return { label: 'Cát Lợi • Thuận Buồm Xuôi Gió', color: 'from-emerald-400 to-teal-300', sum: 'Dòng năng lượng đang ủng hộ bạn rất rõ rệt.' };
+      if (pct >= 60) return { label: 'Khả Quan • Cần Kiên Định', color: 'from-lime-300 to-amber-300', sum: 'Xu hướng tích cực; hành động đều đặn sẽ biến cơ hội thành kết quả.' };
+      if (pct >= 45) return { label: 'Cân Bằng • Quyền Chọn Ở Bạn', color: 'from-amber-300 to-pink-300', sum: 'Cơ hội và thử thách ngang nhau; cách bạn lựa chọn sẽ nghiêng cán cân.' };
+      if (pct >= 30) return { label: 'Thử Thách • Cần Điều Chỉnh', color: 'from-orange-400 to-rose-300', sum: 'Đang có nút thắt cần tháo gỡ; hãy đổi cách tiếp cận nhẹ nhàng hơn.' };
+      return { label: 'Tôi Luyện • Chậm Lại & Chữa Lành', color: 'from-rose-400 to-pink-300', sum: 'Giai đoạn đòi hỏi nghỉ ngơi, buông bỏ áp lực cũ và chăm sóc bản thân.' };
+    }
+    const JOURNAL = {
+      'Tổng quan vận trình': ['Nếu một năm nữa nhìn lại, điều gì ở hiện tại bạn sẽ muốn mình đã quyết tâm hơn?', 'Điều gì đang chiếm nhiều năng lượng của tôi nhất mà không mang lại giá trị tương xứng?'],
+      'Tình yêu & Mối quan hệ': ['Tôi thật sự cần gì trong mối quan hệ này, và tôi đã nói rõ điều đó với đối phương chưa?', 'Tôi đang yêu con người thật của họ hay hình dung của chính mình?'],
+      'Sự nghiệp & Công danh': ['Nếu không sợ thất bại, tôi sẽ làm bước nào đầu tiên trong 30 ngày tới?', 'Điều gì ở công việc hiện tại tiếp thêm sinh lực cho tôi, điều gì rút cạn tôi?'],
+      'Tài chính & Đầu tư': ['Mức dự phòng tối thiểu để tôi thấy an tâm là bao nhiêu, và tôi đang cách mức đó bao xa?', 'Quyết định tài chính gần nhất của tôi xuất phát từ dữ kiện hay cảm xúc nhất thời?'],
+      'Phát triển bản thân & Tâm linh': ['Điều gì tôi đang cố giữ chặt dù thật ra đã đến lúc cần buông?', 'Khoảnh khắc nào gần đây tôi cảm thấy mình sống thật và bình an nhất?'],
+      'Quyết định & Lựa chọn': ['Nếu chỉ có 10 phút để chọn, trực giác tôi nghiêng về phương án nào và vì sao?', 'Phương án nào tôi sẽ ít hối tiếc nhất dù kết quả có ra sao?']
+    };
+
+    function buildReading() {
+      const topic = state.topic, lens = TOPIC_LENS[topic];
+      const question = getQuestion();
+      const qShown = question || 'Thông điệp tổng quan và định hướng trong giai đoạn hiện tại';
+      const sp = SPREADS.find(s => s.count === state.spreadCount);
+      const items = state.selectedMainCards, total = items.length;
+      const intent = detectIntent(question);
+      const trace = [];
+
+      const intentLabel = { timing: 'hỏi thời điểm', yesno: 'hỏi Có/Không', other: 'hỏi tâm ý người khác', choice: 'so sánh lựa chọn', general: 'luận tổng quát' }[intent];
+      trace.push({ title: 'Đọc câu hỏi & nhận diện ngữ cảnh', result: `Chủ đề: ${topic}. Dạng câu hỏi: ${intentLabel}. Trải bài ${total} lá${state.systemMode === 'hybrid' ? ` + ${state.selectedTeaCards.length} lá Bài Trà` : ''}.` });
+
+      const interps = items.map(it => interpretCard(it, topic, question));
+      let wSum = 0, tSum = 0;
+      interps.forEach(ip => { wSum += ip.weight; tSum += ip.tone * ip.weight; });
+      state.selectedTeaCards.forEach(tc => { const t = toneOf({ type: 'tealeaf', card: tc.card }); wSum += .55; tSum += t * .55; });
+      const score = tSum / wSum;
+      const pct = Math.round(Math.max(0, Math.min(100, (score + 1.5) / 3 * 100)));
+      const verdict = verdictOf(pct);
+      trace.push({ title: 'Chấm điểm năng lượng có trọng số vị trí', result: items.map((it, i) => `${it.card.vi}${it.isReversed ? ' (ngược)' : ''}: ${interps[i].tone > 0 ? '+' : ''}${interps[i].tone.toFixed(1)}`).join(' · ') + `. Chỉ số thuận lợi: ${pct}/100.` });
+
+      const tarotItems = items.filter(i => i.type === 'tarot');
+      const majors = tarotItems.filter(i => i.card.category === 'major');
+      const minors = tarotItems.filter(i => i.card.category !== 'major');
+      const reversed = items.filter(i => i.isReversed);
+      const overview = [], patterns = [];
+
+      // Storyline synthesis
+      if (total >= 2) {
+        const first = items[0], last = items[total - 1];
+        const mid = total >= 3 ? items[Math.floor(total / 2)] : null;
+        overview.push(`**Mạch truyện tổng thể:** Câu chuyện bắt đầu từ nền tảng **${first.card.vi}** (*${interps[0].core}*)${mid ? `, đi qua điểm chuyển tiếp **${mid.card.vi}** (*${interps[Math.floor(total / 2)].core}*)` : ''} và đang hướng tới **${last.card.vi}** (*${interps[total - 1].core}*).`);
+      }
+
+      if (tarotItems.length) {
+        overview.push(majors.length >= Math.ceil(tarotItems.length / 2)
+          ? `**${majors.length}/${tarotItems.length} lá là Ẩn Chính**: vấn đề bạn hỏi gắn với bước ngoặt quan trọng và bài học trưởng thành lớn.`
+          : majors.length === 0
+            ? `Toàn bộ là **Ẩn Phụ**: cục diện nằm hoàn toàn trong tầm kiểm soát và hành động hằng ngày của bạn.`
+            : `Có **${majors.length} lá Ẩn Chính** xen kẽ Ẩn Phụ: phần lớn bạn chủ động xoay chuyển được, nhưng có ${majors.length} điểm nhấn mang tính bước ngoặt.`);
+        patterns.push(`${majors.length} Ẩn Chính / ${minors.length} Ẩn Phụ`);
+        if (reversed.length === 0) overview.push('Tất cả lá đều **xuôi**: dòng chảy thông suốt, ít lực cản ngầm.');
+        else if (reversed.length > total / 2) overview.push(`**${reversed.length}/${total} lá ngược**: nội tâm đang giằng co hoặc hoàn cảnh cần tháo từng nút thắt trước khi tăng tốc.`);
+        else overview.push(`**${total - reversed.length} lá xuôi, ${reversed.length} lá ngược**: giai đoạn chuyển giao, vừa mở cơ hội vừa cần tỉnh táo điều chỉnh.`);
+        patterns.push(`${reversed.length} lá ngược`);
+      }
+
+      if (minors.length >= 2) {
+        const counts = {}; minors.forEach(m => counts[m.card.category] = (counts[m.card.category] || 0) + 1);
+        const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+        if (top[1] >= Math.max(2, Math.ceil(minors.length / 2))) { overview.push(SUIT_ELEM_TEXT[top[0]]); patterns.push(`Trội Bộ ${top[0]}`); }
+        if (total >= 6 && minors.length >= 4) {
+          const miss = ['wands', 'cups', 'swords', 'pentacles'].filter(k => !counts[k]);
+          if (miss.length === 1) overview.push(`Vắng hẳn Bộ ${miss[0]}: lưu ý nguy cơ ${SUIT_MISSING[miss[0]]}.`);
+        }
+        const byNum = {}; minors.filter(m => m.card.numVal <= 10).forEach(m => (byNum[m.card.numVal] = byNum[m.card.numVal] || []).push(m));
+        Object.entries(byNum).filter(([, v]) => v.length >= 2).forEach(([n, v]) => {
+          overview.push(`Số **${n}** lặp lại ở ${v.length} lá (${v.map(x => x.card.vi).join(', ')}): nhấn mạnh chủ đề **${RANK_MEANING[n]}**.`);
+          patterns.push(`Lặp số ${n} (${v.length}x)`);
+        });
+        const courts = tarotItems.filter(i => isCourt(i.card));
+        if (courts.length >= 2) { overview.push(`Có **${courts.length} lá Hoàng Gia** (${courts.map(c => c.card.vi).join(', ')}): nhân tố con người cụ thể quanh bạn đóng vai trò then chốt.`); patterns.push(`${courts.length} lá Hoàng Gia`); }
+      }
+
+      const synergies = detectSynergies(items);
+      synergies.forEach(s => { overview.push(s); patterns.push('Cộng hưởng cặp bài'); });
+
+      const elemDist = { Hỏa: 0, Thủy: 0, Kim: 0, Thổ: 0, Mộc: 0 };
+      tarotItems.forEach(i => { if (elemDist[i.card.element] !== undefined) elemDist[i.card.element]++; });
+      let sup = 0, ten = 0, tenEx = '', supEx = '';
+      for (let i = 0; i < tarotItems.length - 1; i++) {
+        const a = tarotItems[i].card, b = tarotItems[i + 1].card;
+        if (!a.element || !b.element || a.element === b.element) continue;
+        if (SINH[a.element] === b.element || SINH[b.element] === a.element) { sup++; supEx = supEx || `${a.vi} (${a.element}) & ${b.vi} (${b.element})`; }
+        else if (KHAC[a.element] === b.element || KHAC[b.element] === a.element) { ten++; tenEx = tenEx || `${a.vi} (${a.element}) & ${b.vi} (${b.element})`; }
+      }
+      if (sup + ten > 0) {
+        overview.push(sup >= ten ? `Tương tác Ngũ Hành liền kề thiên về **tương sinh** (${supEx}): các yếu tố hỗ trợ lẫn nhau.` : `Tương tác Ngũ Hành liền kề có **tương khắc** (${tenEx}): tồn tại lực kéo ngược giữa cảm xúc và thực tế.`);
+        patterns.push(`${sup} sinh / ${ten} khắc`);
+      }
+
+      let arc = 'steady';
+      if (total >= 3) {
+        const k = Math.ceil(total / 3);
+        const avg = a => a.reduce((s, x) => s + x, 0) / a.length;
+        const tones = interps.map(i => i.tone);
+        const diff = avg(tones.slice(-k)) - avg(tones.slice(0, k));
+        arc = diff > .55 ? 'up' : diff < -.55 ? 'down' : 'steady';
+        overview.push(arc === 'up' ? '**Mạch năng lượng đi lên**: phần sau hanh thông hơn phần đầu, nút thắt có dấu hiệu được tháo.' : arc === 'down' ? '**Mạch năng lượng đi xuống**: chặng sau nhiều thử thách hơn chặng đầu, cần chuẩn bị kỹ và không chủ quan.' : '**Mạch năng lượng ổn định**: không có biến động đột ngột; kết quả đến từ sự kiên trì đều đặn.');
+        patterns.push(arc === 'up' ? 'Mạch đi lên' : arc === 'down' ? 'Mạch đi xuống' : 'Mạch ổn định');
+      }
+      trace.push({ title: 'Tổng hợp mạch truyện, cặp bài & Ngũ Hành', result: patterns.length ? patterns.join(' · ') + '.' : 'Đọc trực tiếp theo từng vị trí.' });
+
+      let key = items[0], keyScore = -1;
+      items.forEach((it, i) => { const s = Math.abs(interps[i].tone) * interps[i].weight + (it.type === 'tarot' && it.card.category === 'major' ? 1 : 0); if (s > keyScore) { keyScore = s; key = it; } });
+      const keyIdx = items.indexOf(key);
+      const lastIdx = items.findIndex((it, i) => posRole(it.position) === 'future' && i >= total - 2);
+      const outcomeItem = items[lastIdx >= 0 ? lastIdx : total - 1];
+      const outcomeTone = toneOf(outcomeItem);
+      const obstacleItem = items.find(it => posRole(it.position) === 'obstacle');
+
+      let direct;
+      if (intent === 'yesno') {
+        const s = score * .5 + outcomeTone * .5;
+        const yn = s >= .65 ? 'Nghiêng rõ về CÓ' : s >= .12 ? 'CÓ, nhưng kèm điều kiện' : s >= -.35 ? 'CHƯA RÕ — nên chờ thêm dữ kiện' : 'Nghiêng về CHƯA NÊN vội';
+        const why = `Chỉ số năng lượng đạt ${pct}/100 với lá kết quả **${outcomeItem.card.vi}${outcomeItem.isReversed ? ' (ngược)' : ''}**.${obstacleItem ? ` Điều kiện cần lưu ý nằm ở **${obstacleItem.card.vi}**: ${interpretCard(obstacleItem, topic, question).core}.` : ''} Hãy đối chiếu thêm với thực tế trước khi chốt quyết định.`;
+        direct = { title: 'Kết luận cho câu hỏi Có / Không', headline: yn, text: why };
+      } else if (intent === 'choice' && total >= 2) {
+        const t0 = interps[0].tone, t1 = interps[1].tone;
+        const win = Math.abs(t0 - t1) < 0.25 ? 'Hai phương án cân bằng nhau' : (t0 > t1 ? `Phương án 1 (${items[0].card.vi}) sáng hơn` : `Phương án 2 (${items[1].card.vi}) sáng hơn`);
+        direct = { title: 'So sánh hai hướng đi', headline: win, text: `Hướng 1 gắn với **${items[0].card.vi}** (${interps[0].core}), trong khi hướng 2 gắn với **${items[1].card.vi}** (${interps[1].core}). Hãy chọn hướng phù hợp với giá trị ưu tiên của bạn lúc này.` };
+      } else if (intent === 'timing') {
+        direct = { title: 'Ước lượng thời điểm', headline: timeOf(outcomeItem), text: `Suy ra từ lá kết quả **${outcomeItem.card.vi}**${outcomeItem.isReversed ? ' (ngược, nhịp có thể chậm lại)' : ''}. Mốc thời gian mang tính tham khảo; sự chủ động của bạn có thể rút ngắn tiến trình.` };
+      } else if (intent === 'other') {
+        const oi = items.find(it => posRole(it.position) === 'other') || items[Math.min(1, total - 1)];
+        const oc = interpretCard(oi, topic, question);
+        direct = { title: 'Về tâm thế đối phương', headline: oc.cls === 'pos' ? 'Thái độ cởi mở, có thiện chí' : oc.cls === 'neg' ? 'Còn dè dặt hoặc đang vướng bận riêng' : 'Đang cân nhắc, chưa bộc lộ hết', text: `Qua lá **${oi.card.vi}${oi.isReversed ? ' (ngược)' : ''}** ở vị trí *${oi.position.replace(/^\d+\.\s*/, '')}*: ${oc.core}. Sự chia sẻ thẳng thắn, dịu dàng vẫn là cầu nối chắc chắn nhất.` };
+      } else {
+        direct = { title: 'Thông điệp trọng tâm từ Chu Tuấn Anh', headline: verdict.sum, text: `Lá then chốt là **${key.card.vi}${key.isReversed ? ' (ngược)' : ''}** tại vị trí *${key.position.replace(/^\d+\.\s*/, '')}*: ${interps[keyIdx].core}. Lá kết quả **${outcomeItem.card.vi}** hướng tới trạng thái ${clsOfTone(outcomeTone) === 'pos' ? 'thuận lợi và rộng mở' : clsOfTone(outcomeTone) === 'neg' ? 'thử thách cần chuẩn bị kỹ' : 'cân bằng tùy thuộc lựa chọn của bạn'}.` };
+      }
+      trace.push({ title: 'Chốt thông điệp trọng tâm', result: `Lá then chốt: ${key.card.vi}. Lá kết quả: ${outcomeItem.card.vi}. ${direct.title}: ${plain(direct.headline)}.` });
+
+      const intro = `Trải bài **${sp.name}** ${state.systemMode !== 'tealeaf' ? `(bộ ${DECKS.find(d => d.key === state.deckStyle).name})` : 'theo Bài Trà Đạo'} — luận giải bởi **Chu Tuấn Anh** cho chủ đề **${topic}**, câu hỏi: *“${qShown}”*.`;
+
+      const cards = items.map((it, i) => {
+        const ip = interps[i], c = it.card;
+        return {
+          idx: i, item: it, title: `${c.vi}${it.type === 'tarot' && it.isReversed ? ' (Ngược)' : ''}`, en: c.name, position: it.position.replace(/^\d+\.\s*/, ''), cls: ip.cls, toneLabel: ip.toneLabel,
+          kw: it.type === 'tealeaf' ? `${c.meaning} (${c.time})` : (it.isReversed ? c.rev : c.up), lines: ip.lines,
+          suit: it.type === 'tealeaf' ? 'Bài Trà' : `${c.suitVi} • ${c.elementFull}`,
+          compat: state.easternProfile && it.type === 'tarot' ? analyzeNguHanhCompatibility(state.easternProfile.menh, c.element) : ''
+        };
+      });
+      const tea = state.selectedTeaCards.map(t => ({ title: t.card.vi, en: t.card.name, time: t.card.time, meaning: t.card.meaning }));
+
+      const now = new Date(), yr = canChiOf(now.getFullYear());
+      const east = [];
+      const domEl = Object.entries(elemDist).sort((a, b) => b[1] - a[1])[0];
+      if (state.easternProfile) {
+        const ep = state.easternProfile;
+        east.push(`Tuổi **${ep.canChi}** (${ep.napAm}), bản mệnh **${ep.menh}**, Thần số chủ đạo **${ep.lifePath}** (${LIFE_PATH[ep.lifePath] || ''}).`);
+        east.push(`Năm hiện tại là **${yr.label}** (${yr.napAm} • hành **${yr.menh}**). ${analyzeNguHanhCompatibility(ep.menh, yr.menh)}`);
+        const rel = chiRelation(ep.chi, yr.chi);
+        if (rel) east.push(`Địa chi: **${rel}**`);
+        if (domEl && domEl[1] > 0) east.push(`Nguyên tố trội trong trải bài là **${domEl[0]}** (${domEl[1]} lá). ${analyzeNguHanhCompatibility(ep.menh, domEl[0])}`);
+        east.push(`Lời khuyên theo mệnh **${ep.menh}**: hãy phát huy ${{ Kim: 'sự quyết đoán, rạch ròi và kỷ luật', Mộc: 'sự linh hoạt, nhân ái và sức vươn lên', Thủy: 'sự khéo léo, trực giác và khả năng thích nghi', Hỏa: 'sự nhiệt thành, dẫn đầu và truyền cảm hứng', Thổ: 'sự điềm tĩnh, bao dung và vững chãi' }[ep.menh]}.`);
+      } else {
+        east.push(`Bạn chưa nhập ngày sinh. Năm hiện tại là **${yr.label}** (${yr.napAm} • hành ${yr.menh}). ${domEl && domEl[1] > 0 ? `Nguyên tố trội của trải bài là **${domEl[0]}**.` : ''}`);
+        east.push('Bạn có thể nhập ngày sinh ở Bước 1 để Chu Tuấn Anh đối chiếu Can Chi, Nạp Âm Ngũ Hành và Thần số học cá nhân.');
+      }
+      const timing = timeOf(outcomeItem);
+      east.push(`Nhịp thời gian: theo lá kết quả **${outcomeItem.card.vi}**, chuyển biến rõ nét có thể hội tụ trong khoảng **${timing}**.`);
+      trace.push({ title: 'Đối chiếu Tử Vi Can Chi, Nạp Âm & Ngũ Hành', result: state.easternProfile ? `${state.easternProfile.canChi} (${state.easternProfile.napAm}), năm ${yr.label} (${yr.napAm}).` : `Chưa có ngày sinh; đối chiếu năm ${yr.label}.` });
+
+      let best = items[0], bestT = -9, worst = items[0], worstT = 9;
+      items.forEach((it, i) => { if (interps[i].tone > bestT) { bestT = interps[i].tone; best = it; } if (interps[i].tone < worstT) { worstT = interps[i].tone; worst = it; } });
+      const bestIp = interps[items.indexOf(best)], worstIp = interps[items.indexOf(worst)];
+      const doList = [bestT >= .5 ? `Phát huy điểm sáng của **${best.card.vi}** (${best.position.replace(/^\d+\.\s*/, '')}): ${bestIp.core}.` : `Ưu tiên giữ nhịp độ ổn định và củng cố nền tảng thay vì mạo hiểm lớn.`, `Chuyển hóa thông điệp lá kết quả **${outcomeItem.card.vi}** thành hành động cụ thể: ${lens.act}.`];
+      const avoidList = [worstT <= -.5 ? `Cẩn trọng với **${worst.card.vi}${worst.isReversed ? ' (ngược)' : ''}**: ${worstIp.core}. Tránh sa vào ${lens.risk}.` : `Tránh chủ quan khi mọi thứ đang thuận lợi; giữ kỷ luật đều đặn.`, `Không quyết định vội vàng chỉ dựa vào cảm xúc nhất thời; luôn đối chiếu dữ kiện thực tế.`];
+      const pastItem = items.find(it => posRole(it.position) === 'past') || items[0];
+      const midItem = obstacleItem || items[Math.floor(total / 2)];
+      const steps = [
+        { when: 'Ngày 1–3 · Củng cố nền tảng', text: `Nhìn lại bối cảnh **${pastItem.card.vi}**: ${interpretCard(pastItem, topic, question).core}. Chốt 1 mục tiêu ưu tiên duy nhất.` },
+        { when: 'Ngày 4–7 · Tháo gỡ nút thắt', text: `Xử lý điểm của **${midItem.card.vi}**: ${interpretCard(midItem, topic, question).core}. Thực hiện ${lens.act}.` },
+        { when: 'Tuần 2–4 · Đón chuyển biến', text: `Giữ tâm thế vững vàng hướng tới **${outcomeItem.card.vi}**. Đánh giá lại tiến độ sau khoảng ${timing}.` }
+      ];
+      const prompt = pickBy(JOURNAL[topic], hash(items.map(i => i.card.id).join('')));
+      trace.push({ title: 'Xây dựng lộ trình hành động 3 giai đoạn', result: `Phát huy ${best.card.vi}, kiểm soát ${worst.card.vi}.` });
+
+      const caution = topic === 'Tài chính & Đầu tư' ? 'Lưu ý: luận giải mang tính tham khảo định hướng, không phải lời khuyên đầu tư tài chính.' : (/sức khỏe|bệnh|thuốc/.test(question.toLowerCase()) ? 'Lưu ý: Tarot không thay thế chẩn đoán y khoa; vấn đề sức khỏe hãy thăm khám bác sĩ.' : '');
+
+      const r = { question: qShown, topic, spread: sp.name, pct, verdict, direct, intro, overview, patterns, elemDist, tarotCount: tarotItems.length, cards, tea, east, actions: { doList, avoidList, steps, prompt }, trace, caution, intent, keyIdx, outcomeIdx: items.indexOf(outcomeItem), interps };
+      r.headline = `${verdict.sum} ${arc === 'up' ? 'Mạch bài đi lên, nút thắt sẽ dần được tháo gỡ.' : arc === 'down' ? 'Hãy cẩn trọng ở chặng cuối để giữ trọn thành quả.' : ''}`.trim();
+      return r;
+    }
+
+    function toneBadge(cls, label) { return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold tone-${cls}">${label}</span>`; }
+    function renderReading(r) {
+      const mdList = arr => `<ul>${arr.map(x => `<li>${md(x)}</li>`).join('')}</ul>`;
+      const elColors = { Hỏa: 'bg-rose-400', Thủy: 'bg-sky-400', Kim: 'bg-amber-200', Thổ: 'bg-amber-400', Mộc: 'bg-emerald-400' };
+      const elBars = r.tarotCount ? `
+        <div class="sub-panel p-5 space-y-3 mb-4">
+          <div class="flex items-center justify-between text-xs"><span class="text-gold-200 font-bold uppercase tracking-wider">Cân bằng Ngũ Hành trong trải bài</span><span class="text-purple-200/70">${r.tarotCount} lá Tarot</span></div>
+          <div class="grid grid-cols-5 gap-3 pt-1">
+            ${Object.entries(r.elemDist).map(([el, cnt]) => {
+              const w = Math.round((cnt / r.tarotCount) * 100);
+              return `<div><div class="flex justify-between text-xs mb-1"><span class="text-purple-100 font-semibold">${el}</span><span class="text-gold-200 font-bold">${cnt}</span></div><div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="el-bar ${elColors[el]}" style="width:${w}%"></div></div></div>`;
+            }).join('')}
+          </div>
+        </div>` : '';
+
+      const cardsHtml = r.cards.map(c => `
+        <div class="sub-panel p-5 flex flex-col sm:flex-row gap-4 items-start">
+          <div class="w-20 h-[105px] shrink-0 rounded-xl overflow-hidden shadow-md ${c.item.isReversed ? 'rotate-180' : ''}">${generateCardSVG(c.item.card, c.item.type === 'tealeaf', state.deckStyle)}</div>
+          <div class="min-w-0 flex-1 reading-prose">
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="text-xs font-bold text-pink-300">${c.idx + 1}. ${esc(c.position)}</span>${toneBadge(c.cls, c.toneLabel)}
+            </div>
+            <h5 class="font-display font-bold text-white text-lg">${esc(c.title)} <span class="font-serif italic text-purple-200/75 text-sm font-medium">${esc(c.en)}</span></h5>
+            <p class="!text-xs !text-purple-200/70 !mb-3">${esc(c.suit)}</p>
+            ${c.lines.map(l => `<p class="!mb-2.5">${md(l)}</p>`).join('')}
+            <div class="pt-2 mt-2 border-t border-white/10 text-xs text-purple-200/85 space-y-1">
+              <div><span class="text-gold-200 font-bold">Từ khóa gốc:</span> ${esc(c.kw)}.</div>
+              ${c.compat ? `<div><span class="text-pink-300 font-bold">Ngũ Hành bản mệnh:</span> ${esc(c.compat)}</div>` : ''}
+            </div>
+          </div>
+        </div>`).join('');
+      const teaHtml = r.tea.length ? `<div class="sub-panel p-5 border-amber-300/30 reading-prose"><h5 class="font-display text-amber-200 font-bold mb-2"><i class="fa-solid fa-mug-hot mr-2"></i>Tín hiệu từ Bài Trà</h5>${mdList(r.tea.map(t => `**${t.title}** (${t.time}): ${t.meaning}`))}</div>` : '';
+
+      $('ai-reading-content').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 fade-up">
+          <div class="lg:col-span-2 sub-panel p-5 space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <span class="text-xs font-bold text-pink-300">✨ Kết luận tổng quan</span>
+              <span class="text-xs text-purple-200/70 italic">Luận giải bởi Chu Tuấn Anh</span>
+            </div>
+            <h4 class="font-display text-xl sm:text-2xl text-gold-200 font-bold leading-snug">${esc(r.verdict.label)}</h4>
+            <p class="text-sm sm:text-base text-purple-100/95 leading-relaxed">${md(r.headline)}</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">${r.patterns.map(p => `<span class="px-2.5 py-1 rounded-full bg-void/75 border border-white/10 text-xs text-purple-200 font-semibold">${esc(p)}</span>`).join('')}</div>
+          </div>
+          <div class="sub-panel p-5 space-y-3">
+            <span class="text-xs font-bold text-pink-300">Chỉ số thuận lợi</span>
+            <div class="flex items-end gap-2"><span class="font-display text-5xl font-bold cute-gradient-text" id="pct-num">0</span><span class="text-purple-200/75 mb-1.5 font-semibold">/ 100</span></div>
+            <div class="gauge-track"><div id="gauge-fill" class="gauge-fill bg-gradient-to-r ${r.verdict.color}" style="width:0%"></div></div>
+            <p class="text-xs text-purple-200/65 leading-relaxed">Tính từ ý nghĩa từng lá, chiều xuôi/ngược và trọng số vị trí.</p>
+          </div>
+        </div>
+        <div class="sub-panel p-5 border-pink-300/30 reading-prose fade-up">
+          <span class="text-xs font-bold text-pink-300">${esc(r.direct.title)}</span>
+          <h4 class="font-display text-lg sm:text-xl text-white font-bold my-1.5">${esc(plain(r.direct.headline))}</h4>
+          <p class="!mb-0">${md(r.direct.text)}</p>
+        </div>
+        <div class="flex gap-2 overflow-x-auto pb-1" role="tablist">
+          <button class="tab-btn active" data-tab="overview" onclick="showReadingTab('overview')">Tổng quan</button>
+          <button class="tab-btn" data-tab="cards" onclick="showReadingTab('cards')">Chi tiết từng lá (${r.cards.length})</button>
+          <button class="tab-btn" data-tab="east" onclick="showReadingTab('east')">Ngũ Hành & Thời gian</button>
+          <button class="tab-btn" data-tab="action" onclick="showReadingTab('action')">Kế hoạch hành động</button>
+          <button class="tab-btn" data-tab="trace" onclick="showReadingTab('trace')">Cách suy luận</button>
+        </div>
+        <div id="rtab-overview" class="rtab reading-prose sub-panel p-5 sm:p-6"><p>${md(r.intro)}</p>${mdList(r.overview)}${r.caution ? `<p class="!text-xs !text-amber-200/85 !mb-0">${esc(r.caution)}</p>` : ''}</div>
+        <div id="rtab-cards" class="rtab hidden space-y-4">${cardsHtml}${teaHtml}</div>
+        <div id="rtab-east" class="rtab hidden reading-prose sub-panel p-5 sm:p-6">${elBars}${mdList(r.east)}</div>
+        <div id="rtab-action" class="rtab hidden space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="sub-panel p-5 reading-prose border-emerald-400/25"><h5 class="font-display text-emerald-300 font-bold mb-2"><i class="fa-solid fa-circle-check mr-2"></i>Nên làm</h5>${mdList(r.actions.doList)}</div>
+            <div class="sub-panel p-5 reading-prose border-rose-400/25"><h5 class="font-display text-rose-300 font-bold mb-2"><i class="fa-solid fa-triangle-exclamation mr-2"></i>Nên tránh</h5>${mdList(r.actions.avoidList)}</div>
+          </div>
+          <div class="sub-panel p-5 space-y-3.5"><h5 class="font-display text-gold-200 font-bold"><i class="fa-solid fa-route mr-2 text-pink-300"></i>Lộ trình hành động gợi ý</h5>
+            ${r.actions.steps.map((s, i) => `<div class="flex gap-3.5"><span class="w-7 h-7 rounded-full bg-pink-400/20 border border-pink-300/45 text-gold-200 text-xs font-bold flex items-center justify-center shrink-0">${i + 1}</span><div class="reading-prose"><div class="text-xs text-pink-300 font-bold mb-0.5">${esc(s.when)}</div><p class="!mb-0">${md(s.text)}</p></div></div>`).join('')}
+          </div>
+          <div class="sub-panel p-5 border-purple-300/25 reading-prose"><h5 class="font-display text-purple-200 font-bold mb-1"><i class="fa-solid fa-feather-pointed mr-2 text-pink-300"></i>Câu hỏi tự vấn</h5><p class="!mb-0 font-serif italic !text-xl !text-gold-200">${esc(r.actions.prompt)}</p></div>
+        </div>
+        <div id="rtab-trace" class="rtab hidden sub-panel p-5 sm:p-6 space-y-2.5">
+          <p class="text-xs text-purple-200/70 mb-2">Các bước phân tích được thực hiện cục bộ ngay trên trình duyệt của bạn.</p>
+          ${r.trace.map((t, i) => `<div class="flex gap-3 py-2 border-b border-white/10 last:border-0"><span class="w-6 h-6 rounded-full bg-pink-400/20 text-gold-200 text-xs font-bold flex items-center justify-center shrink-0">${i + 1}</span><div><div class="text-sm font-bold text-gold-200">${esc(t.title)}</div><div class="text-xs sm:text-sm text-purple-100/85 leading-relaxed mt-0.5">${esc(t.result)}</div></div></div>`).join('')}
+        </div>`;
+      requestAnimationFrame(() => setTimeout(() => {
+        const f = $('gauge-fill'); if (f) f.style.width = r.pct + '%';
+        const n = $('pct-num'); if (!n) return;
+        let v = 0; const step = Math.max(1, Math.round(r.pct / 30));
+        const t = setInterval(() => { v = Math.min(r.pct, v + step); n.textContent = v; if (v >= r.pct) clearInterval(t); }, 25);
+      }, 60));
+    }
+    function showReadingTab(name) {
+      document.querySelectorAll('.rtab').forEach(el => el.classList.toggle('hidden', el.id !== 'rtab-' + name));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    }
+    function readingToPlain(r) {
+      const L = [];
+      L.push('HUYỀN HỌC CÁC — LUẬN GIẢI BỞI CHU TUẤN ANH', `Ngày: ${new Date().toLocaleString('vi-VN')}`, `Câu hỏi: ${r.question}`, `Chủ đề: ${r.topic} | Trải bài: ${r.spread}`, '');
+      L.push(`KẾT LUẬN: ${r.verdict.label} (${r.pct}/100)`, plain(r.headline), '', `${r.direct.title.toUpperCase()}: ${plain(r.direct.headline)}`, plain(r.direct.text), '');
+      L.push('TỔNG QUAN'); r.overview.forEach(o => L.push('- ' + plain(o))); L.push('');
+      L.push('CHI TIẾT TỪNG LÁ BÀI'); r.cards.forEach(c => { L.push(`${c.idx + 1}. [${c.position}] ${c.title} (${c.en})`); c.lines.forEach(l => L.push('   ' + plain(l))); L.push('   Từ khóa: ' + c.kw); if (c.compat) L.push('   Ngũ Hành: ' + c.compat); });
+      if (r.tea.length) { L.push('', 'BÀI TRÀ'); r.tea.forEach(t => L.push(`- ${t.title} (${t.time}): ${t.meaning}`)); }
+      L.push('', 'NGŨ HÀNH & THỜI GIAN'); r.east.forEach(e => L.push('- ' + plain(e)));
+      L.push('', 'NÊN LÀM'); r.actions.doList.forEach(e => L.push('- ' + plain(e)));
+      L.push('NÊN TRÁNH'); r.actions.avoidList.forEach(e => L.push('- ' + plain(e)));
+      L.push('LỘ TRÌNH'); r.actions.steps.forEach(s => L.push(`- ${s.when}: ${plain(s.text)}`));
+      L.push('', 'Câu hỏi tự vấn: ' + r.actions.prompt); if (r.caution) L.push('', r.caution);
+      return L.join('\n');
+    }
+
+    function cancelThinking() { if (state.thinkTimer) { clearTimeout(state.thinkTimer); state.thinkTimer = null; } state.thinkFinish = null; }
+    function skipThinking() { if (state.thinkFinish) { const f = state.thinkFinish; cancelThinking(); f(); } }
+    function requestAIInterpretation() {
+      if (!state.selectedMainCards.length) return;
+      cancelThinking();
+      flipAllCards();
+      const r = buildReading();
+      state.reading = r; state.readingText = readingToPlain(r);
+      const sec = $('ai-reading-section');
+      sec.classList.remove('hidden');
+      $('ai-loading').classList.remove('hidden'); $('ai-reading-content').classList.add('hidden');
+      $('followup-chat-box').classList.add('hidden'); $('reading-actions').classList.add('hidden');
+      updateStepper(4);
+      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const list = $('think-steps');
+      list.innerHTML = r.trace.map((t, i) => `<li id="think-${i}" class="think-item"><span class="mt-0.5 w-5 h-5 rounded-full border border-pink-300/40 flex items-center justify-center text-[10px] text-gold-200 shrink-0" id="think-ic-${i}">${i + 1}</span><div><div class="text-sm font-bold text-gold-200">${esc(t.title)}</div><div class="text-xs text-purple-100/80 leading-relaxed mt-0.5 hidden" id="think-res-${i}">${esc(t.result)}</div></div></li>`).join('');
+      let i = 0;
+      const finish = () => {
+        $('ai-loading').classList.add('hidden');
+        renderReading(r);
+        $('ai-reading-content').classList.remove('hidden');
+        $('reading-actions').classList.remove('hidden');
+        renderFollowupChips(); $('chat-messages').innerHTML = '';
+        $('followup-chat-box').classList.remove('hidden');
+        saveHistory(r);
+        showToast('Chu Tuấn Anh đã hoàn tất luận giải!');
+      };
+      state.thinkFinish = finish;
+      const next = () => {
+        if (i > 0) { const p = $('think-' + (i - 1)); p.classList.remove('active'); p.classList.add('done'); $('think-ic-' + (i - 1)).innerHTML = '<i class="fa-solid fa-check"></i>'; }
+        if (i >= r.trace.length) { state.thinkTimer = setTimeout(() => { state.thinkFinish = null; finish(); }, 250); return; }
+        $('think-' + i).classList.add('active'); $('think-res-' + i).classList.remove('hidden');
+        i++; state.thinkTimer = setTimeout(next, 450);
+      };
+      next();
+    }
+    function copyReading() {
+      if (!state.readingText) return;
+      const done = () => showToast('Đã sao chép toàn bộ luận giải!');
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(state.readingText).then(done).catch(fallbackCopy);
+      else fallbackCopy();
+      function fallbackCopy() {
+        const ta = document.createElement('textarea'); ta.value = state.readingText; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { showToast('Không thể sao chép tự động.', 'error'); }
+        document.body.removeChild(ta);
+      }
+    }
+    function downloadReading() {
+      if (!state.readingText) return;
+      const blob = new Blob([state.readingText], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      a.download = `luan-giai-chu-tuan-anh-${new Date().toISOString().slice(0, 10)}.txt`;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 500);
+    }
+
+    // =========================================================================
+    // 10. FOLLOW-UP CHAT (CHU TUẤN ANH)
+    // =========================================================================
+    function renderFollowupChips() {
+      const chips = ['Hành động cụ thể 7 ngày tới?', 'Cách hóa giải trở ngại?', 'Lá nào quan trọng nhất?', 'Thời điểm ứng nghiệm?', 'Tâm ý đối phương?', 'Tương hợp Ngũ Hành của tôi?'];
+      $('followup-chips').innerHTML = chips.map(c => `<button type="button" class="chip" onclick="askSuggestedFollowup('${c}')">✦ ${c}</button>`).join('');
+    }
+    function askSuggestedFollowup(q) { $('followup-input').value = q; sendFollowupQuestion({ preventDefault() {} }); }
+    function generateFollowupReply(question) {
+      const r = state.reading, items = state.selectedMainCards, topic = state.topic, lens = TOPIC_LENS[topic];
+      const q = nd(question);
+      const first = items[0], last = items[items.length - 1];
+      const mention = items.find(it => { const v = nd(it.card.vi), n = nd(it.card.name); return q.includes(v) || q.includes(n) || q.includes(n.replace(/^the /, '')); });
+      if (mention) {
+        const i = items.indexOf(mention), ip = r.interps[i];
+        return `**${mention.card.vi}${mention.isReversed ? ' (ngược)' : ''}** ở vị trí *${mention.position.replace(/^\d+\.\s*/, '')}* nói lên: ${ip.core}.\n- ${ip.lines.slice(0, 2).map(plain).join(' ')}\n- **Ứng dụng thực tế:** hãy thực hiện ${lens.act}${ip.cls === 'neg' ? `, đồng thời tránh ${lens.risk}` : ''}.` + (i > 0 ? `\n- **Kết nối lá trước (${items[i - 1].card.vi}):** ${r.interps[i - 1].cls === ip.cls ? 'cùng chiều năng lượng, củng cố thêm xu hướng' : 'có sự chuyển sắc, đánh dấu bước ngoặt trong diễn biến'}.` : '');
+      }
+      if (/(hoa giai|vuot qua|khac phuc|tro ngai|kho khan|xau)/.test(q)) {
+        let w = 0; r.interps.forEach((ip, i) => { if (ip.tone < r.interps[w].tone) w = i; });
+        return `Điểm cần hóa giải nhất nằm ở **${items[w].card.vi}${items[w].isReversed ? ' (ngược)' : ''}** (*${items[w].position.replace(/^\d+\.\s*/, '')}*): ${r.interps[w].core}.\n- **Bước 1 (Nhận diện):** Không né tránh ${lens.risk}.\n- **Bước 2 (Hành động):** Chuyển hướng năng lượng sang ${lens.act}.\n- **Bước 3 (Điểm tựa):** Tận dụng thế mạnh từ **${items[r.keyIdx].card.vi}** để giữ vững thế chủ động.`;
+      }
+      if (/(nguoi cu|quay lai|tai hop)/.test(q)) {
+        const o = items[r.outcomeIdx];
+        const positive = r.pct >= 58;
+        return `Xét trên toàn trải bài (${r.pct}/100) với lá kết quả **${o.card.vi}**: ${positive ? 'vẫn còn sợi dây kết nối và cơ hội nói chuyện lại' : 'năng lượng hiện tại thiên về khép lại để chữa lành hơn là quay lại vội vàng'}.\n- Điều quan trọng nhất lúc này là giải quyết gốc rễ vấn đề cũ thay vì chỉ lặp lại cảm xúc trước kia.`;
+      }
+      if (/(7 ngay|hanh dong|lam gi|nen lam|ke hoach|buoc tiep)/.test(q))
+        return `Lộ trình hành động Chu Tuấn Anh gợi ý từ trải bài:\n` + r.actions.steps.map(s => `- **${s.when}:** ${s.text}`).join('\n');
+      if (/(quan trong nhat|then chot|la nao|noi bat)/.test(q)) {
+        const k = items[r.keyIdx];
+        return `Lá then chốt là **${k.card.vi}${k.isReversed ? ' (ngược)' : ''}** tại *${k.position.replace(/^\d+\.\s*/, '')}*: ${r.interps[r.keyIdx].core}.\n- Lá này giữ trọng số cao nhất${k.card.category === 'major' ? ' và thuộc bộ Ẩn Chính' : ''}, đóng vai trò trục xoay của toàn trải bài.`;
+      }
+      if (/(khi nao|bao gio|thoi diem|may thang|bao lau)/.test(q)) {
+        const o = items[r.outcomeIdx];
+        return `Theo lá kết quả **${o.card.vi}**, mốc ứng nghiệm ước tính khoảng **${timeOf(o)}**.\n- Mốc này có thể rút ngắn nếu bạn chủ động thực hiện ${lens.act}.`;
+      }
+      if (/(doi phuong|nguoi ay|nguoi kia|nghi gi|anh ay|co ay|ho nghi)/.test(q)) {
+        const t = items.find(it => posRole(it.position) === 'other') || items[Math.min(1, items.length - 1)];
+        const ti = r.interps[items.indexOf(t)];
+        return `Qua lá **${t.card.vi}${t.isReversed ? ' (ngược)' : ''}** (*${t.position.replace(/^\d+\.\s*/, '')}*), năng lượng đối phương ${ti.cls === 'pos' ? 'cởi mở và thiện chí' : ti.cls === 'neg' ? 'đang dè dặt hoặc có bận tâm riêng' : 'chưa bộc lộ rõ, còn cân nhắc'}: ${ti.core}.\n- Cách tốt nhất vẫn là giao tiếp chân thành, nhẹ nhàng thay vì suy đoán.`;
+      }
+      if (/(ngu hanh|tu vi|ban menh|tuoi|so chu dao|than so)/.test(q)) {
+        if (!state.easternProfile) return `Bạn chưa nhập ngày sinh ở Bước 1. Hãy nhập ngày sinh để đối chiếu chính xác Can Chi & Nạp Âm bản mệnh với trải bài.`;
+        const ep = state.easternProfile;
+        return `Với tuổi **${ep.canChi}** (${ep.napAm}, mệnh **${ep.menh}**), số chủ đạo **${ep.lifePath}**:\n` + items.filter(i => i.type === 'tarot').map(i => `- **${i.card.vi}** (hành ${i.card.element}): ${analyzeNguHanhCompatibility(ep.menh, i.card.element)}`).join('\n');
+      }
+      if (/(co nen|duoc khong|co the|lieu)/.test(q)) {
+        const s = r.pct;
+        return `Xu hướng tổng thể là **${s >= 65 ? 'nghiêng về CÓ' : s >= 45 ? 'CÓ ĐIỀU KIỆN' : 'nên CHỜ hoặc điều chỉnh thêm'}** (${s}/100, lá kết quả ${last.card.vi}).\n- Điều kiện thuận: ${r.actions.doList[0]}\n- Điểm cần tránh: ${r.actions.avoidList[0]}`;
+      }
+      return `Đối chiếu câu hỏi *“${question}”* với trải bài: điểm hội tụ nằm ở **${last.card.vi}** (*${last.position.replace(/^\d+\.\s*/, '')}*): ${last.type === 'tealeaf' ? lc(last.card.meaning) : r.interps[items.length - 1].core}.\n- **Dòng chảy chính:** từ **${first.card.vi}** đến **${last.card.vi}** (${r.verdict.label}).\n- Bạn có thể hỏi cụ thể tên một lá bài, cách hóa giải trở ngại, thời điểm hoặc kế hoạch 7 ngày tới.`;
+    }
+    function sendFollowupQuestion(e) {
+      e.preventDefault();
+      const input = $('followup-input'), q = input.value.trim();
+      if (!q || !state.reading) return;
+      const box = $('chat-messages');
+      box.insertAdjacentHTML('beforeend', `<div class="flex justify-end"><div class="max-w-[85%] rounded-2xl rounded-tr-sm bg-pink-400/20 border border-pink-300/35 px-4 py-2.5 text-sm text-gold-100">${esc(q)}</div></div>`);
+      input.value = '';
+      const tid = 'typing-' + Date.now();
+      box.insertAdjacentHTML('beforeend', `<div id="${tid}" class="flex justify-start"><div class="rounded-2xl rounded-tl-sm bg-mystic/95 border border-white/10 px-4 py-3 text-pink-200 text-xs font-semibold"><i class="fa-solid fa-sparkles fa-fade mr-1.5"></i>Chu Tuấn Anh đang đối chiếu các lá bài...</div></div>`);
+      box.scrollTop = box.scrollHeight;
+      setTimeout(() => {
+        const t = $(tid); if (t) t.remove();
+        const reply = generateFollowupReply(q);
+        const html = reply.split('\n').reduce((acc, line) => {
+          if (line.startsWith('- ')) { if (!acc.inList) { acc.out.push('<ul>'); acc.inList = true; } acc.out.push(`<li>${md(line.slice(2))}</li>`); }
+          else { if (acc.inList) { acc.out.push('</ul>'); acc.inList = false; } if (line.trim()) acc.out.push(`<p>${md(line)}</p>`); }
+          return acc;
+        }, { out: [], inList: false });
+        if (html.inList) html.out.push('</ul>');
+        box.insertAdjacentHTML('beforeend', `<div class="flex justify-start fade-up"><div class="max-w-[92%] rounded-2xl rounded-tl-sm bg-mystic/95 border border-white/10 px-4 py-3.5 text-sm text-purple-100 reading-prose"><div class="text-[11px] text-pink-300 font-bold mb-1">✨ Chu Tuấn Anh</div>${html.out.join('')}</div></div>`);
+        box.scrollTop = box.scrollHeight;
+      }, 450);
+    }
+
+    // =========================================================================
+    // 11. HISTORY & LIBRARY & RESET
+    // =========================================================================
+    const HKEY = 'hhc_history_v2';
+    function loadHistory() { try { return JSON.parse(localStorage.getItem(HKEY) || '[]'); } catch (e) { return []; } }
+    function storeHistory(arr) { try { localStorage.setItem(HKEY, JSON.stringify(arr)); } catch (e) {} }
+    function saveHistory(r) {
+      const h = loadHistory();
+      h.unshift({ ts: Date.now(), q: r.question, topic: r.topic, spread: r.spread, pct: r.pct, verdict: r.verdict.label, cards: state.selectedMainCards.map(i => i.card.vi + (i.isReversed ? ' (N)' : '')) });
+      storeHistory(h.slice(0, 20)); updateHistoryBadge();
+    }
+    function updateHistoryBadge() {
+      const n = loadHistory().length, b = $('history-count');
+      b.textContent = n; b.classList.toggle('hidden', n === 0);
+    }
+    function openHistoryModal() {
+      const h = loadHistory();
+      $('history-list').innerHTML = h.length ? h.map(x => `
+        <div class="sub-panel p-4 space-y-1.5">
+          <div class="flex items-center justify-between gap-2 text-xs text-purple-300/75"><span>${new Date(x.ts).toLocaleString('vi-VN')}</span><span class="px-2 py-0.5 rounded-full bg-pink-400/15 text-gold-200 font-bold">${x.pct}/100</span></div>
+          <div class="text-sm font-semibold text-white">${esc(x.q)}</div>
+          <div class="text-xs text-pink-200">${esc(x.topic)} · ${esc(x.spread)} · ${esc(x.verdict)}</div>
+          <div class="text-xs text-purple-200/75">${x.cards.map(esc).join(' · ')}</div>
+        </div>`).join('') : '<p class="text-sm text-purple-200/75 text-center py-8">Chưa có lần trải bài nào được lưu.</p>';
+      showModal('history-modal');
+    }
+    function clearHistory() { storeHistory([]); updateHistoryBadge(); openHistoryModal(); showToast('Đã xóa nhật ký.'); }
+
+    let activeLibraryFilter = 'all';
+    const LIB_TABS = [['all', 'Tất cả'], ['major', '22 Ẩn Chính'], ['wands', 'Gậy'], ['cups', 'Cốc'], ['swords', 'Kiếm'], ['pentacles', 'Tiền'], ['tealeaf', 'Bài Trà']];
+    function renderLibTabs() {
+      $('lib-tabs').innerHTML = LIB_TABS.map(([k, l]) => `<button onclick="filterLibrary('${k}')" class="lib-tab px-3.5 py-1.5 rounded-full text-xs transition ${k === activeLibraryFilter ? 'bg-gradient-to-r from-pink-400 to-amber-300 text-void font-bold' : (k === 'tealeaf' ? 'bg-amber-900/50 text-amber-200' : 'bg-mystic text-purple-200') + ' font-semibold hover:bg-purple-800/60'}">${l}</button>`).join('') + `<input type="text" id="lib-search" oninput="renderLibraryList()" placeholder="Tìm tên lá bài..." class="ml-auto rounded-full bg-void border border-white/15 px-3.5 py-1.5 text-xs text-white focus:border-pink-300 focus:outline-none">`;
+    }
+    function openLibraryModal() { renderLibTabs(); showModal('library-modal'); renderLibraryList(); }
+    function closeLibraryModal(e) { if (e.target.id === 'library-modal') hideModal('library-modal'); }
+    function filterLibrary(cat) { const q = $('lib-search') ? $('lib-search').value : ''; activeLibraryFilter = cat; renderLibTabs(); $('lib-search').value = q; renderLibraryList(); }
+    function renderLibraryList() {
+      const query = nd(($('lib-search') && $('lib-search').value) || '').trim();
+      let items;
+      if (activeLibraryFilter === 'tealeaf') items = TEA_LEAF_DECK.map(c => ({ ...c, isTea: true }));
+      else if (activeLibraryFilter === 'all') items = [...FULL_TAROT_DECK.map(c => ({ ...c, isTea: false })), ...TEA_LEAF_DECK.map(c => ({ ...c, isTea: true }))];
+      else items = FULL_TAROT_DECK.filter(c => c.category === activeLibraryFilter).map(c => ({ ...c, isTea: false }));
+      if (query) items = items.filter(c => nd(c.vi).includes(query) || nd(c.name).includes(query) || nd(c.up || c.meaning || '').includes(query));
+      $('library-grid').innerHTML = items.map(c => `
+        <div class="p-3.5 rounded-2xl bg-mystic/85 border border-white/10 hover:border-pink-300/45 transition flex gap-3.5 items-start">
+          <div class="w-16 h-[84px] shrink-0 rounded-xl overflow-hidden shadow-md">${generateCardSVG(c, c.isTea, state.deckStyle)}</div>
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex items-center justify-between gap-2"><h4 class="font-display font-bold text-gold-200 text-sm truncate">${esc(c.vi)}</h4><span class="text-[10px] px-2 py-0.5 rounded-full bg-void/80 border border-white/10 text-purple-200 shrink-0">${esc(c.isTea ? c.time : c.suitVi)}</span></div>
+            <p class="text-[11px] font-serif italic text-purple-200/75">${esc(c.name)}</p>
+            ${c.isTea ? `<p class="text-xs text-purple-100/90 leading-relaxed pt-1">${esc(c.meaning)}</p>` : `
+              <p class="text-[11px] text-emerald-300/95 leading-snug pt-0.5"><strong>Xuôi:</strong> ${esc(c.up)}</p>
+              <p class="text-[11px] text-rose-300/95 leading-snug"><strong>Ngược:</strong> ${esc(c.rev)}</p>`}
+          </div>
+        </div>`).join('') || '<p class="text-sm text-purple-200/75 col-span-full text-center py-8">Không tìm thấy lá bài phù hợp.</p>';
+    }
+    function resetAll() {
+      cancelThinking();
+      state.selectedMainCards = []; state.selectedTeaCards = []; state.reading = null; state.readingText = ''; state.poolPicked = new Set();
+      ['picking-stage', 'spread-board', 'ai-reading-section'].forEach(id => $(id).classList.add('hidden'));
+      updateStepper(1);
+      $('setup-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('Đã làm mới bàn trải bài!');
+    }
+
+    // =========================================================================
+    // 12. STARFIELD
+    // =========================================================================
+    function initStarfield() {
+      const canvas = $('starfield'); if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let stars = [], w = 0, h = 0;
+      function resize() {
+        w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight;
+        const count = Math.min(95, Math.floor((w * h) / 15000));
+        stars = Array.from({ length: count }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.4 + .4, alpha: Math.random() * .7 + .2, speed: Math.random() * .12 + .03, twinkle: Math.random() * .018 + .004, pink: Math.random() > .6 }));
+        if (still) draw();
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const s of stars) { ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fillStyle = s.pink ? `rgba(249,168,212,${s.alpha})` : `rgba(254,240,199,${s.alpha * .85})`; ctx.fill(); }
+      }
+      function animate() {
+        for (const s of stars) {
+          s.y -= s.speed; if (s.y < 0) { s.y = h; s.x = Math.random() * w; }
+          s.alpha += s.twinkle; if (s.alpha > 1 || s.alpha < .18) s.twinkle = -s.twinkle;
+        }
+        draw(); requestAnimationFrame(animate);
+      }
+      window.addEventListener('resize', resize); resize(); if (!still) animate();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initStarfield(); renderTopicChips(); renderDeckGrid(); initSpreadButtons();
+      setSystemMode('tarot'); updateHistoryBadge(); updateStepper(1);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') ['card-detail-modal', 'library-modal', 'history-modal'].forEach(hideModal); });
+    });
+  </script>
+</body>
+</html>
