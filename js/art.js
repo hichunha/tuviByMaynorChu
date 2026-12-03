@@ -278,8 +278,55 @@
       </svg>`;
   }
 
+  function getZodiacWheelSVG(signs, selectedId) {
+    const cur = signs.find(z => z.id === selectedId) || signs[0];
+    const items = signs.map((z, i) => {
+      const ang = (i * 30 - 90) * Math.PI / 180;
+      const x = 130 + Math.cos(ang) * 96;
+      const y = 130 + Math.sin(ang) * 96;
+      const active = z.id === selectedId;
+      return `<g class="cursor-pointer" onclick="selectZodiac('${z.id}')">
+        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${active ? 19 : 16}" fill="${active ? '#633A91' : '#291642'}" stroke="${active ? '#E7C477' : 'rgba(231,196,119,0.35)'}" stroke-width="${active ? 2 : 1.2}"/>
+        <text x="${x.toFixed(1)}" y="${(y + 5.5).toFixed(1)}" text-anchor="middle" font-size="${active ? 17 : 14}" fill="${active ? '#E7C477' : '#F8F0E8'}">${z.sym}</text>
+      </g>`;
+    }).join('');
+    return `
+      <svg viewBox="0 0 260 260" class="w-64 h-64 mx-auto select-none" xmlns="http://www.w3.org/2000/svg">
+        <defs><radialGradient id="zwGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#633A91" stop-opacity="0.55"/><stop offset="100%" stop-color="#160D27" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="130" cy="130" r="122" fill="url(#zwGlow)"/>
+        <circle cx="130" cy="130" r="96" fill="none" stroke="#E7C477" stroke-opacity="0.3" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <circle cx="130" cy="130" r="56" fill="#291642" stroke="#E7C477" stroke-width="1.8"/>
+        <text x="130" y="138" text-anchor="middle" font-size="38" fill="#E7C477">${cur.sym}</text>
+        <text x="130" y="160" text-anchor="middle" font-size="11" fill="#DFA5D2" font-weight="bold">${esc(cur.name)}</text>
+        ${items}
+      </svg>`;
+  }
+
+  function getCompatGaugeSVG(score, label) {
+    return `
+      <svg viewBox="0 0 240 150" class="w-60 h-36 mx-auto select-none" xmlns="http://www.w3.org/2000/svg">
+        <defs><radialGradient id="cgGlow" cx="50%" cy="46%" r="50%"><stop offset="0%" stop-color="#DFA5D2" stop-opacity="0.4"/><stop offset="100%" stop-color="#160D27" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="120" cy="70" r="68" fill="url(#cgGlow)"/>
+        <path d="M44 106 Q120 144 196 106 Q120 128 44 106 Z" fill="#E7C477" opacity="0.88"/>
+        <path d="M120 104 C84 78 86 38 120 54 C154 38 156 78 120 104 Z" fill="#633A91" stroke="#DFA5D2" stroke-width="2"/>
+        <text x="120" y="76" text-anchor="middle" font-size="22" font-weight="bold" fill="#F8F0E8">${score}%</text>
+        <text x="120" y="138" text-anchor="middle" font-size="12" font-weight="bold" fill="#E7C477">${esc(label)}</text>
+      </svg>`;
+  }
+
+  function getBirthMandalaSVG(lifePath) {
+    return `
+      <svg viewBox="0 0 180 180" class="w-40 h-40 mx-auto select-none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="90" cy="90" r="78" fill="none" stroke="#E7C477" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <circle cx="90" cy="90" r="56" fill="#291642" stroke="#E7C477" stroke-width="2"/>
+        <polygon points="90,22 104,68 152,68 114,96 128,144 90,116 52,144 66,96 28,68 76,68" fill="none" stroke="#DFA5D2" stroke-opacity="0.55" stroke-width="1.5"/>
+        <text x="90" y="102" text-anchor="middle" font-size="36" font-weight="bold" fill="#E7C477">${esc(lifePath)}</text>
+      </svg>`;
+  }
+
   global.MYSTIC_ART = {
     getDeckPalette, getProphetCatSVG, getHomeFeatureArt, getZodiacCatSVG,
-    getAnimatedTeacupSVG, generateCardSVG, generateTeaLeafSVG
+    getAnimatedTeacupSVG, generateCardSVG, generateTeaLeafSVG,
+    getZodiacWheelSVG, getCompatGaugeSVG, getBirthMandalaSVG
   };
 })(window);

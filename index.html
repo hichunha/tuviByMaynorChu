@@ -7,24 +7,25 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="manifest.json" />
-  <title>Mystic Cat — AI Tarot, Tea Reading &amp; Zodiac | Huyền Học Các</title>
+  <title>Mystic Cat — Huyền Học Các</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./js/kb.js"></script>
   <script src="./js/art.js"></script>
   <script src="./js/oracle.js"></script>
+  <script src="./js/numerology.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { display: ['Cinzel', 'Cormorant Garamond', 'serif'], serif: ['Cormorant Garamond', 'serif'], sans: ['Nunito', 'Quicksand', 'sans-serif'] },
+          fontFamily: { display: ['Cinzel', 'Cormorant Garamond', 'serif'], serif: ['Cormorant Garamond', 'serif'], sans: ['Nunito', 'sans-serif'] },
           colors: {
-            void: '#17131D', abyss: '#21152F', mystic: '#49316B',
-            gold: { 200: '#F1E5CE', 300: '#D8B56D', 400: '#D8B56D', 500: '#c79e4f', 600: '#a88136' },
-            blush: { 200: '#C9A8E8', 300: '#C9A8E8', 400: '#a87ed8' }
+            void: '#160D27', abyss: '#291642', mystic: '#633A91',
+            gold: { 200: '#F8F0E8', 300: '#E7C477', 400: '#E7C477', 500: '#d4ae5e', 600: '#b38d41' },
+            blush: { 200: '#DFA5D2', 300: '#DFA5D2', 400: '#c77eb7' }
           }
         }
       }
@@ -33,21 +34,20 @@
   <style>
     html { scroll-behavior: smooth; }
     body {
-      background: radial-gradient(circle at 20% 0%, #49316B 0%, #21152F 45%, #17131D 100%);
-      color: #F1E5CE;
+      background: linear-gradient(180deg, #160D27 0%, #291642 52%, #160D27 100%);
+      color: #F8F0E8;
       font-family: 'Nunito', sans-serif;
       overflow-x: hidden;
       overscroll-behavior-y: contain;
       -webkit-tap-highlight-color: transparent;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+      padding-bottom: calc(4.8rem + env(safe-area-inset-bottom));
     }
-    @media (min-width: 768px) { body { padding-bottom: env(safe-area-inset-bottom); } }
-    .nav-pill { padding: .45rem .85rem; border-radius: 9999px; font-size: .78rem; font-weight: 700; color: #C9A8E8; border: 1px solid transparent; transition: all .2s; }
-    .nav-pill:hover { color: #F1E5CE; border-color: rgba(216,181,109,.35); }
-    .nav-pill.active { background: linear-gradient(135deg, rgba(216,181,109,.22), rgba(201,168,232,.2)); color: #F1E5CE; border-color: #D8B56D; }
-    .mnav-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: .45rem .2rem; font-size: 10px; font-weight: 700; color: rgba(201,168,232,.65); transition: color .2s; }
-    .mnav-btn.active { color: #D8B56D; }
+    .home-tile { background: rgba(41, 22, 66, 0.78); border: 1px solid rgba(231, 196, 119, 0.25); border-radius: 1.15rem; padding: .9rem .6rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .45rem; transition: transform .18s, border-color .18s; }
+    .home-tile:active { transform: scale(0.97); }
+    .home-tile:hover { border-color: #E7C477; }
+    .mnav-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: .55rem .25rem; font-size: 11px; font-weight: 700; color: rgba(223,165,210,.62); transition: color .2s; }
+    .mnav-btn.active { color: #E7C477; }
     header { padding-top: env(safe-area-inset-top); }
     button, .pool-tile, .card-face { user-select: none; -webkit-user-select: none; }
     .reading-prose, input, textarea { user-select: text; -webkit-user-select: text; }
@@ -170,27 +170,30 @@
   <div id="toast-container" class="fixed top-20 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
   <div class="relative z-10 min-h-screen flex flex-col">
-    <!-- Header (Minimalist Premium Mystic) -->
-    <header class="border-b border-gold-300/15 bg-void/90 backdrop-blur-md sticky top-0 z-40">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5">
-        <div class="flex items-center justify-between gap-4">
-          <button type="button" onclick="switchView('home')" class="flex items-center gap-3 text-left group">
-            <img src="./assets/mystic-cat-mascot.svg" alt="Mystic Cat" class="w-10 h-10 rounded-xl bg-abyss border border-gold-300/30 object-contain shrink-0" />
+    <!-- Mobile App Top Bar -->
+    <header class="border-b border-gold-300/15 bg-void/92 backdrop-blur-md sticky top-0 z-40">
+      <div class="max-w-xl mx-auto px-4 py-3">
+        <!-- Home Top Bar -->
+        <div id="topbar-home" class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <img src="./assets/mystic-cat-mascot.svg" alt="Mystic Cat" class="w-10 h-10 rounded-full bg-abyss border border-gold-300/40 object-contain shrink-0" />
             <div>
-              <h1 class="font-display text-base sm:text-lg font-bold tracking-wider text-gold-200 group-hover:text-gold-300 transition">Mystic Cat</h1>
-              <p class="text-[11px] text-blush-200/70">Huyền Học Các</p>
+              <h1 class="font-display text-lg font-bold text-gold-200 leading-tight">Mystic Cat</h1>
+              <p class="text-[11px] text-blush-200/80">Huyền Học Các</p>
             </div>
+          </div>
+          <button type="button" onclick="switchView('profile')" class="w-9 h-9 rounded-full bg-abyss border border-gold-300/25 flex items-center justify-center text-gold-300 hover:border-gold-300 transition" aria-label="Cài đặt cá nhân">
+            <i class="fa-solid fa-gear"></i>
           </button>
-          <nav class="hidden md:flex items-center gap-1" aria-label="Điều hướng chính">
-            <button type="button" onclick="switchView('home')" data-view="home" class="nav-pill active">Thư viện</button>
-            <button type="button" onclick="switchView('tarot')" data-view="tarot" class="nav-pill">Tarot</button>
-            <button type="button" onclick="switchView('tea')" data-view="tea" class="nav-pill">Bói trà</button>
-            <button type="button" onclick="switchView('zodiac')" data-view="zodiac" class="nav-pill">Hoàng đạo</button>
-            <button type="button" onclick="switchView('oracle')" data-view="oracle" class="nav-pill">AI Oracle</button>
-            <button type="button" onclick="switchView('history')" data-view="history" class="nav-pill">Lịch sử <span id="history-count" class="hidden ml-1 px-1.5 rounded-full bg-gold-300/20 text-gold-300 text-[10px]"></span></button>
-          </nav>
-          <button onclick="openLibraryModal()" class="p-2 sm:px-3 sm:py-1.5 rounded-full text-blush-200/80 hover:text-gold-200 text-xs font-semibold transition flex items-center gap-1.5" title="Tra cứu 78 lá bài">
-            <i class="fa-solid fa-book-open text-gold-300"></i><span class="hidden sm:inline">Tra cứu</span>
+        </div>
+        <!-- Sub-screen Top Bar -->
+        <div id="topbar-sub" class="hidden flex items-center justify-between gap-2">
+          <button type="button" onclick="switchView('home')" class="w-9 h-9 rounded-full bg-abyss/80 border border-white/10 flex items-center justify-center text-gold-200 hover:border-gold-300/50 transition" aria-label="Quay lại">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <h2 id="subscreen-title" class="font-display text-lg font-bold text-gold-200 truncate">Mystic Cat</h2>
+          <button type="button" onclick="openLibraryModal()" class="w-9 h-9 rounded-full bg-abyss/80 border border-white/10 flex items-center justify-center text-gold-300 hover:border-gold-300/50 transition" aria-label="Thư viện">
+            <i id="subscreen-icon" class="fa-solid fa-star"></i>
           </button>
         </div>
         <!-- Compact 4-Step Progress Bar (Tarot only) -->
@@ -203,40 +206,75 @@
       </div>
     </header>
 
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+    <main class="flex-1 max-w-xl w-full mx-auto px-4 py-5 space-y-6">
 
-      <!-- VIEW: HOME (Magical Cat Library) -->
-      <section id="view-home" class="app-view space-y-6 fade-up">
-        <div class="glass-panel rounded-3xl p-5 sm:p-8 border border-gold-300/35 relative overflow-hidden">
-          <div class="flex flex-col md:flex-row items-center gap-6">
-            <div id="home-cat-mascot" class="shrink-0 cat-float"></div>
-            <div class="flex-1 text-center md:text-left space-y-2.5">
-              <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
-                <span class="px-3 py-1 rounded-full bg-gold-300/15 border border-gold-300/40 text-xs font-bold text-gold-300"><i class="fa-solid fa-fire mr-1"></i>Chuỗi khám phá: <span id="daily-streak-num">1</span> ngày</span>
-                <span id="home-zodiac-pill" class="hidden px-3 py-1 rounded-full bg-mystic border border-blush-200/40 text-xs font-bold text-blush-200"></span>
-              </div>
-              <h2 id="home-greeting" class="font-display text-2xl sm:text-3xl text-gold-200 font-bold">Chào mừng đến Thư Viện Mèo Huyền Bí</h2>
-              <p class="text-sm sm:text-base text-blush-200/90 leading-relaxed max-w-2xl">Bước vào cửa hàng tiên tri kỳ diệu cùng chú Mèo Tiên Tri: khám phá Tarot 78 lá, soi bã Trà Đạo, giải mã 12 Cung Hoàng Đạo và trò chuyện cùng AI Oracle.</p>
-              <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-1">
-                <input type="text" id="home-name-input" placeholder="Tên của bạn..." class="rounded-full bg-void/80 border border-gold-300/30 px-4 py-2 text-xs sm:text-sm text-gold-200 placeholder-blush-200/50 focus:border-gold-300 focus:outline-none w-36 sm:w-44">
-                <input type="date" id="home-birth-input" class="rounded-full bg-void/80 border border-gold-300/30 px-3.5 py-2 text-xs sm:text-sm text-gold-200 focus:border-gold-300 focus:outline-none">
-                <button type="button" onclick="saveHomeProfile()" class="px-4 py-2 rounded-full bg-gold-300 text-void font-bold text-xs sm:text-sm hover:brightness-105 transition">Lưu hồ sơ</button>
-              </div>
+      <!-- A. TRANG CHỦ -->
+      <section id="view-home" class="app-view space-y-5 fade-up">
+        <div class="glass-panel rounded-3xl p-5 text-center space-y-3 border border-gold-300/25">
+          <div id="home-cat-mascot" class="flex justify-center cat-float"></div>
+          <div class="space-y-1">
+            <div class="flex items-center justify-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-gold-300/15 border border-gold-300/35 text-[11px] font-bold text-gold-300"><i class="fa-solid fa-fire mr-1"></i><span id="daily-streak-num">1</span> ngày</span>
+              <span id="home-zodiac-pill" class="hidden px-2.5 py-0.5 rounded-full bg-mystic/60 border border-blush-200/35 text-[11px] font-bold text-blush-200"></span>
             </div>
+            <h2 id="home-greeting" class="font-display text-xl font-bold text-gold-200 pt-1">Chào bạn!</h2>
+            <p class="text-xs sm:text-sm text-blush-200/85">Hôm nay là một ngày đầy những điều kỳ diệu.</p>
           </div>
         </div>
 
-        <!-- Daily Fortune -->
-        <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-gold-300/30">
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-gold-300"><i class="fa-solid fa-sun mr-1.5"></i>Daily Fortune • Thông Điệp Hôm Nay</span>
-            <span id="daily-date-label" class="text-xs text-blush-200/75"></span>
-          </div>
-          <div id="daily-fortune-box" class="flex flex-col sm:flex-row items-center gap-4"></div>
+        <!-- Quick Grid matching Reference (3x2 + 1) -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <button type="button" onclick="switchView('daily')" class="home-tile">
+            <div class="w-11 h-11 rounded-xl bg-void/80 border border-gold-300/30 flex items-center justify-center text-gold-300 text-lg"><i class="fa-regular fa-calendar-check"></i></div>
+            <span class="font-display text-xs font-bold text-gold-200 leading-tight">Tarot<br>Hằng Ngày</span>
+          </button>
+          <button type="button" onclick="switchView('tarot')" class="home-tile">
+            <div class="w-11 h-11 rounded-xl bg-void/80 border border-gold-300/30 flex items-center justify-center text-blush-200 text-lg"><i class="fa-solid fa-wand-sparkles"></i></div>
+            <span class="font-display text-xs font-bold text-gold-200 leading-tight">Xem<br>Tarot</span>
+          </button>
+          <button type="button" onclick="switchView('tea')" class="home-tile">
+            <div class="w-11 h-11 rounded-xl bg-void/80 border border-gold-300/30 flex items-center justify-center text-gold-300 text-lg"><i class="fa-solid fa-mug-hot"></i></div>
+            <span class="font-display text-xs font-bold text-gold-200 leading-tight">Bài Trà<br>Đạo</span>
+          </button>
+          <button type="button" onclick="switchView('zodiac')" class="home-tile">
+            <div class="w-11 h-11 rounded-xl bg-void/80 border border-gold-300/30 flex items-center justify-center text-blush-200 text-lg"><i class="fa-solid fa-star-and-crescent"></i></div>
+            <span class="font-display text-xs font-bold text-gold-200 leading-tight">Cung<br>Hoàng Đạo</span>
+          </button>
+          <button type="button" onclick="switchView('compat')" class="home-tile">
+            <div class="w-11 h-11 rounded-xl bg-void/80 border border-gold-300/30 flex items-center justify-center text-blush-200 text-lg"><i class="fa-solid fa-heart"></i></div>
+            <span class="font-display text-xs font-bold text-gold-200 leading-tight">Độ Tương<br>Thích</span>
+          </button>
+          <button type="button" onclick="switchView('naming')" class="home-tile">
+            <div class="w-11 h-11 rounded-xl bg-void/80 border border-gold-300/30 flex items-center justify-center text-gold-300 text-lg"><i class="fa-solid fa-signature"></i></div>
+            <span class="font-display text-xs font-bold text-gold-200 leading-tight">Thần Số<br>Học</span>
+          </button>
+          <button type="button" onclick="switchView('birthchart')" class="home-tile col-span-3 flex-row justify-center gap-3 py-3">
+            <div class="w-10 h-10 rounded-xl bg-void/80 border border-gold-300/30 flex items-center justify-center text-gold-300 text-lg shrink-0"><i class="fa-solid fa-compass"></i></div>
+            <div class="text-left">
+              <div class="font-display text-sm font-bold text-gold-200">Giải Mã Bản Đồ Ngày Sinh</div>
+              <div class="text-[11px] text-blush-200/75">Khám phá con số chủ đạo &amp; biểu đồ vận mệnh</div>
+            </div>
+          </button>
         </div>
 
-        <!-- Feature Hub -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="home-feature-grid"></div>
+        <!-- Recent Activity -->
+        <div class="glass-panel rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-gold-300">Hoạt động gần đây</span>
+            <button type="button" onclick="switchView('history')" class="text-xs text-blush-200 hover:text-gold-300 font-semibold">Xem tất cả</button>
+          </div>
+          <div id="home-recent-list" class="space-y-2 text-xs text-blush-200/80"></div>
+        </div>
+      </section>
+
+      <!-- B. TAROT HẰNG NGÀY -->
+      <section id="view-daily" class="app-view hidden space-y-5 fade-up">
+        <div class="text-center space-y-1">
+          <div class="text-xs font-bold text-gold-300">Thông điệp hôm nay</div>
+          <div id="daily-date-label" class="text-xs text-blush-200/80"></div>
+        </div>
+        <div id="daily-card-stage" class="flex justify-center"></div>
+        <div id="daily-meaning-box" class="glass-panel rounded-3xl p-5 space-y-4"></div>
       </section>
 
       <!-- VIEW: TAROT -->
@@ -446,114 +484,187 @@
       </section>
       </div><!-- /view-tarot -->
 
-      <!-- VIEW: TEA LEAF READING -->
-      <section id="view-tea" class="app-view hidden space-y-6 fade-up">
-        <div class="glass-panel rounded-3xl p-5 sm:p-8 space-y-6 border border-gold-300/30">
-          <div class="border-b border-white/10 pb-4">
-            <span class="text-xs font-bold text-gold-300">Tea Leaf Reading • Bói Bã Trà</span>
-            <h2 class="font-display text-2xl sm:text-3xl text-gold-200 font-bold mt-1">Soi Tách Trà Tiên Tri</h2>
-            <p class="text-xs sm:text-sm text-blush-200/80 mt-1">Chọn chủ đề, nhập câu hỏi, tải ảnh tách trà thật để AI phân tích hình dạng hoặc rút biểu tượng Trà Đạo.</p>
+      <!-- D. BÀI TRÀ ĐẠO -->
+      <section id="view-tea" class="app-view hidden space-y-5 fade-up">
+        <div class="glass-panel rounded-3xl p-5 space-y-5 text-center">
+          <div id="tea-cup-art"></div>
+          <p class="text-xs text-blush-200/80">Rút một biểu tượng trà hoặc tải ảnh tách trà để khám phá thông điệp...</p>
+
+          <!-- Saucer Carousel -->
+          <div class="flex items-center justify-center gap-3">
+            <button type="button" onclick="cycleTeaSymbol(-1)" class="w-9 h-9 rounded-full bg-void/80 border border-gold-300/30 text-gold-200 flex items-center justify-center" aria-label="Biểu tượng trước"><i class="fa-solid fa-chevron-left"></i></button>
+            <div id="tea-carousel-card" class="w-36 h-48 rounded-2xl overflow-hidden border border-gold-300/40 shadow-lg"></div>
+            <button type="button" onclick="cycleTeaSymbol(1)" class="w-9 h-9 rounded-full bg-void/80 border border-gold-300/30 text-gold-200 flex items-center justify-center" aria-label="Biểu tượng tiếp"><i class="fa-solid fa-chevron-right"></i></button>
           </div>
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div class="lg:col-span-5 text-center space-y-3">
-              <div id="tea-cup-art"></div>
-              <p class="text-xs text-blush-200/75 italic">Lắng tâm nhìn vào tách trà ấm trước khi mở tín hiệu...</p>
+
+          <div id="tea-selected-info" class="sub-panel p-4 text-left space-y-2"></div>
+
+          <div class="space-y-3 text-left">
+            <div id="tea-topic-chips" class="flex flex-wrap gap-1.5"></div>
+            <textarea id="tea-question" rows="2" maxlength="260" placeholder="Nhập câu hỏi của bạn (tùy chọn)..." class="w-full rounded-2xl bg-void/80 border border-gold-300/25 px-4 py-2.5 text-sm text-gold-200 placeholder-blush-200/45 focus:border-gold-300 focus:outline-none resize-none"></textarea>
+            <div class="sub-panel p-3 space-y-2">
+              <div class="text-xs font-bold text-gold-300"><i class="fa-solid fa-camera mr-1.5"></i>Hoặc tải ảnh bã trà thật</div>
+              <input type="file" id="tea-photo-input" accept="image/*" onchange="handleTeaPhotoUpload(event)" class="block w-full text-xs text-blush-200 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-gold-300 file:text-void cursor-pointer">
+              <div id="tea-photo-status" class="hidden text-xs rounded-xl p-2.5"></div>
             </div>
-            <div class="lg:col-span-7 space-y-4">
-              <div>
-                <label class="field-label mb-2">1. Chọn chủ đề</label>
-                <div id="tea-topic-chips" class="flex flex-wrap gap-2"></div>
-              </div>
-              <div>
-                <label class="field-label mb-2">2. Câu hỏi của bạn</label>
-                <textarea id="tea-question" rows="2" maxlength="260" placeholder="Ví dụ: Sắp tới công việc của mình có chuyển biến gì mới không?" class="w-full rounded-2xl bg-void/80 border border-gold-300/30 px-4 py-3 text-sm text-gold-200 placeholder-blush-200/45 focus:border-gold-300 focus:outline-none resize-none"></textarea>
-              </div>
-              <div class="sub-panel p-4 space-y-3 border border-gold-300/25">
-                <div class="field-label"><i class="fa-solid fa-camera mr-2 text-gold-300"></i>3. Tải ảnh bã trà (tùy chọn)</div>
-                <input type="file" id="tea-photo-input" accept="image/*" onchange="handleTeaPhotoUpload(event)" class="block w-full text-xs text-blush-200 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-gold-300 file:text-void hover:file:brightness-105 cursor-pointer">
-                <div id="tea-photo-status" class="hidden text-xs rounded-xl p-3"></div>
-              </div>
-              <div class="flex flex-wrap gap-3 pt-1">
-                <button type="button" onclick="runTeaReading(false)" class="px-6 py-3 rounded-full bg-gradient-to-r from-gold-300 to-blush-200 text-void font-display font-bold text-sm hover:brightness-105 transition flex items-center gap-2"><i class="fa-solid fa-mug-hot"></i>Rút 3 Biểu Tượng Trà Đạo</button>
-              </div>
-            </div>
+          </div>
+
+          <div class="flex gap-2.5">
+            <button type="button" onclick="brewRandomTea()" class="flex-1 py-3 rounded-full bg-abyss border border-gold-300/40 text-gold-200 font-bold text-xs sm:text-sm"><i class="fa-solid fa-wand-sparkles mr-1.5 text-gold-300"></i>Nghi thức pha &amp; rút</button>
+            <button type="button" onclick="saveCurrentTeaReading()" class="flex-1 py-3 rounded-full bg-gold-300 text-void font-bold text-xs sm:text-sm"><i class="fa-solid fa-bookmark mr-1.5"></i>Lưu kết quả</button>
           </div>
         </div>
-        <div id="tea-reading-result" class="hidden glass-panel rounded-3xl p-5 sm:p-8 space-y-5 border border-gold-300/35"></div>
+        <div id="tea-reading-result" class="hidden glass-panel rounded-3xl p-5 space-y-4"></div>
       </section>
 
-      <!-- VIEW: ZODIAC -->
-      <section id="view-zodiac" class="app-view hidden space-y-6 fade-up">
-        <div class="glass-panel rounded-3xl p-5 sm:p-8 space-y-5 border border-gold-300/30">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-4">
-            <div>
-              <span class="text-xs font-bold text-gold-300">Zodiac Library • 12 Cung Hoàng Đạo</span>
-              <h2 class="font-display text-2xl sm:text-3xl text-gold-200 font-bold mt-1">Bản Đồ Mèo Hoàng Đạo</h2>
-              <p class="text-xs text-blush-200/75 mt-1">Xác định cung Mặt Trời theo ngày sinh. (Lưu ý: không tự suy luận vị trí hành tinh hay bản đồ sao chi tiết khi thiếu giờ và nơi sinh.)</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <input type="date" id="zodiac-birth-input" onchange="detectZodiacFromInput()" class="rounded-full bg-void/85 border border-gold-300/35 px-4 py-2 text-xs sm:text-sm text-gold-200 focus:border-gold-300 focus:outline-none">
-            </div>
+      <!-- E. CUNG HOÀNG ĐẠO -->
+      <section id="view-zodiac" class="app-view hidden space-y-5 fade-up">
+        <div class="glass-panel rounded-3xl p-5 space-y-4 text-center">
+          <div id="zodiac-wheel-box"></div>
+          <div class="flex items-center justify-center gap-2">
+            <span class="text-xs text-blush-200/80">Tìm theo ngày sinh:</span>
+            <input type="date" id="zodiac-birth-input" onchange="detectZodiacFromInput()" class="rounded-full bg-void/85 border border-gold-300/35 px-3.5 py-1.5 text-xs text-gold-200 focus:outline-none">
           </div>
-          <div id="zodiac-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3"></div>
-          <div id="zodiac-detail-box" class="sub-panel p-5 border border-gold-300/30"></div>
-        </div>
-        <div class="glass-panel rounded-3xl p-5 sm:p-8 space-y-4 border border-gold-300/30">
-          <h3 class="font-display text-xl text-gold-200 font-bold"><i class="fa-solid fa-heart mr-2 text-blush-200"></i>Kiểm Tra Tương Hợp Hai Cung</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
-            <select id="compat-z1" onchange="renderZodiacCompat()" class="rounded-full bg-void/85 border border-gold-300/35 px-4 py-2.5 text-sm text-gold-200 focus:outline-none"></select>
-            <select id="compat-z2" onchange="renderZodiacCompat()" class="rounded-full bg-void/85 border border-gold-300/35 px-4 py-2.5 text-sm text-gold-200 focus:outline-none"></select>
-            <div id="compat-score-badge" class="text-center font-display text-lg font-bold text-gold-300"></div>
+          <div class="flex justify-center gap-2" id="zodiac-tab-bar">
+            <button type="button" onclick="setZodiacTab('overview')" data-ztab="overview" class="chip on">Tổng Quan</button>
+            <button type="button" onclick="setZodiacTab('love')" data-ztab="love" class="chip">Tình Yêu</button>
+            <button type="button" onclick="setZodiacTab('career')" data-ztab="career" class="chip">Công Việc</button>
           </div>
-          <div id="compat-result-box" class="sub-panel p-4 text-sm text-gold-200/95 leading-relaxed"></div>
+          <div id="zodiac-detail-box" class="sub-panel p-4 text-left text-sm space-y-2"></div>
         </div>
       </section>
 
-      <!-- VIEW: AI ORACLE CHAT -->
-      <section id="view-oracle" class="app-view hidden space-y-6 fade-up">
-        <div class="glass-panel rounded-3xl p-5 sm:p-8 space-y-5 border border-gold-300/35">
-          <div class="flex items-center gap-4 border-b border-white/10 pb-4">
-            <div id="oracle-cat-avatar" class="shrink-0 cat-float"></div>
-            <div>
-              <span class="text-xs font-bold text-gold-300">AI Oracle Chat • Mèo Tiên Tri</span>
-              <h2 class="font-display text-2xl text-gold-200 font-bold">Trò Chuyện Cùng Mèo Oracle</h2>
-              <p class="text-xs text-blush-200/80">Hỏi về Tarot, biểu tượng Trà Đạo, Cung Hoàng Đạo hoặc nối tiếp phiên trải bài gần nhất (có ghi nhớ ngữ cảnh phiên).</p>
+      <!-- F. ĐỘ TƯƠNG THÍCH -->
+      <section id="view-compat" class="app-view hidden space-y-5 fade-up">
+        <div class="glass-panel rounded-3xl p-5 space-y-5">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label class="text-[11px] text-blush-200/75 font-bold">Cung thứ nhất</label>
+              <select id="compat-z1" onchange="renderZodiacCompat()" class="w-full rounded-2xl bg-void/85 border border-gold-300/35 px-3 py-2.5 text-xs sm:text-sm text-gold-200 focus:outline-none"></select>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[11px] text-blush-200/75 font-bold">Cung thứ hai</label>
+              <select id="compat-z2" onchange="renderZodiacCompat()" class="w-full rounded-2xl bg-void/85 border border-gold-300/35 px-3 py-2.5 text-xs sm:text-sm text-gold-200 focus:outline-none"></select>
             </div>
           </div>
-          <div id="oracle-chips" class="flex flex-wrap gap-2"></div>
-          <div id="oracle-chat-log" class="space-y-3 max-h-[26rem] overflow-y-auto pr-1"></div>
-          <form onsubmit="sendStandaloneOracle(event)" class="flex gap-2.5">
-            <input type="text" id="oracle-input" autocomplete="off" placeholder="Hỏi Mèo Tiên Tri về lá bài, bã trà hoặc cung hoàng đạo..." class="flex-1 rounded-full bg-void/85 border border-gold-300/30 px-5 py-3 text-sm text-gold-200 placeholder-blush-200/45 focus:border-gold-300 focus:outline-none">
-            <button type="submit" class="px-6 py-3 rounded-full bg-gradient-to-r from-gold-300 to-blush-200 text-void font-bold text-sm hover:brightness-105 transition flex items-center gap-2 shrink-0"><span class="hidden sm:inline">Gửi</span><i class="fa-solid fa-paper-plane"></i></button>
+          <div id="compat-gauge-box" class="text-center"></div>
+          <div id="compat-result-box" class="sub-panel p-4 space-y-2.5 text-sm leading-relaxed"></div>
+          <p class="text-[11px] text-blush-200/65 text-center italic">Lưu ý: Mức độ tương thích mang tính tham khảo biểu tượng chiêm tinh, không phải kết luận tuyệt đối.</p>
+        </div>
+      </section>
+
+      <!-- G. ĐẶT TÊN THEO THẦN SỐ HỌC -->
+      <section id="view-naming" class="app-view hidden space-y-5 fade-up">
+        <div class="glass-panel rounded-3xl p-5 space-y-4">
+          <div class="text-center space-y-1">
+            <h3 class="font-display text-xl text-gold-200 font-bold">Khám phá con số từ tên gọi</h3>
+            <p class="text-xs text-blush-200/75">Chọn hệ thống tính toán và nhập họ tên hoặc tên dự định đặt</p>
+          </div>
+          <div class="flex justify-center gap-2">
+            <button type="button" onclick="setNumSystem('pythagorean')" id="numsys-pyth" class="chip on">Pythagorean</button>
+            <button type="button" onclick="setNumSystem('chaldean')" id="numsys-chald" class="chip">Chaldean</button>
+          </div>
+          <div class="flex gap-2">
+            <input type="text" id="naming-input" oninput="renderNamingView()" placeholder="Nhập họ tên của bạn..." class="flex-1 rounded-full bg-void/85 border border-gold-300/35 px-4 py-2.5 text-sm text-gold-200 placeholder-blush-200/45 focus:border-gold-300 focus:outline-none">
+            <button type="button" onclick="addNameToCompare()" class="px-4 py-2.5 rounded-full bg-gold-300 text-void text-xs font-bold shrink-0">So sánh</button>
+          </div>
+          <div id="naming-result-box"></div>
+          <div class="space-y-2 pt-2">
+            <div class="text-xs font-bold text-blush-200/80">Gợi ý tên phù hợp:</div>
+            <div id="naming-suggestions" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div id="naming-compare-box" class="hidden sub-panel p-4 space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- H. GIẢI MÃ BẢN ĐỒ NGÀY SINH -->
+      <section id="view-birthchart" class="app-view hidden space-y-5 fade-up">
+        <div class="glass-panel rounded-3xl p-5 space-y-5">
+          <div class="text-center space-y-2">
+            <div id="birth-mandala-box"></div>
+            <p class="text-xs text-blush-200/80">Khám phá bản đồ vận mệnh qua ngày sinh của bạn</p>
+          </div>
+          <div class="space-y-3">
+            <input type="date" id="birthchart-input" onchange="renderBirthChartView()" class="w-full rounded-full bg-void/85 border border-gold-300/35 px-4 py-3 text-sm text-gold-200 focus:border-gold-300 focus:outline-none">
+            <p class="text-[11px] text-blush-200/65 text-center"><i class="fa-solid fa-shield-halved mr-1 text-gold-300"></i>Thông tin của bạn được bảo mật cục bộ và chỉ dùng để phân tích.</p>
+          </div>
+          <div id="birthchart-result-box"></div>
+        </div>
+      </section>
+
+      <!-- KHÁM PHÁ (AI Oracle Chat + Thư viện + Tiện ích) -->
+      <section id="view-explore" class="app-view hidden space-y-5 fade-up">
+        <div class="glass-panel rounded-3xl p-5 space-y-4">
+          <div class="flex items-center gap-3 border-b border-white/10 pb-3">
+            <div id="oracle-cat-avatar" class="shrink-0"></div>
+            <div>
+              <h3 class="font-display text-lg text-gold-200 font-bold">AI Oracle Chat</h3>
+              <p class="text-xs text-blush-200/75">Hỏi đáp Tarot, Trà Đạo, Cung Hoàng Đạo từ Knowledge Base</p>
+            </div>
+          </div>
+          <div id="oracle-chips" class="flex flex-wrap gap-1.5"></div>
+          <div id="oracle-chat-log" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+          <form onsubmit="sendStandaloneOracle(event)" class="flex gap-2">
+            <input type="text" id="oracle-input" autocomplete="off" placeholder="Hỏi Mystic Cat về lá bài hoặc cung hoàng đạo..." class="flex-1 rounded-full bg-void/85 border border-gold-300/30 px-4 py-2.5 text-sm text-gold-200 focus:outline-none">
+            <button type="submit" class="px-4 py-2.5 rounded-full bg-gold-300 text-void font-bold text-sm shrink-0"><i class="fa-solid fa-paper-plane"></i></button>
           </form>
         </div>
+        <button type="button" onclick="openLibraryModal()" class="w-full glass-panel rounded-2xl p-4 flex items-center justify-between border border-gold-300/25">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-book-open text-gold-300 text-lg"></i>
+            <div class="text-left"><div class="font-display text-sm font-bold text-gold-200">Thư viện 78 lá Tarot &amp; 30 Bài Trà</div><div class="text-xs text-blush-200/75">Tra cứu ý nghĩa xuôi/ngược chi tiết</div></div>
+          </div>
+          <i class="fa-solid fa-chevron-right text-blush-200/60"></i>
+        </button>
       </section>
 
-      <!-- VIEW: HISTORY & PROFILE -->
-      <section id="view-history" class="app-view hidden space-y-6 fade-up">
-        <div class="glass-panel rounded-3xl p-5 sm:p-8 space-y-5 border border-gold-300/30">
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+      <!-- LỊCH SỬ -->
+      <section id="view-history" class="app-view hidden space-y-4 fade-up">
+        <div class="glass-panel rounded-3xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
             <div>
-              <span class="text-xs font-bold text-gold-300">Reading History &amp; Personalization</span>
-              <h2 class="font-display text-2xl text-gold-200 font-bold mt-1">Hồ Sơ &amp; Nhật Ký Tiên Tri</h2>
-              <p class="text-xs text-blush-200/75">Dữ liệu chỉ lưu cục bộ trên thiết bị của bạn. Bạn có thể xem lại hoặc xóa bất kỳ lúc nào.</p>
+              <h3 class="font-display text-lg text-gold-200 font-bold">Nhật ký tiên tri</h3>
+              <p class="text-xs text-blush-200/75">Lưu trữ Tarot, Bài Trà &amp; Bản đồ ngày sinh</p>
             </div>
-            <button type="button" onclick="clearAllPersonalData()" class="px-4 py-2 rounded-full border border-rose-400/50 text-rose-200 hover:bg-rose-500/15 text-xs font-bold transition"><i class="fa-solid fa-trash mr-1.5"></i>Xóa toàn bộ dữ liệu cá nhân</button>
+            <button type="button" onclick="confirmClearHistory()" class="px-3 py-1.5 rounded-full border border-rose-400/40 text-rose-200 text-xs font-bold"><i class="fa-solid fa-trash mr-1"></i>Xóa hết</button>
           </div>
-          <div id="profile-summary-box" class="sub-panel p-4 text-sm text-gold-200"></div>
           <div id="full-history-list" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- CÁ NHÂN -->
+      <section id="view-profile" class="app-view hidden space-y-5 fade-up">
+        <div class="glass-panel rounded-3xl p-5 space-y-4">
+          <div class="flex items-center gap-3 border-b border-white/10 pb-3">
+            <img src="./assets/mystic-cat-mascot.svg" alt="Mystic Cat" class="w-12 h-12 rounded-full bg-void border border-gold-300/35 object-contain" />
+            <div>
+              <h3 class="font-display text-lg text-gold-200 font-bold">Hồ sơ cá nhân</h3>
+              <p class="text-xs text-blush-200/75">Cá nhân hóa lời chào, Cung Hoàng Đạo &amp; Thần Số Học</p>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <label class="text-xs font-bold text-blush-200/80 block mb-1">Tên hiển thị</label>
+              <input type="text" id="home-name-input" placeholder="Nhập tên của bạn..." class="w-full rounded-2xl bg-void/85 border border-gold-300/30 px-4 py-2.5 text-sm text-gold-200 focus:outline-none">
+            </div>
+            <div>
+              <label class="text-xs font-bold text-blush-200/80 block mb-1">Ngày sinh</label>
+              <input type="date" id="home-birth-input" class="w-full rounded-2xl bg-void/85 border border-gold-300/30 px-4 py-2.5 text-sm text-gold-200 focus:outline-none">
+            </div>
+            <button type="button" onclick="saveHomeProfile()" class="w-full py-3 rounded-full bg-gold-300 text-void font-bold text-sm">Lưu thông tin</button>
+          </div>
+          <div id="profile-summary-box" class="sub-panel p-4 text-xs text-gold-200/90 leading-relaxed"></div>
+          <button type="button" onclick="confirmClearAllData()" class="w-full py-2.5 rounded-full border border-rose-400/45 text-rose-200 text-xs font-bold">Xóa toàn bộ dữ liệu cá nhân</button>
         </div>
       </section>
     </main>
 
-    <!-- Mobile Bottom Navigation -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-void/95 backdrop-blur-md border-t border-gold-300/25 flex items-center px-1 pb-[env(safe-area-inset-bottom)]" aria-label="Điều hướng di động">
-      <button type="button" onclick="switchView('home')" data-view="home" class="mnav-btn active"><i class="fa-solid fa-house text-base"></i><span>Thư Viện</span></button>
-      <button type="button" onclick="switchView('tarot')" data-view="tarot" class="mnav-btn"><i class="fa-solid fa-wand-sparkles text-base"></i><span>Tarot</span></button>
-      <button type="button" onclick="switchView('tea')" data-view="tea" class="mnav-btn"><i class="fa-solid fa-mug-hot text-base"></i><span>Bói Trà</span></button>
-      <button type="button" onclick="switchView('zodiac')" data-view="zodiac" class="mnav-btn"><i class="fa-solid fa-star-and-crescent text-base"></i><span>Hoàng Đạo</span></button>
-      <button type="button" onclick="switchView('oracle')" data-view="oracle" class="mnav-btn"><i class="fa-solid fa-cat text-base"></i><span>Oracle</span></button>
-      <button type="button" onclick="switchView('history')" data-view="history" class="mnav-btn"><i class="fa-solid fa-clock-rotate-left text-base"></i><span>Lịch Sử</span></button>
+    <!-- 4-Tab Mobile Bottom Navigation -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 bg-void/95 backdrop-blur-md border-t border-gold-300/20 flex items-center px-2 pb-[env(safe-area-inset-bottom)]" aria-label="Điều hướng chính">
+      <button type="button" onclick="switchView('home')" data-view="home" class="mnav-btn active"><i class="fa-solid fa-house text-base"></i><span>Trang chủ</span></button>
+      <button type="button" onclick="switchView('history')" data-view="history" class="mnav-btn"><i class="fa-solid fa-clock-rotate-left text-base"></i><span>Lịch sử</span></button>
+      <button type="button" onclick="switchView('explore')" data-view="explore" class="mnav-btn"><i class="fa-solid fa-magnifying-glass text-base"></i><span>Khám phá</span></button>
+      <button type="button" onclick="switchView('profile')" data-view="profile" class="mnav-btn"><i class="fa-regular fa-user text-base"></i><span>Cá nhân</span></button>
     </nav>
 
     <footer class="border-t border-white/10 bg-void/90 py-5 px-4 text-center text-xs text-purple-200/60 space-y-1">
@@ -2081,7 +2192,7 @@
     }
 
     // =========================================================================
-    // 11. HISTORY, PROFILE & MULTI-VIEW CONTROLLERS
+    // 11. 8-SCREEN MOBILE CONTROLLERS & 4-TAB NAVIGATION
     // =========================================================================
     const HKEY = 'hhc_history_v2';
     const PKEY = 'hhc_profile_v1';
@@ -2089,9 +2200,28 @@
     const DKEY = 'hhc_daily_v1';
     let activeView = 'home';
     let teaTopic = 'Tổng quan vận trình';
+    let teaCarouselIdx = 0;
     let lastTeaPhotoAnalysis = null;
-    let selectedZodiacId = 'aries';
+    let selectedZodiacId = 'gemini';
+    let activeZodiacTab = 'overview';
+    let activeNumSystem = 'pythagorean';
+    const comparedNames = [];
     const oracleChatMemory = [];
+    let dailyFlipped = false;
+
+    const VIEW_META = {
+      home: { title: 'Mystic Cat', icon: 'fa-star' },
+      daily: { title: 'Tarot Hằng Ngày', icon: 'fa-calendar-days' },
+      tarot: { title: 'Xem Tarot', icon: 'fa-wand-sparkles' },
+      tea: { title: 'Bài Trà Đạo', icon: 'fa-mug-hot' },
+      zodiac: { title: 'Cung Hoàng Đạo', icon: 'fa-star-and-crescent' },
+      compat: { title: 'Độ Tương Thích', icon: 'fa-heart' },
+      naming: { title: 'Đặt Tên Thần Số Học', icon: 'fa-signature' },
+      birthchart: { title: 'Giải Mã Bản Đồ Ngày Sinh', icon: 'fa-compass' },
+      history: { title: 'Lịch Sử', icon: 'fa-clock-rotate-left' },
+      explore: { title: 'Khám Phá & Oracle', icon: 'fa-magnifying-glass' },
+      profile: { title: 'Cá Nhân', icon: 'fa-user' }
+    };
 
     function loadProfile() { try { return JSON.parse(localStorage.getItem(PKEY) || '{}'); } catch (e) { return {}; } }
     function saveProfileData(p) { try { localStorage.setItem(PKEY, JSON.stringify(p)); } catch (e) {} }
@@ -2099,11 +2229,27 @@
     function switchView(view) {
       activeView = view;
       document.querySelectorAll('.app-view').forEach(el => el.classList.toggle('hidden', el.id !== 'view-' + view));
-      document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+      const navTab = ['home', 'history', 'explore', 'profile'].includes(view) ? view : 'home';
+      document.querySelectorAll('.mnav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === navTab));
+      const isHome = view === 'home';
+      if ($('topbar-home')) $('topbar-home').classList.toggle('hidden', !isHome);
+      if ($('topbar-sub')) $('topbar-sub').classList.toggle('hidden', isHome);
+      if (!isHome && VIEW_META[view]) {
+        if ($('subscreen-title')) $('subscreen-title').textContent = VIEW_META[view].title;
+        if ($('subscreen-icon')) $('subscreen-icon').className = `fa-solid ${VIEW_META[view].icon}`;
+      }
       const stepper = $('tarot-stepper');
       if (stepper) stepper.classList.toggle('hidden', view !== 'tarot');
-      if (view === 'history') renderFullHistoryView();
+      if (view === 'home') renderHomeView();
+      if (view === 'daily') renderDailyView();
+      if (view === 'tea') initTeaView();
       if (view === 'zodiac') renderZodiacView();
+      if (view === 'compat') renderCompatView();
+      if (view === 'naming') renderNamingView();
+      if (view === 'birthchart') renderBirthChartView();
+      if (view === 'history') renderFullHistoryView();
+      if (view === 'explore') initOracleView();
+      if (view === 'profile') renderProfileView();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2140,205 +2286,335 @@
 
     function renderHomeView() {
       if ($('home-cat-mascot') && window.MYSTIC_ART) {
-        $('home-cat-mascot').innerHTML = MYSTIC_ART.getProphetCatSVG('w-24 h-24 sm:w-28 sm:h-28');
+        $('home-cat-mascot').innerHTML = MYSTIC_ART.getProphetCatSVG('w-28 h-28');
       }
       updateDailyStreak();
       const prof = loadProfile();
-      if (prof.name && $('home-name-input')) $('home-name-input').value = prof.name;
-      if (prof.birth && $('home-birth-input')) $('home-birth-input').value = prof.birth;
-      const hour = new Date().getHours();
-      const timeGreet = hour < 12 ? 'Chào buổi sáng' : hour < 18 ? 'Chào buổi chiều' : 'Chào buổi tối huyền bí';
       if ($('home-greeting')) {
-        $('home-greeting').textContent = prof.name ? `${timeGreet}, ${prof.name}!` : `${timeGreet} tại Thư Viện Mystic Cat`;
+        $('home-greeting').textContent = prof.name ? `Chào ${prof.name}!` : 'Chào bạn!';
       }
       if ($('home-zodiac-pill')) {
         if (prof.zodiac) {
-          $('home-zodiac-pill').textContent = `${prof.zodiac.sym} ${prof.zodiac.name} • ${prof.zodiac.element}`;
+          $('home-zodiac-pill').textContent = `${prof.zodiac.sym} ${prof.zodiac.name}`;
           $('home-zodiac-pill').classList.remove('hidden');
         } else {
           $('home-zodiac-pill').classList.add('hidden');
         }
       }
-
-      const df = getDailyFortune();
-      const card = FULL_TAROT_DECK.find(c => c.id === df.cardId) || FULL_TAROT_DECK[0];
-      if ($('daily-date-label')) $('daily-date-label').textContent = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
-      if ($('daily-fortune-box')) {
-        $('daily-fortune-box').innerHTML = `
-          <div class="w-20 h-[112px] shrink-0 rounded-xl overflow-hidden border border-gold-300/50 shadow-lg ${df.isReversed ? 'rotate-180' : ''}">${generateCardSVG(card, false, state.deckStyle)}</div>
-          <div class="flex-1 space-y-1.5 text-center sm:text-left">
-            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-              <h3 class="font-display text-lg font-bold text-gold-200">${esc(card.vi)}${df.isReversed ? ' (Ngược)' : ''}</h3>
-              <span class="text-xs text-blush-200 font-serif italic">${esc(card.name)}</span>
-            </div>
-            <p class="text-sm text-gold-200/90 leading-relaxed">${esc(df.isReversed ? card.rev : card.up)}.</p>
-            <p class="text-xs text-blush-200/80 italic">🐾 Mèo Tiên Tri nhắc nhẹ: Hãy giữ một nhịp thở bình tĩnh và để trực giác dẫn đường hôm nay.</p>
-          </div>`;
-      }
-
-      const features = [
-        { view: 'tarot', art: 'tarot', title: 'Tarot Reading', sub: '78 lá Tarot Mèo Huyền Học với nhiều kiểu trải bài từ One Card đến Celtic Cross.' },
-        { view: 'tea', art: 'tea', title: 'Tea Leaf Reading', sub: 'Soi tách trà tiên tri, phân tích ảnh bã trà thật & diễn giải truyền thống.' },
-        { view: 'zodiac', art: 'zodiac', title: 'Zodiac & Tương Hợp', sub: 'Khám phá 12 Mèo Hoàng Đạo, tính cách, tình cảm, sự nghiệp & độ hợp đôi.' },
-        { view: 'oracle', art: 'oracle', title: 'AI Oracle Chat', sub: 'Trò chuyện cùng Mèo Tiên Tri, giải mã sâu mọi biểu tượng & ghi nhớ ngữ cảnh.' },
-        { view: 'history', art: 'history', title: 'Nhật Ký & Hồ Sơ', sub: 'Lưu trữ phiên trải bài Tarot, Bói Trà và quản lý dữ liệu cá nhân an toàn.' }
-      ];
-      if ($('home-feature-grid') && window.MYSTIC_ART) {
-        $('home-feature-grid').innerHTML = features.map(f => `
-          <button type="button" onclick="switchView('${f.view}')" class="glass-panel rounded-3xl p-5 text-left border border-gold-300/25 hover:border-gold-300/70 transition transform hover:-translate-y-1 flex items-start gap-4">
-            <div class="shrink-0">${MYSTIC_ART.getHomeFeatureArt(f.art)}</div>
-            <div class="min-w-0">
-              <h3 class="font-display text-lg font-bold text-gold-200">${esc(f.title)}</h3>
-              <p class="text-xs text-blush-200/80 mt-1 leading-relaxed">${esc(f.sub)}</p>
-            </div>
-          </button>`).join('');
+      const h = loadHistory();
+      if ($('home-recent-list')) {
+        $('home-recent-list').innerHTML = h.length
+          ? h.slice(0, 2).map(x => `<div class="flex items-center justify-between gap-2 py-1 border-b border-white/5 last:border-0"><span class="truncate text-gold-200">${esc(x.q)}</span><span class="text-[10px] text-gold-300 shrink-0">${esc(x.spread)}</span></div>`).join('')
+          : '<p class="text-xs text-blush-200/65 italic">Chưa có hoạt động nào. Hãy chọn một lá Tarot hằng ngày để bắt đầu!</p>';
       }
     }
 
+    // --- B. TAROT HẰNG NGÀY ---
+    function renderDailyView() {
+      const df = getDailyFortune();
+      const card = FULL_TAROT_DECK.find(c => c.id === df.cardId) || FULL_TAROT_DECK[0];
+      if ($('daily-date-label')) $('daily-date-label').textContent = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+      const art = generateCardSVG(card, false, state.deckStyle);
+      if ($('daily-card-stage')) {
+        $('daily-card-stage').innerHTML = `
+          <div class="perspective-1000 w-44 aspect-[2/3.15] cursor-pointer" onclick="toggleDailyFlip()">
+            <div class="card-inner ${dailyFlipped ? 'is-flipped' : ''}">
+              <div class="card-face card-back deck-back-rws flex items-center justify-center p-3 text-center">
+                <div class="w-full h-full border border-gold-300/40 rounded-xl flex flex-col items-center justify-center gap-2 bg-void/40">
+                  <img src="./assets/mystic-cat-mascot.svg" alt="Mystic Cat" class="w-14 h-14 object-contain" />
+                  <span class="font-display text-xs text-gold-200 font-bold">Chạm để lật lá hôm nay</span>
+                </div>
+              </div>
+              <div class="card-face card-front bg-void border-2 border-gold-300/70 p-2 flex flex-col">
+                <div class="flex-1 overflow-hidden rounded-xl ${df.isReversed ? 'rotate-180' : ''}">${art}</div>
+                <div class="text-center pt-1.5">
+                  <div class="font-display text-xs font-bold text-gold-200">${esc(card.vi)}</div>
+                  <div class="text-[10px] text-blush-200">${df.isReversed ? 'Ngược' : 'Xuôi'}</div>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }
+      if ($('daily-meaning-box')) {
+        const meaning = df.isReversed ? card.rev : card.up;
+        $('daily-meaning-box').innerHTML = dailyFlipped ? `
+          <div class="text-center space-y-1">
+            <h3 class="font-display text-xl font-bold text-gold-200">${esc(card.vi)} ${df.isReversed ? '(Ngược)' : ''}</h3>
+            <p class="text-xs text-blush-200 font-serif italic">${esc(card.name)} • ${esc(card.elementFull)}</p>
+          </div>
+          <p class="text-sm text-gold-200/90 leading-relaxed">${esc(meaning)}.</p>
+          <div class="sub-panel p-3.5 space-y-1">
+            <div class="text-xs font-bold text-gold-300"><i class="fa-solid fa-star mr-1"></i>Lời khuyên hôm nay</div>
+            <p class="text-xs text-gold-200/85 leading-relaxed">Hãy giữ nhịp sống nhẹ nhàng, lắng nghe trực giác và tập trung vào một điều quan trọng nhất trong ngày.</p>
+          </div>
+          <div class="flex gap-2.5">
+            <button type="button" onclick="saveDailyToHistory()" class="flex-1 py-2.5 rounded-full bg-abyss border border-gold-300/40 text-gold-200 text-xs font-bold"><i class="fa-solid fa-bookmark mr-1.5"></i>Lưu lịch sử</button>
+            <button type="button" onclick="shareDailyFortune()" class="flex-1 py-2.5 rounded-full bg-gold-300 text-void text-xs font-bold"><i class="fa-solid fa-share-nodes mr-1.5"></i>Chia sẻ</button>
+          </div>` : `<p class="text-center text-sm text-blush-200/80 py-2">Chạm vào lá bài phía trên để lật mở thông điệp hôm nay.</p>`;
+      }
+    }
+    function toggleDailyFlip() { dailyFlipped = !dailyFlipped; renderDailyView(); }
+    function saveDailyToHistory() {
+      const df = getDailyFortune();
+      const card = FULL_TAROT_DECK.find(c => c.id === df.cardId) || FULL_TAROT_DECK[0];
+      const h = loadHistory();
+      h.unshift({ ts: Date.now(), kind: 'tarot', q: 'Tarot Hằng Ngày', topic: 'Thông điệp trong ngày', spread: '1 Lá Hằng Ngày', pct: 85, verdict: df.isReversed ? 'Ngược' : 'Xuôi', cards: [card.vi + (df.isReversed ? ' (N)' : '')], summary: df.isReversed ? card.rev : card.up });
+      storeHistory(h.slice(0, 25)); updateHistoryBadge();
+      showToast('Đã lưu Tarot Hằng Ngày vào lịch sử!');
+    }
+    function shareDailyFortune() {
+      const df = getDailyFortune();
+      const card = FULL_TAROT_DECK.find(c => c.id === df.cardId) || FULL_TAROT_DECK[0];
+      const txt = `Mystic Cat • Tarot Hằng Ngày: ${card.vi} (${df.isReversed ? 'Ngược' : 'Xuôi'}) — ${df.isReversed ? card.rev : card.up}`;
+      if (navigator.share) navigator.share({ title: 'Mystic Cat', text: txt }).catch(() => {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showToast('Đã sao chép thông điệp để chia sẻ!'));
+    }
+
+    // --- D. BÀI TRÀ ĐẠO ---
+    function initTeaView() {
+      if ($('tea-cup-art') && window.MYSTIC_ART) $('tea-cup-art').innerHTML = MYSTIC_ART.getAnimatedTeacupSVG();
+      if ($('tea-topic-chips')) {
+        $('tea-topic-chips').innerHTML = TOPICS.map(t => `<button type="button" class="chip ${t.key === teaTopic ? 'on' : ''}" onclick="setTeaTopic('${t.key.replace(/'/g, "\\'")}')">${esc(t.key)}</button>`).join('');
+      }
+      renderTeaCarousel();
+    }
+    function setTeaTopic(k) { teaTopic = k; initTeaView(); }
+    function cycleTeaSymbol(delta) {
+      teaCarouselIdx = (teaCarouselIdx + delta + TEA_LEAF_DECK.length) % TEA_LEAF_DECK.length;
+      renderTeaCarousel();
+    }
+    function brewRandomTea() {
+      teaCarouselIdx = Math.floor(Math.random() * TEA_LEAF_DECK.length);
+      renderTeaCarousel();
+      showToast('Đã lắng bã trà và chọn biểu tượng mới!');
+    }
+    function renderTeaCarousel() {
+      const sym = TEA_LEAF_DECK[teaCarouselIdx] || TEA_LEAF_DECK[0];
+      if ($('tea-carousel-card')) $('tea-carousel-card').innerHTML = generateCardSVG(sym, true);
+      if ($('tea-selected-info')) {
+        $('tea-selected-info').innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-display text-base font-bold text-gold-200">${esc(sym.vi)}</h4>
+            <span class="text-[11px] text-gold-300 font-bold">${esc(sym.time)}</span>
+          </div>
+          <p class="text-xs text-blush-200/80">${esc(sym.cupPos || 'Trung tâm tách')}</p>
+          <p class="text-xs text-gold-200/90 leading-relaxed">${esc(sym.meaning)}</p>`;
+      }
+    }
+    async function handleTeaPhotoUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      const box = $('tea-photo-status');
+      if (!file || !box) return;
+      box.className = 'text-xs rounded-xl p-2.5 bg-void/80 border border-gold-300/30 text-gold-200';
+      box.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Đang phân tích cụm bã trà trong ảnh...';
+      const res = await MYSTIC_ORACLE.analyzeTeaPhoto(file);
+      lastTeaPhotoAnalysis = res;
+      if (!res.ok) {
+        box.className = 'text-xs rounded-xl p-2.5 bg-rose-500/15 border border-rose-400/40 text-rose-200';
+        box.innerHTML = `<strong>Cần chụp lại:</strong> ${esc(res.reason)}`;
+        return;
+      }
+      box.className = 'text-xs rounded-xl p-2.5 bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 space-y-2';
+      box.innerHTML = `<div>Ảnh đạt chuẩn (độ nét ${res.metrics.sharpness}). Đã nhận diện ${res.observed.length} cụm hình dạng rõ nét!</div>
+        <button type="button" onclick="saveCurrentTeaReading(true)" class="px-3.5 py-1 rounded-full bg-gold-300 text-void font-bold text-xs">Xem &amp; Lưu kết quả ảnh</button>`;
+    }
+    function saveCurrentTeaReading(fromPhoto = false) {
+      const q = ($('tea-question').value || '').trim();
+      const sym = TEA_LEAF_DECK[teaCarouselIdx] || TEA_LEAF_DECK[0];
+      const tr = MYSTIC_ORACLE.buildTeaReading({ topic: teaTopic, question: q, symbols: fromPhoto ? [] : [sym], photoAnalysis: fromPhoto ? lastTeaPhotoAnalysis : null });
+      const resBox = $('tea-reading-result');
+      resBox.classList.remove('hidden');
+      resBox.innerHTML = `
+        <h4 class="font-display text-base font-bold text-gold-200">${esc(tr.topic)} — “${esc(tr.question)}”</h4>
+        <div class="space-y-2 text-xs text-gold-200/90 reading-prose">${tr.summaryLines.map(l => `<p>${md(l)}</p>`).join('')}<p><strong>Tổng kết:</strong> ${md(tr.conclusion)}</p></div>
+        <p class="text-[11px] text-blush-200/75">${esc(tr.caution)}</p>`;
+      const h = loadHistory();
+      h.unshift({ ts: tr.timestamp, kind: 'tea', q: tr.question, topic: tr.topic, spread: tr.fromPhoto ? 'Ảnh Bã Trà' : 'Bài Trà Đạo', pct: 82, verdict: 'Trà Đạo', cards: tr.items.map(i => i.vi), summary: tr.conclusion });
+      storeHistory(h.slice(0, 25)); updateHistoryBadge();
+      showToast('Đã lưu kết quả Bài Trà Đạo!');
+    }
+
+    // --- E. CUNG HOÀNG ĐẠO ---
+    function renderZodiacView() {
+      const signs = MYSTIC_KB.ZODIAC_SIGNS;
+      if ($('zodiac-wheel-box') && window.MYSTIC_ART) {
+        $('zodiac-wheel-box').innerHTML = MYSTIC_ART.getZodiacWheelSVG(signs, selectedZodiacId);
+      }
+      const cur = signs.find(z => z.id === selectedZodiacId) || signs[0];
+      const tabText = activeZodiacTab === 'love'
+        ? `<p><strong>Tình cảm:</strong> ${esc(cur.love)}</p><p><strong>Tình bạn:</strong> ${esc(cur.friendship)}</p>`
+        : activeZodiacTab === 'career'
+          ? `<p><strong>Công việc &amp; Sự nghiệp:</strong> ${esc(cur.career)}</p><p><strong>Lời khuyên:</strong> ${esc(cur.catTip)}</p>`
+          : `<p><strong>Tổng quan (${esc(cur.dates)}):</strong> ${esc(cur.traits)}</p><p><strong>Nguyên tố:</strong> ${esc(cur.element)} • <strong>Hành tinh chủ quản:</strong> ${esc(cur.ruler)}</p>`;
+      if ($('zodiac-detail-box')) {
+        $('zodiac-detail-box').innerHTML = `
+          <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2 mb-2">
+            <h3 class="font-display text-lg font-bold text-gold-200">${cur.sym} ${esc(cur.name)}</h3>
+            <span class="text-xs text-gold-300 font-semibold">${esc(cur.dates)}</span>
+          </div>
+          ${tabText}`;
+      }
+    }
+    function selectZodiac(id) { selectedZodiacId = id; renderZodiacView(); }
+    function setZodiacTab(t) {
+      activeZodiacTab = t;
+      document.querySelectorAll('[data-ztab]').forEach(b => b.classList.toggle('on', b.dataset.ztab === t));
+      renderZodiacView();
+    }
+    function detectZodiacFromInput() {
+      const val = $('zodiac-birth-input').value;
+      if (!val) return;
+      const [, m, d] = val.split('-').map(Number);
+      const z = MYSTIC_KB.getZodiacByDate(m, d);
+      selectedZodiacId = z.id; renderZodiacView();
+      showToast(`Cung Hoàng Đạo của bạn là ${z.sym} ${z.name}!`);
+    }
+
+    // --- F. ĐỘ TƯƠNG THÍCH ---
+    function renderCompatView() {
+      const signs = MYSTIC_KB.ZODIAC_SIGNS;
+      if ($('compat-z1') && $('compat-z1').options.length === 0) {
+        const opts = signs.map(z => `<option value="${z.id}">${z.sym} ${z.name}</option>`).join('');
+        $('compat-z1').innerHTML = opts; $('compat-z2').innerHTML = opts;
+        $('compat-z1').value = 'gemini'; $('compat-z2').value = 'libra';
+      }
+      renderZodiacCompat();
+    }
+    function renderZodiacCompat() {
+      if (!$('compat-z1') || !$('compat-z2')) return;
+      const res = MYSTIC_KB.getZodiacCompatibility($('compat-z1').value, $('compat-z2').value);
+      if ($('compat-gauge-box') && window.MYSTIC_ART) {
+        $('compat-gauge-box').innerHTML = MYSTIC_ART.getCompatGaugeSVG(res.score, res.label);
+      }
+      if ($('compat-result-box')) {
+        $('compat-result-box').innerHTML = `
+          <p><strong>Giao tiếp &amp; Tình cảm:</strong> ${esc(res.desc)}</p>
+          <p><strong>Điểm mạnh:</strong> ${res.z1.element === res.z2.element ? 'Đồng điệu tự nhiên trong cách cảm nhận.' : 'Bổ trợ góc nhìn khác biệt cho nhau.'}</p>
+          <p><strong>Điểm khác biệt cần lưu ý:</strong> ${res.z1.quality === res.z2.quality ? 'Cả hai đều có cá tính riêng rõ rệt, cần nhường nhau khi tranh luận.' : 'Nhịp độ hành động khác nhau, hãy kiên nhẫn lắng nghe.'}</p>`;
+      }
+    }
+
+    // --- G. ĐẶT TÊN THEO THẦN SỐ HỌC ---
+    function setNumSystem(sys) {
+      activeNumSystem = sys;
+      if ($('numsys-pyth')) $('numsys-pyth').classList.toggle('on', sys === 'pythagorean');
+      if ($('numsys-chald')) $('numsys-chald').classList.toggle('on', sys === 'chaldean');
+      renderNamingView();
+    }
+    function renderNamingView() {
+      if ($('naming-suggestions') && window.MYSTIC_NUMEROLOGY) {
+        $('naming-suggestions').innerHTML = MYSTIC_NUMEROLOGY.SUGGESTED_NAMES.map(s => `<button type="button" onclick="$('naming-input').value='${s.name}';renderNamingView()" class="chip">${esc(s.name)} (${s.num})</button>`).join('');
+      }
+      const raw = ($('naming-input') && $('naming-input').value || '').trim();
+      const box = $('naming-result-box');
+      if (!box) return;
+      if (!raw) {
+        box.innerHTML = '<div class="sub-panel p-4 text-center text-xs text-blush-200/75">Nhập họ tên ở trên để xem chỉ số Định Mệnh, Linh Hồn và Nhân Cách.</div>';
+        return;
+      }
+      const res = MYSTIC_NUMEROLOGY.analyzeName(raw, activeNumSystem);
+      if (!res) {
+        box.innerHTML = '<div class="sub-panel p-4 text-center text-xs text-rose-200">Vui lòng nhập tên chứa chữ cái hợp lệ.</div>';
+        return;
+      }
+      box.innerHTML = `
+        <div class="sub-panel p-4 space-y-3 border border-gold-300/30">
+          <div class="flex items-center justify-between">
+            <div><span class="text-xs text-blush-200/80">Con số Định Mệnh (${activeNumSystem})</span><h4 class="font-display text-2xl font-bold text-gold-300">${res.destiny} — ${esc(res.info.title)}</h4></div>
+          </div>
+          <p class="text-xs text-gold-200/90 leading-relaxed">${esc(res.info.desc)}</p>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-void/70 border border-white/10"><strong class="text-gold-300">Linh hồn: ${res.soul}</strong><div class="text-blush-200/80 mt-0.5">${esc(res.soulInfo.title)}</div></div>
+            <div class="p-2.5 rounded-xl bg-void/70 border border-white/10"><strong class="text-gold-300">Nhân cách: ${res.personality}</strong><div class="text-blush-200/80 mt-0.5">${esc(res.persInfo.title)}</div></div>
+          </div>
+        </div>`;
+    }
+    function addNameToCompare() {
+      const raw = ($('naming-input').value || '').trim();
+      const res = MYSTIC_NUMEROLOGY.analyzeName(raw, activeNumSystem);
+      if (!res) { showToast('Hãy nhập tên trước khi so sánh!'); return; }
+      if (!comparedNames.find(x => x.rawName.toLowerCase() === res.rawName.toLowerCase() && x.system === res.system)) {
+        comparedNames.unshift(res);
+        if (comparedNames.length > 3) comparedNames.pop();
+      }
+      const cbox = $('naming-compare-box');
+      cbox.classList.remove('hidden');
+      cbox.innerHTML = `<div class="text-xs font-bold text-gold-300 mb-1">So sánh tên (${comparedNames.length}/3):</div>` + comparedNames.map(c =>
+        `<div class="flex items-center justify-between text-xs py-1 border-b border-white/5 last:border-0"><span class="font-bold text-gold-200">${esc(c.rawName)} (${c.system})</span><span class="text-blush-200">Định mệnh: <b class="text-gold-300">${c.destiny}</b> · Linh hồn: ${c.soul}</span></div>`
+      ).join('');
+    }
+
+    // --- H. GIẢI MÃ BẢN ĐỒ NGÀY SINH ---
+    function renderBirthChartView() {
+      const prof = loadProfile();
+      if ($('birthchart-input') && !$('birthchart-input').value && prof.birth) $('birthchart-input').value = prof.birth;
+      const val = $('birthchart-input') ? $('birthchart-input').value : '';
+      const res = MYSTIC_NUMEROLOGY.analyzeBirthChart(val);
+      if ($('birth-mandala-box') && window.MYSTIC_ART) {
+        $('birth-mandala-box').innerHTML = MYSTIC_ART.getBirthMandalaSVG(res ? res.lifePath : '?');
+      }
+      const box = $('birthchart-result-box');
+      if (!box) return;
+      if (!res) {
+        box.innerHTML = '<div class="sub-panel p-4 text-center text-xs text-blush-200/75">Chọn ngày tháng năm sinh để lập biểu đồ 3x3 và phân tích các chỉ số.</div>';
+        return;
+      }
+      const cell = n => `<div class="p-2.5 rounded-xl bg-void/80 border ${res.grid[n] ? 'border-gold-300/50 text-gold-200' : 'border-white/10 text-blush-200/35'} text-center"><div class="text-xs font-bold">${res.grid[n] ? String(n).repeat(res.grid[n]) : '—'}</div><div class="text-[10px] opacity-65">Số ${n}</div></div>`;
+      box.innerHTML = `
+        <div class="space-y-4">
+          <div class="sub-panel p-4 space-y-2 border border-gold-300/30">
+            <h4 class="font-display text-lg font-bold text-gold-200">Con số chủ đạo: ${res.lifePath} — ${esc(res.info.title)}</h4>
+            <p class="text-xs text-gold-200/90 leading-relaxed">${esc(res.info.desc)}</p>
+            <p class="text-xs text-emerald-300"><strong>Điểm mạnh:</strong> ${esc(res.info.strength)}</p>
+            <p class="text-xs text-blush-200"><strong>Cần phát triển:</strong> ${esc(res.info.growth)}</p>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-gold-300 mb-2">Biểu đồ ngày sinh (3x3 Pythagorean)</div>
+            <div class="grid grid-cols-3 gap-2">${[3, 6, 9, 2, 5, 8, 1, 4, 7].map(cell).join('')}</div>
+          </div>
+          ${res.arrows.length ? `<div class="sub-panel p-3.5 space-y-1 text-xs text-gold-200/90"><div class="font-bold text-gold-300">Mũi tên nổi bật:</div>${res.arrows.map(a => `<div>✦ ${esc(a)}</div>`).join('')}</div>` : ''}
+          <button type="button" onclick="saveBirthChartReport('${res.dateStr}', ${res.lifePath})" class="w-full py-3 rounded-full bg-gold-300 text-void font-bold text-xs sm:text-sm"><i class="fa-solid fa-bookmark mr-1.5"></i>Lưu báo cáo bản đồ ngày sinh</button>
+        </div>`;
+    }
+    function saveBirthChartReport(dateStr, lp) {
+      const h = loadHistory();
+      h.unshift({ ts: Date.now(), kind: 'birth', q: `Bản đồ ngày sinh (${dateStr})`, topic: 'Thần Số Học', spread: `Số chủ đạo ${lp}`, pct: 90, verdict: `Life Path ${lp}`, cards: [`Chủ đạo ${lp}`], summary: MYSTIC_NUMEROLOGY.NUM_MEANINGS[lp]?.desc || '' });
+      storeHistory(h.slice(0, 25)); updateHistoryBadge();
+      showToast('Đã lưu báo cáo Bản Đồ Ngày Sinh!');
+    }
+
+    // --- PROFILE & ORACLE & HISTORY ---
     function saveHomeProfile() {
       const name = ($('home-name-input').value || '').trim();
       const birth = $('home-birth-input').value;
       const prof = loadProfile();
-      prof.name = name;
-      prof.birth = birth;
+      prof.name = name; prof.birth = birth;
       if (birth) {
         const [, m, d] = birth.split('-').map(Number);
         prof.zodiac = MYSTIC_KB.getZodiacByDate(m, d);
         selectedZodiacId = prof.zodiac.id;
         if ($('birthdate-input')) { $('birthdate-input').value = birth; updateEasternProfile(); }
       }
-      saveProfileData(prof);
-      renderHomeView();
-      showToast('Đã lưu hồ sơ cá nhân trên thiết bị!');
+      saveProfileData(prof); renderProfileView(); renderHomeView();
+      showToast('Đã lưu thông tin cá nhân!');
+    }
+    function renderProfileView() {
+      const prof = loadProfile();
+      if (prof.name && $('home-name-input')) $('home-name-input').value = prof.name;
+      if (prof.birth && $('home-birth-input')) $('home-birth-input').value = prof.birth;
+      if ($('profile-summary-box')) {
+        $('profile-summary-box').innerHTML = prof.name || prof.zodiac
+          ? `<strong>Hồ sơ:</strong> ${esc(prof.name || 'Khách')} ${prof.zodiac ? `• ${prof.zodiac.sym} ${esc(prof.zodiac.name)}` : ''} ${prof.birth ? `(${esc(prof.birth)})` : ''}`
+          : 'Chưa lưu thông tin cá nhân. Hãy nhập tên và ngày sinh ở trên để cá nhân hóa trải nghiệm.';
+      }
     }
 
-    // --- TEA LEAF VIEW ---
-    function initTeaView() {
-      if ($('tea-cup-art') && window.MYSTIC_ART) $('tea-cup-art').innerHTML = MYSTIC_ART.getAnimatedTeacupSVG();
-      if ($('tea-topic-chips')) {
-        $('tea-topic-chips').innerHTML = TOPICS.map(t => `<button type="button" class="chip ${t.key === teaTopic ? 'on' : ''}" onclick="setTeaTopic('${t.key.replace(/'/g, "\\'")}')"><i class="fa-solid ${t.icon} mr-1.5"></i>${esc(t.key)}</button>`).join('');
-      }
-    }
-    function setTeaTopic(k) { teaTopic = k; initTeaView(); }
-    async function handleTeaPhotoUpload(e) {
-      const file = e.target.files && e.target.files[0];
-      const box = $('tea-photo-status');
-      if (!file || !box) return;
-      box.classList.remove('hidden', 'bg-rose-500/15', 'border-rose-400/40', 'text-rose-200', 'bg-emerald-500/15', 'border-emerald-400/40', 'text-emerald-200');
-      box.classList.add('bg-void/80', 'border', 'border-gold-300/30', 'text-gold-200');
-      box.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Mèo Tiên Tri đang quan sát ánh sáng và cụm bã trà trong ảnh...';
-      const res = await MYSTIC_ORACLE.analyzeTeaPhoto(file);
-      lastTeaPhotoAnalysis = res;
-      if (!res.ok) {
-        box.className = 'text-xs rounded-xl p-3 bg-rose-500/15 border border-rose-400/40 text-rose-200';
-        box.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1.5"></i><strong>Cần chụp lại:</strong> ${esc(res.reason)}`;
-        return;
-      }
-      box.className = 'text-xs rounded-xl p-3 bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 space-y-2';
-      box.innerHTML = `<div><i class="fa-solid fa-check-circle mr-1.5"></i>Ảnh đạt chuẩn (độ nét ${res.metrics.sharpness}, mật độ bã ${res.metrics.darkPct}%). Đã nhận diện ${res.observed.length} cụm hình dạng rõ nét!</div>
-        <button type="button" onclick="runTeaReading(true)" class="px-4 py-1.5 rounded-full bg-gold-300 text-void font-bold text-xs hover:brightness-105 transition">Phân Tích Ảnh Bã Trà Này</button>`;
-    }
-    function runTeaReading(fromPhoto) {
-      const q = ($('tea-question').value || '').trim();
-      const symbols = fromPhoto ? [] : MYSTIC_ORACLE.shuffleDeckControlled(TEA_LEAF_DECK).slice(0, 3);
-      const tr = MYSTIC_ORACLE.buildTeaReading({ topic: teaTopic, question: q, symbols, photoAnalysis: fromPhoto ? lastTeaPhotoAnalysis : null });
-      const resBox = $('tea-reading-result');
-      resBox.classList.remove('hidden');
-      resBox.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-          <div>
-            <span class="text-xs font-bold text-gold-300">${tr.fromPhoto ? '📸 Phân tích từ ảnh bã trà thật' : '🍵 Rút biểu tượng Trà Đạo'}</span>
-            <h3 class="font-display text-xl text-gold-200 font-bold mt-0.5">${esc(tr.topic)} — “${esc(tr.question)}”</h3>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          ${tr.items.map(it => `
-            <div class="sub-panel p-4 flex gap-3.5 items-start border border-gold-300/25">
-              <div class="w-16 h-[88px] shrink-0 rounded-xl overflow-hidden">${generateCardSVG(it, true)}</div>
-              <div class="min-w-0 space-y-1">
-                <h4 class="font-display font-bold text-gold-200 text-base">${esc(it.vi)}</h4>
-                <div class="text-[11px] text-blush-200 font-semibold">${esc(it.observedPos)}</div>
-                <p class="text-xs text-gold-200/85 leading-relaxed">${esc(it.meaning)}</p>
-                <div class="text-[11px] text-gold-300 font-bold">⏳ ${esc(it.time)}</div>
-              </div>
-            </div>`).join('')}
-        </div>
-        <div class="sub-panel p-5 reading-prose border border-gold-300/25 space-y-2">
-          ${tr.summaryLines.map(l => `<p>${md(l)}</p>`).join('')}
-          <p><strong>Tổng kết:</strong> ${md(tr.conclusion)}</p>
-          <p class="!text-xs !text-blush-200/80 !mb-0">${esc(tr.caution)}</p>
-        </div>`;
-      const h = loadHistory();
-      h.unshift({ ts: tr.timestamp, kind: 'tea', q: tr.question, topic: tr.topic, spread: tr.fromPhoto ? 'Ảnh Bã Trà' : '3 Lá Trà Đạo', pct: 80, verdict: 'Trà Đạo', cards: tr.items.map(i => i.vi), summary: tr.conclusion });
-      storeHistory(h.slice(0, 25)); updateHistoryBadge();
-      resBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    // --- ZODIAC VIEW ---
-    function renderZodiacView() {
-      const signs = MYSTIC_KB.ZODIAC_SIGNS;
-      if ($('zodiac-grid') && window.MYSTIC_ART) {
-        $('zodiac-grid').innerHTML = signs.map(z => `
-          <button type="button" onclick="selectZodiac('${z.id}')" class="sub-panel p-2.5 text-center transition border ${z.id === selectedZodiacId ? 'border-gold-300 bg-mystic/90 shadow-lg' : 'border-white/10 hover:border-gold-300/50'}">
-            <div class="w-16 h-16 mx-auto">${MYSTIC_ART.getZodiacCatSVG(z)}</div>
-            <div class="font-display text-xs font-bold text-gold-200 mt-1.5">${esc(z.name)}</div>
-            <div class="text-[10px] text-blush-200/75">${esc(z.dates)}</div>
-          </button>`).join('');
-      }
-      const cur = signs.find(z => z.id === selectedZodiacId) || signs[0];
-      if ($('zodiac-detail-box') && window.MYSTIC_ART) {
-        $('zodiac-detail-box').innerHTML = `
-          <div class="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
-            <div class="w-28 h-28 shrink-0">${MYSTIC_ART.getZodiacCatSVG(cur)}</div>
-            <div class="flex-1 space-y-2.5 text-sm">
-              <div class="flex flex-wrap items-center gap-2">
-                <h3 class="font-display text-2xl font-bold text-gold-200">${cur.sym} ${esc(cur.name)} <span class="text-sm font-serif italic text-blush-200">(${esc(cur.en)})</span></h3>
-                <span class="px-2.5 py-0.5 rounded-full bg-mystic border border-gold-300/40 text-xs text-gold-300 font-bold">Nguyên tố ${esc(cur.element)} • ${esc(cur.catTitle)}</span>
-              </div>
-              <p class="text-xs text-blush-200/80">Ngày sinh: ${esc(cur.dates)} • Hành tinh chủ quản (chiêm tinh truyền thống): ${esc(cur.ruler)}</p>
-              <p class="leading-relaxed"><strong>Tính cách:</strong> ${esc(cur.traits)}</p>
-              <p class="leading-relaxed"><strong>Tình cảm:</strong> ${esc(cur.love)}</p>
-              <p class="leading-relaxed"><strong>Công việc:</strong> ${esc(cur.career)}</p>
-              <p class="leading-relaxed"><strong>Tình bạn:</strong> ${esc(cur.friendship)}</p>
-              <p class="text-gold-300 italic">🐾 <strong>Mèo Tiên Tri nhắn nhủ:</strong> ${esc(cur.catTip)}</p>
-            </div>
-          </div>`;
-      }
-      if ($('compat-z1') && $('compat-z1').options.length === 0) {
-        const opts = signs.map(z => `<option value="${z.id}">${z.sym} ${z.name} (${z.element})</option>`).join('');
-        $('compat-z1').innerHTML = opts;
-        $('compat-z2').innerHTML = opts;
-        $('compat-z2').value = 'leo';
-      }
-      renderZodiacCompat();
-    }
-    function selectZodiac(id) { selectedZodiacId = id; renderZodiacView(); }
-    function detectZodiacFromInput() {
-      const val = $('zodiac-birth-input').value;
-      if (!val) return;
-      const [, m, d] = val.split('-').map(Number);
-      const z = MYSTIC_KB.getZodiacByDate(m, d);
-      selectedZodiacId = z.id;
-      if ($('compat-z1')) $('compat-z1').value = z.id;
-      renderZodiacView();
-      showToast(`Cung Hoàng Đạo của bạn là ${z.sym} ${z.name}!`);
-    }
-    function renderZodiacCompat() {
-      if (!$('compat-z1') || !$('compat-z2')) return;
-      const res = MYSTIC_KB.getZodiacCompatibility($('compat-z1').value, $('compat-z2').value);
-      $('compat-score-badge').textContent = `${res.score}% • ${res.label}`;
-      $('compat-result-box').innerHTML = `<strong>${res.z1.sym} ${esc(res.z1.name)} (${esc(res.z1.element)}) &amp; ${res.z2.sym} ${esc(res.z2.name)} (${esc(res.z2.element)}):</strong> ${esc(res.desc)}`;
-    }
-
-    // --- STANDALONE AI ORACLE CHAT ---
     function initOracleView() {
-      if ($('oracle-cat-avatar') && window.MYSTIC_ART) $('oracle-cat-avatar').innerHTML = MYSTIC_ART.getProphetCatSVG('w-14 h-14');
-      const chips = ['The Star nghĩa là gì?', 'Tình yêu của Bọ Cạp?', 'Biểu tượng Cỏ Bốn Lá nói gì?', 'Phân tích trải bài gần nhất của tôi'];
-      if ($('oracle-chips')) {
-        $('oracle-chips').innerHTML = chips.map(c => `<button type="button" class="chip" onclick="askOracleQuick('${c.replace(/'/g, "\\'")}')">${esc(c)}</button>`).join('');
-      }
+      if ($('oracle-cat-avatar') && window.MYSTIC_ART) $('oracle-cat-avatar').innerHTML = MYSTIC_ART.getProphetCatSVG('w-12 h-12 rounded-full bg-void border border-gold-300/35');
+      const chips = ['The Star nghĩa là gì?', 'Tình yêu của Bọ Cạp?', 'Biểu tượng Cỏ Bốn Lá?'];
+      if ($('oracle-chips')) $('oracle-chips').innerHTML = chips.map(c => `<button type="button" class="chip" onclick="askOracleQuick('${c.replace(/'/g, "\\'")}')">${esc(c)}</button>`).join('');
       if ($('oracle-chat-log') && $('oracle-chat-log').children.length === 0) {
-        $('oracle-chat-log').innerHTML = `<div class="flex justify-start"><div class="max-w-[92%] rounded-2xl rounded-tl-sm bg-mystic/95 border border-gold-300/25 px-4 py-3 text-sm text-gold-200 reading-prose"><div class="text-[11px] text-gold-300 font-bold mb-1">🐾 Mèo Oracle</div><p class="!mb-0">Meo~ Bạn muốn hỏi về lá bài Tarot, biểu tượng Bã Trà hay Cung Hoàng Đạo nào? Mình luôn tra cứu từ Knowledge Base chuẩn xác để giải đáp cho bạn.</p></div></div>`;
+        $('oracle-chat-log').innerHTML = `<div class="sub-panel p-3 text-xs text-gold-200/90">Chào bạn! Hãy hỏi Mèo Oracle về lá bài Tarot, biểu tượng Trà Đạo hoặc Cung Hoàng Đạo.</div>`;
       }
     }
     function askOracleQuick(q) { $('oracle-input').value = q; sendStandaloneOracle({ preventDefault() {} }); }
@@ -2347,22 +2623,15 @@
       const input = $('oracle-input'), q = (input.value || '').trim();
       if (!q) return;
       const log = $('oracle-chat-log');
-      log.insertAdjacentHTML('beforeend', `<div class="flex justify-end"><div class="max-w-[85%] rounded-2xl rounded-tr-sm bg-gold-300/20 border border-gold-300/40 px-4 py-2.5 text-sm text-gold-200">${esc(q)}</div></div>`);
+      log.insertAdjacentHTML('beforeend', `<div class="flex justify-end"><div class="max-w-[85%] rounded-2xl bg-gold-300/20 border border-gold-300/40 px-3.5 py-2 text-xs text-gold-200">${esc(q)}</div></div>`);
       input.value = '';
       oracleChatMemory.push({ role: 'user', text: q });
       const res = MYSTIC_ORACLE.askOracleChat({ message: q, contextReading: state.reading, userProfile: loadProfile(), chatHistory: oracleChatMemory });
       oracleChatMemory.push({ role: 'oracle', text: res.reply });
-      const html = res.reply.split('\n').reduce((acc, line) => {
-        if (line.startsWith('- ')) { if (!acc.inList) { acc.out.push('<ul>'); acc.inList = true; } acc.out.push(`<li>${md(line.slice(2))}</li>`); }
-        else { if (acc.inList) { acc.out.push('</ul>'); acc.inList = false; } if (line.trim()) acc.out.push(`<p>${md(line)}</p>`); }
-        return acc;
-      }, { out: [], inList: false });
-      if (html.inList) html.out.push('</ul>');
-      log.insertAdjacentHTML('beforeend', `<div class="flex justify-start fade-up"><div class="max-w-[92%] rounded-2xl rounded-tl-sm bg-mystic/95 border border-gold-300/25 px-4 py-3 text-sm text-gold-200 reading-prose"><div class="text-[11px] text-gold-300 font-bold mb-1">🐾 Mèo Oracle</div>${html.out.join('')}<p class="!text-[11px] !text-blush-200/70 !mb-0 mt-1">${esc(res.notes.join(' '))}</p></div></div>`);
+      log.insertAdjacentHTML('beforeend', `<div class="sub-panel p-3 text-xs text-gold-200/90 reading-prose space-y-1">${res.reply.split('\n').map(l => `<p class="!mb-1">${md(l.replace(/^- /, '• '))}</p>`).join('')}<p class="!text-[10px] text-blush-200/70 !mb-0">${esc(res.notes.join(' '))}</p></div>`);
       log.scrollTop = log.scrollHeight;
     }
 
-    // --- HISTORY & PROFILE VIEW ---
     function loadHistory() { try { return JSON.parse(localStorage.getItem(HKEY) || '[]'); } catch (e) { return []; } }
     function storeHistory(arr) { try { localStorage.setItem(HKEY, JSON.stringify(arr)); } catch (e) {} }
     function saveHistory(r) {
@@ -2375,43 +2644,42 @@
       if (b) { b.textContent = n; b.classList.toggle('hidden', n === 0); }
     }
     function deleteHistoryItem(idx) {
-      const h = loadHistory();
-      h.splice(idx, 1);
+      const h = loadHistory(); h.splice(idx, 1);
       storeHistory(h); updateHistoryBadge(); renderFullHistoryView();
       showToast('Đã xóa mục khỏi nhật ký.');
     }
-    function clearAllPersonalData() {
-      [HKEY, PKEY, SKEY, DKEY].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
-      updateHistoryBadge(); renderHomeView(); renderFullHistoryView();
-      showToast('Đã xóa toàn bộ dữ liệu cá nhân trên thiết bị!');
+    function confirmClearHistory() {
+      if (!loadHistory().length) return;
+      if (confirm('Bạn có chắc chắn muốn xóa toàn bộ nhật ký tiên tri không?')) {
+        storeHistory([]); updateHistoryBadge(); renderFullHistoryView();
+        showToast('Đã xóa toàn bộ nhật ký.');
+      }
+    }
+    function confirmClearAllData() {
+      if (confirm('Xóa toàn bộ hồ sơ cá nhân và lịch sử đã lưu trên thiết bị?')) {
+        [HKEY, PKEY, SKEY, DKEY].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+        updateHistoryBadge(); renderHomeView(); renderProfileView(); renderFullHistoryView();
+        showToast('Đã xóa toàn bộ dữ liệu cá nhân!');
+      }
     }
     function renderFullHistoryView() {
-      const prof = loadProfile();
-      if ($('profile-summary-box')) {
-        $('profile-summary-box').innerHTML = prof.name || prof.zodiac
-          ? `<strong>Hồ sơ hiện tại:</strong> ${esc(prof.name || 'Khách')} ${prof.zodiac ? `• ${prof.zodiac.sym} ${esc(prof.zodiac.name)}` : ''} ${prof.birth ? `(${esc(prof.birth)})` : ''}`
-          : 'Chưa lưu hồ sơ cá nhân. Bạn có thể nhập tên và ngày sinh ở trang <strong>Thư Viện (Home)</strong>.';
-      }
       const h = loadHistory();
       if ($('full-history-list')) {
         $('full-history-list').innerHTML = h.length ? h.map((x, idx) => `
-          <div class="sub-panel p-4 space-y-1.5 border border-gold-300/20">
-            <div class="flex items-center justify-between gap-2 text-xs text-blush-200/75">
-              <span>${new Date(x.ts).toLocaleString('vi-VN')} • <strong>${x.kind === 'tea' ? '🍵 Bói Trà' : '🔮 Tarot'}</strong></span>
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded-full bg-gold-300/15 text-gold-200 font-bold">${x.pct}/100</span>
-                <button type="button" onclick="deleteHistoryItem(${idx})" class="text-rose-300 hover:text-rose-200 text-xs" title="Xóa"><i class="fa-solid fa-trash"></i></button>
-              </div>
+          <div class="sub-panel p-3.5 space-y-1 border border-gold-300/20">
+            <div class="flex items-center justify-between text-[11px] text-blush-200/75">
+              <span>${new Date(x.ts).toLocaleString('vi-VN')}</span>
+              <button type="button" onclick="deleteHistoryItem(${idx})" class="text-rose-300 text-xs" title="Xóa"><i class="fa-solid fa-trash"></i></button>
             </div>
             <div class="text-sm font-bold text-gold-200">${esc(x.q)}</div>
-            <div class="text-xs text-blush-200">${esc(x.topic)} · ${esc(x.spread)} · ${esc(x.verdict)}</div>
+            <div class="text-xs text-blush-200">${esc(x.topic)} · ${esc(x.spread)}</div>
             <div class="text-xs text-gold-200/80">${(x.cards || []).map(esc).join(' • ')}</div>
-            ${x.summary ? `<div class="text-xs text-blush-200/75 italic pt-1">${esc(plain(x.summary))}</div>` : ''}
-          </div>`).join('') : '<p class="text-sm text-blush-200/75 text-center py-8">Chưa có phiên đọc nào được lưu.</p>';
+            ${x.summary ? `<div class="text-xs text-blush-200/75 italic">${esc(plain(x.summary))}</div>` : ''}
+          </div>`).join('') : '<p class="text-sm text-blush-200/70 text-center py-8">Chưa có phiên đọc nào được lưu.</p>';
       }
     }
     function openHistoryModal() { switchView('history'); }
-    function clearHistory() { storeHistory([]); updateHistoryBadge(); openHistoryModal(); showToast('Đã xóa nhật ký.'); }
+    function clearHistory() { confirmClearHistory(); }
 
     let activeLibraryFilter = 'all';
     const LIB_TABS = [['all', 'Tất cả'], ['major', '22 Ẩn Chính'], ['wands', 'Gậy'], ['cups', 'Cốc'], ['swords', 'Kiếm'], ['pentacles', 'Tiền'], ['tealeaf', 'Bài Trà']];
