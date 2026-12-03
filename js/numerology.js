@@ -207,6 +207,28 @@
     const attitudeNum = reduceNum(d + m, false);
     const curYear = new Date().getFullYear();
     const personalYear = reduceNum(reduceNum(d, false) + reduceNum(m, false) + reduceNum(String(curYear).split('').reduce((s, c) => s + Number(c), 0), false), false);
+    const curMonth = new Date().getMonth() + 1;
+    const personalMonth = reduceNum(personalYear + curMonth, false);
+    const personalDay = reduceNum(personalMonth + new Date().getDate(), false);
+    const monthNum = reduceNum(m, false), dayNum = reduceNum(d, false);
+    const yearNum = reduceNum(String(y).split('').reduce((s, c) => s + Number(c), 0), false);
+    const pinnacles = [
+      reduceNum(monthNum + dayNum, true),
+      reduceNum(dayNum + yearNum, true),
+      reduceNum(reduceNum(monthNum + dayNum, true) + reduceNum(dayNum + yearNum, true), true),
+      reduceNum(monthNum + yearNum, true)
+    ];
+    const challenges = [
+      Math.abs(monthNum - dayNum),
+      Math.abs(dayNum - yearNum),
+      Math.abs(Math.abs(monthNum - dayNum) - Math.abs(dayNum - yearNum)),
+      Math.abs(monthNum - yearNum)
+    ];
+    const firstPinnacleEnd = 36 - reduceNum(lifePath, false);
+    const ageByYear = curYear - y;
+    const currentPinnacle = ageByYear <= firstPinnacleEnd ? 0
+      : ageByYear <= firstPinnacleEnd + 9 ? 1
+        : ageByYear <= firstPinnacleEnd + 18 ? 2 : 3;
 
     const has = n => grid[n] > 0;
     const arrows = [];
@@ -224,7 +246,8 @@
 
     return {
       dateStr, y, m, d,
-      grid, lifePath, birthdayNum, attitudeNum, personalYear,
+      grid, lifePath, birthdayNum, attitudeNum, personalYear, personalMonth, personalDay,
+      pinnacles, challenges, currentPinnacle,
       info, arrows, missing
     };
   }
@@ -316,13 +339,56 @@
     return { birthChart, nameInfo, suggestions: picked };
   }
 
+  function getCompatibleNumbersProfile(lifePath) {
+    const n = reduceNum(lifePath, false);
+    const TABLE = {
+      1: { best: [3, 5, 6], support: [1, 9], challenge: [4, 8], note: 'Người số 1 hợp nhất với sự sáng tạo của số 3, linh hoạt của số 5 và sự ấm áp cân bằng của số 6. Khi hợp tác với số 4 hoặc 8 cần phân chia rõ quyền quyết định.' },
+      2: { best: [4, 6, 8], support: [2, 9], challenge: [1, 5], note: 'Người số 2 tỏa sáng khi đồng hành cùng sự vững chãi của số 4, 8 và sự chu đáo của số 6. Với số 1 hoặc 5 nên giữ ranh giới cảm xúc rõ ràng.' },
+      3: { best: [1, 5, 6, 9], support: [3], challenge: [4, 7], note: 'Người số 3 rất hợp với người truyền động lực (1, 5) và người biết lắng nghe, bao dung (6, 9). Với số 4, 7 cần kiên nhẫn với sự trầm tĩnh của họ.' },
+      4: { best: [2, 6, 7, 8], support: [4], challenge: [3, 5], note: 'Người số 4 hợp với sự tinh tế của số 2, trách nhiệm của số 6, chiều sâu của số 7 và tầm nhìn của số 8. Với số 3, 5 nên cởi mở hơn trước sự ngẫu hứng.' },
+      5: { best: [1, 3, 7, 9], support: [5], challenge: [2, 4], note: 'Người số 5 đồng điệu với người phóng khoáng, trí tuệ (1, 3, 7, 9). Với số 2, 4 cần tạo cảm giác an toàn và giữ lời hứa.' },
+      6: { best: [2, 3, 6, 9], support: [1, 4], challenge: [5, 7], note: 'Người số 6 hợp tự nhiên với tần số yêu thương, sáng tạo và trách nhiệm (2, 3, 6, 9). Với số 5, 7 nên tôn trọng không gian tự do riêng của họ.' },
+      7: { best: [4, 5, 7, 9], support: [2], challenge: [3, 8], note: 'Người số 7 dễ kết nối sâu sắc với người thực tế (4), thông tuệ (7, 9) hoặc cởi mở (5). Với số 3, 8 cần chia sẻ suy nghĩ ra ngoài nhiều hơn.' },
+      8: { best: [2, 4, 6, 8], support: [1], challenge: [5, 7], note: 'Người số 8 rất hợp làm ăn và gắn bó với người đáng tin, hậu thuẫn tốt (2, 4, 6). Với số 5, 7 cần tránh kiểm soát quá chặt.' },
+      9: { best: [1, 3, 5, 6, 7], support: [9], challenge: [4, 8], note: 'Người số 9 rộng mở nên dễ hòa hợp với nhiều con số, đặc biệt là 1, 3, 6, 7. Khi làm việc với số 4, 8 nên thống nhất rõ mục tiêu thực tế.' }
+    };
+    return TABLE[n] || TABLE[1];
+  }
+
+  function analyzeFullNumerologyMap(fullName, dateStr, system = 'pythagorean') {
+    const birth = analyzeBirthChart(dateStr);
+    if (!birth) return null;
+    const nameRes = fullName ? analyzeName(fullName, system) : null;
+    const lpBase = reduceNum(birth.lifePath, false);
+    const maturity = nameRes ? reduceNum(birth.lifePath + nameRes.destiny, true) : null;
+
+    const curMonth = new Date().getMonth() + 1;
+    const personalMonth = reduceNum(birth.personalYear + curMonth, false);
+
+    const rm = reduceNum(birth.m, false), rd = reduceNum(birth.d, false);
+    const ry = reduceNum(String(birth.y).split('').reduce((s, c) => s + Number(c), 0), false);
+    const p1End = 36 - lpBase;
+    const pinnacles = [
+      { stage: `Đỉnh cao 1 (Đến ${p1End} tuổi)`, num: reduceNum(rm + rd, true) },
+      { stage: `Đỉnh cao 2 (${p1End + 1}–${p1End + 9} tuổi)`, num: reduceNum(rd + ry, true) },
+      { stage: `Đỉnh cao 3 (${p1End + 10}–${p1End + 18} tuổi)`, num: reduceNum(reduceNum(rm + rd, false) + reduceNum(rd + ry, false), true) },
+      { stage: `Đỉnh cao 4 (Từ ${p1End + 19} tuổi trở đi)`, num: reduceNum(rm + ry, true) }
+    ];
+
+    const compatProfile = getCompatibleNumbersProfile(birth.lifePath);
+    return { birth, nameRes, maturity, personalMonth, pinnacles, compatProfile };
+  }
+
   global.MYSTIC_NUMEROLOGY = {
     NUM_MEANINGS,
     WESTERN_NAMES,
+    reduceNum,
     analyzeName,
     analyzeBirthChart,
     getComplementaryWesternNames,
     getNumerologyCompatibility,
-    generatePersonalizedEnglishNames
+    generatePersonalizedEnglishNames,
+    getCompatibleNumbersProfile,
+    analyzeFullNumerologyMap
   };
 })(window);

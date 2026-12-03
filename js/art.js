@@ -338,9 +338,22 @@
       </svg>`;
   }
 
+  function getTileIcon(kind) {
+    const icons = {
+      daily: `<svg viewBox="0 0 48 48" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="7" width="28" height="34" rx="5" fill="#291642" stroke="#E7C477" stroke-width="1.8"/><circle cx="24" cy="22" r="6" fill="#E7C477"/><path d="M24 12v2.5M24 29.5V32M14 22h2.5M31.5 22H34M17 15l1.8 1.8M29.2 27.2l1.8 1.8M31 15l-1.8 1.8M17 29l1.8-1.8" stroke="#E7C477" stroke-width="1.5" stroke-linecap="round"/><path d="M16 35h16" stroke="#DFA5D2" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+      tarot: `<svg viewBox="0 0 48 48" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="10" width="18" height="28" rx="4" transform="rotate(-12 18 24)" fill="#291642" stroke="#DFA5D2" stroke-width="1.6"/><rect x="20" y="9" width="20" height="30" rx="4" transform="rotate(8 30 24)" fill="#160D27" stroke="#E7C477" stroke-width="1.8"/><polygon points="30,17 31.8,22 36.8,23.5 31.8,25 30,30 28.2,25 23.2,23.5 28.2,22" fill="#E7C477"/></svg>`,
+      tea: `<svg viewBox="0 0 48 48" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg"><path d="M12 22h22l-3 11c-1 3.5-15 3.5-16 0z" fill="#F8F0E8" stroke="#E7C477" stroke-width="1.8"/><path d="M34 24c4.5 0 4.5 6.5-.5 6.5" stroke="#F8F0E8" stroke-width="2" fill="none"/><ellipse cx="23" cy="38" rx="13" ry="2.6" fill="#E7C477" opacity="0.7"/><path d="M18 16q-2-4 1-7M24 15q-2-4 1-7M30 16q-2-4 1-7" stroke="#DFA5D2" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`,
+      zodiac: `<svg viewBox="0 0 48 48" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="15" fill="none" stroke="#E7C477" stroke-width="1.7"/><circle cx="24" cy="24" r="10" fill="none" stroke="#DFA5D2" stroke-width="1.2" stroke-dasharray="2.5 2.5"/><path d="M22 15a9 9 0 1 0 10 13 7 7 0 1 1-10-13z" fill="#E7C477"/><circle cx="32" cy="15" r="1.8" fill="#DFA5D2"/></svg>`,
+      compat: `<svg viewBox="0 0 48 48" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg"><path d="M24 38C12 29 11 16 19 14c3.2-.8 5 1.8 5 3.8 0-2 1.8-4.6 5-3.8 8 2 7 15-5 24z" fill="#633A91" stroke="#DFA5D2" stroke-width="1.8"/><path d="M10 34q14 8 28 0" fill="none" stroke="#E7C477" stroke-width="1.8" stroke-linecap="round"/><circle cx="24" cy="24" r="2.2" fill="#E7C477"/></svg>`,
+      naming: `<svg viewBox="0 0 48 48" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="15" fill="#291642" stroke="#E7C477" stroke-width="1.7"/><text x="16" y="21" font-size="9" font-weight="bold" fill="#DFA5D2" text-anchor="middle">3</text><text x="32" y="21" font-size="9" font-weight="bold" fill="#DFA5D2" text-anchor="middle">7</text><text x="24" y="33" font-size="13" font-weight="bold" fill="#E7C477" text-anchor="middle">1</text></svg>`,
+      birthchart: `<svg viewBox="0 0 48 48" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="16" fill="none" stroke="#E7C477" stroke-width="1.7"/><polygon points="24,10 27.5,20.5 38,24 27.5,27.5 24,38 20.5,27.5 10,24 20.5,20.5" fill="#633A91" stroke="#E7C477" stroke-width="1.4"/><circle cx="24" cy="24" r="3.5" fill="#DFA5D2"/></svg>`
+    };
+    return icons[kind] || icons.tarot;
+  }
+
   global.MYSTIC_ART = {
     getDeckPalette, getProphetCatSVG, getHomeFeatureArt, getZodiacCatSVG,
     getAnimatedTeacupSVG, generateCardSVG, generateTeaLeafSVG,
-    getZodiacWheelSVG, getCompatGaugeSVG, getBirthMandalaSVG
+    getZodiacWheelSVG, getCompatGaugeSVG, getBirthMandalaSVG, getTileIcon
   };
 })(window);
