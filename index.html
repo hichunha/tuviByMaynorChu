@@ -266,6 +266,11 @@
     .palm-status-error .palm-status-icon { color:#fecdd3; }
     .palm-status-good { border-color:rgba(110,231,183,.3); background:rgba(6,95,70,.13); color:#d1fae5; }
     .palm-status-good .palm-status-icon { color:#a7f3d0; }
+    .welcome-note { animation: welcomeNoteFloat 3.8s ease-in-out infinite; background:linear-gradient(120deg,rgba(231,196,119,.13),rgba(249,168,212,.12),rgba(196,181,253,.13)); background-size:200% 200%; }
+    .welcome-note-icon { animation: welcomeNotePulse 2s ease-in-out infinite; }
+    @keyframes welcomeNoteFloat { 0%,100% { transform:translateY(0); background-position:0% 50%; } 50% { transform:translateY(-3px); background-position:100% 50%; } }
+    @keyframes welcomeNotePulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.14) rotate(-6deg); } }
+    @media (prefers-reduced-motion: reduce) { .welcome-note, .welcome-note-icon { animation:none; } }
 
     /* ---------- Board layouts ---------- */
     .board-wrap, .celtic { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
@@ -325,6 +330,14 @@
         <p class="font-display text-lg sm:text-xl font-bold text-gold-200 leading-snug drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">Chào mừng bạn đến với thế giới Tarot huyền bí</p>
         <p class="text-xs sm:text-sm text-purple-100/95 leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">Khám phá những thông điệp ẩn giấu qua từng lá bài</p>
         <p class="font-serif italic text-base text-pink-200 drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">Chúc bạn có những trải nghiệm thật thú vị!</p>
+        <div class="welcome-note mx-auto max-w-sm rounded-2xl border border-gold-300/35 px-4 py-3 shadow-[0_8px_28px_rgba(15,8,30,.4)] backdrop-blur-sm">
+          <div class="flex items-center justify-center gap-2 text-gold-200">
+            <i class="welcome-note-icon fa-solid fa-sparkles text-sm text-gold-300" aria-hidden="true"></i>
+            <span class="text-xs font-bold tracking-wide">Một lời nhắn từ May</span>
+            <i class="welcome-note-icon fa-solid fa-heart text-xs text-pink-300" aria-hidden="true"></i>
+          </div>
+          <p class="mt-1.5 text-xs font-semibold leading-relaxed text-purple-50 drop-shadow">Sản phẩm này do May phát triển. Mong mọi người sẽ yêu thích và ủng hộ nhé!</p>
+        </div>
         <div class="pt-2">
           <button type="button" onclick="dismissWelcomeSplash()" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gold-300 text-void font-display font-bold text-xs shadow-[0_6px_20px_rgba(231,196,119,0.4)] hover:brightness-110 active:scale-95 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">Khám phá ngay <i class="fa-solid fa-sparkles"></i></button>
         </div>
