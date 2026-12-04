@@ -427,17 +427,6 @@
             <div data-tile-icon="compat" class="w-11 h-11 rounded-xl bg-void/70 border border-gold-300/25 flex items-center justify-center"></div>
             <span class="font-display text-xs font-bold text-gold-200 leading-tight">Độ Tương<br>Thích</span>
           </button>
-          <button type="button" onclick="switchView('naming')" class="home-tile">
-            <div data-tile-icon="naming" class="w-11 h-11 rounded-xl bg-void/70 border border-gold-300/25 flex items-center justify-center"></div>
-            <span class="font-display text-xs font-bold text-gold-200 leading-tight">Thần Số<br>Học</span>
-          </button>
-          <button type="button" onclick="switchView('birthchart')" class="home-tile col-span-3 flex-row justify-center gap-3 py-3">
-            <div data-tile-icon="birthchart" class="w-11 h-11 rounded-xl bg-void/70 border border-gold-300/25 flex items-center justify-center shrink-0"></div>
-            <div class="text-left">
-              <div class="font-display text-sm font-bold text-gold-200">Giải Mã Bản Đồ Thần Số Học</div>
-              <div class="text-[11px] text-blush-200/75">Đa chỉ số, định hướng nghề nghiệp &amp; con số tương hợp</div>
-            </div>
-          </button>
         </div>
 
         <!-- Recent Activity -->
@@ -1822,11 +1811,17 @@
       updateReadingUnlock();
     }
     function toggleFlipMainCard(idx) {
-      const it = state.selectedMainCards[idx]; it.flipped = !it.flipped;
-      const el = $('main-card-inner-' + idx); if (el) el.classList.toggle('is-flipped', it.flipped);
+      const it = state.selectedMainCards[idx];
+      if (!it || it.flipped) return;
+      it.flipped = true;
+      const el = $('main-card-inner-' + idx); if (el) el.classList.add('is-flipped');
       updateReadingUnlock();
     }
-    function toggleFlipTeaCard(idx) { state.selectedTeaCards[idx].flipped = !state.selectedTeaCards[idx].flipped; renderTeaBoard(); updateReadingUnlock(); }
+    function toggleFlipTeaCard(idx) {
+      const it = state.selectedTeaCards[idx];
+      if (!it || it.flipped) return;
+      it.flipped = true; renderTeaBoard(); updateReadingUnlock();
+    }
     function flipAllCards() {
       state.selectedMainCards.forEach((c, idx) => {
         if (c.flipped) return;
@@ -2812,7 +2807,7 @@
                     <div class="flex-1 overflow-hidden rounded-xl ${df.isReversed ? 'rotate-180' : ''}">${art}</div>
                     <div class="text-center pt-1.5">
                       <div class="font-display text-xs font-bold text-gold-200">${esc(card.vi)}</div>
-                      <div class="text-[10px] text-blush-200">${df.isReversed ? 'Ngược' : 'Xuôi'}</div>
+                      <div class="text-[10px] text-blush-200">${df.isReversed ? 'Ngược' : 'Xuôi'} · Chạm để phóng to</div>
                     </div>
                   </div>
                 </div>
@@ -2894,7 +2889,25 @@
           <button type="button" onclick="saveDailyToHistory()" class="w-full py-3 rounded-full bg-gold-300 text-void text-xs font-bold"><i class="fa-solid fa-bookmark mr-1.5"></i>Lưu vào lịch sử</button>` : `<p class="text-center text-sm text-blush-200/80 py-2">Chạm vào lá bài phía trên để lật mở thông điệp chi tiết hôm nay.</p>`;
       }
     }
-    function toggleDailyFlip() { dailyFlipped = !dailyFlipped; renderDailyView(); }
+    function openDailyCardZoom() {
+      const df = getDailyFortune();
+      const card = FULL_TAROT_DECK.find(c => c.id === df.cardId) || FULL_TAROT_DECK[0];
+      const art = generateCardSVG(card, false, state.deckStyle);
+      $('modal-card-body').innerHTML = `
+        <div class="flex flex-col items-center gap-4 py-1">
+          <div class="w-64 sm:w-72 aspect-[2/3.15] rounded-2xl overflow-hidden border-2 border-gold-300/70 bg-void shadow-2xl ${df.isReversed ? 'rotate-180' : ''}">${art}</div>
+          <div class="text-center space-y-1">
+            <h4 class="font-display text-xl font-bold text-gold-200">${esc(card.vi)} ${df.isReversed ? '(Ngược)' : '(Xuôi)'}</h4>
+            <p class="text-xs font-serif italic text-blush-200">${esc(card.name)} • ${esc(card.elementFull)}</p>
+          </div>
+        </div>`;
+      showModal('card-detail-modal');
+    }
+    function toggleDailyFlip() {
+      if (dailyFlipped) { openDailyCardZoom(); return; }
+      dailyFlipped = true;
+      renderDailyView();
+    }
     function saveDailyToHistory() {
       const df = getDailyFortune();
       const card = FULL_TAROT_DECK.find(c => c.id === df.cardId) || FULL_TAROT_DECK[0];
@@ -3033,7 +3046,7 @@
       button.disabled = !ready;
       button.textContent = ready ? 'Luận giải chi tiết' : 'Lật đủ lá để luận giải';
     }
-    function toggleFlipTeaDealCard(idx) { teaState.picked[idx].flipped = !teaState.picked[idx].flipped; renderTeaDealBoard(); }
+    function toggleFlipTeaDealCard(idx) { const it = teaState.picked[idx]; if (!it || it.flipped) return; it.flipped = true; renderTeaDealBoard(); }
     function flipAllTeaDealCards() { teaState.picked.forEach(p => (p.flipped = true)); renderTeaDealBoard(); }
     function renderDetailedTeaReading() {
       if (!teaState.picked.length || teaState.picked.some(card => !card.flipped)) {
@@ -3136,9 +3149,8 @@
     }
 
     function refreshHoroscope() {
-      horoscopeNonce++;
       renderHoroscopePanel();
-      showToast('Đã cập nhật dự đoán tử vi mới nhất!');
+      showToast('Đã đồng bộ tử vi theo ngày giờ hiện tại!');
     }
 
     function renderHoroscopePanel() {
@@ -3146,8 +3158,7 @@
       const signs = MYSTIC_KB.ZODIAC_SIGNS;
       const h = MYSTIC_ORACLE.generateZodiacHoroscope({
         signId: selectedZodiacId,
-        period: horoscopePeriod,
-        refreshNonce: horoscopeNonce
+        period: horoscopePeriod
       });
       const cur = h.sign;
       const stars = n => Array.from({ length: 5 }, (_, i) => `<i class="fa-solid fa-star text-xs ${i < n ? 'text-amber-400' : 'text-white/15'}"></i>`).join(' ');
@@ -3161,9 +3172,9 @@
               <div>
                 <div class="flex items-center gap-2">
                   <h3 class="font-display text-xl font-bold text-gold-200">${esc(cur.name)}</h3>
-                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-void/70 border border-gold-300/30 text-gold-300 font-semibold">${esc(cur.element)}</span>
+                  <span class="text-xs px-2 py-0.5 rounded-full bg-void/70 border border-gold-300/30 text-gold-300 font-semibold">${esc(cur.element)}</span>
                 </div>
-                <div class="text-xs text-blush-200/80 mt-0.5">${esc(cur.dates)} · ${esc(h.periodLabel)}</div>
+                <div class="text-xs text-blush-200/85 mt-0.5">${esc(cur.dates)} · ${esc(h.periodLabel)}</div>
               </div>
             </div>
             <select aria-label="Chọn cung hoàng đạo" onchange="selectZodiac(this.value)" class="rounded-full bg-void/85 border border-gold-300/35 px-3 py-1.5 text-xs text-gold-200 font-semibold focus:outline-none">
@@ -3173,41 +3184,48 @@
       }
       if ($('horoscope-content-box')) {
         $('horoscope-content-box').innerHTML = `
-          <div class="space-y-3 text-xs sm:text-sm leading-relaxed text-purple-100/95">
-            <div>
-              <h4 class="font-display text-base font-bold text-gold-200 mb-1">${esc(cur.name)} · Tổng quan</h4>
-              <p>${esc(h.overview)}</p>
+          <div class="space-y-3 text-sm leading-relaxed text-purple-100/95">
+            <div class="sub-panel p-4 border border-gold-300/20 space-y-1.5">
+              <h4 class="font-display text-base font-bold text-gold-200">${esc(cur.name)} · Tổng quan theo ngày giờ</h4>
+              <p class="text-sm leading-relaxed text-purple-100/95">${esc(h.overview)}</p>
             </div>
-            <div class="sub-panel p-3.5 border border-pink-300/20">
-              <div class="text-xs font-bold text-pink-300 mb-1"><i class="fa-solid fa-heart mr-1.5"></i>Tình yêu</div>
-              <p class="text-xs sm:text-sm text-purple-100/90 leading-relaxed">${esc(h.love)}</p>
+            <div class="sub-panel p-4 border border-pink-300/20 space-y-1">
+              <div class="text-xs font-bold text-pink-300"><i class="fa-solid fa-heart mr-1.5"></i>Tình yêu &amp; Kết nối</div>
+              <p class="text-sm text-purple-100/90 leading-relaxed">${esc(h.love)}</p>
             </div>
-            <div class="sub-panel p-3.5 border border-emerald-300/20">
-              <div class="text-xs font-bold text-emerald-300 mb-1"><i class="fa-solid fa-briefcase mr-1.5"></i>Sự nghiệp</div>
-              <p class="text-xs sm:text-sm text-purple-100/90 leading-relaxed">${esc(h.career)}</p>
+            <div class="sub-panel p-4 border border-emerald-300/20 space-y-1">
+              <div class="text-xs font-bold text-emerald-300"><i class="fa-solid fa-briefcase mr-1.5"></i>Sự nghiệp &amp; Công việc</div>
+              <p class="text-sm text-purple-100/90 leading-relaxed">${esc(h.career)}</p>
             </div>
-            ${h.encouragement ? `<div class="sub-panel p-3.5 border border-gold-300/30 bg-mystic/30"><div class="text-xs font-bold text-gold-300 mb-1"><i class="fa-solid fa-hand-holding-heart mr-1.5 text-pink-300"></i>Lời động viên dành cho bạn</div><p class="text-xs sm:text-sm text-purple-100/95 leading-relaxed">${esc(h.encouragement)}</p></div>` : ''}
+            <div class="sub-panel p-4 border border-gold-300/20 space-y-1">
+              <div class="text-xs font-bold text-gold-300"><i class="fa-solid fa-compass mr-1.5"></i>Lời khuyên hành động</div>
+              <p class="text-sm text-gold-200/90 leading-relaxed">${esc(h.advice || '')}</p>
+            </div>
+            ${h.encouragement ? `<div class="sub-panel p-4 border border-gold-300/30 bg-mystic/30 space-y-1"><div class="text-xs font-bold text-gold-300"><i class="fa-solid fa-hand-holding-heart mr-1.5 text-pink-300"></i>Lời động viên dành cho bạn</div><p class="text-sm text-purple-100/95 leading-relaxed">${esc(h.encouragement)}</p></div>` : ''}
           </div>
-          <div class="sub-panel p-4 space-y-2.5 border border-gold-300/20">
+          <div class="sub-panel p-4 space-y-3 border border-gold-300/20">
             <div class="flex items-center justify-between">
-              <h4 class="font-display text-sm font-bold text-gold-200">Xếp hạng sao</h4>
-              <span class="text-[10px] text-blush-200/65">Cập nhật lúc ${esc(h.updatedAt)}</span>
+              <h4 class="font-display text-base font-bold text-gold-200">Xếp hạng sao</h4>
+              <span class="text-xs text-blush-200/75">Theo giờ ${esc(h.updatedAt)}</span>
             </div>
-            <div class="space-y-2 text-xs">
-              <div class="flex items-center justify-between"><span class="text-purple-100/85 font-semibold">Bùa chú / May mắn</span><span class="flex items-center gap-1">${stars(h.ratings.charm)}</span></div>
-              <div class="flex items-center justify-between"><span class="text-purple-100/85 font-semibold">Tâm trạng</span><span class="flex items-center gap-1">${stars(h.ratings.mood)}</span></div>
-              <div class="flex items-center justify-between"><span class="text-purple-100/85 font-semibold">Thành công</span><span class="flex items-center gap-1">${stars(h.ratings.success)}</span></div>
+            <div class="space-y-2.5 text-xs">
+              <div class="flex items-center justify-between"><span class="text-purple-100/90 font-semibold">Bùa chú / May mắn</span><span class="flex items-center gap-1.5">${stars(h.ratings.charm)} <span class="text-gold-300 font-bold ml-1">${h.ratings.charm}/5</span></span></div>
+              <div class="flex items-center justify-between"><span class="text-purple-100/90 font-semibold">Tâm trạng</span><span class="flex items-center gap-1.5">${stars(h.ratings.mood)} <span class="text-gold-300 font-bold ml-1">${h.ratings.mood}/5</span></span></div>
+              <div class="flex items-center justify-between"><span class="text-purple-100/90 font-semibold">Thành công</span><span class="flex items-center gap-1.5">${stars(h.ratings.success)} <span class="text-gold-300 font-bold ml-1">${h.ratings.success}/5</span></span></div>
             </div>
           </div>
-          <div class="sub-panel p-4 space-y-2.5 border border-gold-300/20">
-            <h4 class="font-display text-sm font-bold text-gold-200">Phù hợp &amp; Điểm sáng</h4>
-            <div class="flex flex-wrap gap-2">
-              ${h.matches.map(m => `<button type="button" onclick="selectZodiac('${m.id}')" class="px-3 py-1.5 rounded-full bg-void/75 border border-gold-300/30 text-xs text-gold-200 font-semibold hover:border-gold-300 transition">${m.sym} ${esc(m.name)}</button>`).join('')}
+          <div class="sub-panel p-4 space-y-3.5 border border-gold-300/20">
+            <h4 class="font-display text-base font-bold text-gold-200">Phù hợp &amp; Điểm sáng</h4>
+            <div class="space-y-1.5">
+              <div class="text-xs font-semibold text-blush-200/85">Cung hợp nhịp nhất:</div>
+              <div class="grid grid-cols-2 gap-2.5">
+                ${h.matches.map(m => `<button type="button" onclick="selectZodiac('${m.id}')" class="rounded-xl bg-void/75 border border-gold-300/30 px-3 py-2.5 text-left hover:border-gold-300 transition flex items-center gap-2.5"><span class="text-xl" style="color:${m.color}">${m.sym}</span><div class="min-w-0"><div class="text-xs font-bold text-gold-200">${esc(m.name)}</div><div class="text-[11px] text-blush-200/75">${esc(m.element)}</div></div></button>`).join('')}
+              </div>
             </div>
-            <div class="grid grid-cols-3 gap-2 pt-1 text-center text-[11px]">
-              <div class="rounded-xl bg-void/65 border border-white/10 p-2"><div class="text-blush-200/70">Số may mắn</div><div class="font-display font-bold text-sm text-gold-200 mt-0.5">${h.luckyNumber}</div></div>
-              <div class="rounded-xl bg-void/65 border border-white/10 p-2"><div class="text-blush-200/70">Màu sắc</div><div class="font-semibold text-gold-200 mt-0.5 truncate">${esc(h.luckyColor)}</div></div>
-              <div class="rounded-xl bg-void/65 border border-white/10 p-2"><div class="text-blush-200/70">Giờ đẹp</div><div class="font-semibold text-gold-200 mt-0.5">${esc(h.luckyHour)}</div></div>
+            <div class="divide-y divide-white/10 rounded-xl bg-void/65 border border-white/10 px-3.5">
+              <div class="flex items-center justify-between py-2.5 text-xs"><span class="text-blush-200/85">Số may mắn</span><span class="font-display font-bold text-base text-gold-200">${h.luckyNumber}</span></div>
+              <div class="flex items-center justify-between py-2.5 text-xs"><span class="text-blush-200/85">Màu sắc hợp mệnh</span><span class="font-semibold text-gold-200">${esc(h.luckyColor)}</span></div>
+              <div class="flex items-center justify-between py-2.5 text-xs"><span class="text-blush-200/85">Khung giờ thuận lợi</span><span class="font-semibold text-gold-200">${esc(h.luckyHour)}</span></div>
             </div>
           </div>`;
       }

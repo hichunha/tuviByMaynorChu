@@ -377,7 +377,7 @@
     return ENCOURAGEMENT_POOL[(h >>> 0) % ENCOURAGEMENT_POOL.length];
   }
 
-  function generateZodiacHoroscope({ signId, period = 'today', refreshNonce = 0 }) {
+  function generateZodiacHoroscope({ signId, period = 'today' }) {
     const KB = global.MYSTIC_KB;
     const signs = KB.ZODIAC_SIGNS;
     const sign = signs.find(z => z.id === signId) || signs[0];
@@ -415,7 +415,7 @@
         ? `Tuần ${weekNum} (${weekday}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')})`
         : `${weekday}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y} • ${timeStr} (${curChiHour.name})`;
 
-    const seedStr = `${sign.id}|${timeKey}|${refreshNonce}`;
+    const seedStr = `${sign.id}|${timeKey}`;
     let h = 2166136261;
     for (let i = 0; i < seedStr.length; i++) {
       h ^= seedStr.charCodeAt(i);
@@ -424,36 +424,25 @@
     h = h >>> 0;
     const pick = (arr, salt) => arr[(h + salt * 7919) % arr.length];
 
-    const openings = {
-      today: [
-        `Vào ${timeOfDay} ${weekday} (${timeStr}, ${curChiHour.name} hành ${curChiHour.el}), ${sign.name} có xu hướng quan sát kỹ và cân nhắc thận trọng hơn. Nếu bạn còn chần chừ trước kế hoạch đã ấp ủ vài ngày trước, đừng quá lo — chỉ cần tin vào trực giác và bước từng bước chắc chắn.`,
-        `Tại thời điểm ${timeStr} hôm nay (${weekday} ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}), năng lượng từ ${sign.ruler} kết hợp cùng ${curChiHour.name} mang lại cho ${sign.name} sự sáng rõ về cảm nhận. Những chi tiết nhỏ trong ${timeOfDay} này có thể chứa manh mối giúp bạn tháo gỡ băn khoăn kéo dài.`,
-        `Hôm nay (${weekday}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}) lúc ${timeStr} (${curChiHour.name}), nhịp năng lượng khuyên ${sign.name} giữ sự điềm tĩnh giữa nhiều luồng thông tin. Khi không chạy theo sự vội vã bên ngoài, cuối ngày bạn rất dễ đón tin vui về tài chính hoặc công việc.`
-      ],
-      week: [
-        `Tuần này mở ra một nhịp chuyển nhẹ nhàng nhưng rõ nét cho ${sign.name}. Nửa đầu tuần thích hợp để sắp xếp lại ưu tiên và hoàn tất việc còn dang dở; từ giữa tuần trở đi, các cuộc trò chuyện quan trọng sẽ trở nên suôn sẻ hơn.`,
-        `Trong tuần này, điểm mạnh ${sign.quality.toLowerCase()} của ${sign.name} được kích hoạt mạnh mẽ. Hãy dành năng lượng cho một mục tiêu trọng tâm thay vì dàn trải quá nhiều hướng cùng lúc.`,
-        `Tuần mới mang đến cơ hội để ${sign.name} nhìn lại các mối quan hệ xung quanh và điều chỉnh nhịp làm việc. Sự kiên nhẫn và cởi mở sẽ giúp bạn nhận được sự hỗ trợ bất ngờ.`
-      ],
-      month: [
-        `Tháng ${String(m).padStart(2, '0')} là giai đoạn ${sign.name} dần định hình lại hướng đi dài hạn dưới sự dẫn dắt của ${sign.ruler}. Những nỗ lực âm thầm trước đó bắt đầu cho thấy tín hiệu phản hồi tích cực.`,
-        `Bước sang tháng mới, dòng năng lượng nguyên tố ${sign.element} giúp ${sign.name} lấy lại sự tự tin và cảm hứng sáng tạo. Đây là lúc phù hợp để mở rộng kết nối và thử một hướng tiếp cận mới mẻ hơn.`,
-        `Trong tháng này, bài học lớn nhất của ${sign.name} là cân bằng giữa kỳ vọng cá nhân và thực tế. Khi bạn giữ được sự linh hoạt và biết nói "không" đúng lúc, mọi kế hoạch sẽ vận hành nhẹ nhàng hơn hẳn.`
-      ]
-    };
+    const EL_MAP = { fire: 'Hỏa', earth: 'Thổ', air: 'Mộc', water: 'Thủy' };
+    const signEl = EL_MAP[sign.elementKey] || 'Hỏa';
+    const SINH = { Mộc: 'Hỏa', Hỏa: 'Thổ', Thổ: 'Kim', Kim: 'Thủy', Thủy: 'Mộc' };
+    const hourSynergy = signEl === curChiHour.el
+      ? `Hành ${curChiHour.el} của ${curChiHour.name} đồng điệu trực tiếp với bản chất ${sign.element} của bạn, giúp trực giác và sự tự tin tăng rõ rệt.`
+      : (SINH[curChiHour.el] === signEl || SINH[signEl] === curChiHour.el)
+        ? `Hành ${curChiHour.el} của ${curChiHour.name} tương sinh hài hòa với ${sign.element}, tạo thuận lợi cho việc trao đổi, ra quyết định và gỡ rối việc tồn đọng.`
+        : `Hành ${curChiHour.el} của ${curChiHour.name} nhắc ${sign.name} giữ nhịp độ điềm tĩnh, tránh nóng vội khi xử lý những chi tiết nhạy cảm.`;
 
-    const pText = period === 'month' ? 'tháng này' : period === 'week' ? 'tuần này' : 'hôm nay';
-    const lovePool = [
-      `${sign.love} Trong ${pText}, bạn có thể gặp được người đồng điệu hoặc có cuộc trò chuyện chạm sâu vào cảm xúc tại một không gian quen mà ít ngờ tới.`,
-      `Chuyện tình cảm cần sự lắng nghe dịu dàng hơn là cố chứng minh ai đúng ai sai. Nếu đang độc thân, việc tham gia một nhóm sở thích chung hoặc mở lòng chia sẻ chân thành sẽ giúp kết nối tự nhiên nảy nở.`,
-      `Với người đang trong mối quan hệ, một cử chỉ quan tâm nhỏ nhưng đúng lúc sẽ giá trị hơn ngàn lời giải thích. Hãy nói rõ điều bạn mong muốn thay vì để đối phương tự đoán nhé.`
-    ];
+    const overview = period === 'month'
+      ? `Tháng ${String(m).padStart(2, '0')}/${y} là chu kỳ để ${sign.name} (${sign.element} • ${sign.quality}) phát huy thế mạnh cốt lõi dưới sự dẫn dắt của ${sign.ruler}. ${sign.traits} Nửa đầu tháng phù hợp để sắp xếp lại kế hoạch và củng cố nền tảng; từ giữa tháng trở đi, những nỗ lực đều đặn sẽ bắt đầu mang lại tín hiệu rõ ràng hơn.`
+      : period === 'week'
+        ? `Tuần ${weekNum} (${weekday}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}) kích hoạt tính chất ${sign.quality.toLowerCase()} của ${sign.name}. Thay vì dàn trải nhiều đầu việc cùng lúc, bạn sẽ đạt hiệu quả cao nhất khi chốt 1–2 mục tiêu ưu tiên. ${hourSynergy}`
+        : `Vào ${timeOfDay} ${weekday} (${timeStr}, ${curChiHour.name}), năng lượng từ ${sign.ruler} đang soi chiếu rõ nét vào nhịp sống của ${sign.name}. ${hourSynergy} Nếu có việc từng khiến bạn chần chừ vài ngày qua, đây là lúc phù hợp để nhìn lại dữ kiện thực tế và bước tiếp một cách bình tĩnh.`;
 
-    const careerPool = [
-      `${sign.career} Không phải ai cũng nhìn nhận mọi việc theo cách của bạn, nên thay vì thúc ép người khác theo kịp tốc độ của mình, hãy cởi mở lắng nghe góc nhìn mới — bạn sẽ tìm thấy giải pháp thông minh hơn.`,
-      `Trong công việc và học tập, sự tập trung vào chi tiết sẽ giúp ${sign.name} ghi điểm rõ rệt. Nếu có đề xuất hoặc kế hoạch tài chính, hãy kiểm tra lại số liệu một lượt trước khi chốt.`,
-      `Cơ hội hợp tác đang mở ra, đặc biệt khi bạn biết tận dụng thế mạnh giao tiếp và giữ chữ tín. Cuối ${period === 'month' ? 'tháng' : period === 'week' ? 'tuần' : 'ngày'} có tín hiệu tích cực về tiến độ hoặc thu nhập.`
-    ];
+    const pText = period === 'month' ? 'tháng này' : period === 'week' ? 'tuần này' : `${timeOfDay} hôm nay`;
+    const love = `${sign.love} Trong ${pText}, sự chân thành và lắng nghe trọn vẹn sẽ giúp khoảng cách giữa hai người dịu lại nhanh chóng. Nếu đang độc thân, việc cởi mở xuất hiện ở một môi trường quen thuộc hoặc nhóm sở thích chung có thể mang lại cuộc trò chuyện rất đáng nhớ.`;
+    const career = `${sign.career} Điểm cần lưu ý trong ${pText} là tránh ôm đồm quá nhiều việc cùng lúc hoặc tự tạo áp lực phải hoàn hảo ngay lập tức. Khi bạn chia nhỏ đầu việc, kiểm tra kỹ chi tiết và trao đổi rõ ràng với đồng nghiệp/đối tác, tiến độ sẽ trôi chảy hơn nhiều.`;
+    const advice = sign.catTip || `Giữ nhịp thở chậm, tin vào sự chuẩn bị của mình và ưu tiên điều thật sự quan trọng trong ${pText}.`;
 
     const charmStars = 3 + (h % 3); // 3..5
     const moodStars = 2 + ((h >>> 3) % 4); // 2..5
@@ -463,7 +452,7 @@
     const match1 = sameOrSupport[(h >>> 2) % sameOrSupport.length] || signs[0];
     const match2 = sameOrSupport[((h >>> 5) + 1) % sameOrSupport.length] || signs[1];
     const colors = ['Vàng ánh kim', 'Tím thạch anh', 'Xanh ngọc lam', 'Trắng ngà', 'Hồng phấn', 'Xanh sapphire'];
-    const hours = ['08:00 - 10:00', '10:30 - 12:00', '14:00 - 16:00', '19:00 - 21:00'];
+    const hours = ['08:00 – 10:00', '10:30 – 12:00', '14:00 – 16:00', '19:00 – 21:00'];
 
     const isLowDay = moodStars <= 2 || (charmStars + successStars <= 6);
 
@@ -471,10 +460,11 @@
       sign,
       period,
       periodLabel,
-      updatedAt: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
-      overview: pick(openings[period] || openings.today, 1),
-      love: pick(lovePool, 2),
-      career: pick(careerPool, 3),
+      updatedAt: timeStr,
+      overview,
+      love,
+      career,
+      advice,
       encouragement: isLowDay ? pickEncouragement(`${seedStr}|horo`) : '',
       ratings: {
         charm: charmStars,
