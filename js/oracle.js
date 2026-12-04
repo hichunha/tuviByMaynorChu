@@ -352,29 +352,71 @@
     };
   }
 
-  const ENCOURAGEMENT_POOL = [
-    'Mỗi giai đoạn chững lại đều có lý do dịu dàng của riêng nó: đó là lúc vũ trụ giữ bạn lại một nhịp để tránh những bước đi vội vàng chưa thật sự dành cho bạn.',
-    'Hôm nay không cần phải hoàn hảo hay giải quyết hết mọi chuyện cùng lúc. Chỉ cần bạn giữ cho mình một khoảng thở bình yên và làm trọn vẹn một việc nhỏ thôi là đã rất đáng quý rồi.',
-    'Những lá bài hay con số thử thách không mang ý nghĩa bi quan — chúng chỉ giống như tấm bản đồ báo trước đoạn đường nhiều sỏi đá để bạn đi chậm lại, vững vàng hơn.',
-    'Đừng quá khắt khe với bản thân nếu mọi thứ chưa diễn ra nhanh như kỳ vọng. Có những hạt mầm cần thêm thời gian âm thầm dưới lòng đất trước khi vươn lên đón nắng.',
-    'Bạn đã đi qua nhiều ngày khó khăn trước đây rồi, và lần này cũng vậy. Hãy tin vào sức bền âm thầm bên trong mình — mọi nút thắt rồi sẽ có cách tháo gỡ.',
-    'Khi tâm trí mệt mỏi, câu trả lời tốt nhất đôi khi không nằm ở việc cố nghĩ thêm, mà là cho phép bản thân nghỉ ngơi một chút, uống một ly nước ấm và ngủ đủ giấc.',
-    'Sự nhạy cảm và trăn trở của bạn cho thấy bạn thật sự quan tâm đến cuộc sống của mình. Hãy biến sự lo âu ấy thành một bước chuẩn bị nhẹ nhàng thay vì áp lực nhé.',
-    'Không có cơn mưa nào kéo dài mãi mãi. Sau những ngày trời nhiều mây, sự sáng rõ và bình an sẽ quay trở lại đúng lúc bạn cần nhất.',
-    'Hãy đối xử với chính mình như cách bạn vẫn dịu dàng an ủi một người bạn thân đang mệt. Bạn xứng đáng được lắng nghe và bao dung ngay cả trong những ngày chưa suôn sẻ.',
-    'Mọi sự chậm lại hôm nay có thể đang bảo vệ bạn khỏi một lựa chọn chưa phù hợp. Cứ bình tĩnh quan sát thêm một nhịp, cánh cửa đúng sẽ tự mở khi bạn sẵn sàng.',
-    'Thành công không phải lúc nào cũng là tiến thật nhanh về phía trước; đôi khi đó là biết dừng lại đúng lúc để giữ trọn năng lượng và niềm tin cho chặng đường dài.',
-    'Dù hôm nay có vài điều chưa như ý, vẫn luôn có ít nhất một điều nhỏ bé đang âm thầm nâng đỡ bạn. Hãy trân trọng từng bước tiến nhỏ của chính mình nhé.'
+  const ENCOURAGEMENT_OPENERS = {
+    horoscope: [
+      (ctx) => `Hôm nay (${ctx.weekday || 'ngày mới'}), nếu ${ctx.signName || 'bạn'} cảm thấy nhịp mọi thứ hơi chậm hoặc tâm trạng chưa thật sự nhẹ nhõm, đừng vội tự trách mình nhé.`,
+      (ctx) => `Vào ${ctx.timeOfDay || 'lúc này'}, khi các vì sao của ${ctx.signName || 'bạn'} đang đi qua vùng thử thách nhẹ, đó chỉ là dấu hiệu mời bạn hạ bớt kỳ vọng quá khắt khe lên bản thân.`,
+      (ctx) => `Không phải ngày nào của ${ctx.signName || 'bạn'} cũng cần rực rỡ hết công suất — những ngày chỉ số năng lượng dịu xuống lại là khoảng nghỉ cần thiết để tái tạo sức bền.`,
+      (ctx) => `Nếu ${ctx.periodText || 'hôm nay'} có vài chuyện chưa trôi chảy như ý ${ctx.signName || 'bạn'} mong muốn, hãy xem đây là một nhịp lùi để nhìn rõ điều gì thật sự đáng giữ lại.`
+    ],
+    daily: [
+      (ctx) => `Lá **${ctx.cardName || 'hôm nay'}**${ctx.isReversed ? ' (chiều ngược)' : ''} không xuất hiện để làm bạn lo lắng, mà như một người bạn nhắc bạn đi chậm lại một nhịp trong hôm nay.`,
+      (ctx) => `Khi rút trúng **${ctx.cardName || 'lá bài thử thách'}** vào đầu ngày, điều đó chỉ có nghĩa là bạn đang được báo trước những điểm nhạy cảm để chủ động bảo vệ sự bình yên của mình.`,
+      (ctx) => `Đừng để tên gọi hay chiều ngược của **${ctx.cardName || 'lá bài này'}** khiến bạn nặng lòng — năng lượng của một lá bài luôn mềm mại hơn khi bạn đón nhận nó bằng sự tỉnh táo.`,
+      (ctx) => `Hôm nay có thể không phải ngày để tăng tốc, mà là ngày để ${ctx.cardName ? `lắng nghe thông điệp từ **${ctx.cardName}** và` : ''} đối xử dịu dàng hơn với cảm xúc của chính mình.`
+    ],
+    tarot: [
+      (ctx) => `Trải bài (${ctx.pct ?? 50}/100) đang phản ánh đúng những trăn trở bạn mang trong lòng lúc này, chứ không phải một kết quả đóng khung tương lai.`,
+      (ctx) => `Khi trải bài xuất hiện nhiều điểm thử thách${ctx.cardName ? ` quanh lá **${ctx.cardName}**` : ''}, vũ trụ chỉ đang giúp bạn nhìn thẳng vào nút thắt để tháo gỡ sớm hơn.`,
+      (ctx) => `Đừng nản lòng nếu năng lượng trải bài chưa cao như kỳ vọng — đôi khi biết trước đoạn đường gồ ghề lại là lợi thế lớn nhất để bạn chuẩn bị tâm thế vững vàng.`,
+      (ctx) => `Tarot luôn soi chiếu hiện tại để trao lại quyền chủ động cho bạn; chỉ cần bạn thay đổi một thói quen hoặc góc nhìn nhỏ, cục diện hoàn toàn có thể chuyển sắc.`
+    ]
+  };
+
+  const ENCOURAGEMENT_INSIGHTS = [
+    'Mỗi giai đoạn chững lại đều có lý do dịu dàng của riêng nó: đó là lúc bạn được giữ lại một nhịp để tránh những bước đi vội vàng chưa thật sự phù hợp.',
+    'Những ngày nhiều mây không làm bầu trời biến mất — sự sáng rõ và bình an vẫn luôn chờ ngay phía sau khi bạn đủ kiên nhẫn đi qua đoạn giao mùa này.',
+    'Sự nhạy cảm và trăn trở của bạn cho thấy bạn thật sự trân trọng cuộc sống của mình; hãy biến nỗi lo ấy thành sự chuẩn bị bình tĩnh thay vì tự tạo áp lực.',
+    'Có những hạt mầm cần thêm thời gian âm thầm dưới lòng đất trước khi vươn lên đón nắng, nên việc hôm nay chưa thấy kết quả ngay không có nghĩa là bạn đang đi lùi.',
+    'Thành công bền vững không phải lúc nào cũng là chạy thật nhanh; đôi khi bản lĩnh lớn nhất là biết dừng lại đúng lúc để giữ trọn năng lượng cho chặng đường dài.',
+    'Bạn đã từng vượt qua rất nhiều ngày khó hơn thế này trong quá khứ — sức bền âm thầm bên trong bạn luôn lớn hơn cảm giác mệt mỏi thoáng qua lúc này.',
+    'Mọi sự trì hoãn hay đổi hướng bất ngờ hôm nay rất có thể đang âm thầm bảo vệ bạn khỏi một lựa chọn tiêu tốn nhiều tâm sức về sau.',
+    'Khi tâm trí quá tải, câu trả lời đúng đắn ít khi đến từ việc cố suy nghĩ thêm, mà đến từ việc cho phép bản thân được nghỉ ngơi và thả lỏng đôi vai.'
   ];
 
-  function pickEncouragement(seedStr) {
+  const ENCOURAGEMENT_ACTIONS = [
+    'Hôm nay bạn chỉ cần chọn đúng một việc nhỏ nằm trong tầm kiểm soát để hoàn thành trọn vẹn, những việc còn lại hãy cho phép mình dời sang khi tinh thần nhẹ hơn.',
+    'Hãy thử uống một ly nước ấm, rời màn hình 10 phút và hít thở sâu chậm rãi — cơ thể dịu lại thì mọi nút thắt trong suy nghĩ cũng tự động nới lỏng theo.',
+    'Hãy đối xử với chính mình như cách bạn vẫn dịu dàng an ủi một người bạn thân đang mệt, và đừng ngại nói "tạm dừng" với những cuộc trò chuyện làm bạn cạn năng lượng.',
+    'Viết ra 2–3 điều khiến bạn bận tâm nhất lúc này rồi gạch chân đúng 1 điều bạn có thể làm ngay trong hôm nay — phần còn lại cứ để ngày mai tính tiếp nhé.',
+    'Tối nay hãy ưu tiên ngủ sớm hơn thường lệ một chút và giữ cho không gian quanh mình gọn gàng, yên tĩnh để nạp lại trường năng lượng tích cực.',
+    'Nếu có điều gì khiến bạn phân vân, đừng ép mình phải chốt quyết định ngay trong lúc tâm trạng đang dao động — cho bản thân thêm một đêm bình tĩnh luôn là lựa chọn khôn ngoan.'
+  ];
+
+  function hashSeed(seedStr) {
     let h = 2166136261;
     const s = String(seedStr || Date.now());
     for (let i = 0; i < s.length; i++) {
       h ^= s.charCodeAt(i);
       h = Math.imul(h, 16777619);
     }
-    return ENCOURAGEMENT_POOL[(h >>> 0) % ENCOURAGEMENT_POOL.length];
+    return h >>> 0;
+  }
+
+  function generateSmartEncouragement(opts = {}) {
+    const type = opts.type || 'horoscope';
+    const now = new Date();
+    const dayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+    const seed = hashSeed(`${type}|${dayKey}|${opts.seedKey || ''}|${opts.signName || ''}|${opts.cardName || ''}`);
+    const openers = ENCOURAGEMENT_OPENERS[type] || ENCOURAGEMENT_OPENERS.horoscope;
+    const openFn = openers[seed % openers.length];
+    const insight = ENCOURAGEMENT_INSIGHTS[(seed >>> 5) % ENCOURAGEMENT_INSIGHTS.length];
+    const action = ENCOURAGEMENT_ACTIONS[(seed >>> 11) % ENCOURAGEMENT_ACTIONS.length];
+    return `${openFn(opts)} ${insight} ${action}`;
+  }
+
+  function pickEncouragement(seedStr, opts = {}) {
+    return generateSmartEncouragement({ ...opts, seedKey: seedStr });
   }
 
   function generateZodiacHoroscope({ signId, period = 'today' }) {
@@ -483,21 +525,39 @@
       `Trân trọng một niềm vui nhỏ hôm nay — năng lượng tích cực sẽ tự động thu hút thêm những cơ hội tốt đẹp.`
     ];
 
+    const healthVariants = [
+      `Thể trạng ${pText} của ${sign.name} nhìn chung ổn định, nhưng cần chú ý giấc ngủ và tránh thức khuya xem màn hình quá lâu. Một ly nước ấm và 10 phút giãn cơ nhẹ vào ${timeOfDay} sẽ giúp đầu óc tỉnh táo hơn hẳn.`,
+      `Với nguyên tố ${sign.element}, năng lượng cơ thể bạn nhạy với nhịp cảm xúc ${pText}. Đừng bỏ bữa hoặc uống quá nhiều caffeine khi bận rộn; hít thở sâu và đi bộ ngắn ngoài trời sẽ nạp lại sinh lực rất nhanh.`,
+      `Trong ${curChiHour.name} (${curChiHour.el}), bạn nên để ý vùng cổ vai gáy và mắt nếu làm việc liên tục. Cân bằng giữa giờ tập trung và giờ nghỉ ngắn giúp duy trì sức bền cả ${period === 'month' ? 'tháng' : period === 'week' ? 'tuần' : 'ngày'}.`,
+      `Sức khỏe tinh thần và thể chất ${pText} gắn chặt với nhau: khi bạn bớt ôm việc và cho phép mình thư giãn đúng giờ, chất lượng giấc ngủ và đề kháng của ${sign.name} sẽ cải thiện rõ rệt.`,
+      `Nhịp ${dayRuler.planet} khuyên ${sign.name} giữ lịch sinh hoạt đều đặn ${pText}, bổ sung thêm rau xanh, trái cây tươi và vận động nhẹ để khí huyết lưu thông tốt hơn.`
+    ];
+
     const love = loveVariants[(h >>> 4) % loveVariants.length];
     const career = careerVariants[(h >>> 9) % careerVariants.length];
+    const health = healthVariants[(h >>> 15) % healthVariants.length];
     const advice = adviceVariants[(h >>> 13) % adviceVariants.length];
 
-    const charmStars = 3 + (h % 3); // 3..5
-    const moodStars = 2 + ((h >>> 3) % 4); // 2..5
-    const successStars = 3 + ((h >>> 6) % 3); // 3..5
+    const overallStars = 3 + (h % 3);          // 3..5
+    const loveStars = 2 + ((h >>> 3) % 4);     // 2..5
+    const careerStars = 3 + ((h >>> 6) % 3);   // 3..5
+    const healthStars = 3 + ((h >>> 11) % 3);  // 3..5
 
     const sameOrSupport = signs.filter(z => z.id !== sign.id && (z.elementKey === sign.elementKey || KB.getZodiacCompatibility(sign.id, z.id).score >= 85));
     const match1 = sameOrSupport[(h >>> 2) % sameOrSupport.length] || signs[0];
     const match2 = sameOrSupport[((h >>> 5) + 1) % sameOrSupport.length] || signs[1];
-    const colors = ['Vàng ánh kim', 'Tím thạch anh', 'Xanh ngọc lam', 'Trắng ngà', 'Hồng phấn', 'Xanh sapphire'];
+    const colorPalette = [
+      { name: 'Vàng ánh kim', hex: '#E7C477' },
+      { name: 'Tím thạch anh', hex: '#A78BFA' },
+      { name: 'Xanh ngọc lam', hex: '#2DD4BF' },
+      { name: 'Trắng ngà', hex: '#F3EFE0' },
+      { name: 'Hồng phấn', hex: '#F4A7C3' },
+      { name: 'Xanh sapphire', hex: '#60A5FA' }
+    ];
+    const pickedColor = pick(colorPalette, 4);
     const hours = ['08:00 – 10:00', '10:30 – 12:00', '14:00 – 16:00', '19:00 – 21:00'];
 
-    const isLowDay = moodStars <= 2 || (charmStars + successStars <= 6);
+    const isLowDay = loveStars <= 2 || overallStars + careerStars + healthStars <= 10;
 
     return {
       sign,
@@ -507,16 +567,19 @@
       overview,
       love,
       career,
+      health,
       advice,
-      encouragement: isLowDay ? pickEncouragement(`${seedStr}|horo`) : '',
+      encouragement: isLowDay ? generateSmartEncouragement({ type: 'horoscope', signName: sign.name, weekday, timeOfDay, periodText: pText, seedKey: seedStr }) : '',
       ratings: {
-        charm: charmStars,
-        mood: moodStars,
-        success: successStars
+        overall: overallStars,
+        love: loveStars,
+        career: careerStars,
+        health: healthStars
       },
       matches: [match1, match2].filter((v, idx, arr) => v && arr.findIndex(x => x.id === v.id) === idx),
       luckyNumber: 1 + (h % 9),
-      luckyColor: pick(colors, 4),
+      luckyColor: pickedColor.name,
+      luckyColorHex: pickedColor.hex,
       luckyHour: pick(hours, 5)
     };
   }
@@ -528,6 +591,7 @@
     askOracleChat,
     getCombinedCompatibility,
     generateZodiacHoroscope,
+    generateSmartEncouragement,
     pickEncouragement,
     safetyCheck
   };
