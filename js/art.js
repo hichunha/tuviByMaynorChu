@@ -70,17 +70,42 @@
   function getAnimatedTeacupSVG() {
     return `
       <svg viewBox="0 0 220 180" class="w-52 h-44 mx-auto card-svg-crisp" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs><radialGradient id="teaGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#D8B56D" stop-opacity="0.28"/><stop offset="100%" stop-color="#21152F" stop-opacity="0"/></radialGradient></defs>
-        <circle cx="110" cy="94" r="78" fill="url(#teaGlow)"/>
-        <path d="M76 52 Q68 34 78 18" stroke="#C9A8E8" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.65"><animate attributeName="opacity" values="0.25;0.85;0.25" dur="2.8s" repeatCount="indefinite"/></path>
-        <path d="M110 48 Q102 28 112 12" stroke="#D8B56D" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.75"><animate attributeName="opacity" values="0.3;0.95;0.3" dur="2.3s" repeatCount="indefinite"/></path>
-        <path d="M144 52 Q136 34 146 18" stroke="#C9A8E8" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.65"><animate attributeName="opacity" values="0.8;0.25;0.8" dur="3.1s" repeatCount="indefinite"/></path>
-        <ellipse cx="110" cy="146" rx="74" ry="14" fill="#49316B" stroke="#D8B56D" stroke-width="2"/>
-        <path d="M52 72 H164 L152 132 C146 146 70 146 64 132 Z" fill="#F1E5CE" stroke="#D8B56D" stroke-width="2.4"/>
-        <path d="M162 84 C186 84 186 116 156 116" stroke="#F1E5CE" stroke-width="6" fill="none" stroke-linecap="round"/>
-        <ellipse cx="108" cy="72" rx="56" ry="12" fill="#3b1d0c" stroke="#D8B56D" stroke-width="2"/>
-        <circle cx="96" cy="72" r="3" fill="#D8B56D" opacity="0.7"/><circle cx="118" cy="74" r="2.5" fill="#C9A8E8" opacity="0.7"/><circle cx="108" cy="69" r="2" fill="#D8B56D" opacity="0.6"/>
-        <polygon points="110,96 113,104 121,106 113,108 110,116 107,108 99,106 107,104" fill="#49316B"/>
+        <defs>
+          <radialGradient id="teaGlow" cx="50%" cy="48%" r="52%"><stop offset="0%" stop-color="#F2C879" stop-opacity=".36"/><stop offset="55%" stop-color="#A855F7" stop-opacity=".16"/><stop offset="100%" stop-color="#21152F" stop-opacity="0"/></radialGradient>
+          <linearGradient id="teaCeramic" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF4D8"/><stop offset="48%" stop-color="#D8BCE8"/><stop offset="100%" stop-color="#F6D99A"/></linearGradient>
+          <linearGradient id="teaSaucer" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#684A86"/><stop offset="100%" stop-color="#261936"/></linearGradient>
+          <linearGradient id="teaGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF1BB"/><stop offset="55%" stop-color="#D8B56D"/><stop offset="100%" stop-color="#9B7134"/></linearGradient>
+          <filter id="teaCupShadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <circle cx="110" cy="94" r="82" fill="url(#teaGlow)"/>
+        <circle cx="110" cy="91" r="69" fill="none" stroke="#D8B56D" stroke-opacity=".22" stroke-width="1" stroke-dasharray="2 7"/>
+        <g fill="#F8DFA2">
+          <path d="M42 54l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"><animate attributeName="opacity" values=".25;1;.25" dur="2.4s" repeatCount="indefinite"/></path>
+          <path d="M177 53l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"><animate attributeName="opacity" values="1;.25;1" dur="2.8s" repeatCount="indefinite"/></path>
+          <circle cx="56" cy="91" r="2"><animate attributeName="opacity" values=".2;.9;.2" dur="2s" repeatCount="indefinite"/></circle>
+          <circle cx="164" cy="94" r="2.4"><animate attributeName="opacity" values=".9;.2;.9" dur="2.5s" repeatCount="indefinite"/></circle>
+        </g>
+        <path d="M78 53 Q68 34 80 17 M108 48 Q99 27 112 11 M141 53 Q133 34 146 18" stroke="#C9A8E8" stroke-width="2.7" fill="none" stroke-linecap="round" opacity=".72">
+          <animate attributeName="opacity" values=".2;.9;.2" dur="2.7s" repeatCount="indefinite"/>
+        </path>
+        <path d="M110 48 Q102 28 112 12" stroke="#F2D58E" stroke-width="2.5" fill="none" stroke-linecap="round">
+          <animate attributeName="opacity" values=".35;1;.35" dur="2.2s" repeatCount="indefinite"/>
+        </path>
+        <g filter="url(#teaCupShadow)">
+          <path d="M157 79 C192 75 194 119 154 121" fill="none" stroke="url(#teaGold)" stroke-width="13" stroke-linecap="round"/>
+          <path d="M158 82 C184 81 186 113 155 116" fill="none" stroke="#4A315C" stroke-width="6" stroke-linecap="round"/>
+          <ellipse cx="110" cy="145" rx="75" ry="14" fill="url(#teaSaucer)" stroke="url(#teaGold)" stroke-width="2.4"/>
+          <ellipse cx="110" cy="141" rx="58" ry="7" fill="none" stroke="#F7E5BC" stroke-opacity=".48" stroke-width="1.2"/>
+          <path d="M54 69 H166 L154 126 C150 145 70 145 66 126 Z" fill="url(#teaCeramic)" stroke="url(#teaGold)" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M62 88 Q109 99 158 88 M68 119 Q110 132 152 119" fill="none" stroke="#8E63A5" stroke-opacity=".3" stroke-width="1.5"/>
+          <path d="M82 106 C91 91 129 91 138 106 C129 121 91 121 82 106 Z" fill="none" stroke="#A47A52" stroke-opacity=".62" stroke-width="1.5"/>
+          <path d="M110 98 C102 104 104 112 110 114 C116 112 118 104 110 98 Z M100 105 Q93 100 92 108 Q98 112 104 109 M120 105 Q127 100 128 108 Q122 112 116 109" fill="#A87949" opacity=".8"/>
+          <ellipse cx="110" cy="70" rx="56" ry="12" fill="#2B1831" stroke="url(#teaGold)" stroke-width="2.3"/>
+          <ellipse cx="110" cy="70" rx="48" ry="7.5" fill="#56352C"/>
+          <path d="M81 72 C92 61 101 81 112 69 S132 62 140 73" fill="none" stroke="#D9B3E8" stroke-width="1.6" stroke-linecap="round" opacity=".88"/>
+          <circle cx="96" cy="69" r="2.2" fill="#F2D58E"/><circle cx="122" cy="73" r="2" fill="#C9A8E8"/>
+          <polygon points="110,98 113,104 120,106 113,108 110,115 107,108 100,106 107,104" fill="#F8E7B5" stroke="#A87949" stroke-width=".7"/>
+        </g>
       </svg>`;
   }
 
@@ -396,7 +421,8 @@
       zodiac: `<svg viewBox="0 0 48 48" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="15" fill="none" stroke="#E7C477" stroke-width="1.7"/><circle cx="24" cy="24" r="10" fill="none" stroke="#DFA5D2" stroke-width="1.2" stroke-dasharray="2.5 2.5"/><path d="M22 15a9 9 0 1 0 10 13 7 7 0 1 1-10-13z" fill="#E7C477"/><circle cx="32" cy="15" r="1.8" fill="#DFA5D2"/></svg>`,
       compat: `<svg viewBox="0 0 48 48" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg"><path d="M24 38C12 29 11 16 19 14c3.2-.8 5 1.8 5 3.8 0-2 1.8-4.6 5-3.8 8 2 7 15-5 24z" fill="#633A91" stroke="#DFA5D2" stroke-width="1.8"/><path d="M10 34q14 8 28 0" fill="none" stroke="#E7C477" stroke-width="1.8" stroke-linecap="round"/><circle cx="24" cy="24" r="2.2" fill="#E7C477"/></svg>`,
       naming: `<svg viewBox="0 0 48 48" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="15" fill="#291642" stroke="#E7C477" stroke-width="1.7"/><text x="16" y="21" font-size="9" font-weight="bold" fill="#DFA5D2" text-anchor="middle">3</text><text x="32" y="21" font-size="9" font-weight="bold" fill="#DFA5D2" text-anchor="middle">7</text><text x="24" y="33" font-size="13" font-weight="bold" fill="#E7C477" text-anchor="middle">1</text></svg>`,
-      birthchart: `<svg viewBox="0 0 48 48" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="16" fill="none" stroke="#E7C477" stroke-width="1.7"/><polygon points="24,10 27.5,20.5 38,24 27.5,27.5 24,38 20.5,27.5 10,24 20.5,20.5" fill="#633A91" stroke="#E7C477" stroke-width="1.4"/><circle cx="24" cy="24" r="3.5" fill="#DFA5D2"/></svg>`
+      birthchart: `<svg viewBox="0 0 48 48" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="16" fill="none" stroke="#E7C477" stroke-width="1.7"/><polygon points="24,10 27.5,20.5 38,24 27.5,27.5 24,38 20.5,27.5 10,24 20.5,20.5" fill="#633A91" stroke="#E7C477" stroke-width="1.4"/><circle cx="24" cy="24" r="3.5" fill="#DFA5D2"/></svg>`,
+      'tuvi-chart': `<svg viewBox="0 0 48 48" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="17" fill="#21152F" stroke="#E7C477" stroke-width="1.5"/><circle cx="24" cy="24" r="12" fill="none" stroke="#C9A8E8" stroke-width="1" stroke-dasharray="2 2"/><path d="M24 8v5M24 35v5M8 24h5M35 24h5M12.7 12.7l3.6 3.6M31.7 31.7l3.6 3.6M35.3 12.7l-3.6 3.6M16.3 31.7l-3.6 3.6" stroke="#E7C477" stroke-width="1.2"/><path d="M24 15l2.4 6.6L33 24l-6.6 2.4L24 33l-2.4-6.6L15 24l6.6-2.4z" fill="#633A91" stroke="#DFA5D2" stroke-width="1.2"/><circle cx="24" cy="24" r="2.3" fill="#F8F0E8"/></svg>`
     };
     return icons[kind] || icons.tarot;
   }

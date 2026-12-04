@@ -142,6 +142,35 @@
     }
     .home-tile:hover { transform: translateY(-2px); border-color: #E7C477; box-shadow: 0 12px 26px rgba(99, 58, 145, 0.35); }
     .home-tile:active { transform: scale(0.96); }
+    .home-tile-icon {
+      --tile-glow: rgba(231,196,119,.24);
+      position: relative; isolation: isolate; display: grid; place-items: center; flex: 0 0 3.25rem;
+      width: 3.25rem; height: 3.25rem; border-radius: 1.1rem;
+      border: 1px solid rgba(231,196,119,.4);
+      background: radial-gradient(circle at 50% 12%, var(--tile-glow), transparent 68%), linear-gradient(145deg, rgba(62,43,82,.94), rgba(20,16,32,.98));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -12px 20px rgba(10,6,18,.28), 0 6px 16px rgba(0,0,0,.28), 0 0 20px var(--tile-glow);
+      transition: transform .25s cubic-bezier(.22,1,.36,1), border-color .25s, box-shadow .25s;
+    }
+    .home-tile-icon::before { content:""; position:absolute; inset:-4px; z-index:-1; border:1px solid rgba(201,168,232,.23); border-radius:1.3rem; pointer-events:none; }
+    .home-tile-icon::after { content:"✦"; position:absolute; top:-.48rem; right:-.28rem; color:#FFF0B8; font-size:.72rem; text-shadow:0 0 9px rgba(255,221,140,.9); }
+    .home-tile-icon svg { width:2.75rem; height:2.75rem; overflow:visible; filter:drop-shadow(0 3px 5px rgba(0,0,0,.4)); transition:transform .25s cubic-bezier(.22,1,.36,1),filter .25s; }
+    .home-tile-icon[data-tile-icon="daily"] { --tile-glow:rgba(231,196,119,.34); }
+    .home-tile-icon[data-tile-icon="tarot"] { --tile-glow:rgba(192,132,255,.34); }
+    .home-tile-icon[data-tile-icon="tea"] { --tile-glow:rgba(117,211,171,.3); }
+    .home-tile-icon[data-tile-icon="zodiac"] { --tile-glow:rgba(128,157,255,.3); }
+    .home-tile-icon[data-tile-icon="compat"] { --tile-glow:rgba(244,145,192,.3); }
+    .home-tile-icon[data-tile-icon="tuvi-chart"] { --tile-glow:rgba(111,185,231,.3); }
+    .home-tile:hover .home-tile-icon { transform:translateY(-2px) rotate(-2deg); border-color:rgba(255,232,174,.82); box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 20px rgba(0,0,0,.32),0 0 28px var(--tile-glow); }
+    .home-tile:hover .home-tile-icon svg { transform:scale(1.08) rotate(3deg); filter:drop-shadow(0 0 6px var(--tile-glow)); }
+    .mnav-btn > svg,.mnav-btn > i {
+      display:block; width:2.2rem; height:2.2rem; padding:.4rem; border:1px solid rgba(201,168,232,.22); border-radius:.85rem;
+      background:linear-gradient(145deg,rgba(99,58,145,.2),rgba(231,196,119,.08)); box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+      transition:transform .2s,background .2s,border-color .2s,box-shadow .2s;
+    }
+    .mnav-btn.active > svg,.mnav-btn.active > i {
+      border-color:rgba(231,196,119,.62); background:linear-gradient(145deg,rgba(231,196,119,.22),rgba(99,58,145,.24));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 16px rgba(231,196,119,.2); transform:translateY(-1px);
+    }
     .field-label { font-size: .82rem; letter-spacing: .02em; color: #F8F0E8; font-weight: 700; display: flex; align-items: center; }
     .section-num { display:inline-flex; width:1.35rem; height:1.35rem; border-radius:9999px; align-items:center; justify-content:center; font-size:.7rem; font-weight:700; background: rgba(231,196,119,.16); color:#E7C477; border:1px solid rgba(231,196,119,.4); margin-right:.55rem; }
     .chip { padding: .48rem .9rem; border-radius: 9999px; border: 1px solid rgba(223,165,210,.2); background: rgba(22,13,39,.75); color: #DFA5D2; font-size: .78rem; font-weight: 600; transition: all .2s; cursor: pointer; }
@@ -172,7 +201,46 @@
     .deck-back-marseilles { background: linear-gradient(145deg, #4c1d2e 0%, #1e294d 100%); border: 2px solid #fbbf24; box-shadow: inset 0 0 14px rgba(251,191,36,.2); }
     .deck-back-wild { background: linear-gradient(145deg, #272730 0%, #141418 100%); border: 2px solid #d6d3d1; box-shadow: inset 0 0 14px rgba(255,255,255,.1); }
     .deck-back-shadowscapes { background: linear-gradient(145deg, #164e52 0%, #3b195c 100%); border: 2px solid #99f6e4; box-shadow: inset 0 0 14px rgba(153,246,228,.22); }
-    .deck-back-tealeaf { background: linear-gradient(145deg, #452815 0%, #1f1108 100%); border: 2px solid #fbbf24; box-shadow: inset 0 0 14px rgba(251,191,36,.25); }
+    .deck-back-tealeaf { background: radial-gradient(ellipse at 50% 18%,rgba(201,168,232,.18),transparent 42%),linear-gradient(145deg,#493522 0%,#25182f 52%,#10251e 100%); border: 2px solid #e8c66f; box-shadow: inset 0 0 0 3px rgba(242,216,157,.08),inset 0 0 18px rgba(117,211,171,.14),0 0 12px rgba(117,211,171,.12); }
+    .tea-ceremony-panel { position:relative; isolation:isolate; overflow:hidden; background:radial-gradient(ellipse at 50% 3%,rgba(117,211,171,.12),transparent 38%),radial-gradient(ellipse at 100% 42%,rgba(192,132,255,.1),transparent 36%),linear-gradient(160deg,rgba(38,34,48,.98),rgba(20,17,31,.98)); border-color:rgba(220,192,124,.3); }
+    .tea-ceremony-panel::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(circle at 12% 18%,rgba(255,240,184,.08) 0 1px,transparent 2px),radial-gradient(circle at 84% 25%,rgba(201,168,232,.12) 0 1px,transparent 2px),radial-gradient(circle at 78% 72%,rgba(117,211,171,.1) 0 1px,transparent 2px); }
+    .tea-hero { position:relative; display:grid; justify-items:center; gap:1rem; text-align:center; }
+    .tea-hero-art { position:relative; display:grid; place-items:center; width:min(100%,15rem); height:11.5rem; isolation:isolate; border-radius:2rem; background:radial-gradient(ellipse at 50% 60%,rgba(231,196,119,.16),rgba(99,58,145,.08) 48%,transparent 72%); }
+    .tea-hero-art::before { content:""; position:absolute; inset:.65rem 1.05rem; border:1px solid rgba(231,196,119,.24); border-radius:50%; box-shadow:0 0 22px rgba(117,211,171,.12),inset 0 0 18px rgba(201,168,232,.08); }
+    .tea-hero-orbit { position:absolute; inset:1rem 1.35rem; border:1px dashed rgba(201,168,232,.24); border-radius:50%; transform:rotate(-18deg); animation:teaOrbitTurn 32s linear infinite; }
+    .tea-hero-spark { position:absolute; z-index:2; color:#FFF0B8; font-size:1rem; text-shadow:0 0 12px rgba(255,221,140,.85); animation:teaSparkPulse 2.2s ease-in-out infinite; }
+    .tea-hero-spark-a { left:1.3rem; top:2rem; }
+    .tea-hero-spark-b { right:1.5rem; bottom:1.7rem; color:#E6C7FF; animation-delay:.8s; }
+    #tea-cup-art { position:relative; z-index:1; width:100%; }
+    #tea-cup-art svg { width:min(100%,13.75rem); height:auto; filter:drop-shadow(0 12px 20px rgba(0,0,0,.34)); animation:teaCupHover 4.6s ease-in-out infinite; }
+    .tea-hero-kicker { display:inline-flex; align-items:center; gap:.45rem; padding:.32rem .75rem; border:1px solid rgba(117,211,171,.28); border-radius:9999px; background:rgba(12,31,26,.42); color:#B8E9D1; font-size:.62rem; font-weight:800; letter-spacing:.16em; }
+    .tea-hero-kicker i { color:#E8C66F; }
+    .tea-hero-note { display:inline-flex; align-items:center; gap:.45rem; color:rgba(226,211,236,.68); font-size:.7rem; letter-spacing:.04em; }
+    .tea-hero-note i { color:#D8B56D; font-size:.65rem; }
+    .tea-section-label { display:flex; align-items:center; gap:.55rem; color:#EAD6A2; font-size:.78rem; font-weight:750; letter-spacing:.025em; }
+    .tea-section-label > i { color:#B8E9D1; font-size:.78rem; }
+    .tea-step-mark { display:inline-grid; width:1.45rem; height:1.45rem; place-items:center; border:1px solid rgba(231,196,119,.35); border-radius:.55rem; background:linear-gradient(145deg,rgba(231,196,119,.18),rgba(99,58,145,.2)); color:#F2D58E; font-size:.62rem; font-weight:800; }
+    .tea-topic-chip { border-color:rgba(117,211,171,.23); background:rgba(20,32,31,.72); color:#C7E4D4; }
+    .tea-topic-chip:hover { border-color:rgba(231,196,119,.65); color:#FFF4D8; }
+    .tea-topic-chip.on { border-color:#DDBE74; background:linear-gradient(130deg,rgba(54,91,75,.86),rgba(99,58,145,.55),rgba(231,196,119,.2)); color:#FFF4D8; box-shadow:0 4px 16px rgba(117,211,171,.12),0 0 0 1px rgba(231,196,119,.08); }
+    .tea-count-button { border-color:rgba(117,211,171,.24); background:rgba(20,32,31,.58); color:#C7E4D4; }
+    .tea-count-button.on { border-color:#DDBE74; background:linear-gradient(130deg,rgba(54,91,75,.7),rgba(99,58,145,.48),rgba(231,196,119,.18)); color:#FFF4D8; box-shadow:0 4px 16px rgba(117,211,171,.1); }
+    .tea-question-input { border:1px solid rgba(117,211,171,.26); background:rgba(14,22,25,.75); color:#F5E9CE; box-shadow:inset 0 1px 0 rgba(255,255,255,.04); }
+    .tea-question-input::placeholder { color:rgba(201,189,216,.52); }
+    .tea-question-input:focus { border-color:rgba(231,196,119,.8); outline:none; box-shadow:0 0 0 3px rgba(231,196,119,.1),0 0 18px rgba(117,211,171,.1); }
+    .tea-start-button { position:relative; overflow:hidden; border:1px solid rgba(255,244,216,.62); background:linear-gradient(110deg,#E8C66F 0%,#F2DDA9 28%,#D5B2E5 64%,#9ED9B8 100%); background-size:180% 100%; color:#21152F; box-shadow:0 8px 24px rgba(117,211,171,.16),0 8px 22px rgba(231,196,119,.2); transition:transform .22s,filter .22s,box-shadow .22s,background-position .45s; }
+    .tea-start-button::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.42) 48%,transparent 68%); transform:translateX(-120%); transition:transform .65s cubic-bezier(.22,1,.36,1); }
+    .tea-start-button:hover { transform:translateY(-2px); filter:saturate(1.12) brightness(1.04); background-position:100% 50%; box-shadow:0 12px 28px rgba(117,211,171,.22),0 10px 24px rgba(231,196,119,.25); }
+    .tea-start-button:hover::after { transform:translateX(120%); }
+    .tea-start-button i,.tea-start-button span { position:relative; z-index:1; }
+    .tea-shuffle-visual { position:relative; overflow:hidden; border:1px solid rgba(117,211,171,.22); border-radius:1.5rem; background:radial-gradient(ellipse at 50% 40%,rgba(117,211,171,.13),transparent 42%),radial-gradient(ellipse at 50% 100%,rgba(192,132,255,.12),transparent 48%),rgba(13,17,25,.48); }
+    .tea-shuffle-visual::before { content:""; position:absolute; left:50%; top:50%; width:12rem; aspect-ratio:1; transform:translate(-50%,-55%); border:1px dashed rgba(231,196,119,.24); border-radius:50%; box-shadow:0 0 28px rgba(117,211,171,.12); }
+    .tea-shuffle-visual > * { position:relative; z-index:1; }
+    .tea-shuffle-deck { filter:drop-shadow(0 12px 18px rgba(0,0,0,.4)); }
+    @keyframes teaCupHover { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-4px); } }
+    @keyframes teaOrbitTurn { to { transform:rotate(342deg); } }
+    @keyframes teaSparkPulse { 0%,100% { opacity:.45; transform:scale(.82); } 50% { opacity:1; transform:scale(1.18); } }
+    @media (prefers-reduced-motion: reduce) { #tea-cup-art svg,.tea-hero-orbit,.tea-hero-spark { animation:none; } }
 
     /* ---------- Multi-Card Floating, Riffle & Fan-Out Animations ---------- */
     @keyframes deckFloatIn {
@@ -273,6 +341,40 @@
       transform: translateY(calc(var(--ty, 0px) - 18px)) rotate(0deg) scale(1.1);
       box-shadow: 0 14px 30px rgba(231,196,119,.45); z-index: 20;
     }
+    .daily-shuffle-scene { position:relative; display:grid; place-items:center; width:min(100%,22rem); height:15rem; overflow:visible; isolation:isolate; }
+    .daily-shuffle-aura { position:absolute; width:13rem; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,rgba(251,218,139,.28),rgba(176,125,255,.13) 42%,transparent 72%); filter:blur(8px); animation:dailyAuraPulse 1.6s ease-in-out infinite; }
+    .daily-shuffle-orbit { position:absolute; width:13rem; aspect-ratio:1; border:1px solid rgba(249,220,157,.2); border-radius:50%; animation:dailyOrbitSpin 5s linear infinite; }
+    .daily-shuffle-orbit::before,.daily-shuffle-orbit::after { content:""; position:absolute; width:.42rem; height:.42rem; border-radius:50%; background:#fff0bd; box-shadow:0 0 12px 3px rgba(255,220,130,.72); }
+    .daily-shuffle-orbit::before { top:15%; left:17%; }
+    .daily-shuffle-orbit::after { right:10%; bottom:22%; width:.28rem; height:.28rem; background:#e9c8ff; box-shadow:0 0 10px 3px rgba(205,163,255,.72); }
+    .daily-shuffle-card { position:absolute; top:50%; left:50%; width:5.25rem; aspect-ratio:2/3.15; overflow:hidden; border-radius:.9rem; box-shadow:0 10px 24px rgba(0,0,0,.42),0 0 14px rgba(231,196,119,.18); transform:translate(-50%,-50%) translate(var(--pile-x,0),var(--pile-y,0)) rotate(var(--pile-rot,0deg)); will-change:transform,opacity; }
+    .daily-shuffle-card::after { content:""; position:absolute; inset:-30% -70%; pointer-events:none; opacity:0; background:linear-gradient(110deg,transparent 20%,hsla(var(--card-hue,45),100%,80%,0) 38%,hsla(var(--card-hue,45),100%,80%,.82) 50%,rgba(255,255,255,.55) 54%,transparent 72%); }
+    .daily-shuffle-spark { position:absolute; z-index:3; color:#fff0bd; text-shadow:0 0 12px rgba(255,220,130,.9); animation:dailySparkleDrift 1.3s ease-in-out infinite; pointer-events:none; }
+    .daily-shuffle-spark:nth-of-type(1) { top:22%; left:17%; font-size:1rem; }
+    .daily-shuffle-spark:nth-of-type(2) { top:25%; right:15%; color:#f1d0ff; font-size:.8rem; animation-delay:.25s; }
+    .daily-shuffle-spark:nth-of-type(3) { bottom:19%; left:22%; font-size:.7rem; animation-delay:.45s; }
+    .daily-shuffle-spark:nth-of-type(4) { right:22%; bottom:17%; color:#f1d0ff; font-size:1rem; animation-delay:.65s; }
+    .daily-shuffle-scene.is-floating .daily-shuffle-card { animation:dailyStackArrive .5s cubic-bezier(.22,1,.36,1) both; animation-delay:var(--rush-delay,0s); }
+    .daily-shuffle-scene.is-shuffling .daily-shuffle-card { animation:dailyPileRush 2.65s cubic-bezier(.3,.72,.24,1) both; animation-delay:var(--rush-delay,0s); box-shadow:0 10px 24px rgba(0,0,0,.42),0 0 15px hsla(var(--card-hue,45),96%,68%,.68),0 0 28px hsla(var(--card-hue,45),92%,60%,.32); }
+    .daily-shuffle-scene.is-shuffling .daily-shuffle-card::after { animation:dailyCardShimmer .85s ease-in-out infinite; animation-delay:var(--rush-delay,0s); }
+    .daily-merge-scene,.daily-deal-scene { position:relative; display:grid; place-items:center; width:min(100%,22rem); height:15rem; isolation:isolate; }
+    .daily-merge-glow,.daily-deal-glow { position:absolute; width:13rem; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,rgba(251,218,139,.32),rgba(176,125,255,.16) 42%,transparent 72%); filter:blur(8px); }
+    .daily-merge-glow,.daily-deal-glow { animation:dailyAuraPulse .8s ease-in-out infinite; }
+    .daily-merged-deck { position:relative; width:5.25rem; aspect-ratio:2/3.15; }
+    .daily-merged-card { position:absolute; inset:0; overflow:hidden; border-radius:.9rem; box-shadow:0 10px 24px rgba(0,0,0,.5),0 0 16px rgba(231,196,119,.28); transform:translateY(var(--stack-y,0)) rotate(var(--stack-rot,0deg)); }
+    .daily-merge-scene .daily-merged-deck { animation:dailyDeckForm .62s cubic-bezier(.22,1,.36,1) both; }
+    .daily-deal-scene .daily-merged-deck { animation:dailyDeckVanish .78s cubic-bezier(.5,0,.8,.3) .12s both; }
+    .daily-deal-card { position:absolute; top:50%; left:50%; width:5.25rem; aspect-ratio:2/3.15; overflow:hidden; border-radius:.9rem; box-shadow:0 12px 26px rgba(0,0,0,.45),0 0 18px rgba(231,196,119,.3); animation:dailyDealFlight .72s cubic-bezier(.18,.76,.32,1) both; animation-delay:var(--deal-delay,0s); }
+    @keyframes dailyStackArrive { from { opacity:0; transform:translate(-50%,-42%) translate(var(--pile-x,0),var(--pile-y,0)) rotate(var(--pile-rot,0deg)) scale(.8); } to { opacity:1; transform:translate(-50%,-50%) translate(var(--pile-x,0),var(--pile-y,0)) rotate(var(--pile-rot,0deg)) scale(1); } }
+    @keyframes dailyCardShimmer { 0%,12% { opacity:0; transform:translateX(-150%) skewX(-12deg); } 30% { opacity:.72; } 55%,100% { opacity:0; transform:translateX(150%) skewX(-12deg); } }
+    @keyframes dailyAuraPulse { 0%,100% { opacity:.55; transform:scale(.88); } 50% { opacity:1; transform:scale(1.08); } }
+    @keyframes dailyOrbitSpin { to { transform:rotate(360deg); } }
+    @keyframes dailySparkleDrift { 0%,100% { opacity:.35; transform:translate3d(0,5px,0) scale(.75) rotate(0deg); } 50% { opacity:1; transform:translate3d(0,-7px,0) scale(1.18) rotate(35deg); } }
+    @keyframes dailyPileRush { 0% { opacity:1; transform:translate(-50%,-50%) translate(var(--pile-x,0),var(--pile-y,0)) rotate(var(--pile-rot,0deg)) scale(1); } 12% { opacity:1; transform:translate(-50%,-50%) translate(var(--approach-x,0),-38px) rotate(var(--flight-rot,0deg)) scale(1.08); } 27% { opacity:1; transform:translate(-50%,-50%) translate(var(--mix-x,0),var(--mix-y,0)) rotate(var(--mix-rot,0deg)) scale(1.12); } 41% { opacity:1; transform:translate(-50%,-50%) translate(var(--mix-return-x,0),var(--mix-return-y,0)) rotate(var(--mix-return-rot,0deg)) scale(1.04); } 56% { opacity:1; transform:translate(-50%,-50%) translate(var(--mix2-x,0),var(--mix2-y,0)) rotate(var(--mix2-rot,0deg)) scale(1.1); } 70% { opacity:1; transform:translate(-50%,-50%) translate(var(--mix-return-x,0),var(--mix-return-y,0)) rotate(var(--mix-return-rot,0deg)) scale(1.02); } 84% { opacity:1; transform:translate(-50%,-50%) translate(var(--settle-x,0),var(--settle-y,0)) rotate(var(--settle-rot,0deg)) scale(1.04); } 94% { opacity:1; transform:translate(-50%,-50%) translate(0,-8px) rotate(0deg) scale(.86); } 100% { opacity:0; transform:translate(-50%,-50%) translate(0,0) rotate(0deg) scale(.55); } }
+    @keyframes dailyDeckForm { from { opacity:0; transform:translateY(12px) scale(.35) rotate(-16deg); filter:blur(8px); } 72% { opacity:1; transform:translateY(-5px) scale(1.06) rotate(3deg); filter:blur(0); } to { opacity:1; transform:translateY(0) scale(1) rotate(0); filter:blur(0); } }
+    @keyframes dailyDeckVanish { 0%,25% { opacity:1; transform:scale(1); filter:drop-shadow(0 0 16px rgba(255,224,145,.65)); } 100% { opacity:0; transform:scale(.72) rotate(8deg); filter:blur(5px); } }
+    @keyframes dailyDealFlight { 0% { opacity:1; transform:translate(-50%,-50%) scale(1) rotate(0); } 62% { opacity:1; transform:translate(-50%,-50%) translate(var(--deal-x,0),var(--deal-y,0)) scale(.94) rotate(var(--deal-rot,0deg)); } 100% { opacity:0; transform:translate(-50%,-50%) translate(var(--deal-x,0),var(--deal-y,0)) scale(.62) rotate(var(--deal-rot,0deg)); } }
+    @media (prefers-reduced-motion: reduce) { .daily-shuffle-aura,.daily-shuffle-orbit,.daily-shuffle-spark,.daily-shuffle-card::after,.daily-merge-glow,.daily-deal-glow { animation:none; } .daily-shuffle-scene.is-floating .daily-shuffle-card,.daily-shuffle-scene.is-shuffling .daily-shuffle-card,.daily-merge-scene .daily-merged-deck,.daily-deal-scene .daily-merged-deck,.daily-deal-card { animation:none; } }
 
     .pool-grid {
       display: flex; flex-direction: row; flex-wrap: nowrap; gap: 12px;
@@ -347,8 +449,8 @@
     .reading-prose ul { list-style: none; padding: 0; margin: 0 0 .95rem; }
     .reading-prose li { position: relative; padding-left: 1.5rem; margin-bottom: .7rem; color: #eae3fc; line-height: 1.78; font-size: .94rem; }
     /* Minimum 12.5px-14px readable text for all interpretations & descriptions */
-    :is(#ai-reading-content, #daily-meaning-box, #horoscope-content-box, #compat-result-box, #naming-selected-detail, #birthchart-result-box, #tea-reading-box, #zodiac-detail-box) .text-xs { font-size: 0.84rem; line-height: 1.65; }
-    :is(#ai-reading-content, #daily-meaning-box, #horoscope-content-box, #compat-result-box, #naming-selected-detail, #birthchart-result-box, #tea-reading-box, #zodiac-detail-box) :is(.text-\[10px\], .text-\[11px\]) { font-size: 0.78rem; line-height: 1.55; }
+    :is(#ai-reading-content, #daily-meaning-box, #horoscope-content-box, #compat-result-box, #naming-selected-detail, #birthchart-result-box, #tuvi-chart-result, #tea-reading-box, #zodiac-detail-box) .text-xs { font-size: 0.84rem; line-height: 1.65; }
+    :is(#ai-reading-content, #daily-meaning-box, #horoscope-content-box, #compat-result-box, #naming-selected-detail, #birthchart-result-box, #tuvi-chart-result, #tea-reading-box, #zodiac-detail-box) :is(.text-\[10px\], .text-\[11px\]) { font-size: 0.78rem; line-height: 1.55; }
     .reading-prose li::before { content: "✦"; position: absolute; left: 0; color: #f9a8d4; font-size: .82rem; top: .12rem; }
     .gauge-track { height: .8rem; border-radius: 9999px; background: rgba(255,255,255,.1); overflow: hidden; }
     .gauge-fill { height: 100%; border-radius: inherit; transition: width 1.1s cubic-bezier(.22,1,.36,1); }
@@ -424,6 +526,7 @@
     .profile-cat-sparkle-a { top:1rem; left:.35rem; }
     .profile-cat-sparkle-b { top:1.2rem; right:.2rem; color:#e7c7ff; animation-delay:.55s; }
     .profile-cat-heart { position:absolute; right:.55rem; bottom:.75rem; z-index:2; color:#f9a8d4; font-size:.9rem; filter:drop-shadow(0 0 8px rgba(249,168,212,.75)); animation:profileCatHeart 2s ease-in-out infinite; }
+    .profile-cat-mascot::before,.profile-cat-mascot::after,.profile-cat-mascot img,.profile-cat-sparkle,.profile-cat-heart { animation:none; }
     .profile-maker-note { position:relative; isolation:isolate; overflow:hidden; width:min(100%,26rem); margin-top:.85rem; padding:.95rem 1rem; border:1px solid rgba(242,217,151,.36); border-radius:1.2rem; background:radial-gradient(circle at 18% 0%,rgba(249,168,212,.16),transparent 42%),linear-gradient(130deg,rgba(48,31,72,.96),rgba(38,25,57,.96) 52%,rgba(53,34,72,.96)); box-shadow:0 10px 30px rgba(8,4,22,.28),0 0 24px rgba(249,168,212,.08),inset 0 1px 0 rgba(255,255,255,.1); }
     .profile-maker-note::before { content:""; position:absolute; inset:0; z-index:0; pointer-events:none; background:linear-gradient(110deg,transparent 15%,rgba(255,255,255,.025) 38%,rgba(255,239,177,.12) 50%,rgba(255,255,255,.025) 62%,transparent 85%); background-size:220% 100%; animation:profileNoteShimmer 5.5s ease-in-out infinite; }
     .profile-maker-note-content { position:relative; z-index:1; }
@@ -437,10 +540,6 @@
     .profile-contact-link:hover { border-color:rgba(242,217,151,.42); color:#fff0b8; background:rgba(231,196,119,.08); text-shadow:0 0 12px rgba(255,239,177,.6); }
     .profile-contact-link:focus-visible { border-radius:.35rem; outline:2px solid #f2d997; outline-offset:3px; }
     .profile-contact-email { color:#e8d8f8; font-weight:600; overflow-wrap:anywhere; }
-    @keyframes profileCatHop { 0%,100% { transform:translateY(2px) rotate(-2deg) scale(1); } 28% { transform:translateY(-2px) rotate(1deg) scale(1.015); } 52% { transform:translateY(-8px) rotate(3deg) scale(1.035, .98); } 74% { transform:translateY(-2px) rotate(-1deg) scale(.99, 1.02); } }
-    @keyframes profileCatOrbit { to { transform:rotate(360deg); } }
-    @keyframes profileCatTwinkle { 0%,100% { opacity:.35; transform:scale(.7) rotate(-12deg); } 50% { opacity:1; transform:scale(1.2) rotate(14deg); } }
-    @keyframes profileCatHeart { 0%,100% { opacity:.65; transform:translateY(2px) scale(.85) rotate(-8deg); } 50% { opacity:1; transform:translateY(-5px) scale(1.1) rotate(8deg); } }
     @keyframes profileNoteShimmer { 0%,100% { background-position:120% 0; } 50% { background-position:-20% 0; } }
     @keyframes profileHeartBubble { 0% { bottom:-.8rem; opacity:0; transform:translateX(0) scale(.55); } 18% { opacity:.72; } 72% { opacity:.48; } 100% { bottom:calc(100% - .4rem); opacity:0; transform:translateX(13px) scale(1.18) rotate(12deg); } }
     .naming-suggest-btn { background:linear-gradient(110deg,#F4E2B4 0%,#DEC07C 38%,#F0C4D9 72%,#F4E2B4 100%); background-size:220% 220%; box-shadow:0 5px 18px rgba(222,192,124,.3), inset 0 1px 0 rgba(255,255,255,.65); transition:transform .2s ease,filter .2s ease,box-shadow .2s ease; animation:namingSuggestShimmer 4.5s ease-in-out infinite; }
@@ -455,11 +554,39 @@
     .summary-trigger-row { display:flex; justify-content:flex-end; margin:.25rem 0 .75rem; }
     .summary-trigger { display:inline-flex; align-items:center; gap:.55rem; min-height:2.7rem; padding:.65rem 1rem; border:1px solid rgba(231,196,119,.38); border-radius:999px; color:#f6dfa0; background:linear-gradient(125deg,rgba(74,48,96,.95),rgba(34,24,49,.96)); box-shadow:0 6px 20px rgba(0,0,0,.2),0 0 18px rgba(222,192,124,.1); font-size:.78rem; font-weight:800; transition:transform .18s ease,box-shadow .18s ease; }
     .summary-trigger:hover { transform:translateY(-1px); box-shadow:0 9px 24px rgba(0,0,0,.28),0 0 22px rgba(222,192,124,.2); }
-    .summary-modal-backdrop { position:fixed; inset:0; z-index:12000; display:flex; align-items:center; justify-content:center; padding:1rem; background:rgba(8,5,17,.78); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+    .summary-trigger:focus-visible,.summary-modal-close:focus-visible,.summary-modal-confirm:focus-visible { outline:2px solid #FFF0B8; outline-offset:3px; }
+    .summary-modal-backdrop { position:fixed; inset:0; z-index:12000; display:flex; align-items:center; justify-content:center; padding:1rem; background:radial-gradient(ellipse at 50% 20%,rgba(121,76,151,.2),transparent 55%),rgba(8,5,17,.82); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); animation:summaryFadeIn .2s ease both; }
     .summary-modal-backdrop.hidden { display:none !important; }
-    .summary-modal-card { display:block; width:min(100%,38rem); max-height:88dvh; overflow:auto; overscroll-behavior:contain; border:1px solid rgba(231,196,119,.42); border-radius:1.5rem; color:#f8f0e8; background:radial-gradient(ellipse at top right,rgba(135,83,160,.25),transparent 58%),linear-gradient(150deg,#211632,#130f21 72%); box-shadow:0 24px 90px rgba(0,0,0,.62),0 0 35px rgba(222,192,124,.12); animation:summaryCardIn .28s cubic-bezier(.2,.85,.25,1) both; }
-    .summary-modal-point { display:flex; gap:.7rem; padding:.8rem .85rem; border:1px solid rgba(255,255,255,.08); border-radius:1rem; background:rgba(9,6,20,.36); font-size:.86rem; line-height:1.65; color:rgba(248,240,232,.92); }
-    @media(max-width:600px) { .summary-modal-backdrop { align-items:flex-end; padding:.45rem; } .summary-modal-card { max-height:91dvh; border-radius:1.45rem 1.45rem 1rem 1rem; padding-bottom:env(safe-area-inset-bottom); } }
+    .summary-modal-card { display:block; width:min(100%,40rem); max-height:min(88dvh,48rem); overflow:auto; overscroll-behavior:contain; border:1px solid rgba(231,196,119,.48); border-radius:1.65rem; color:#f8f0e8; background:radial-gradient(ellipse at 12% 0%,rgba(201,168,232,.14),transparent 38%),radial-gradient(ellipse at 100% 10%,rgba(231,196,119,.12),transparent 42%),linear-gradient(150deg,#211632,#130f21 76%); box-shadow:0 26px 90px rgba(0,0,0,.68),0 0 38px rgba(222,192,124,.14); animation:summaryCardIn .32s cubic-bezier(.2,.85,.25,1) both; }
+    .summary-modal-header { position:sticky; top:0; z-index:2; display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; padding:1.15rem 1.25rem; border-bottom:1px solid rgba(255,255,255,.1); background:linear-gradient(115deg,rgba(48,34,69,.96),rgba(31,23,45,.96) 58%,rgba(44,34,52,.96)); backdrop-filter:blur(16px); }
+    .summary-modal-heading { display:flex; min-width:0; align-items:center; gap:.9rem; }
+    .summary-modal-emblem { position:relative; display:grid; width:3.25rem; height:3.25rem; flex:0 0 3.25rem; place-items:center; border:1px solid rgba(255,232,174,.58); border-radius:1.1rem; color:#FFF0B8; background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.3),transparent 36%),linear-gradient(145deg,#8b6aab,#49316b 55%,#332243); box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 20px rgba(0,0,0,.3),0 0 22px rgba(231,196,119,.18); font-size:1.2rem; }
+    .summary-modal-emblem::after { content:"✦"; position:absolute; top:-.45rem; right:-.4rem; color:#F7DFA0; font-size:.75rem; text-shadow:0 0 10px rgba(255,224,145,.9); }
+    .summary-modal-kicker { display:flex; align-items:center; gap:.4rem; color:rgba(226,211,236,.68); font-size:.62rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    .summary-modal-kicker::before { content:""; width:.38rem; height:.38rem; flex:0 0 .38rem; border-radius:50%; background:#D8B56D; box-shadow:0 0 10px rgba(231,196,119,.7); }
+    .summary-modal-title { margin-top:.28rem; color:#FFF1C9; font-family:'Playfair Display','Cormorant Garamond',Georgia,serif; font-size:clamp(1.25rem,4vw,1.65rem); font-weight:700; line-height:1.2; }
+    .summary-modal-subtitle { margin-top:.3rem; color:rgba(226,211,236,.72); font-size:.76rem; line-height:1.45; }
+    .summary-modal-close { display:grid; width:2.65rem; height:2.65rem; flex:0 0 2.65rem; place-items:center; border:1px solid rgba(255,255,255,.13); border-radius:9999px; color:rgba(248,240,232,.75); background:rgba(255,255,255,.06); transition:color .18s,background .18s,border-color .18s,transform .18s; }
+    .summary-modal-close:hover { transform:rotate(5deg); border-color:rgba(231,196,119,.42); color:#FFF1C9; background:rgba(231,196,119,.12); }
+    .summary-modal-body { padding:1.2rem 1.25rem 1.25rem; }
+    .summary-modal-section-title { display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin-bottom:.8rem; }
+    .summary-modal-section-label { display:flex; align-items:center; gap:.55rem; color:#F2DDA9; font-size:.82rem; font-weight:800; }
+    .summary-modal-section-label i { color:#D8B56D; }
+    .summary-modal-count { padding:.28rem .65rem; border:1px solid rgba(201,168,232,.2); border-radius:9999px; color:rgba(226,211,236,.78); background:rgba(99,58,145,.18); font-size:.66rem; font-weight:700; white-space:nowrap; }
+    .summary-modal-list { display:grid; gap:.65rem; padding:0; margin:0; list-style:none; }
+    .summary-modal-point { --point-accent:#D8B56D; position:relative; display:grid; grid-template-columns:2.2rem minmax(0,1fr); align-items:start; gap:.8rem; overflow:hidden; padding:.9rem 1rem; border:1px solid rgba(255,255,255,.09); border-radius:1.1rem; color:rgba(248,240,232,.94); background:linear-gradient(115deg,rgba(35,27,48,.94),rgba(17,14,27,.82)); box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 5px 16px rgba(0,0,0,.13); font-size:.88rem; line-height:1.68; }
+    .summary-modal-point:nth-child(2) { --point-accent:#C9A8E8; }
+    .summary-modal-point:nth-child(3) { --point-accent:#9ED9B8; }
+    .summary-modal-point:nth-child(4) { --point-accent:#E7A8CC; }
+    .summary-modal-point::before { content:""; position:absolute; inset:0 auto 0 0; width:2px; background:linear-gradient(180deg,transparent,var(--point-accent),transparent); opacity:.8; }
+    .summary-modal-point-index { display:grid; width:2rem; height:2rem; place-items:center; border:1px solid rgba(255,255,255,.16); border-radius:.7rem; color:var(--point-accent); background:rgba(255,255,255,.035); font-size:.67rem; font-weight:900; letter-spacing:.04em; }
+    .summary-modal-point-text { min-width:0; padding-top:.05rem; }
+    .summary-modal-footer { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-top:1rem; padding-top:.9rem; border-top:1px solid rgba(255,255,255,.09); }
+    .summary-modal-note { display:flex; align-items:flex-start; gap:.45rem; max-width:21rem; color:rgba(226,211,236,.66); font-size:.7rem; line-height:1.5; }
+    .summary-modal-note i { margin-top:.1rem; color:#B8E9D1; }
+    .summary-modal-confirm { display:inline-flex; min-height:2.75rem; flex:0 0 auto; align-items:center; justify-content:center; gap:.55rem; padding:.65rem 1.1rem; border:1px solid rgba(255,255,255,.55); border-radius:9999px; color:#21152F; background:linear-gradient(110deg,#F2D58E,#F3D9AF 40%,#E6C7F0 100%); box-shadow:0 7px 20px rgba(231,196,119,.2); font-size:.78rem; font-weight:800; transition:transform .18s,filter .18s,box-shadow .18s; }
+    .summary-modal-confirm:hover { transform:translateY(-1px); filter:brightness(1.05); box-shadow:0 10px 24px rgba(231,196,119,.28); }
+    @media(max-width:600px) { .summary-modal-backdrop { align-items:flex-end; padding:.45rem; } .summary-modal-card { max-height:91dvh; border-radius:1.45rem 1.45rem 1rem 1rem; padding-bottom:env(safe-area-inset-bottom); } .summary-modal-header { padding:1rem; } .summary-modal-body { padding:1rem; } .summary-modal-point { padding:.8rem .85rem; font-size:.84rem; } .summary-modal-footer { align-items:stretch; flex-direction:column; } .summary-modal-note { max-width:none; } .summary-modal-confirm { width:100%; } }
     @keyframes summaryFadeIn { from {opacity:0} to {opacity:1} }
     @keyframes summaryCardIn { from {opacity:0;transform:translateY(14px) scale(.97)} to {opacity:1;transform:translateY(0) scale(1)} }
     @media(prefers-reduced-motion:reduce) { .summary-modal-backdrop,.summary-modal-card { animation:none; } }
@@ -473,13 +600,25 @@
     .date-picker-month-option,.date-picker-year-option { min-height:2.8rem; border-radius:.85rem; border:1px solid rgba(231,196,119,.12); color:#eee4f5; font-size:.85rem; font-weight:700; background:rgba(10,7,20,.35); }
     .date-picker-month-option.selected,.date-picker-year-option.selected { color:#21152f; border-color:rgba(231,196,119,.75); background:linear-gradient(135deg,#fff0bd,#e7c477); }
     @media(max-width:600px) { .date-picker-backdrop { align-items:flex-end; padding:.5rem; } .date-picker-card { border-radius:1.6rem 1.6rem 1rem 1rem; padding-bottom:env(safe-area-inset-bottom); } }
-    .city-picker-backdrop { position:fixed; inset:0; z-index:11000; display:flex; align-items:center; justify-content:center; padding:1rem; background:rgba(9,6,20,.76); backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px); }
-    .city-picker-card { width:min(100%,30rem); max-height:min(88dvh,48rem); display:flex; flex-direction:column; overflow:hidden; border:1px solid rgba(231,196,119,.4); border-radius:1.6rem; background:radial-gradient(ellipse at top right,rgba(135,83,160,.24),transparent 58%),linear-gradient(150deg,#211632,#130f21 72%); color:#f8f0e8; box-shadow:0 24px 80px rgba(0,0,0,.58); animation:summaryCardIn .25s cubic-bezier(.2,.85,.25,1) both; }
+    .city-picker-backdrop { position:fixed; inset:var(--city-picker-viewport-top,0px) 0 auto; height:var(--city-picker-viewport-height,100dvh); z-index:11000; display:flex; align-items:center; justify-content:center; overflow:hidden; padding:1rem; background:rgba(9,6,20,.76); backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px); }
+    .city-picker-card { width:min(100%,30rem); max-height:min(calc(var(--city-picker-viewport-height,100dvh) - 2rem),48rem); display:flex; flex-direction:column; overflow:hidden; border:1px solid rgba(231,196,119,.4); border-radius:1.6rem; background:radial-gradient(ellipse at top right,rgba(135,83,160,.24),transparent 58%),linear-gradient(150deg,#211632,#130f21 72%); color:#f8f0e8; box-shadow:0 24px 80px rgba(0,0,0,.58); animation:summaryCardIn .25s cubic-bezier(.2,.85,.25,1) both; }
     .city-picker-list { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-color:rgba(231,196,119,.35) transparent; }
     .city-picker-option { min-height:3.65rem; border:1px solid rgba(255,255,255,.07); border-radius:1rem; background:rgba(10,7,20,.35); transition:background .15s ease,border-color .15s ease,transform .15s ease; }
     .city-picker-option:hover { transform:translateY(-1px); border-color:rgba(231,196,119,.4); background:rgba(231,196,119,.08); }
     .city-picker-option.selected { border-color:rgba(231,196,119,.65); background:linear-gradient(110deg,rgba(231,196,119,.15),rgba(135,83,160,.12)); }
-    @media(max-width:600px) { .city-picker-backdrop { align-items:flex-end; padding:.5rem; } .city-picker-card { max-height:91dvh; border-radius:1.6rem 1.6rem 1rem 1rem; padding-bottom:env(safe-area-inset-bottom); } }
+    @media(max-width:600px) { .city-picker-backdrop { align-items:center; padding:.5rem; } .city-picker-card { max-height:calc(var(--city-picker-viewport-height,100dvh) - 1rem); border-radius:1.6rem; padding-bottom:env(safe-area-inset-bottom); } }
+
+    .tuvi-key-summary { padding:1rem; border:1px solid rgba(231,196,119,.36); border-radius:1.35rem; background:radial-gradient(ellipse at 0% 0%,rgba(231,196,119,.12),transparent 45%),linear-gradient(145deg,rgba(48,34,65,.92),rgba(22,17,34,.96)); box-shadow:0 10px 30px rgba(0,0,0,.2); }
+    .tuvi-key-summary-title { color:#f7dfa0; font-size:1.1rem; font-weight:800; line-height:1.35; }
+    .tuvi-key-summary-intro { margin-top:.2rem; color:rgba(226,213,241,.76); font-size:.82rem; line-height:1.6; }
+    .tuvi-key-summary-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; margin-top:.85rem; }
+    .tuvi-key-card { min-width:0; padding:.8rem; border:1px solid rgba(255,255,255,.1); border-radius:1rem; background:rgba(10,7,20,.42); }
+    .tuvi-key-card-main { border-color:rgba(231,196,119,.42); background:linear-gradient(135deg,rgba(231,196,119,.14),rgba(135,83,160,.12)); }
+    .tuvi-key-card-label { color:rgba(231,196,119,.78); font-size:.68rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+    .tuvi-key-card-value { display:block; margin-top:.25rem; color:#fff0c4; font-size:.97rem; font-weight:800; line-height:1.45; overflow-wrap:anywhere; }
+    .tuvi-key-card-detail { margin-top:.3rem; color:rgba(238,229,246,.78); font-size:.8rem; line-height:1.6; overflow-wrap:anywhere; }
+    .tuvi-summary-point { display:flex; align-items:flex-start; gap:.7rem; padding:.85rem; border:1px solid rgba(255,255,255,.1); border-radius:1rem; background:linear-gradient(120deg,rgba(24,18,37,.82),rgba(42,30,57,.58)); color:rgba(244,237,248,.9); font-size:.86rem; line-height:1.75; }
+    .tuvi-summary-point-index { display:grid; flex:0 0 1.8rem; place-items:center; width:1.8rem; height:1.8rem; border:1px solid rgba(231,196,119,.3); border-radius:.65rem; color:#f2d997; background:rgba(231,196,119,.1); font-size:.68rem; font-weight:800; }
 
     @keyframes homeAuraPulse { 0%,100% { opacity:.7; transform:scale(.98); } 50% { opacity:1; transform:scale(1.025); } }
     @keyframes homeOrbit { to { transform:rotate(360deg); } }
@@ -508,20 +647,26 @@
     .ritual-twinkle-d { top:76%; right:10%; color:#e9d5ff; animation-delay:.25s; }
     .ritual-twinkle-e { top:42%; left:4%; font-size:.8rem; animation-delay:.7s; }
     .ritual-twinkle-f { top:49%; right:5%; font-size:.8rem; animation-delay:1.1s; }
-    .ritual-card { position:absolute; top:50%; z-index:1; display:block; width:clamp(3.6rem,15vw,5.25rem); aspect-ratio:2 / 3; padding:.25rem; border:1px solid rgba(255,231,165,.88); border-radius:.72rem; background:linear-gradient(145deg,#39245b,#171126 50%,#563975); box-shadow:0 0 9px rgba(255,223,137,.52),0 0 25px rgba(182,125,236,.42),inset 0 0 14px rgba(255,231,165,.17); opacity:0; will-change:left,right,transform,opacity; }
+    .ritual-mist { position:absolute; inset:-28%; z-index:1; pointer-events:none; background:radial-gradient(ellipse at 24% 38%,rgba(192,132,252,.34),transparent 44%),radial-gradient(ellipse at 76% 57%,rgba(242,217,151,.24),transparent 42%),radial-gradient(ellipse at 50% 50%,rgba(249,168,212,.2),transparent 58%); filter:blur(28px); opacity:0; animation:ritualMistSpread 3.9s ease-out both; }
+    .ritual-card-swarm { position:absolute; inset:0; z-index:1; pointer-events:none; }
+    .ritual-card { position:absolute; top:50%; left:50%; z-index:1; display:block; width:clamp(3.4rem,13vw,4.8rem); aspect-ratio:2 / 3; padding:.25rem; border:1px solid rgba(255,231,165,.88); border-radius:.72rem; background:linear-gradient(145deg,#39245b,#171126 50%,#563975); box-shadow:0 0 9px rgba(255,223,137,.52),0 0 25px rgba(182,125,236,.42),inset 0 0 14px rgba(255,231,165,.17); opacity:0; will-change:left,top,transform,opacity,filter; animation:ritualCardMistFlight 3.85s cubic-bezier(.2,.72,.24,1) var(--card-delay,0s) both; }
     .ritual-card::before { content:""; position:absolute; inset:-.3rem; z-index:-1; border-radius:.9rem; background:linear-gradient(135deg,rgba(255,239,177,.48),rgba(192,132,252,.16),rgba(255,239,177,.38)); filter:blur(8px); opacity:.85; }
     .ritual-card-frame { display:flex; width:100%; height:100%; flex-direction:column; align-items:center; justify-content:space-between; border:1px solid rgba(242,217,151,.62); border-radius:.48rem; padding:.28rem .22rem; color:#f8e8ac; background:radial-gradient(circle at 50% 50%,rgba(183,125,232,.23),transparent 54%); }
     .ritual-card-mark { align-self:flex-start; font-family:Georgia,serif; font-size:.52rem; line-height:1; text-shadow:0 0 8px rgba(255,231,165,.8); }
     .ritual-card-symbol { color:#fff0b8; font-family:Georgia,serif; font-size:clamp(1.45rem,6vw,2.15rem); line-height:1; text-shadow:0 0 8px rgba(255,231,165,.86),0 0 20px rgba(192,132,252,.82); }
     .ritual-card-caption { color:#e7c7ff; font-size:.45rem; letter-spacing:.14em; }
-    .ritual-card-left { left:50%; animation:ritualCardFromLeft 2.35s cubic-bezier(.18,.82,.22,1) var(--card-delay,0s) both; }
-    .ritual-card-right { left:50%; animation:ritualCardFromRight 2.35s cubic-bezier(.18,.82,.22,1) var(--card-delay,0s) both; }
-    .ritual-card-a { --card-y:-6rem; --card-angle:-19deg; --card-delay:0s; }
-    .ritual-card-b { --card-y:0rem; --card-angle:8deg; --card-delay:.11s; }
-    .ritual-card-c { --card-y:6rem; --card-angle:-7deg; --card-delay:.22s; }
-    .ritual-card-right.ritual-card-a { --card-angle:19deg; }
-    .ritual-card-right.ritual-card-b { --card-angle:-8deg; }
-    .ritual-card-right.ritual-card-c { --card-angle:7deg; }
+    .ritual-card-flight-1 { --orbit-x:5rem; --orbit-y:3rem; --screen-x:8%; --screen-y:12%; --card-angle:-14deg; --card-delay:0s; }
+    .ritual-card-flight-2 { --orbit-x:-5rem; --orbit-y:3.5rem; --screen-x:30%; --screen-y:9%; --card-angle:12deg; --card-delay:.1s; }
+    .ritual-card-flight-3 { --orbit-x:4rem; --orbit-y:-5rem; --screen-x:52%; --screen-y:15%; --card-angle:-8deg; --card-delay:.2s; }
+    .ritual-card-flight-4 { --orbit-x:-4.5rem; --orbit-y:-3rem; --screen-x:74%; --screen-y:11%; --card-angle:16deg; --card-delay:.3s; }
+    .ritual-card-flight-5 { --orbit-x:5.5rem; --orbit-y:2rem; --screen-x:92%; --screen-y:30%; --card-angle:-12deg; --card-delay:.05s; }
+    .ritual-card-flight-6 { --orbit-x:-3.5rem; --orbit-y:4.5rem; --screen-x:91%; --screen-y:53%; --card-angle:9deg; --card-delay:.15s; }
+    .ritual-card-flight-7 { --orbit-x:4.5rem; --orbit-y:-4rem; --screen-x:90%; --screen-y:77%; --card-angle:-18deg; --card-delay:.25s; }
+    .ritual-card-flight-8 { --orbit-x:-5.5rem; --orbit-y:-2rem; --screen-x:69%; --screen-y:90%; --card-angle:14deg; --card-delay:.35s; }
+    .ritual-card-flight-9 { --orbit-x:3rem; --orbit-y:5rem; --screen-x:47%; --screen-y:84%; --card-angle:-10deg; --card-delay:.08s; }
+    .ritual-card-flight-10 { --orbit-x:-4rem; --orbit-y:-4.5rem; --screen-x:25%; --screen-y:91%; --card-angle:17deg; --card-delay:.18s; }
+    .ritual-card-flight-11 { --orbit-x:5rem; --orbit-y:-3.5rem; --screen-x:8%; --screen-y:70%; --card-angle:-13deg; --card-delay:.28s; }
+    .ritual-card-flight-12 { --orbit-x:-3rem; --orbit-y:5rem; --screen-x:8%; --screen-y:39%; --card-angle:11deg; --card-delay:.38s; }
     .home-cat-ritual-kicker { color:#f2d997; font-size:.68rem; font-weight:800; letter-spacing:.24em; }
     .home-cat-ritual-message { max-width:22rem; color:#fff2c8; font-family:'Playfair Display','Cormorant Garamond',serif; font-size:clamp(1.45rem,6vw,2rem); font-weight:700; line-height:1.3; text-shadow:0 2px 24px rgba(231,196,119,.35); }
     .home-cat-ritual-caption { color:rgba(226,213,241,.82); font-size:.85rem; }
@@ -530,9 +675,9 @@
     @keyframes ritualCatFloat { 0%,100% { transform:translateY(2px) scale(.98); } 50% { transform:translateY(-8px) scale(1.035); } }
     @keyframes ritualSigil { 0%,100% { opacity:.55; transform:scale(.8) rotate(-10deg); } 50% { opacity:1; transform:scale(1.2) rotate(12deg); } }
     @keyframes ritualTwinkle { 0%,100% { opacity:.2; transform:scale(.55) rotate(-18deg); } 50% { opacity:1; transform:scale(1.25) rotate(18deg); } }
-    @keyframes ritualCardFromLeft { 0% { left:50%; opacity:0; transform:translate(-50%,-50%) rotate(0deg) scale(.16); filter:brightness(2.2) blur(3px); } 14% { opacity:1; transform:translate(-50%,calc(-50% - 1rem)) rotate(-55deg) scale(.72); filter:brightness(1.7) blur(1px); } 46% { left:calc(50% - min(24vw,8rem)); opacity:1; transform:translate(-50%,calc(-50% + var(--card-y) - 2.4rem)) rotate(-210deg) scale(1.08); filter:brightness(1.35) blur(0); } 78% { left:calc(50% - min(42vw,14rem)); transform:translate(-50%,calc(-50% + var(--card-y) + .8rem)) rotate(-380deg) scale(1.04); } 100% { left:calc(50% - min(42vw,14rem)); opacity:1; transform:translate(-50%,calc(-50% + var(--card-y))) rotate(calc(var(--card-angle) - 360deg)) scale(1); filter:none; } }
-    @keyframes ritualCardFromRight { 0% { left:50%; opacity:0; transform:translate(-50%,-50%) rotate(0deg) scale(.16); filter:brightness(2.2) blur(3px); } 14% { opacity:1; transform:translate(-50%,calc(-50% - 1rem)) rotate(55deg) scale(.72); filter:brightness(1.7) blur(1px); } 46% { left:calc(50% + min(24vw,8rem)); opacity:1; transform:translate(-50%,calc(-50% + var(--card-y) - 2.4rem)) rotate(210deg) scale(1.08); filter:brightness(1.35) blur(0); } 78% { left:calc(50% + min(42vw,14rem)); transform:translate(-50%,calc(-50% + var(--card-y) + .8rem)) rotate(380deg) scale(1.04); } 100% { left:calc(50% + min(42vw,14rem)); opacity:1; transform:translate(-50%,calc(-50% + var(--card-y))) rotate(calc(var(--card-angle) + 360deg)) scale(1); filter:none; } }
-    @media (prefers-reduced-motion:reduce) { .home-cat-ritual,.home-cat-ritual::before,.home-cat-ritual::after,.home-cat-ritual-content,.home-cat-ritual-cat,.ritual-orbit-ring,.ritual-sigil,.ritual-twinkle,.ritual-card { animation:none !important; transition:none !important; } .ritual-card { opacity:1; position:absolute; transform:translate(-50%,calc(-50% + var(--card-y))) rotate(var(--card-angle)); } .ritual-card-left { left:calc(50% - min(42vw,14rem)); } .ritual-card-right { left:calc(50% + min(42vw,14rem)); } }
+    @keyframes ritualMistSpread { 0% { opacity:0; transform:scale(.12) rotate(-12deg); } 34% { opacity:.13; transform:scale(.62) rotate(3deg); } 70% { opacity:.28; transform:scale(1.24) rotate(-8deg); } 100% { opacity:0; transform:scale(1.8) rotate(12deg); filter:blur(58px); } }
+    @keyframes ritualCardMistFlight { 0% { left:50%; top:50%; opacity:0; transform:translate(-50%,-50%) rotate(0deg) scale(.14); filter:brightness(2.2) blur(3px); } 10% { opacity:1; transform:translate(-50%,-50%) rotate(60deg) scale(.58); filter:brightness(1.8) blur(1px); } 18% { left:calc(50% + var(--orbit-x)); top:calc(50% - var(--orbit-y)); transform:translate(-50%,-50%) rotate(145deg) scale(.92); } 32% { left:calc(50% + var(--orbit-y)); top:calc(50% + var(--orbit-x)); transform:translate(-50%,-50%) rotate(280deg) scale(1.06); } 46% { left:calc(50% - var(--orbit-x)); top:calc(50% + var(--orbit-y)); transform:translate(-50%,-50%) rotate(415deg) scale(.92); } 60% { left:calc(50% - var(--orbit-y)); top:calc(50% - var(--orbit-x)); transform:translate(-50%,-50%) rotate(550deg) scale(1.02); } 74% { left:var(--screen-x); top:var(--screen-y); opacity:.96; transform:translate(-50%,-50%) rotate(680deg) scale(1.08); filter:brightness(1.2) blur(0); } 86% { left:var(--screen-x); top:var(--screen-y); opacity:.62; transform:translate(-50%,-50%) rotate(735deg) scale(1.32); filter:brightness(1.5) blur(3px); } 100% { left:var(--screen-x); top:var(--screen-y); opacity:0; transform:translate(-50%,-50%) rotate(790deg) scale(1.85); filter:brightness(1.7) blur(18px); } }
+    @media (prefers-reduced-motion:reduce) { .home-cat-ritual,.home-cat-ritual::before,.home-cat-ritual::after,.home-cat-ritual-content,.home-cat-ritual-cat,.ritual-orbit-ring,.ritual-sigil,.ritual-twinkle,.ritual-card,.ritual-mist { animation:none !important; transition:none !important; } .ritual-card,.ritual-mist { display:none !important; } }
     @media (prefers-reduced-motion: reduce) { #home-cat-mascot::before, #home-cat-mascot::after, .home-mystic-cat, .home-mascot-sparkle, .home-mascot-moon, .naming-suggest-btn { animation:none; } }
     @keyframes bubbleGlowPulse {
       0%, 100% { box-shadow: 0 4px 18px rgba(231, 196, 119, 0.45), 0 0 0 0 rgba(244, 167, 195, 0.45); }
@@ -587,13 +732,20 @@
       <span class="ritual-twinkle ritual-twinkle-e">✦</span>
       <span class="ritual-twinkle ritual-twinkle-f">✧</span>
     </div>
+    <div class="ritual-mist" aria-hidden="true"></div>
     <div class="ritual-card-swarm" aria-hidden="true">
-      <span class="ritual-card ritual-card-left ritual-card-a"><span class="ritual-card-frame"><span class="ritual-card-mark">I</span><span class="ritual-card-symbol">☾</span><span class="ritual-card-caption">MYSTIC</span></span></span>
-      <span class="ritual-card ritual-card-left ritual-card-b"><span class="ritual-card-frame"><span class="ritual-card-mark">XVII</span><span class="ritual-card-symbol">✦</span><span class="ritual-card-caption">THE STAR</span></span></span>
-      <span class="ritual-card ritual-card-left ritual-card-c"><span class="ritual-card-frame"><span class="ritual-card-mark">III</span><span class="ritual-card-symbol">☼</span><span class="ritual-card-caption">THE SUN</span></span></span>
-      <span class="ritual-card ritual-card-right ritual-card-a"><span class="ritual-card-frame"><span class="ritual-card-mark">II</span><span class="ritual-card-symbol">✧</span><span class="ritual-card-caption">THE MOON</span></span></span>
-      <span class="ritual-card ritual-card-right ritual-card-b"><span class="ritual-card-frame"><span class="ritual-card-mark">X</span><span class="ritual-card-symbol">☽</span><span class="ritual-card-caption">WHEEL</span></span></span>
-      <span class="ritual-card ritual-card-right ritual-card-c"><span class="ritual-card-frame"><span class="ritual-card-mark">XIX</span><span class="ritual-card-symbol">✦</span><span class="ritual-card-caption">STARLIGHT</span></span></span>
+      <span class="ritual-card ritual-card-flight-1"><span class="ritual-card-frame"><span class="ritual-card-mark">I</span><span class="ritual-card-symbol">☾</span><span class="ritual-card-caption">MYSTIC</span></span></span>
+      <span class="ritual-card ritual-card-flight-2"><span class="ritual-card-frame"><span class="ritual-card-mark">XVII</span><span class="ritual-card-symbol">✦</span><span class="ritual-card-caption">THE STAR</span></span></span>
+      <span class="ritual-card ritual-card-flight-3"><span class="ritual-card-frame"><span class="ritual-card-mark">III</span><span class="ritual-card-symbol">☼</span><span class="ritual-card-caption">THE SUN</span></span></span>
+      <span class="ritual-card ritual-card-flight-4"><span class="ritual-card-frame"><span class="ritual-card-mark">II</span><span class="ritual-card-symbol">✧</span><span class="ritual-card-caption">THE MOON</span></span></span>
+      <span class="ritual-card ritual-card-flight-5"><span class="ritual-card-frame"><span class="ritual-card-mark">X</span><span class="ritual-card-symbol">☽</span><span class="ritual-card-caption">WHEEL</span></span></span>
+      <span class="ritual-card ritual-card-flight-6"><span class="ritual-card-frame"><span class="ritual-card-mark">XIX</span><span class="ritual-card-symbol">✦</span><span class="ritual-card-caption">STARLIGHT</span></span></span>
+      <span class="ritual-card ritual-card-flight-7"><span class="ritual-card-frame"><span class="ritual-card-mark">IV</span><span class="ritual-card-symbol">♢</span><span class="ritual-card-caption">THE PATH</span></span></span>
+      <span class="ritual-card ritual-card-flight-8"><span class="ritual-card-frame"><span class="ritual-card-mark">IX</span><span class="ritual-card-symbol">☼</span><span class="ritual-card-caption">THE LIGHT</span></span></span>
+      <span class="ritual-card ritual-card-flight-9"><span class="ritual-card-frame"><span class="ritual-card-mark">VI</span><span class="ritual-card-symbol">♡</span><span class="ritual-card-caption">THE HEART</span></span></span>
+      <span class="ritual-card ritual-card-flight-10"><span class="ritual-card-frame"><span class="ritual-card-mark">XII</span><span class="ritual-card-symbol">✧</span><span class="ritual-card-caption">THE MOON</span></span></span>
+      <span class="ritual-card ritual-card-flight-11"><span class="ritual-card-frame"><span class="ritual-card-mark">VII</span><span class="ritual-card-symbol">✦</span><span class="ritual-card-caption">THE STAR</span></span></span>
+      <span class="ritual-card ritual-card-flight-12"><span class="ritual-card-frame"><span class="ritual-card-mark">V</span><span class="ritual-card-symbol">☾</span><span class="ritual-card-caption">MYSTIC</span></span></span>
     </div>
     <div class="home-cat-ritual-content">
       <div class="home-cat-ritual-orbit" aria-hidden="true">
@@ -675,27 +827,27 @@
         <!-- Quick Grid matching Reference (3x2 + 1) -->
         <div class="grid grid-cols-3 gap-2.5">
           <button type="button" onclick="switchView('daily')" class="home-tile">
-            <div data-tile-icon="daily" class="w-11 h-11 rounded-xl bg-void/70 border border-gold-300/25 flex items-center justify-center"></div>
+            <div data-tile-icon="daily" class="home-tile-icon" aria-hidden="true"></div>
             <span class="font-display text-xs font-bold text-gold-200 leading-tight">Tarot<br>Hằng Ngày</span>
           </button>
           <button type="button" onclick="switchView('tarot')" class="home-tile">
-            <div data-tile-icon="tarot" class="w-11 h-11 rounded-xl bg-void/70 border border-gold-300/25 flex items-center justify-center"></div>
+            <div data-tile-icon="tarot" class="home-tile-icon" aria-hidden="true"></div>
             <span class="font-display text-xs font-bold text-gold-200 leading-tight">Xem<br>Tarot</span>
           </button>
           <button type="button" onclick="switchView('tea')" class="home-tile">
-            <div data-tile-icon="tea" class="w-11 h-11 rounded-xl bg-void/70 border border-gold-300/25 flex items-center justify-center"></div>
+            <div data-tile-icon="tea" class="home-tile-icon" aria-hidden="true"></div>
             <span class="font-display text-xs font-bold text-gold-200 leading-tight">Bài Trà<br>Đạo</span>
           </button>
           <button type="button" onclick="switchView('zodiac')" class="home-tile">
-            <div data-tile-icon="zodiac" class="w-11 h-11 rounded-xl bg-void/70 border border-gold-300/25 flex items-center justify-center"></div>
+            <div data-tile-icon="zodiac" class="home-tile-icon" aria-hidden="true"></div>
             <span class="font-display text-xs font-bold text-gold-200 leading-tight">Tử Vi &amp;<br>Hoàng Đạo</span>
           </button>
           <button type="button" onclick="switchView('compat')" class="home-tile">
-            <div data-tile-icon="compat" class="w-11 h-11 rounded-xl bg-void/70 border border-gold-300/25 flex items-center justify-center"></div>
+            <div data-tile-icon="compat" class="home-tile-icon" aria-hidden="true"></div>
             <span class="font-display text-xs font-bold text-gold-200 leading-tight">Độ Tương<br>Thích</span>
           </button>
           <button type="button" onclick="switchView('tuvi-chart')" class="home-tile">
-            <div class="w-11 h-11 rounded-xl bg-void/70 border border-gold-300/25 flex items-center justify-center text-gold-300 text-xl"><i class="fa-solid fa-scroll"></i></div>
+            <div data-tile-icon="tuvi-chart" class="home-tile-icon" aria-hidden="true"></div>
             <span class="font-display text-xs font-bold text-gold-200 leading-tight">Lá Số<br>Tử Vi</span>
           </button>
         </div>
@@ -721,12 +873,23 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label class="sub-panel p-3 space-y-1.5 text-xs text-gold-200">Ngày sinh dương lịch<input id="tuvi-chart-date" type="date" onchange="updateTuviSolarPreview()" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2.5 text-sm text-gold-100"></label>
             <label class="sub-panel p-3 space-y-1.5 text-xs text-gold-200">Giờ sinh<input id="tuvi-chart-time" type="time" onchange="updateTuviSolarPreview()" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2.5 text-sm text-gold-100"></label>
-            <label class="sub-panel p-3 space-y-1.5 text-xs text-gold-200">Giới tính khi sinh<select id="tuvi-chart-gender" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2.5 text-sm text-gold-100"><option value="female">Nữ</option><option value="male">Nam</option></select></label>
+            <div class="sub-panel p-3 space-y-2 text-xs text-gold-200">
+              <span class="block">Giới tính khi sinh</span>
+              <input type="hidden" id="tuvi-chart-gender" value="female">
+              <div class="grid grid-cols-2 gap-2 rounded-2xl bg-void/85 border border-gold-300/25 p-1" role="radiogroup" aria-label="Giới tính khi sinh">
+                <button type="button" data-gbtn="tuvi-chart-gender" data-gval="female" onclick="setGenderBox('tuvi-chart-gender','female',renderTuviChart)" class="flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold border border-pink-300/60 bg-gradient-to-r from-pink-400/25 to-amber-300/20 text-pink-100 shadow-[0_4px_14px_rgba(244,114,182,0.22)] transition">
+                  <i class="fa-solid fa-venus text-pink-300"></i><span>Nữ</span>
+                </button>
+                <button type="button" data-gbtn="tuvi-chart-gender" data-gval="male" onclick="setGenderBox('tuvi-chart-gender','male',renderTuviChart)" class="flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold border border-transparent text-blush-200/70 hover:text-gold-100 transition">
+                  <i class="fa-solid fa-mars text-sky-300/80"></i><span>Nam</span>
+                </button>
+              </div>
+            </div>
             <div class="sub-panel p-3 space-y-1.5 text-xs text-gold-200"><label for="tuvi-chart-place-button">Thành phố/thị xã nơi sinh (Việt Nam)</label><button id="tuvi-chart-place-button" type="button" onclick="openCityPicker()" aria-haspopup="dialog" aria-label="Chọn thành phố nơi sinh" class="w-full min-h-12 rounded-xl bg-void/70 border border-gold-300/25 px-3 py-2.5 text-sm text-gold-100 flex items-center justify-between gap-3 text-left"><span class="flex items-center gap-2 min-w-0"><i class="fa-solid fa-location-dot text-gold-300"></i><span id="tuvi-chart-place-label" class="truncate">Chọn thành phố</span></span><i class="fa-solid fa-chevron-down text-[10px] text-gold-300"></i></button><select id="tuvi-chart-place" onchange="updateSolarPreviewFromPlace()" aria-hidden="true" tabindex="-1" class="hidden"></select></div>
           </div>
           <div id="tuvi-solar-time-preview" class="rounded-xl border border-gold-300/15 bg-void/50 p-3 text-[11px] leading-relaxed text-blush-200/75">Chọn ngày, giờ và thành phố nơi sinh để xem giờ mặt trời quy đổi.</div>
           <p class="text-[11px] leading-relaxed text-blush-200/65"><i class="fa-solid fa-circle-info text-gold-300 mr-1"></i>Dùng múi giờ lịch sử của nơi sinh tại Việt Nam và hiệu chỉnh giờ mặt trời theo kinh độ địa phương cùng phương trình thời gian. Phép tính dùng tọa độ trung tâm thành phố/thị xã đã chọn; nếu nơi sinh ở xa điểm này, giờ hiệu chỉnh có thể lệch vài phút.</p>
-          <button type="button" onclick="renderTuviChart()" class="w-full rounded-2xl px-5 py-3.5 bg-gradient-to-r from-amber-300 via-gold-300 to-pink-300 text-void font-display font-bold shadow-[0_8px_24px_rgba(222,192,124,.25)]"><i class="fa-solid fa-sparkles mr-2"></i>Lập lá số</button>
+          <button type="button" onclick="renderTuviChart(true)" class="w-full rounded-2xl px-5 py-3.5 bg-gradient-to-r from-amber-300 via-gold-300 to-pink-300 text-void font-display font-bold shadow-[0_8px_24px_rgba(222,192,124,.25)]"><i class="fa-solid fa-sparkles mr-2"></i>Lập lá số</button>
           <div id="tuvi-chart-result" class="hidden space-y-4"></div>
         </div>
       </section>
@@ -956,28 +1119,37 @@
       <!-- D. BÀI TRÀ ĐẠO (Xào bài -> Chia bài -> Bốc & Lật 3D -> Luận giải chi tiết) -->
       <section id="view-tea" class="app-view hidden space-y-5 fade-up">
         <!-- Step 1: Tea Setup -->
-        <div id="tea-setup-stage" class="glass-panel rounded-3xl p-5 space-y-5">
-          <div class="text-center space-y-2">
-            <div id="tea-cup-art"></div>
-            <h3 class="font-display text-xl font-bold text-gold-200">Nghi Thức Bài Trà Đạo</h3>
-            <p class="text-xs text-blush-200/80">Chọn chủ đề, số lá và xào bộ 30 biểu tượng Trà Đạo để tự tay bốc bài.</p>
+        <div id="tea-setup-stage" class="glass-panel tea-ceremony-panel rounded-3xl p-5 space-y-5">
+          <div class="tea-hero">
+            <div class="tea-hero-art" aria-hidden="true">
+              <span class="tea-hero-spark tea-hero-spark-a">✦</span>
+              <span class="tea-hero-spark tea-hero-spark-b">✧</span>
+              <span class="tea-hero-orbit"></span>
+              <div id="tea-cup-art"></div>
+            </div>
+            <div class="text-center space-y-2">
+              <span class="tea-hero-kicker"><i class="fa-solid fa-leaf" aria-hidden="true"></i> TRÀ ĐẠO · 30 DẤU HIỆU</span>
+              <h3 class="font-display text-xl font-bold text-gold-200">Nghi Thức Bài Trà Đạo</h3>
+              <p class="text-sm leading-relaxed text-blush-200/85">Chọn một điều đang vương trong tâm trí. Hơi trà sẽ dẫn bạn qua những biểu tượng và thông điệp dành riêng cho chủ đề ấy.</p>
+              <p class="tea-hero-note"><i class="fa-solid fa-moon" aria-hidden="true"></i> Tĩnh tâm · Xào trà · Rút dấu</p>
+            </div>
           </div>
           <div class="space-y-3">
-            <div class="text-xs font-bold text-gold-300">1. Chọn chủ đề</div>
+            <div class="tea-section-label"><span class="tea-step-mark">01</span><i class="fa-solid fa-sparkles" aria-hidden="true"></i><span>Chọn chủ đề</span></div>
             <div id="tea-topic-chips" class="flex flex-wrap gap-1.5"></div>
           </div>
           <div class="space-y-2">
-            <div class="text-xs font-bold text-gold-300">2. Số lá Trà muốn rút</div>
+            <div class="tea-section-label"><span class="tea-step-mark">02</span><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Số lá Trà muốn rút</span></div>
             <div class="grid grid-cols-2 gap-2.5">
-              <button type="button" onclick="setTeaCount(1)" id="tea-cnt-1" class="chip py-2.5 text-center">1 Lá • Tín hiệu nhanh</button>
-              <button type="button" onclick="setTeaCount(3)" id="tea-cnt-3" class="chip on py-2.5 text-center">3 Lá • Dòng chảy thời gian</button>
+              <button type="button" onclick="setTeaCount(1)" id="tea-cnt-1" class="chip tea-count-button py-2.5 text-center">1 Lá • Tín hiệu nhanh</button>
+              <button type="button" onclick="setTeaCount(3)" id="tea-cnt-3" class="chip tea-count-button on py-2.5 text-center">3 Lá • Dòng chảy thời gian</button>
             </div>
           </div>
           <div class="space-y-2">
-            <div class="text-xs font-bold text-gold-300">3. Câu hỏi của bạn</div>
-            <textarea id="tea-question" rows="2" maxlength="260" placeholder="Nhập điều bạn muốn hỏi qua tách trà..." class="w-full rounded-2xl bg-void/80 border border-gold-300/25 px-4 py-2.5 text-sm text-gold-200 placeholder-blush-200/45 focus:border-gold-300 focus:outline-none resize-none"></textarea>
+            <div class="tea-section-label"><span class="tea-step-mark">03</span><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i><span>Câu hỏi của bạn</span></div>
+            <textarea id="tea-question" rows="2" maxlength="260" placeholder="Nhập điều bạn muốn hỏi qua tách trà..." class="tea-question-input w-full rounded-2xl px-4 py-2.5 text-sm resize-none"></textarea>
           </div>
-          <button type="button" onclick="startTeaShuffleRitual()" class="w-full py-3.5 rounded-full bg-gold-300 text-void font-display font-bold text-sm hover:brightness-105 transition flex items-center justify-center gap-2">
+          <button type="button" onclick="startTeaShuffleRitual()" class="tea-start-button w-full py-3.5 rounded-full font-display font-bold text-sm flex items-center justify-center gap-2">
             <i class="fa-solid fa-wand-sparkles"></i><span>Xào bài Trà &amp; Chia bài</span>
           </button>
         </div>
@@ -996,8 +1168,8 @@
             </div>
           </div>
           <div id="tea-pick-slots" class="hidden flex flex-wrap gap-2"></div>
-          <div id="tea-shuffle-visual" class="py-10 flex flex-col items-center justify-center gap-5">
-            <div class="relative w-24 h-36">
+          <div id="tea-shuffle-visual" class="tea-shuffle-visual py-10 flex flex-col items-center justify-center gap-5">
+            <div class="tea-shuffle-deck relative w-24 h-36">
               <div class="absolute inset-0 rounded-2xl deck-back-tealeaf sf-1 opacity-80"></div>
               <div class="absolute inset-0 rounded-2xl deck-back-tealeaf sf-2 opacity-90"></div>
               <div class="absolute inset-0 rounded-2xl deck-back-tealeaf sf-4 opacity-90"></div>
@@ -3369,10 +3541,7 @@
       if (backButton) backButton.classList.toggle('hidden', ['explore', 'history', 'profile'].includes(view));
       if (view === 'home') renderHomeView();
       if (view === 'que') initQueView();
-      if (view === 'daily') {
-        if (!dailyFlipped) startDailyRitual();
-        else renderDailyView();
-      }
+      if (view === 'daily') renderDailyView();
       if (view === 'tea') initTeaView();
       if (view === 'zodiac') setZodiacViewMode('horoscope');
       if (view === 'tuvi-chart') initTuviChartView();
@@ -3674,6 +3843,8 @@
       const caption = $('home-cat-ritual-caption');
       if (!overlay || !message || !caption) return;
       const destination = chooseHomeCatRitualDestination();
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const ritualRevealDelay = prefersReducedMotion ? 850 : 4400;
 
       homeCatRitualActive = true;
       clearTimeout(homeCatTimer);
@@ -3700,7 +3871,7 @@
 
       homeCatRitualTimers.push(setTimeout(() => {
         caption.textContent = `Ánh sao đã mở lối đến ${destination.title} — đi thôi nào!`;
-      }, 1500));
+      }, prefersReducedMotion ? 250 : 2450));
       homeCatRitualTimers.push(setTimeout(() => {
         overlay.classList.add('home-ritual-exit');
         switchView(destination.view);
@@ -3716,7 +3887,7 @@
           const firstControl = targetView && targetView.querySelector('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])');
           (firstControl || $('subscreen-back-btn'))?.focus({ preventScroll: true });
         }, 550));
-      }, 2700));
+      }, ritualRevealDelay));
     }
 
     function renderHomeView() {
@@ -3766,7 +3937,7 @@
     }
 
     // --- B. TAROT HẰNG NGÀY ---
-    let dailyRitualPhase = 'fan'; // 'floating' | 'shuffling' | 'fan' | 'revealed'
+    let dailyRitualPhase = 'idle'; // 'idle' | 'floating' | 'shuffling' | 'merging' | 'dealing' | 'fan' | 'revealed'
     let dailyRitualTimers = [];
     let dailyPool = [];
     function clearDailyRitualTimers() {
@@ -3779,18 +3950,24 @@
       dailyPool = shuffleArray(FULL_TAROT_DECK);
       dailyRitualPhase = 'floating';
       renderDailyView();
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const phaseTimes = reducedMotion ? [120, 330, 500, 700] : [750, 3600, 4250, 5200];
       dailyRitualTimers.push(setTimeout(() => {
         dailyRitualPhase = 'shuffling';
         renderDailyView();
-      }, 450));
+      }, phaseTimes[0]));
+      dailyRitualTimers.push(setTimeout(() => {
+        dailyRitualPhase = 'merging';
+        renderDailyView();
+      }, phaseTimes[1]));
       dailyRitualTimers.push(setTimeout(() => {
         dailyRitualPhase = 'dealing';
         renderDailyView();
-      }, 1750));
+      }, phaseTimes[2]));
       dailyRitualTimers.push(setTimeout(() => {
         dailyRitualPhase = 'fan';
         renderDailyView();
-      }, 2280));
+      }, phaseTimes[3]));
     }
     function pickDailyFanCard(index) {
       const chosen = (dailyPool && dailyPool[index]) || FULL_TAROT_DECK[index % FULL_TAROT_DECK.length];
@@ -3810,7 +3987,27 @@
       const art = generateCardSVG(card, false, state.deckStyle);
       const backCls = `deck-back-${state.deckStyle || 'rws'}`;
       if ($('daily-card-stage')) {
-        if (dailyFlipped || dailyRitualPhase === 'revealed') {
+        const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+        const cardWidth = 5.25 * rootFontSize;
+        const cardHeight = cardWidth * 3.15 / 2;
+        if (!dailyFlipped && dailyRitualPhase === 'idle') {
+          $('daily-card-stage').innerHTML = `
+            <div class="w-full max-w-sm flex flex-col items-center gap-5 rounded-3xl border border-gold-300/25 bg-gradient-to-b from-purple-500/10 via-void/65 to-void/80 px-5 py-6 text-center shadow-[0_14px_40px_rgba(0,0,0,.24)]">
+              <div class="relative flex items-center justify-center">
+                <div class="absolute inset-0 scale-150 rounded-full bg-gold-300/10 blur-2xl"></div>
+                <div class="relative">${renderDeckShuffleHTML(backCls, 'idle')}</div>
+              </div>
+              <div class="space-y-1">
+                <h2 class="font-display text-xl font-bold text-gold-100">Dành một nhịp cho chính mình</h2>
+                <p class="text-sm leading-relaxed text-blush-200/75">Giữ trong lòng một điều bạn muốn chiêm nghiệm, rồi nhấn nút để xào bộ bài.</p>
+              </div>
+              <button type="button" onclick="startDailyRitual()" class="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-gold-100/70 bg-gradient-to-r from-amber-200 via-gold-300 to-pink-300 px-7 py-3 font-display text-sm font-extrabold text-void shadow-[0_8px_28px_rgba(231,196,119,.3)] transition hover:shadow-[0_12px_34px_rgba(231,196,119,.42)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-100 active:scale-95">
+                <i class="fa-solid fa-shuffle text-base transition-transform group-hover:rotate-12"></i>
+                <span>Xào bài</span>
+                <i class="fa-solid fa-sparkles text-xs text-void/70"></i>
+              </button>
+            </div>`;
+        } else if (dailyFlipped || dailyRitualPhase === 'revealed') {
           $('daily-card-stage').innerHTML = `
             <div class="flex flex-col items-center gap-3">
               <div class="perspective-1000 w-44 aspect-[2/3.15] cursor-pointer deck-float-in" onclick="toggleDailyFlip()">
@@ -3832,17 +4029,129 @@
               </div>
               <button type="button" onclick="startDailyRitual(true)" class="px-4 py-1.5 rounded-full bg-void/75 border border-gold-300/30 text-[11px] font-semibold text-gold-200 hover:border-gold-300 transition"><i class="fa-solid fa-shuffle mr-1.5 text-gold-300"></i>Xào &amp; rút lại</button>
             </div>`;
-        } else if (dailyRitualPhase === 'floating' || dailyRitualPhase === 'shuffling' || dailyRitualPhase === 'dealing') {
+        } else if (dailyRitualPhase === 'floating' || dailyRitualPhase === 'shuffling') {
           const msg = dailyRitualPhase === 'shuffling'
             ? 'Đang xào trộn đủ 78 lá Tarot hôm nay...'
-            : dailyRitualPhase === 'dealing'
-              ? 'Đang chia đều 78 lá ra bàn...'
-              : 'Bộ bài Tarot 78 lá đang nổi lên...';
-          $('daily-card-stage').innerHTML = `
-            <div class="py-8 flex flex-col items-center justify-center gap-5 deck-float-in">
-              <div class="deck-levitate">${renderDeckShuffleHTML(backCls, dailyRitualPhase)}</div>
-              <p class="font-serif italic text-lg text-gold-200 animate-pulse">${msg}</p>
+            : 'Hai chồng bài đang sẵn sàng...';
+          const catArt = window.MYSTIC_ART && MYSTIC_ART.getCatCardBackSVG
+            ? MYSTIC_ART.getCatCardBackSVG(false)
+            : '<img src="./assets/mystic-cat-mascot.svg" alt="" class="w-12 h-12 object-contain" />';
+          const stageFrame = $('daily-card-stage').firstElementChild;
+          const frameWidth = stageFrame ? stageFrame.getBoundingClientRect().width : 0;
+          const cardsPerPile = 16;
+          const maxShuffleAngle = 42 * Math.PI / 180;
+          const maxShuffleCardWidth = 1.12 * (cardWidth * Math.cos(maxShuffleAngle) + cardHeight * Math.sin(maxShuffleAngle));
+          const maxMixX = Math.max(0, (frameWidth - maxShuffleCardWidth) / 2 - 4);
+          const mixLanes = [-38, -18, 18, 38];
+          const ritualCards = Array.from({ length: cardsPerPile * 2 }, (_, index) => {
+            const isLeft = index < cardsPerPile;
+            const layer = index % cardsPerPile;
+            const centeredLayer = layer - (cardsPerPile - 1) / 2;
+            const side = isLeft ? -1 : 1;
+            const pileY = centeredLayer * 1.45;
+            const pileRot = side * centeredLayer * .32;
+            const pileAngle = Math.abs(pileRot) * Math.PI / 180;
+            const pileWidth = cardWidth * Math.cos(pileAngle) + cardHeight * Math.sin(pileAngle);
+            const pileX = Math.min(94, Math.max(0, (frameWidth - pileWidth) / 2 - 4));
+            const rawMixX = Math.round(centeredLayer * 7 + (isLeft ? -5 : 5));
+            const mixX = Math.max(-maxMixX, Math.min(maxMixX, rawMixX));
+            const mixY = mixLanes[layer % mixLanes.length] * (isLeft ? 1 : -1);
+            const mixRot = (isLeft ? 1 : -1) * (8 + layer % 5 * 7);
+            const mix2X = Math.max(-maxMixX, Math.min(maxMixX, Math.round(-mixX + (isLeft ? -12 : 12))));
+            const mix2Y = -mixY;
+            const mix2Rot = -mixRot * 1.15;
+            const settleX = Math.round(centeredLayer * 2.5);
+            const settleY = layer % 2 === 0 ? -8 : 8;
+            const settleRot = side * (layer % 3 - 1) * 3;
+            const flightRot = side * (layer % 2 === 0 ? 14 : -14);
+            const rushDelay = (isLeft ? layer : cardsPerPile - 1 - layer) * 0.013;
+            const hue = (index * 137.5) % 360;
+            return `
+            <div class="daily-shuffle-card daily-pile-${isLeft ? 'left' : 'right'} ${backCls} p-1" style="--card-hue:${hue};--pile-x:${side * pileX}px;--pile-y:${pileY}px;--pile-rot:${pileRot}deg;--approach-x:${side * 26}px;--flight-rot:${flightRot}deg;--mix-x:${mixX}px;--mix-y:${mixY}px;--mix-rot:${mixRot}deg;--mix-return-x:${-mixX}px;--mix-return-y:${-mixY}px;--mix-return-rot:${-mixRot}deg;--mix2-x:${mix2X}px;--mix2-y:${mix2Y}px;--mix2-rot:${mix2Rot}deg;--settle-x:${settleX}px;--settle-y:${settleY}px;--settle-rot:${settleRot}deg;--rush-delay:${rushDelay}s">
+              <div class="relative h-full w-full overflow-hidden rounded-xl">${catArt}</div>
             </div>`;
+          }).join('');
+          const phaseLabel = dailyRitualPhase === 'floating' ? 'Chuẩn bị' : dailyRitualPhase === 'shuffling' ? 'Xào trộn' : 'Chia bài';
+          $('daily-card-stage').innerHTML = `
+            <div class="w-full flex flex-col items-center justify-center gap-1 overflow-hidden rounded-3xl border border-gold-300/20 bg-gradient-to-b from-purple-500/10 via-void/55 to-void/75 px-3 py-4 shadow-[0_14px_40px_rgba(0,0,0,.24)]">
+              <div class="daily-shuffle-scene is-${dailyRitualPhase}" aria-hidden="true">
+                <div class="daily-shuffle-aura"></div>
+                <div class="daily-shuffle-orbit"></div>
+                ${ritualCards}
+                <i class="daily-shuffle-spark fa-solid fa-sparkles"></i>
+                <i class="daily-shuffle-spark fa-solid fa-star"></i>
+                <i class="daily-shuffle-spark fa-solid fa-plus"></i>
+                <i class="daily-shuffle-spark fa-solid fa-sparkles"></i>
+              </div>
+              <div class="text-center" role="status" aria-live="polite">
+                <span class="text-[10px] font-bold uppercase tracking-[.22em] text-gold-300">${phaseLabel}</span>
+                <p class="mt-1 font-serif text-base italic text-gold-100 sm:text-lg">${msg}</p>
+              </div>
+            </div>`;
+        } else if (dailyRitualPhase === 'merging' || dailyRitualPhase === 'dealing') {
+          const catArt = window.MYSTIC_ART && MYSTIC_ART.getCatCardBackSVG
+            ? MYSTIC_ART.getCatCardBackSVG(false)
+            : '<img src="./assets/mystic-cat-mascot.svg" alt="" class="w-12 h-12 object-contain" />';
+          const mergedStack = Array.from({ length: 5 }, (_, index) => `
+            <div class="daily-merged-card ${backCls} p-1" style="--stack-y:${(index - 2) * 3}px;--stack-rot:${(index - 2) * 1.6}deg">
+              <div class="relative h-full w-full overflow-hidden rounded-xl">${catArt}</div>
+            </div>`).join('');
+          if (dailyRitualPhase === 'merging') {
+            $('daily-card-stage').innerHTML = `
+              <div class="w-full flex flex-col items-center justify-center gap-1 overflow-hidden rounded-3xl border border-gold-300/20 bg-gradient-to-b from-purple-500/10 via-void/55 to-void/75 px-3 py-4 shadow-[0_14px_40px_rgba(0,0,0,.24)]">
+                <div class="daily-merge-scene" aria-hidden="true">
+                  <div class="daily-merge-glow"></div>
+                  <div class="daily-shuffle-orbit"></div>
+                  <div class="daily-merged-deck">${mergedStack}</div>
+                  <i class="daily-shuffle-spark fa-solid fa-sparkles"></i>
+                  <i class="daily-shuffle-spark fa-solid fa-star"></i>
+                </div>
+                <div class="text-center" role="status" aria-live="polite">
+                  <span class="text-[10px] font-bold uppercase tracking-[.22em] text-gold-300">Hợp nhất</span>
+                  <p class="mt-1 font-serif text-base italic text-gold-100 sm:text-lg">Hai chồng bài hòa thành một bộ duy nhất...</p>
+                </div>
+              </div>`;
+          } else {
+            const dealPositions = [[-128,-22,-22],[128,-22,22],[-94,48,-15],[94,48,15],[-58,-88,-12],[58,-88,12],[-28,92,-7],[28,92,7]];
+            const dealCards = dealPositions.map(([x,y,rotation],index) => `
+              <div class="daily-deal-card ${backCls} p-1" data-deal-x="${x}" data-deal-y="${y}" data-deal-rot="${rotation}" style="--deal-x:${x}px;--deal-y:${y}px;--deal-rot:${rotation}deg;--deal-delay:${index * .03}s">
+                <div class="relative h-full w-full overflow-hidden rounded-xl">${catArt}</div>
+              </div>`).join('');
+            $('daily-card-stage').innerHTML = `
+              <div class="w-full flex flex-col items-center justify-center gap-1 overflow-hidden rounded-3xl border border-gold-300/20 bg-gradient-to-b from-purple-500/10 via-void/55 to-void/75 px-3 py-4 shadow-[0_14px_40px_rgba(0,0,0,.24)]">
+                <div class="daily-deal-scene" aria-hidden="true">
+                  <div class="daily-deal-glow"></div>
+                  <div class="daily-shuffle-orbit"></div>
+                  <div class="daily-merged-deck">${mergedStack}</div>
+                  ${dealCards}
+                  <i class="daily-shuffle-spark fa-solid fa-sparkles"></i>
+                  <i class="daily-shuffle-spark fa-solid fa-star"></i>
+                </div>
+                <div class="text-center" role="status" aria-live="polite">
+                  <span class="text-[10px] font-bold uppercase tracking-[.22em] text-gold-300">Chia bài</span>
+                  <p class="mt-1 font-serif text-base italic text-gold-100 sm:text-lg">Bộ bài đã nhập làm một — đang chia bài ra bàn...</p>
+                </div>
+              </div>`;
+            const frame = $('daily-card-stage').firstElementChild.getBoundingClientRect();
+            const scene = $('daily-card-stage').querySelector('.daily-deal-scene').getBoundingClientRect();
+            const centerX = scene.left + scene.width / 2;
+            const centerY = scene.top + scene.height / 2;
+            $('daily-card-stage').querySelectorAll('.daily-deal-card').forEach(el => {
+              const rotation = Math.abs(Number(el.dataset.dealRot)) * Math.PI / 180;
+              const scaledWidth = .94 * (cardWidth * Math.cos(rotation) + cardHeight * Math.sin(rotation));
+              const scaledHeight = .94 * (cardHeight * Math.cos(rotation) + cardWidth * Math.sin(rotation));
+              const maxLeft = Math.max(0, centerX - frame.left - scaledWidth / 2 - 4);
+              const maxRight = Math.max(0, frame.right - centerX - scaledWidth / 2 - 4);
+              const maxUp = Math.max(0, centerY - frame.top - scaledHeight / 2 - 4);
+              const maxDown = Math.max(0, frame.bottom - centerY - scaledHeight / 2 - 4);
+              const x = Number(el.dataset.dealX);
+              const y = Number(el.dataset.dealY);
+              const boundedX = x < 0 ? Math.max(x, -maxLeft) : Math.min(x, maxRight);
+              const boundedY = y < 0 ? Math.max(y, -maxUp) : Math.min(y, maxDown);
+              el.style.setProperty('--deal-x', `${boundedX}px`);
+              el.style.setProperty('--deal-y', `${boundedY}px`);
+            });
+          }
         } else {
           const total = dailyPool.length || FULL_TAROT_DECK.length;
           const fanHtml = renderFullDeckFanHTML(total, backCls, 'fa-cat text-gold-200/80', 'pickDailyFanCard', 'daily-pool-card');
@@ -3904,7 +4213,7 @@
             <p class="text-xs text-purple-100/85 leading-relaxed italic">${reflection}</p>
             <p class="text-[11px] text-purple-200/60 leading-relaxed">Tarot là gợi ý để tự chiêm nghiệm, không khẳng định chắc chắn tương lai hay thay thế tư vấn chuyên môn.</p>
           </div>
-          <button type="button" onclick="saveDailyToHistory()" class="w-full py-3 rounded-full bg-gold-300 text-void text-xs font-bold"><i class="fa-solid fa-bookmark mr-1.5"></i>Lưu vào lịch sử</button>` : `<p class="text-center text-sm text-blush-200/80 py-2">Chạm vào lá bài phía trên để lật mở thông điệp chi tiết hôm nay.</p>`;
+          <button type="button" onclick="saveDailyToHistory()" class="w-full py-3 rounded-full bg-gold-300 text-void text-xs font-bold"><i class="fa-solid fa-bookmark mr-1.5"></i>Lưu vào lịch sử</button>` : `<p class="text-center text-sm text-blush-200/80 py-2">${dailyRitualPhase === 'idle' ? 'Khi đã sẵn sàng, nhấn “Xào bài” để bắt đầu và chọn lá bài hôm nay.' : ['floating','shuffling','merging','dealing'].includes(dailyRitualPhase) ? 'Bộ bài đang được chuẩn bị — hãy chờ một chút nhé.' : 'Chạm vào lá bài phía trên để lật mở thông điệp chi tiết hôm nay.'}</p>`;
       }
     }
     function openDailyCardZoom() {
@@ -3944,7 +4253,7 @@
     function initTeaView() {
       if ($('tea-cup-art') && window.MYSTIC_ART) $('tea-cup-art').innerHTML = MYSTIC_ART.getAnimatedTeacupSVG();
       if ($('tea-topic-chips')) {
-        $('tea-topic-chips').innerHTML = TOPICS.map(t => `<button type="button" class="chip ${t.key === teaTopic ? 'on' : ''}" onclick="setTeaTopic('${t.key.replace(/'/g, "\\'")}')">${esc(t.key)}</button>`).join('');
+        $('tea-topic-chips').innerHTML = TOPICS.map(t => `<button type="button" class="chip tea-topic-chip ${t.key === teaTopic ? 'on' : ''}" onclick="setTeaTopic('${t.key.replace(/'/g, "\\'")}')">${esc(t.key)}</button>`).join('');
       }
       setTeaCount(teaState.count);
     }
@@ -4710,7 +5019,19 @@
       if (label && place) label.textContent = place.name;
       updateTuviSolarPreview();
     }
+    function syncCityPickerViewport() {
+      const viewport = window.visualViewport;
+      if (!viewport) return;
+      document.documentElement.style.setProperty('--city-picker-viewport-height', `${Math.round(viewport.height)}px`);
+      document.documentElement.style.setProperty('--city-picker-viewport-top', `${Math.round(viewport.offsetTop)}px`);
+    }
+    if (window.visualViewport) {
+      syncCityPickerViewport();
+      window.visualViewport.addEventListener('resize', syncCityPickerViewport);
+      window.visualViewport.addEventListener('scroll', syncCityPickerViewport);
+    }
     function openCityPicker() {
+      syncCityPickerViewport();
       renderCityPicker('');
     }
     function renderCityPicker(query='') {
@@ -4810,21 +5131,27 @@
       if (dateInput && !dateInput.value && profile.birth) dateInput.value = profile.birth; updateTuviSolarPreview();
       renderTuviChart();
     }
-    function renderTuviChart() {
+    function renderTuviChart(fromSubmit = false) {
       const date = $('tuvi-chart-date')?.value || '';
       const time = $('tuvi-chart-time')?.value || '';
+      const placeId = $('tuvi-chart-place')?.value || '';
       const gender = $('tuvi-chart-gender')?.value || 'female';
-      const place = VIETNAM_BIRTH_PLACES.find(item => item.id === $('tuvi-chart-place')?.value) || VIETNAM_BIRTH_PLACES.find(item => item.id === 'ho-chi-minh');
+      const place = VIETNAM_BIRTH_PLACES.find(item => item.id === placeId) || VIETNAM_BIRTH_PLACES.find(item => item.id === 'ho-chi-minh');
       const out = $('tuvi-chart-result');
       if (!out) return;
       if (out.dataset.chartUrl) { URL.revokeObjectURL(out.dataset.chartUrl); delete out.dataset.chartUrl; }
-      if (!date) {
-        out.innerHTML = '<div class="sub-panel p-4 text-center text-xs text-blush-200/75">Hãy nhập ngày và giờ sinh để an lá số 12 cung.</div>';
-        out.classList.remove('hidden');
-        return;
-      }
-      if (!time) {
-        out.innerHTML = '<div class="sub-panel p-4 text-center text-xs text-blush-200/75">Cần có giờ sinh để an cung và an sao. Nếu chưa rõ giờ, hãy tra lại giấy tờ hoặc hỏi người thân trước khi lập lá số.</div>';
+      const missing = [];
+      if (!date) missing.push('Ngày sinh dương lịch');
+      if (!time) missing.push('Giờ sinh');
+      if (!placeId) missing.push('Thành phố nơi sinh');
+      if (missing.length) {
+        if (fromSubmit) {
+          showToast(`Vui lòng nhập đầy đủ: ${missing.join(', ')}!`);
+          if (!date) $('tuvi-chart-date')?.focus();
+          else if (!time) $('tuvi-chart-time')?.focus();
+          else $('tuvi-chart-place-button')?.focus();
+        }
+        out.innerHTML = `<div class="sub-panel p-4 text-center text-xs ${fromSubmit ? 'border border-rose-400/45 text-rose-200 bg-rose-500/10' : 'text-blush-200/75'}"><i class="fa-solid fa-circle-exclamation mr-1.5 ${fromSubmit ? 'text-rose-300' : 'text-gold-300'}"></i>Vui lòng nhập đầy đủ <strong>${esc(missing.join(', '))}</strong> để lập lá số 12 cung.</div>`;
         out.classList.remove('hidden');
         return;
       }
@@ -4936,10 +5263,19 @@
           `Tứ Hóa theo lá số: ${transformationPoints.map(point => esc(point)).join(' · ')}. Lộc, Quyền, Khoa, Kỵ cho biết những sao và cung được đánh dấu trong hệ thống an sao; nên đọc kèm toàn bộ bố cục thay vì tách riêng một Hóa.`,
           `Đối chiếu các nhóm sao phụ: nhóm trợ tinh được an tại ${softLocations.length ? softLocations.join(', ') : 'không có vị trí trong nhóm đang hiển thị'}; nhóm sao tính chất cứng/tạo áp lực tại ${toughLocations.length ? toughLocations.join(', ') : 'không có vị trí trong nhóm đang hiển thị'}. Đây là dữ liệu để đọc sâu từng cung bên dưới, không phải thang điểm tốt/xấu.`
         ];
-        const overallSynthesis = summaryPoints.map(point => `<p data-summary-point class="rounded-xl border border-white/8 bg-void/45 p-3 text-xs leading-relaxed text-blush-100/85">${point}</p>`).join('');
+        const keyMetrics = [
+          { label:'Cung Mệnh', value:mệnhHouse?.earthlyBranch || chart.earthlyBranchOfSoulPalace || '—', detail:`Chính tinh: ${mệnhHouse?.majorStars?.length ? mệnhHouse.majorStars.map(star => star.name).join(' · ') : 'Vô chính diệu'}` },
+          { label:'Cung Thân', value:thânHouse?.name || 'Chưa xác định', detail:`${thânHouse?.earthlyBranch || chart.earthlyBranchOfBodyPalace || '—'} · Chính tinh: ${thânHouse?.majorStars?.length ? thânHouse.majorStars.map(star => star.name).join(' · ') : 'Vô chính diệu'}` },
+          { label:'Ngũ hành cục', value:chart.fiveElementsClass || '—', detail:`Mệnh chủ ${chart.soul || '—'} · Thân chủ ${chart.body || '—'}` },
+          { label:'Tam hợp Mệnh', value:tamHopLabel || '—', detail:`Xung chiếu: ${oppositePalace?.name || 'Chưa xác định'}` }
+        ];
+        const keySummary = `<section class="tuvi-key-summary" aria-label="Điểm nổi bật của lá số"><h4 class="tuvi-key-summary-title"><i class="fa-solid fa-sparkles mr-1.5"></i>Đọc nhanh các điểm chính</h4><p class="tuvi-key-summary-intro">Các vị trí quan trọng để bắt đầu; phần luận giải bên dưới giải thích chi tiết hơn.</p><div class="tuvi-key-summary-grid">${keyMetrics.map((metric,index) => `<article class="tuvi-key-card ${index===0?'tuvi-key-card-main':''}"><span class="tuvi-key-card-label">${esc(metric.label)}</span><strong class="tuvi-key-card-value">${esc(metric.value)}</strong><p class="tuvi-key-card-detail">${esc(metric.detail)}</p></article>`).join('')}</div></section>`;
+        const summaryLabels = ['Dữ liệu sinh','Mệnh và chính tinh','Tam hợp Mệnh','Cung xung chiếu','Cung Thân','Tứ Hóa','Nhóm sao phụ'];
+        const overallSynthesis = summaryPoints.map((point,index) => `<article data-summary-point class="tuvi-summary-point"><span class="tuvi-summary-point-index">${String(index+1).padStart(2,'0')}</span><div class="min-w-0"><h5 class="mb-1 text-sm font-bold text-gold-200">${summaryLabels[index]}</h5><p>${point}</p></div></article>`).join('');
         const oppositeStars = oppositePalace?.majorStars?.length ? oppositePalace.majorStars.map(s => esc(s.name)).join(', ') : 'Vô chính diệu; cần đọc cùng các cung tam hợp.';
         const tamHopPanel = `<section class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3 border border-gold-300/25"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-gold-300/10 border border-gold-300/25 text-gold-200 flex items-center justify-center"><i class="fa-solid fa-draw-polygon"></i></span><div><h4 class="font-display text-lg text-gold-200 font-bold">Tam hợp cung Mệnh</h4><p class="text-xs text-blush-200/65">Bộ ba cung nhìn theo tam phương, kèm cung xung chiếu đối diện.</p></div></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2">${tamHopEvidence}</div><div class="rounded-xl border border-pink-300/15 bg-mystic/25 p-3 text-xs leading-relaxed text-blush-100/80"><strong class="text-pink-200">Xung chiếu:</strong> ${esc(oppositePalace?.name || 'Chưa xác định')} (${esc(oppositePalace?.earthlyBranch || '—')}) · ${oppositeStars}. Đọc tam hợp cùng xung chiếu và các sao tọa thủ; đường nối chỉ biểu diễn quan hệ cung, không tự mang ý nghĩa tốt/xấu.</div><p class="text-[11px] text-blush-200/55">Trên ảnh: nét vàng là tam hợp Mệnh; các nét màu còn lại là ba nhóm tam hợp địa chi.</p></section>`;
         out.innerHTML = `<div class="space-y-4 fade-up"><div class="sub-panel p-4 border border-gold-300/30 space-y-3"><div class="flex items-center justify-between gap-3"><div><h4 class="font-display text-lg font-bold text-gold-200">Bản đồ lá số 12 cung</h4><p class="text-[11px] text-blush-200/65 mt-1">${esc(genderLabel)} · ${esc(dateText)} lúc ${esc(time)} · ${esc(place.name)}</p></div><a href="${svgUrl}" download="la-so-tu-vi-${year}.svg" class="shrink-0 rounded-xl px-3 py-2 bg-gold-300/15 border border-gold-300/30 text-gold-100 text-xs font-bold"><i class="fa-solid fa-download mr-1"></i>Tải ảnh</a></div><div class="overflow-x-auto rounded-2xl border border-gold-300/20 bg-[#100d1b]"><img src="${svgUrl}" alt="Bản đồ lá số Tử Vi 12 cung" class="block w-full min-w-[680px] h-auto"></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"><div class="rounded-xl bg-void/65 p-3"><span class="block text-blush-200/60">Âm lịch</span><strong class="text-gold-100">${esc(chart.lunarDate || '—')}</strong></div><div class="rounded-xl bg-void/65 p-3"><span class="block text-blush-200/60">Can Chi</span><strong class="text-gold-100">${esc(chart.chineseDate || '—')}</strong></div><div class="rounded-xl bg-void/65 p-3"><span class="block text-blush-200/60">Ngũ hành cục</span><strong class="text-gold-100">${esc(chart.fiveElementsClass || '—')}</strong></div><div class="rounded-xl bg-void/65 p-3"><span class="block text-blush-200/60">Mệnh chủ · Thân chủ</span><strong class="text-gold-100">${esc(chart.soul || '—')} · ${esc(chart.body || '—')}</strong></div></div></div><section class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3 border border-purple-300/20"><div><h4 class="font-display text-lg text-gold-200 font-bold">Tổng hợp các ý chính</h4><p class="text-xs text-blush-200/65 mt-1">Đọc theo dữ liệu an sao, mối liên hệ giữa các cung và giờ sinh đã hiệu chỉnh.</p></div><div class="space-y-2">${overallSynthesis}</div></section>${tamHopPanel}<div class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3"><div><h4 class="font-display text-lg text-gold-200 font-bold">Luận giải theo từng cung</h4><p class="text-xs text-blush-200/65 mt-1">Đã an sao cho ${palaces.length} cung; ${majorCount} cung có chính tinh tọa thủ. Đây là cách diễn giải biểu tượng theo Tử Vi truyền thống, không phải kết luận chắc chắn về tương lai.</p></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">${interpretation}</div></div><p class="px-1 text-[11px] leading-relaxed text-blush-200/55">Độ khớp phụ thuộc giờ sinh và quy ước an sao. Hệ thống dùng ngày dương lịch đổi sang lịch âm và giờ địa phương múi giờ lịch sử phù hợp với địa điểm đã chọn; đã hiệu chỉnh giờ mặt trời theo kinh độ và phương trình thời gian tại thành phố đã chọn. Tử Vi là hệ thống chiêm nghiệm văn hóa, không thay thế tư vấn y tế, tài chính hoặc quyết định quan trọng.</p></div>`;
+        out.insertAdjacentHTML('afterbegin', keySummary);
         out.dataset.chartUrl = svgUrl;
       } catch (error) {
         console.error('Lập lá số Tử Vi thất bại:', error);
@@ -5291,11 +5627,6 @@
       { q: '5 máy dệt 5 chiếc áo trong 5 phút. Hỏi 100 máy dệt 100 chiếc áo mất bao lâu?', opts: ['1 phút', '5 phút', '20 phút', '100 phút'], ans: 1, exp: 'Mỗi máy dệt 1 chiếc áo mất 5 phút; 100 máy chạy song song vẫn mất đúng 5 phút.' },
       { q: 'Lúc 3 giờ 00 đúng, góc nhỏ giữa kim giờ và kim phút là bao nhiêu độ?', opts: ['60°', '75°', '90°', '120°'], ans: 2, exp: 'Mỗi khoảng 1 giờ trên mặt đồng hồ bằng 360° / 12 = 30°. Lúc 3 giờ là 3 × 30° = 90°.' },
       { q: 'Một quyển sách và cây bút giá 110.000đ. Sách đắt hơn bút 100.000đ. Cây bút giá bao nhiêu?', opts: ['5.000đ', '10.000đ', '15.000đ', '20.000đ'], ans: 0, exp: 'Gọi giá bút là x, sách là x + 100.000. Tổng 2x + 100.000 = 110.000 nên x = 5.000đ.' },
-      { q: 'Từ các chữ A, B, C có thể tạo bao nhiêu thứ tự khác nhau nếu dùng cả 3 chữ?', opts: ['3', '6', '9', '12'], ans: 1, exp: 'Có 3 × 2 × 1 = 6 hoán vị.' },
-      { q: 'Một chiếc xe đi 60 km trong 1 giờ 30 phút. Tốc độ trung bình là bao nhiêu?', opts: ['30 km/h', '40 km/h', '45 km/h', '60 km/h'], ans: 1, exp: '1 giờ 30 phút = 1,5 giờ; 60 / 1,5 = 40 km/h.' },
-      { q: 'Một nửa của 2/3 của 90 là bao nhiêu?', opts: ['15', '30', '45', '60'], ans: 1, exp: '2/3 của 90 là 60; một nửa của 60 là 30.' },
-      { q: 'Bản đồ tỉ lệ 1:100.000, khoảng cách 3 cm tương ứng ngoài thực tế bao xa?', opts: ['300 m', '1 km', '3 km', '30 km'], ans: 2, exp: '1 cm tương ứng 100.000 cm = 1 km; 3 cm tương ứng 3 km.' },
-      { q: 'Một đồng hồ chạy chậm 4 phút mỗi giờ. Nếu chỉnh đúng lúc 6:00 sáng, lúc 12:00 trưa thực tế đồng hồ chỉ mấy giờ?', opts: ['11:36', '11:40', '11:44', '12:24'], ans: 0, exp: 'Từ 6:00 đến 12:00 là 6 giờ; chậm 6 × 4 = 24 phút → chỉ 11:36.' },
       { q: 'Một người mua món hàng giá 120.000đ, được giảm 25%. Số tiền phải trả là bao nhiêu?', opts: ['80.000đ', '85.000đ', '90.000đ', '95.000đ'], ans: 2, exp: '25% của 120.000đ là 30.000đ; 120.000 - 30.000 = 90.000đ.' },
       { q: 'Có 4 người bắt tay nhau một lần với mỗi người còn lại. Tổng cộng có bao nhiêu cái bắt tay?', opts: ['4', '6', '8', '12'], ans: 1, exp: 'Số cặp bắt tay là 4 × 3 / 2 = 6 cái.' }
     ];
@@ -6023,6 +6354,39 @@
         ${!submitted ? `<button type="button" onclick="submitIQTest('${setKey}')" class="w-full py-3 rounded-full bg-gold-300 text-void font-display font-bold text-sm hover:brightness-105 transition">Chấm điểm bài này</button>` : ''}`;
     }
 
+    function setGenderBox(id, val, cb) {
+      const inp = $(id);
+      if (inp) inp.value = val;
+      document.querySelectorAll(`[data-gbtn="${id}"]`).forEach(btn => {
+        const active = btn.dataset.gval === val;
+        const isFem = btn.dataset.gval === 'female';
+        btn.className = `flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold border transition ${
+          active
+            ? (isFem
+                ? 'border-pink-300/65 bg-gradient-to-r from-pink-400/25 to-amber-300/20 text-pink-100 shadow-[0_4px_14px_rgba(244,114,182,0.22)]'
+                : 'border-sky-300/65 bg-gradient-to-r from-sky-400/25 to-indigo-400/25 text-sky-100 shadow-[0_4px_14px_rgba(56,189,248,0.22)]')
+            : 'border-transparent text-blush-200/70 hover:text-gold-100'
+        }`;
+      });
+      if (typeof cb === 'function') cb();
+    }
+    function renderGenderBox(id, val, cbName) {
+      const isMale = val === 'male';
+      const activeMale = 'border-sky-300/65 bg-gradient-to-r from-sky-400/25 to-indigo-400/25 text-sky-100 shadow-[0_4px_14px_rgba(56,189,248,0.22)]';
+      const activeFem = 'border-pink-300/65 bg-gradient-to-r from-pink-400/25 to-amber-300/20 text-pink-100 shadow-[0_4px_14px_rgba(244,114,182,0.22)]';
+      const inactive = 'border-transparent text-blush-200/70 hover:text-gold-100';
+      return `
+        <input type="hidden" id="${id}" value="${isMale ? 'male' : 'female'}">
+        <div class="grid grid-cols-2 gap-1.5 rounded-2xl bg-void/85 border border-gold-300/25 p-1" role="radiogroup" aria-label="Giới tính">
+          <button type="button" data-gbtn="${id}" data-gval="male" onclick="setGenderBox('${id}','male',${cbName})" class="flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold border transition ${isMale ? activeMale : inactive}">
+            <i class="fa-solid fa-mars text-sky-300"></i><span>Nam</span>
+          </button>
+          <button type="button" data-gbtn="${id}" data-gval="female" onclick="setGenderBox('${id}','female',${cbName})" class="flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold border transition ${!isMale ? activeFem : inactive}">
+            <i class="fa-solid fa-venus text-pink-300"></i><span>Nữ</span>
+          </button>
+        </div>`;
+    }
+
     function calcWHtRResult() {
       const waist = parseFloat($('whtr-waist')?.value) || 0;
       const height = parseFloat($('whtr-height')?.value) || 0;
@@ -6059,7 +6423,7 @@
             <div><label class="text-[11px] text-blush-200/80 block mb-1">Chiều cao (cm)</label><input type="number" id="whtr-height" value="170" oninput="calcWHtRResult()" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"></div>
             <div><label class="text-[11px] text-blush-200/80 block mb-1">Cân nặng (kg)</label><input type="number" id="whtr-weight" value="62" oninput="calcWHtRResult()" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"></div>
             <div><label class="text-[11px] text-blush-200/80 block mb-1">Tuổi</label><input type="number" id="whtr-age" value="23" oninput="calcWHtRResult()" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"></div>
-            <div class="col-span-2 sm:col-span-2"><label class="text-[11px] text-blush-200/80 block mb-1">Giới tính</label><select id="whtr-sex" onchange="calcWHtRResult()" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"><option value="male">Nam</option><option value="female">Nữ</option></select></div>
+            <div class="col-span-2 sm:col-span-2"><label class="text-[11px] text-blush-200/80 block mb-1">Giới tính</label>${renderGenderBox('whtr-sex', 'male', 'calcWHtRResult')}</div>
           </div>
         </div>
         <div id="whtr-result-box"></div>`;
@@ -6100,7 +6464,7 @@
             <div><label class="text-[11px] text-blush-200/80 block mb-1">Chiều cao (cm)</label><input type="number" id="tdee-height" value="170" oninput="calcTDEEResult()" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"></div>
             <div><label class="text-[11px] text-blush-200/80 block mb-1">Cân nặng (kg)</label><input type="number" id="tdee-weight" value="62" oninput="calcTDEEResult()" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"></div>
             <div><label class="text-[11px] text-blush-200/80 block mb-1">Tuổi</label><input type="number" id="tdee-age" value="23" oninput="calcTDEEResult()" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"></div>
-            <div><label class="text-[11px] text-blush-200/80 block mb-1">Giới tính</label><select id="tdee-sex" onchange="calcTDEEResult()" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"><option value="male">Nam</option><option value="female">Nữ</option></select></div>
+            <div><label class="text-[11px] text-blush-200/80 block mb-1">Giới tính</label>${renderGenderBox('tdee-sex', 'male', 'calcTDEEResult')}</div>
             <div class="col-span-2"><label class="text-[11px] text-blush-200/80 block mb-1">Mức độ vận động</label><select id="tdee-act" onchange="calcTDEEResult()" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"><option value="1.2">Ít vận động (ngồi văn phòng)</option><option value="1.375" selected>Vận động nhẹ (1–3 buổi/tuần)</option><option value="1.55">Vận động vừa (3–5 buổi/tuần)</option><option value="1.725">Năng động (6–7 buổi/tuần)</option><option value="1.9">Vận động cường độ cao</option></select></div>
           </div>
         </div>
@@ -6175,7 +6539,7 @@
             <div><label class="text-[11px] text-blush-200/80 block mb-1">Chiều cao (cm)</label><input type="number" id="bmi-height" value="170" oninput="calcBMIResult()" placeholder="170" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"></div>
             <div><label class="text-[11px] text-blush-200/80 block mb-1">Cân nặng (kg)</label><input type="number" id="bmi-weight" value="62" oninput="calcBMIResult()" placeholder="62" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"></div>
             <div><label class="text-[11px] text-blush-200/80 block mb-1">Tuổi</label><input type="number" id="bmi-age" value="23" oninput="calcBMIResult()" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"></div>
-            <div><label class="text-[11px] text-blush-200/80 block mb-1">Giới tính</label><select id="bmi-sex" onchange="calcBMIResult()" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"><option value="male">Nam</option><option value="female">Nữ</option></select></div>
+            <div><label class="text-[11px] text-blush-200/80 block mb-1">Giới tính</label>${renderGenderBox('bmi-sex', 'male', 'calcBMIResult')}</div>
           </div>
         </div>
         <div id="bmi-result-box"></div>`;
@@ -6456,6 +6820,7 @@
     }
     const LIBRARY_TAROT_DECK = [...MAJOR_ARCANA, ...MINOR_ARCANA.filter(c => c.numVal <= 4)];
     const LIB_TABS = [['all', 'Tarot (38)'], ['major', 'Ẩn Chính (22)'], ['minor', 'Ẩn Phụ (16)'], ['wands', 'Bộ Gậy'], ['cups', 'Bộ Cốc'], ['swords', 'Bộ Kiếm'], ['pentacles', 'Bộ Tiền'], ['tea', 'Bài Trà (30)']];
+    let activeLibraryFilter = 'all';
     function renderLibTabs() {
       $('lib-tabs').innerHTML = LIB_TABS.map(([k, l]) => `<button type="button" onclick="filterLibrary('${k}')" class="chip shrink-0 ${k === activeLibraryFilter ? 'on' : ''}">${l}</button>`).join('');
     }
@@ -6886,7 +7251,7 @@
         const wrap = document.createElement('div');
         wrap.dataset.summaryUi = 'true';
         wrap.className = 'summary-trigger-row';
-        wrap.innerHTML = `<button type="button" onclick="openKeySummary(this)" aria-haspopup="dialog" aria-label="Tóm tắt ý chính: ${context}" class="summary-trigger"><i class="fa-solid fa-gamepad text-base"></i><span>Tóm tắt ý chính</span></button>`;
+        wrap.innerHTML = `<button type="button" onclick="openKeySummary(this)" aria-haspopup="dialog" aria-label="Tóm tắt ý chính: ${context}" class="summary-trigger"><i class="fa-solid fa-wand-magic-sparkles text-base" aria-hidden="true"></i><span>Tóm tắt ý chính</span></button>`;
         root.insertBefore(wrap, root.firstChild);
       }));
     }
@@ -6957,7 +7322,37 @@
         document.body.appendChild(modal);
       }
       const points = getSummaryPoints(root);
-      modal.innerHTML = `<section class="summary-modal-card" role="dialog" aria-modal="true" aria-labelledby="key-summary-title"><header class="flex items-start justify-between gap-4 p-5 sm:p-6 border-b border-white/10"><div class="flex items-center gap-3"><span class="w-11 h-11 rounded-2xl bg-gold-300/15 border border-gold-300/30 text-gold-200 flex items-center justify-center text-lg"><i class="fa-solid fa-gamepad"></i></span><div><div class="text-[10px] uppercase tracking-[.2em] text-blush-200/65">${context}</div><h2 id="key-summary-title" class="font-display text-xl sm:text-2xl font-bold text-gold-100 mt-1">Tóm tắt ý chính</h2></div></div><button type="button" onclick="closeKeySummary()" aria-label="Đóng tóm tắt" class="w-11 h-11 shrink-0 rounded-full bg-white/5 border border-white/10 text-blush-100 hover:text-white hover:bg-white/10"><i class="fa-solid fa-xmark text-lg"></i></button></header><div class="p-5 sm:p-6 space-y-3"><p class="text-xs text-blush-200/75">Điểm nhấn trọng tâm được chắt lọc từ nội dung</p><ul class="space-y-2.5">${(points.length ? points : ['Chưa có đủ nội dung để tạo tóm tắt.']).map(point => `<li class="summary-modal-point"><i class="fa-solid fa-sparkle text-gold-300 mt-1 shrink-0"></i><span>${esc(point)}</span></li>`).join('')}</ul><div class="pt-1 flex justify-end"><button type="button" onclick="closeKeySummary()" class="min-h-11 px-5 rounded-full bg-gradient-to-r from-amber-200 via-gold-300 to-pink-200 text-void text-sm font-bold shadow-lg">Đã hiểu</button></div></div></section>`;
+      const summaryPoints = points.length ? points : ['Chưa có đủ nội dung để tạo tóm tắt.'];
+      modal.innerHTML = `
+        <section class="summary-modal-card" role="dialog" aria-modal="true" aria-labelledby="key-summary-title">
+          <header class="summary-modal-header">
+            <div class="summary-modal-heading">
+              <span class="summary-modal-emblem" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+              <div class="min-w-0">
+                <div class="summary-modal-kicker">${esc(context)} · Mây gợi ý</div>
+                <h2 id="key-summary-title" class="summary-modal-title">Tóm tắt ý chính</h2>
+                <p class="summary-modal-subtitle">Những điểm đáng chú ý được chắt lọc từ phần này.</p>
+              </div>
+            </div>
+            <button type="button" onclick="closeKeySummary()" aria-label="Đóng tóm tắt" class="summary-modal-close"><i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i></button>
+          </header>
+          <div class="summary-modal-body">
+            <div class="summary-modal-section-title">
+              <div class="summary-modal-section-label"><i class="fa-solid fa-list-check" aria-hidden="true"></i><span>Điểm nổi bật</span></div>
+              <span class="summary-modal-count">${points.length ? `${points.length} ý` : 'Gợi ý'}</span>
+            </div>
+            <ol class="summary-modal-list">${summaryPoints.map((point,index) => `
+              <li class="summary-modal-point">
+                <span class="summary-modal-point-index" aria-hidden="true">${String(index + 1).padStart(2,'0')}</span>
+                <span class="summary-modal-point-text">${esc(point)}</span>
+              </li>`).join('')}
+            </ol>
+            <footer class="summary-modal-footer">
+              <p class="summary-modal-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Gợi ý để bạn chiêm nghiệm; hãy giữ lại điều phù hợp với mình.</span></p>
+              <button type="button" onclick="closeKeySummary()" class="summary-modal-confirm">Đã hiểu <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            </footer>
+          </div>
+        </section>`;
       modal.classList.remove('hidden');
       modal.style.display = 'flex';
       document.body.classList.add('overflow-hidden');
