@@ -656,15 +656,11 @@
         <!-- Follow-up -->
         <div id="followup-chat-box" class="hidden pt-5 border-t border-white/10 space-y-4">
           <div class="flex items-center justify-between flex-wrap gap-2">
-            <div class="flex items-center gap-2"><i class="fa-solid fa-comments text-pink-300"></i><h4 class="font-display text-base sm:text-lg text-gold-200 font-bold">Hỏi sâu thêm cùng Chu Tuấn Anh</h4></div>
-            <span class="text-xs text-purple-200/65">Hỏi về lá bài cụ thể, cách hóa giải, người cũ/công việc hay mốc thời gian</span>
+            <div class="flex items-center gap-2"><i class="fa-solid fa-comments text-pink-300"></i><h4 class="font-display text-base sm:text-lg text-gold-200 font-bold">Hỏi sâu thêm cùng Mây</h4></div>
+            <span class="text-xs text-blush-200/80">Chạm vào câu hỏi gợi ý để Mây giải mã chi tiết cho bạn</span>
           </div>
           <div id="followup-chips" class="flex flex-wrap gap-2"></div>
-          <div id="chat-messages" class="space-y-3 max-h-[28rem] overflow-y-auto pr-1"></div>
-          <form onsubmit="sendFollowupQuestion(event)" class="flex gap-2.5">
-            <input type="text" id="followup-input" autocomplete="off" placeholder="Ví dụ: Cách hóa giải trở ngại trong trải bài này? Hoặc lá kết quả nói gì?" class="flex-1 rounded-full bg-void/85 border border-white/15 px-5 py-3 text-sm text-white placeholder-purple-300/45 focus:border-pink-300 focus:outline-none">
-            <button type="submit" class="px-6 py-3 rounded-full bg-gradient-to-r from-pink-400 to-amber-300 hover:brightness-105 text-void font-bold text-sm transition flex items-center gap-2 shrink-0"><span class="hidden sm:inline">Hỏi thêm</span><i class="fa-solid fa-paper-plane"></i></button>
-          </form>
+          <div id="chat-messages" class="space-y-3"></div>
         </div>
       </section>
       </div><!-- /view-tarot -->
@@ -1881,7 +1877,7 @@
     function closeCardModal(e) { if (e.target.id === 'card-detail-modal') hideModal('card-detail-modal'); }
 
     // =========================================================================
-    // 9. HIGH-ACCURACY AI ENGINE (LUẬN GIẢI BỞI CHU TUẤN ANH)
+    // 9. HIGH-ACCURACY AI ENGINE (LUẬN GIẢI BỞI MÈO TIÊN TRI MÂY)
     // =========================================================================
     const SINH = { 'Kim': 'Thủy', 'Thủy': 'Mộc', 'Mộc': 'Hỏa', 'Hỏa': 'Thổ', 'Thổ': 'Kim' };
     const KHAC = { 'Kim': 'Mộc', 'Mộc': 'Thổ', 'Thổ': 'Thủy', 'Thủy': 'Hỏa', 'Hỏa': 'Kim' };
@@ -2303,11 +2299,11 @@
         const oc = interpretCard(oi, topic, question);
         direct = { title: 'Về tâm thế đối phương', headline: oc.cls === 'pos' ? 'Thái độ cởi mở, có thiện chí' : oc.cls === 'neg' ? 'Còn dè dặt hoặc đang vướng bận riêng' : 'Đang cân nhắc, chưa bộc lộ hết', text: `Qua lá **${oi.card.vi}${oi.isReversed ? ' (ngược)' : ''}** ở vị trí *${oi.position.replace(/^\d+\.\s*/, '')}*: *${oc.core}*. Điều này cho thấy họ có góc nhìn và nhịp cảm xúc riêng chứ không hề thờ ơ.\n🐾 *Mèo Tiên Tri nhắn nhỏ:* Một câu hỏi thăm nhẹ nhàng, không ép buộc sẽ giúp đối phương hạ rào chắn nhanh hơn mọi suy đoán.` };
       } else {
-        direct = { title: 'Thông điệp trọng tâm từ Mèo Tiên Tri Chu Tuấn Anh', headline: verdict.sum, text: `Lá then chốt giữ trục xoay của toàn trải bài là **${key.card.vi}${key.isReversed ? ' (ngược)' : ''}** tại vị trí *${key.position.replace(/^\d+\.\s*/, '')}* (*${interps[keyIdx].core}*). Trong khi đó, lá kết quả **${outcomeItem.card.vi}** đang mở ra xu hướng ${clsOfTone(outcomeTone) === 'pos' ? 'thuận lợi, sáng sủa và nhiều cơ hội' : clsOfTone(outcomeTone) === 'neg' ? 'thử thách đòi hỏi bạn chuẩn bị kỹ lưỡng' : 'cân bằng, hoàn toàn tùy thuộc vào bước đi tiếp theo của bạn'}.\n🐾 *Mèo Tiên Tri nhắn nhỏ:* Đừng cố giải quyết mọi thứ trong một đêm — chỉ cần làm tốt ${lens.act} là cục diện sẽ tự động xoay chuyển.` };
+        direct = { title: 'Thông điệp trọng tâm từ Mèo Tiên Tri Mây', headline: verdict.sum, text: `Lá then chốt giữ trục xoay của toàn trải bài là **${key.card.vi}${key.isReversed ? ' (ngược)' : ''}** tại vị trí *${key.position.replace(/^\d+\.\s*/, '')}* (*${interps[keyIdx].core}*). Trong khi đó, lá kết quả **${outcomeItem.card.vi}** đang mở ra xu hướng ${clsOfTone(outcomeTone) === 'pos' ? 'thuận lợi, sáng sủa và nhiều cơ hội' : clsOfTone(outcomeTone) === 'neg' ? 'thử thách đòi hỏi bạn chuẩn bị kỹ lưỡng' : 'cân bằng, hoàn toàn tùy thuộc vào bước đi tiếp theo của bạn'}.\n🐾 *Mèo Tiên Tri Mây nhắn nhỏ:* Đừng cố giải quyết mọi thứ trong một đêm — chỉ cần làm tốt ${lens.act} là cục diện sẽ tự động xoay chuyển.` };
       }
       trace.push({ title: 'Chốt thông điệp trọng tâm', result: `Lá then chốt: ${key.card.vi}. Lá kết quả: ${outcomeItem.card.vi}. ${direct.title}: ${plain(direct.headline)}.` });
 
-      const intro = `Trải bài **${sp.name}** ${state.systemMode !== 'tealeaf' ? `(bộ ${DECKS.find(d => d.key === state.deckStyle).name})` : 'theo Bài Trà Đạo'} — luận giải bởi **Chu Tuấn Anh** cho chủ đề **${topic}**, câu hỏi: *“${qShown}”*.`;
+      const intro = `Trải bài **${sp.name}** ${state.systemMode !== 'tealeaf' ? `(bộ ${DECKS.find(d => d.key === state.deckStyle).name})` : 'theo Bài Trà Đạo'} — luận giải bởi **Mèo Tiên Tri Mây** cho chủ đề **${topic}**, câu hỏi: *“${qShown}”*.`;
 
       const cards = items.map((it, i) => {
         const ip = interps[i], c = it.card;
@@ -2333,7 +2329,7 @@
         east.push(`Lời khuyên theo mệnh **${ep.menh}**: hãy phát huy ${{ Kim: 'sự quyết đoán, rạch ròi và kỷ luật', Mộc: 'sự linh hoạt, nhân ái và sức vươn lên', Thủy: 'sự khéo léo, trực giác và khả năng thích nghi', Hỏa: 'sự nhiệt thành, dẫn đầu và truyền cảm hứng', Thổ: 'sự điềm tĩnh, bao dung và vững chãi' }[ep.menh]}.`);
       } else {
         east.push(`Bạn chưa nhập ngày sinh. Năm hiện tại là **${yr.label}** (${yr.napAm} • hành ${yr.menh}). ${domEl && domEl[1] > 0 ? `Nguyên tố trội của trải bài là **${domEl[0]}**.` : ''}`);
-        east.push('Bạn có thể nhập ngày sinh ở Bước 1 để Chu Tuấn Anh đối chiếu Can Chi, Nạp Âm Ngũ Hành và Thần số học cá nhân.');
+        east.push('Bạn có thể nhập ngày sinh ở Bước 1 để Mây đối chiếu Can Chi, Nạp Âm Ngũ Hành và Thần số học cá nhân.');
       }
       const timing = timeOf(outcomeItem);
       east.push(`Nhịp thời gian: theo lá kết quả **${outcomeItem.card.vi}**, chuyển biến rõ nét có thể hội tụ trong khoảng **${timing}**.`);
@@ -2426,7 +2422,7 @@
           <div class="lg:col-span-2 sub-panel p-5 space-y-3">
             <div class="flex items-center justify-between flex-wrap gap-2">
               <span class="text-xs font-bold text-pink-300">✨ Kết luận tổng quan</span>
-              <span class="text-xs text-purple-200/70 italic">Luận giải bởi Chu Tuấn Anh</span>
+              <span class="text-xs text-purple-200/70 italic">Luận giải bởi Mèo Tiên Tri Mây</span>
             </div>
             <h4 class="font-display text-xl sm:text-2xl text-gold-200 font-bold leading-snug">${esc(r.verdict.label)}</h4>
             <p class="text-sm sm:text-base text-purple-100/95 leading-relaxed">${md(r.headline)}</p>
@@ -2482,7 +2478,7 @@
     }
     function readingToPlain(r) {
       const L = [];
-      L.push('HUYỀN HỌC CÁC — LUẬN GIẢI BỞI CHU TUẤN ANH', `Ngày: ${new Date().toLocaleString('vi-VN')}`, `Câu hỏi: ${r.question}`, `Chủ đề: ${r.topic} | Trải bài: ${r.spread}`, '');
+      L.push('HUYỀN HỌC CÁC — LUẬN GIẢI BỞI MÈO TIÊN TRI MÂY', `Ngày: ${new Date().toLocaleString('vi-VN')}`, `Câu hỏi: ${r.question}`, `Chủ đề: ${r.topic} | Trải bài: ${r.spread}`, '');
       L.push(`KẾT LUẬN: ${r.verdict.label} (${r.pct}/100)`, plain(r.headline), '', `${r.direct.title.toUpperCase()}: ${plain(r.direct.headline)}`, plain(r.direct.text), '');
       L.push('TỔNG QUAN'); r.overview.forEach(o => L.push('- ' + plain(o))); L.push('');
       L.push('CHI TIẾT TỪNG LÁ BÀI'); r.cards.forEach(c => { L.push(`${c.idx + 1}. [${c.position}] ${c.title} (${c.en})`); c.lines.forEach(l => L.push('   ' + plain(l))); L.push('   Từ khóa: ' + c.kw); if (c.compat) L.push('   Ngũ Hành: ' + c.compat); });
@@ -2523,7 +2519,7 @@
         renderFollowupChips(); $('chat-messages').innerHTML = '';
         $('followup-chat-box').classList.remove('hidden');
         saveHistory(r);
-        showToast('🐾 Mèo Tiên Tri Chu Tuấn Anh đã hoàn tất luận giải!');
+        showToast('🐾 Mèo Tiên Tri Mây đã hoàn tất luận giải!');
       };
       state.thinkFinish = finish;
       const next = () => {
@@ -2549,74 +2545,34 @@
       if (!state.readingText) return;
       const blob = new Blob([state.readingText], { type: 'text/plain;charset=utf-8' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-      a.download = `luan-giai-chu-tuan-anh-${new Date().toISOString().slice(0, 10)}.txt`;
+      a.download = `luan-giai-may-${new Date().toISOString().slice(0, 10)}.txt`;
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 500);
     }
 
     // =========================================================================
-    // 10. FOLLOW-UP CHAT (CHU TUẤN ANH)
+    // 10. FOLLOW-UP CHAT (MÈO TIÊN TRI MÂY)
     // =========================================================================
     function renderFollowupChips() {
-      const chips = ['Hành động cụ thể 7 ngày tới?', 'Cách hóa giải trở ngại?', 'Lá nào quan trọng nhất?', 'Thời điểm ứng nghiệm?', 'Tâm ý đối phương?', 'Tương hợp Ngũ Hành của tôi?'];
-      $('followup-chips').innerHTML = chips.map(c => `<button type="button" class="chip" onclick="askSuggestedFollowup('${c}')">✦ ${c}</button>`).join('');
+      const chips = [
+        'Hành động cụ thể 7 ngày tới?',
+        'Cách hóa giải trở ngại?',
+        'Lá nào quan trọng nhất?',
+        'Thời điểm ứng nghiệm?',
+        'Tâm ý đối phương?',
+        'Bài học lớn nhất lúc này?',
+        'Điều gì đang âm thầm giúp tôi?',
+        'Nên tiến tới hay chờ thêm?',
+        'Tương hợp Ngũ Hành của tôi?',
+        'Lời động viên dành cho tôi?'
+      ];
+      $('followup-chips').innerHTML = chips.map(c => `<button type="button" data-fup="${esc(c)}" class="chip" onclick="askSuggestedFollowup('${c}')">✦ ${c}</button>`).join('');
     }
-    function askSuggestedFollowup(q) { $('followup-input').value = q; sendFollowupQuestion({ preventDefault() {} }); }
-    function generateFollowupReply(question) {
-      const r = state.reading, items = state.selectedMainCards, topic = state.topic, lens = TOPIC_LENS[topic];
-      const q = nd(question);
-      const first = items[0], last = items[items.length - 1];
-      const mention = items.find(it => { const v = nd(it.card.vi), n = nd(it.card.name); return q.includes(v) || q.includes(n) || q.includes(n.replace(/^the /, '')); });
-      if (mention) {
-        const i = items.indexOf(mention), ip = r.interps[i];
-        return `Khi nhìn sâu vào **${mention.card.vi}${mention.isReversed ? ' (ngược)' : ''}** ở vị trí *${mention.position.replace(/^\d+\.\s*/, '')}*, thông điệp cốt lõi hiện lên là: ${ip.core}.\n- ${ip.lines.slice(0, 2).map(plain).join(' ')}\n- **Gợi ý nhẹ cho bạn:** lúc này bạn có thể ưu tiên ${lens.act}${ip.cls === 'neg' ? `, và để tâm tránh ${lens.risk} nhé` : ''}.` + (i > 0 ? `\n- **Nhịp nối với lá trước (${items[i - 1].card.vi}):** ${r.interps[i - 1].cls === ip.cls ? 'hai lá đang nâng đỡ cùng một hướng, giúp thông điệp càng thêm rõ ràng' : 'có một sự chuyển sắc đáng chú ý — đánh dấu bước ngoặt trong cảm xúc hoặc hoàn cảnh của bạn'}.` : '');
-      }
-      if (/(hoa giai|vuot qua|khac phuc|tro ngai|kho khan|xau)/.test(q)) {
-        let w = 0; r.interps.forEach((ip, i) => { if (ip.tone < r.interps[w].tone) w = i; });
-        return `Nút thắt lớn nhất lúc này nằm ở **${items[w].card.vi}${items[w].isReversed ? ' (ngược)' : ''}** (*${items[w].position.replace(/^\d+\.\s*/, '')}*) với thông điệp: ${r.interps[w].core}.\n- **Nhìn thẳng nhưng nhẹ lòng:** đừng vội tự trách hay né tránh ${lens.risk}.\n- **Chuyển nhịp hành động:** thử bắt đầu bằng ${lens.act} — chỉ cần một bước nhỏ thôi cũng đủ làm dòng năng lượng thông thoáng hơn.\n- **Điểm tựa của bạn:** lá **${items[r.keyIdx].card.vi}** vẫn đang nâng đỡ để bạn giữ được thế chủ động.`;
-      }
-      if (/(nguoi cu|quay lai|tai hop)/.test(q)) {
-        const o = items[r.outcomeIdx];
-        const positive = r.pct >= 58;
-        return `Nhìn tổng thể trải bài (${r.pct}/100) cùng lá kết quả **${o.card.vi}**: ${positive ? 'giữa hai người vẫn còn một sợi dây kết nối và cơ hội mở lòng trò chuyện lại' : 'năng lượng hiện tại đang khuyên bạn ưu tiên chữa lành và bình yên cho bản thân trước khi nghĩ đến chuyện quay lại'}.\n- Nếu có nối lại, điều quan trọng nhất là cả hai thật sự giải quyết gốc rễ hiểu lầm cũ chứ không chỉ lặp lại cảm xúc nhất thời.`;
-      }
-      if (/(7 ngay|hanh dong|lam gi|nen lam|ke hoach|buoc tiep)/.test(q))
-        return `Để 7 ngày tới nhẹ nhàng mà vẫn hiệu quả, bạn có thể đi theo nhịp gợi ý từ trải bài:\n` + r.actions.steps.map(s => `- **${s.when}:** ${s.text}`).join('\n');
-      if (/(quan trong nhat|then chot|la nao|noi bat)/.test(q)) {
-        const k = items[r.keyIdx];
-        return `Trái tim của cả trải bài nằm ở **${k.card.vi}${k.isReversed ? ' (ngược)' : ''}** (*${k.position.replace(/^\d+\.\s*/, '')}*): ${r.interps[r.keyIdx].core}.\n- Lá này giữ vai trò như điểm xoay chính${k.card.category === 'major' ? ' (lại thuộc bộ Ẩn Chính)' : ''}, cho thấy chỉ cần bạn xử lý tốt thông điệp của lá này, các phần còn lại sẽ tự động sáng rõ theo.`;
-      }
-      if (/(khi nao|bao gio|thoi diem|may thang|bao lau)/.test(q)) {
-        const o = items[r.outcomeIdx];
-        return `Theo nhịp của lá kết quả **${o.card.vi}**, dấu hiệu chuyển biến rõ nét thường rơi vào khoảng **${timeOf(o)}**.\n- Thời gian không cố định cứng nhắc — khi bạn chủ động ${lens.act}, mọi thứ thường đến sớm và êm hơn dự kiến.`;
-      }
-      if (/(doi phuong|nguoi ay|nguoi kia|nghi gi|anh ay|co ay|ho nghi)/.test(q)) {
-        const t = items.find(it => posRole(it.position) === 'other') || items[Math.min(1, items.length - 1)];
-        const ti = r.interps[items.indexOf(t)];
-        return `Qua **${t.card.vi}${t.isReversed ? ' (ngược)' : ''}** (*${t.position.replace(/^\d+\.\s*/, '')}*), tâm thế của đối phương lúc này ${ti.cls === 'pos' ? 'khá cởi mở, có thiện chí và vẫn để tâm đến bạn' : ti.cls === 'neg' ? 'có phần dè dặt hoặc đang tự loay hoay với áp lực riêng' : 'còn đang quan sát và cân nhắc khá kỹ trước khi bộc lộ'}: ${ti.core}.\n- Thay vì tự đoán rồi mệt lòng, một cuộc trò chuyện chân thành, nhẹ nhàng sẽ giúp cả hai hiểu nhau nhanh hơn rất nhiều.`;
-      }
-      if (/(ngu hanh|tu vi|ban menh|tuoi|so chu dao|than so)/.test(q)) {
-        if (!state.easternProfile) return `Bạn chưa nhập ngày sinh ở phần tùy chọn. Chỉ cần thêm ngày sinh, Mèo sẽ đối chiếu ngay Can Chi, Nạp Âm bản mệnh và Số Chủ Đạo với các lá bài bạn vừa rút.`;
-        const ep = state.easternProfile;
-        return `Với tuổi **${ep.canChi}** (${ep.napAm}, mệnh **${ep.menh}**), Số chủ đạo **${ep.lifePath}**:\n` + items.filter(i => i.type === 'tarot').map(i => `- **${i.card.vi}** (hành ${i.card.element}): ${analyzeNguHanhCompatibility(ep.menh, i.card.element)}`).join('\n');
-      }
-      if (/(co nen|duoc khong|co the|lieu)/.test(q)) {
-        const s = r.pct;
-        return `Cảm nhận tổng thể từ trải bài đang ${s >= 65 ? 'nghiêng nhiều về phía **CÓ**' : s >= 45 ? 'ở mức **CÓ ĐIỀU KIỆN**' : 'khuyên bạn **TẠM CHỜ hoặc điều chỉnh thêm**'} (${s}/100, kết ở **${last.card.vi}**).\n- **Điểm thuận lợi:** ${r.actions.doList[0]}\n- **Điều nên né:** ${r.actions.avoidList[0]}`;
-      }
-      return `Khi đặt câu hỏi *“${question}”* cạnh trải bài này, điểm lắng đọng nhất nằm ở **${last.card.vi}** (*${last.position.replace(/^\d+\.\s*/, '')}*): ${last.type === 'tealeaf' ? lc(last.card.meaning) : r.interps[items.length - 1].core}.\n- Cả mạch bài đi từ **${first.card.vi}** sang **${last.card.vi}** (${r.verdict.label}). Bạn có thể hỏi sâu hơn về **một lá cụ thể**, **tâm ý đối phương**, **cách tháo gỡ trở ngại**, hoặc **kế hoạch 7 ngày tới** nhé.`;
-    }
-    function sendFollowupQuestion(e) {
-      e.preventDefault();
-      const input = $('followup-input'), q = input.value.trim();
+    function askSuggestedFollowup(q) {
       if (!q || !state.reading) return;
+      document.querySelectorAll('#followup-chips [data-fup]').forEach(b => b.classList.toggle('on', b.dataset.fup === q));
       const box = $('chat-messages');
-      box.insertAdjacentHTML('beforeend', `<div class="flex justify-end"><div class="max-w-[85%] rounded-2xl rounded-tr-sm bg-pink-400/20 border border-pink-300/35 px-4 py-2.5 text-sm text-gold-100">${esc(q)}</div></div>`);
-      input.value = '';
-      const tid = 'typing-' + Date.now();
-      box.insertAdjacentHTML('beforeend', `<div id="${tid}" class="flex justify-start"><div class="rounded-2xl rounded-tl-sm bg-mystic/95 border border-white/10 px-4 py-3 text-pink-200 text-xs font-semibold"><i class="fa-solid fa-cat fa-bounce mr-1.5"></i>Mèo Tiên Tri Chu Tuấn Anh đang đối chiếu các lá bài...</div></div>`);
-      box.scrollTop = box.scrollHeight;
+      box.innerHTML = `<div class="rounded-2xl bg-mystic/90 border border-gold-300/25 px-4 py-3 text-gold-200 text-xs font-semibold"><i class="fa-solid fa-cat fa-bounce mr-1.5 text-gold-300"></i>Mèo Tiên Tri Mây đang đối chiếu các lá bài...</div>`;
       setTimeout(() => {
-        const t = $(tid); if (t) t.remove();
         const reply = generateFollowupReply(q);
         const html = reply.split('\n').reduce((acc, line) => {
           if (line.startsWith('- ')) { if (!acc.inList) { acc.out.push('<ul>'); acc.inList = true; } acc.out.push(`<li>${md(line.slice(2))}</li>`); }
@@ -2624,9 +2580,74 @@
           return acc;
         }, { out: [], inList: false });
         if (html.inList) html.out.push('</ul>');
-        box.insertAdjacentHTML('beforeend', `<div class="flex justify-start fade-up"><div class="max-w-[92%] rounded-2xl rounded-tl-sm bg-mystic/95 border border-white/10 px-4 py-3.5 text-sm text-purple-100 reading-prose"><div class="text-[11px] text-pink-300 font-bold mb-1">🐾 Mèo Tiên Tri • Chu Tuấn Anh</div>${html.out.join('')}</div></div>`);
-        box.scrollTop = box.scrollHeight;
-      }, 450);
+        box.innerHTML = `<div class="rounded-2xl bg-mystic/45 border border-gold-300/30 p-4 sm:p-5 text-sm text-purple-100 reading-prose fade-up"><div class="text-xs text-gold-300 font-bold mb-2">🐾 Mèo Tiên Tri Mây • ${esc(q)}</div>${html.out.join('')}</div>`;
+      }, 320);
+    }
+    function generateFollowupReply(question) {
+      const r = state.reading, items = state.selectedMainCards, topic = state.topic, lens = TOPIC_LENS[topic];
+      const q = nd(question);
+      const first = items[0], last = items[items.length - 1];
+      const warmEnd = (seedExtra) => {
+        const msg = window.MYSTIC_ORACLE && MYSTIC_ORACLE.generateSmartEncouragement
+          ? MYSTIC_ORACLE.generateSmartEncouragement({ type: 'tarot', cardName: items[r.keyIdx]?.card?.vi, pct: r.pct, seedKey: `${question}|${seedExtra}|${Date.now()}` })
+          : 'Mây tin bạn đủ bình tĩnh và sáng suốt để đi qua từng bước một cách nhẹ nhàng nhất.';
+        return `\n- **Lời nhắn từ Mây:** ${msg}`;
+      };
+      const mention = items.find(it => { const v = nd(it.card.vi), n = nd(it.card.name); return q.includes(v) || q.includes(n) || q.includes(n.replace(/^the /, '')); });
+      if (mention) {
+        const i = items.indexOf(mention), ip = r.interps[i];
+        return `Khi Mây nhìn sâu vào **${mention.card.vi}${mention.isReversed ? ' (ngược)' : ''}** ở vị trí *${mention.position.replace(/^\d+\.\s*/, '')}*, thông điệp cốt lõi hiện lên là: ${ip.core}.\n- ${ip.lines.slice(0, 2).map(plain).join(' ')}\n- **Gợi ý nhẹ cho bạn:** lúc này bạn có thể ưu tiên ${lens.act}${ip.cls === 'neg' ? `, và để tâm tránh ${lens.risk} nhé` : ''}.` + (i > 0 ? `\n- **Nhịp nối với lá trước (${items[i - 1].card.vi}):** ${r.interps[i - 1].cls === ip.cls ? 'hai lá đang nâng đỡ cùng một hướng, giúp thông điệp càng thêm rõ ràng' : 'có một sự chuyển sắc đáng chú ý — đánh dấu bước ngoặt trong cảm xúc hoặc hoàn cảnh của bạn'}.` : '') + warmEnd('mention');
+      }
+      if (/(dong vien|an ui|met moi|ap luc|nan|buon|lo lang)/.test(q)) {
+        const k = items[r.keyIdx];
+        return `Mây hiểu cảm giác của bạn lúc này. Nhìn vào trải bài với điểm tựa **${k.card.vi}** (*${r.interps[r.keyIdx].core}*), mọi thứ không hề bế tắc như nỗi lo thoáng qua đâu.\n- **Điều bạn đang làm tốt:** Bạn đã đủ tỉnh táo để dừng lại lắng nghe bản thân thay vì hành động theo cảm tính.\n- **Bước nhẹ tiếp theo:** Hãy chọn 1 việc nhỏ nhất trong ${lens.act} để thực hiện hôm nay.` + warmEnd('comfort');
+      }
+      if (/(bai hoc|y nghia sau xa|thong diep lon|truong thanh)/.test(q)) {
+        const k = items[r.keyIdx];
+        return `Bài học lớn nhất mà trải bài gửi gắm xoay quanh **${k.card.vi}${k.isReversed ? ' (ngược)' : ''}**: ${r.interps[r.keyIdx].core}.\n- Hành trình từ **${first.card.vi}** đến **${last.card.vi}** nhắc bạn học cách tin vào nhịp đi riêng của mình, không vội so sánh với bất kỳ ai.\n- Khi bạn thực hành ${lens.act}, bài học này sẽ chuyển hóa thành sự vững vàng thật sự.` + warmEnd('lesson');
+      }
+      if (/(giup do|diem sang|thuan loi|nang do|may man)/.test(q)) {
+        let b = 0; r.interps.forEach((ip, i) => { if (ip.tone > r.interps[b].tone) b = i; });
+        return `Điểm sáng đang âm thầm nâng đỡ bạn nằm ở lá **${items[b].card.vi}** (*${items[b].position.replace(/^\d+\.\s*/, '')}*): ${r.interps[b].core}.\n- Đây là nguồn lực sẵn có giúp bạn giữ bình tĩnh và xoay chuyển tình thế khi gặp áp lực.\n- Hãy tận dụng thế mạnh này kết hợp cùng ${lens.act} để mở khóa cơ hội mới.` + warmEnd('bright');
+      }
+      if (/(tien toi|cho them|mao hiem|nen lam ngay|doi)/.test(q)) {
+        const go = r.pct >= 62;
+        return `Với chỉ số thuận lợi **${r.pct}/100** và lá kết quả **${last.card.vi}**: ${go ? 'bạn hoàn toàn có thể **chủ động tiến từng bước chắc chắn** ngay từ tuần này' : 'nên **chuẩn bị kỹ và quan sát thêm một nhịp** trước khi chốt quyết định lớn'}.\n- **Lý do:** ${r.actions.doList[0]}\n- **Lưu ý bảo vệ mình:** ${r.actions.avoidList[0]}` + warmEnd('pace');
+      }
+      if (/(hoa giai|vuot qua|khac phuc|tro ngai|kho khan|xau)/.test(q)) {
+        let w = 0; r.interps.forEach((ip, i) => { if (ip.tone < r.interps[w].tone) w = i; });
+        return `Nút thắt lớn nhất lúc này nằm ở **${items[w].card.vi}${items[w].isReversed ? ' (ngược)' : ''}** (*${items[w].position.replace(/^\d+\.\s*/, '')}*) với thông điệp: ${r.interps[w].core}.\n- **Nhìn thẳng nhưng nhẹ lòng:** đừng vội tự trách hay né tránh ${lens.risk}.\n- **Chuyển nhịp hành động:** thử bắt đầu bằng ${lens.act} — chỉ cần một bước nhỏ thôi cũng đủ làm dòng năng lượng thông thoáng hơn.\n- **Điểm tựa của bạn:** lá **${items[r.keyIdx].card.vi}** vẫn đang nâng đỡ để bạn giữ được thế chủ động.` + warmEnd('heal');
+      }
+      if (/(nguoi cu|quay lai|tai hop)/.test(q)) {
+        const o = items[r.outcomeIdx];
+        const positive = r.pct >= 58;
+        return `Nhìn tổng thể trải bài (${r.pct}/100) cùng lá kết quả **${o.card.vi}**: ${positive ? 'giữa hai người vẫn còn một sợi dây kết nối và cơ hội mở lòng trò chuyện lại' : 'năng lượng hiện tại đang khuyên bạn ưu tiên chữa lành và bình yên cho bản thân trước khi nghĩ đến chuyện quay lại'}.\n- Nếu có nối lại, điều quan trọng nhất là cả hai thật sự giải quyết gốc rễ hiểu lầm cũ chứ không chỉ lặp lại cảm xúc nhất thời.` + warmEnd('ex');
+      }
+      if (/(7 ngay|hanh dong|lam gi|nen lam|ke hoach|buoc tiep)/.test(q))
+        return `Để 7 ngày tới nhẹ nhàng mà vẫn hiệu quả, Mây gợi ý bạn đi theo lộ trình từ trải bài:\n` + r.actions.steps.map(s => `- **${s.when}:** ${s.text}`).join('\n') + warmEnd('plan');
+      if (/(quan trong nhat|then chot|la nao|noi bat)/.test(q)) {
+        const k = items[r.keyIdx];
+        return `Trái tim của cả trải bài nằm ở **${k.card.vi}${k.isReversed ? ' (ngược)' : ''}** (*${k.position.replace(/^\d+\.\s*/, '')}*): ${r.interps[r.keyIdx].core}.\n- Lá này giữ vai trò như điểm xoay chính${k.card.category === 'major' ? ' (lại thuộc bộ Ẩn Chính)' : ''}, cho thấy chỉ cần bạn xử lý tốt thông điệp của lá này, các phần còn lại sẽ tự động sáng rõ theo.` + warmEnd('key');
+      }
+      if (/(khi nao|bao gio|thoi diem|may thang|bao lau)/.test(q)) {
+        const o = items[r.outcomeIdx];
+        return `Theo nhịp của lá kết quả **${o.card.vi}**, dấu hiệu chuyển biến rõ nét thường rơi vào khoảng **${timeOf(o)}**.\n- Thời gian không cố định cứng nhắc — khi bạn chủ động ${lens.act}, mọi thứ thường đến sớm và êm hơn dự kiến.` + warmEnd('time');
+      }
+      if (/(doi phuong|nguoi ay|nguoi kia|nghi gi|anh ay|co ay|ho nghi)/.test(q)) {
+        const t = items.find(it => posRole(it.position) === 'other') || items[Math.min(1, items.length - 1)];
+        const ti = r.interps[items.indexOf(t)];
+        return `Qua **${t.card.vi}${t.isReversed ? ' (ngược)' : ''}** (*${t.position.replace(/^\d+\.\s*/, '')}*), tâm thế của đối phương lúc này ${ti.cls === 'pos' ? 'khá cởi mở, có thiện chí và vẫn để tâm đến bạn' : ti.cls === 'neg' ? 'có phần dè dặt hoặc đang tự loay hoay với áp lực riêng' : 'còn đang quan sát và cân nhắc khá kỹ trước khi bộc lộ'}: ${ti.core}.\n- Thay vì tự đoán rồi mệt lòng, một cuộc trò chuyện chân thành, nhẹ nhàng sẽ giúp cả hai hiểu nhau nhanh hơn rất nhiều.` + warmEnd('other');
+      }
+      if (/(ngu hanh|tu vi|ban menh|tuoi|so chu dao|than so)/.test(q)) {
+        if (!state.easternProfile) return `Bạn chưa nhập ngày sinh ở phần tùy chọn. Chỉ cần thêm ngày sinh, Mây sẽ đối chiếu ngay Can Chi, Nạp Âm bản mệnh và Số Chủ Đạo với các lá bài bạn vừa rút.`;
+        const ep = state.easternProfile;
+        return `Với tuổi **${ep.canChi}** (${ep.napAm}, mệnh **${ep.menh}**), Số chủ đạo **${ep.lifePath}**:\n` + items.filter(i => i.type === 'tarot').map(i => `- **${i.card.vi}** (hành ${i.card.element}): ${analyzeNguHanhCompatibility(ep.menh, i.card.element)}`).join('\n') + warmEnd('east');
+      }
+      if (/(co nen|duoc khong|co the|lieu)/.test(q)) {
+        const s = r.pct;
+        return `Cảm nhận tổng thể từ trải bài đang ${s >= 65 ? 'nghiêng nhiều về phía **CÓ**' : s >= 45 ? 'ở mức **CÓ ĐIỀU KIỆN**' : 'khuyên bạn **TẠM CHỜ hoặc điều chỉnh thêm**'} (${s}/100, kết ở **${last.card.vi}**).\n- **Điểm thuận lợi:** ${r.actions.doList[0]}\n- **Điều nên né:** ${r.actions.avoidList[0]}` + warmEnd('yesno');
+      }
+      return `Khi đặt câu hỏi *“${question}”* cạnh trải bài này, điểm lắng đọng nhất nằm ở **${last.card.vi}** (*${last.position.replace(/^\d+\.\s*/, '')}*): ${last.type === 'tealeaf' ? lc(last.card.meaning) : r.interps[items.length - 1].core}.\n- Cả mạch bài đi từ **${first.card.vi}** sang **${last.card.vi}** (${r.verdict.label}). Bạn có thể bấm các gợi ý phía trên để Mây giải sâu hơn về tâm ý đối phương, bài học, thời điểm hoặc kế hoạch 7 ngày tới nhé.` + warmEnd('general');
     }
 
     // =========================================================================
