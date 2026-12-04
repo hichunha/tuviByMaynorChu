@@ -429,6 +429,14 @@
     .summary-modal-backdrop.hidden { display:none; }
     .summary-modal-card { width:min(100%,34rem); max-height:min(82dvh,44rem); overflow:auto; border:1px solid rgba(231,196,119,.42); border-radius:1.5rem; color:#f8f0e8; background:radial-gradient(ellipse at top right,rgba(135,83,160,.25),transparent 58%),linear-gradient(150deg,#211632,#130f21 72%); box-shadow:0 24px 90px rgba(0,0,0,.62),0 0 35px rgba(222,192,124,.12); animation:summaryCardIn .28s cubic-bezier(.2,.85,.25,1) both; }
     .summary-modal-point { display:flex; gap:.7rem; padding:.8rem .85rem; border:1px solid rgba(255,255,255,.08); border-radius:1rem; background:rgba(9,6,20,.36); font-size:.86rem; line-height:1.65; color:rgba(248,240,232,.92); }
+    .date-picker-backdrop { position:fixed; inset:0; z-index:11000; display:flex; align-items:center; justify-content:center; padding:1rem; background:rgba(9,6,20,.76); backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px); }
+    .date-picker-card { width:min(100%,24rem); border:1px solid rgba(231,196,119,.4); border-radius:1.6rem; background:radial-gradient(ellipse at top right,rgba(135,83,160,.24),transparent 58%),linear-gradient(150deg,#211632,#130f21 72%); color:#f8f0e8; box-shadow:0 24px 80px rgba(0,0,0,.58); overflow:hidden; animation:summaryCardIn .25s cubic-bezier(.2,.85,.25,1) both; }
+    .date-picker-day { min-height:2.65rem; border-radius:.9rem; font-size:.85rem; font-weight:700; color:#eee4f5; transition:background .15s ease,transform .15s ease; }
+    .date-picker-day:hover { background:rgba(231,196,119,.14); }
+    .date-picker-day.selected { color:#21152f; background:linear-gradient(135deg,#fff0bd,#e7c477); box-shadow:0 3px 12px rgba(231,196,119,.25); }
+    .date-picker-day.today:not(.selected) { border:1px solid rgba(231,196,119,.5); color:#f2d997; }
+    .date-picker-select { appearance:none; border:1px solid rgba(231,196,119,.2); border-radius:.7rem; padding:.5rem .65rem; color:#f2e9dd; background:#211632; font-size:.85rem; font-weight:700; }
+    @media(max-width:600px) { .date-picker-backdrop { align-items:flex-end; padding:.5rem; } .date-picker-card { border-radius:1.6rem 1.6rem 1rem 1rem; padding-bottom:env(safe-area-inset-bottom); } }
     @keyframes summaryFadeIn { from {opacity:0} to {opacity:1} }
     @keyframes summaryCardIn { from {opacity:0;transform:translateY(14px) scale(.97)} to {opacity:1;transform:translateY(0) scale(1)} }
     @media(prefers-reduced-motion:reduce) { .summary-modal-backdrop,.summary-modal-card { animation:none; } }
@@ -2900,37 +2908,51 @@
       const teaHtml = r.tea.length ? `<div class="sub-panel p-5 border-amber-300/30 reading-prose"><h5 class="font-display text-amber-200 font-bold mb-2"><i class="fa-solid fa-mug-hot mr-2"></i>Tín hiệu từ Bài Trà</h5>${mdList(r.tea.map(t => `**${t.title}** (${t.time}): ${t.meaning}`))}</div>` : '';
 
       $('ai-reading-content').innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 fade-up">
-          <div class="lg:col-span-2 sub-panel p-5 space-y-3">
-            <div class="flex items-center justify-between flex-wrap gap-2">
-              <span class="text-xs font-bold text-pink-300">✨ Kết luận tổng quan</span>
-              <span class="text-xs text-purple-200/70 italic">Luận giải bởi Mèo Tiên Tri Mây</span>
+        <div class="rounded-3xl bg-gradient-to-br from-[#2d1c48]/95 via-[#1d1433]/95 to-[#140e23]/95 border border-gold-300/35 p-5 sm:p-6 space-y-4 shadow-[0_14px_40px_rgba(0,0,0,0.4)] fade-up">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-300/15 border border-gold-300/35 text-[11px] font-extrabold uppercase tracking-wider text-gold-200"><i class="fa-solid fa-sparkles"></i>Kết luận tổng quan</span>
+            <span class="text-xs text-blush-200/75 italic">Mèo Tiên Tri Mây</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+            <div class="sm:col-span-8 space-y-2.5">
+              <h4 data-summary-point class="font-display text-xl sm:text-2xl text-gold-100 font-bold leading-snug">${esc(r.verdict.label)}</h4>
+              <p data-summary-point class="text-sm sm:text-[15px] text-purple-100/95 leading-relaxed">${md(r.headline)}</p>
+              <div class="flex flex-wrap gap-1.5 pt-0.5">${r.patterns.map(p => `<span class="px-2.5 py-0.5 rounded-full bg-void/75 border border-white/10 text-[11px] text-purple-200 font-semibold">${esc(p)}</span>`).join('')}</div>
             </div>
-            <h4 class="font-display text-xl sm:text-2xl text-gold-200 font-bold leading-snug">${esc(r.verdict.label)}</h4>
-            <p class="text-sm sm:text-base text-purple-100/95 leading-relaxed">${md(r.headline)}</p>
-            <div class="flex flex-wrap gap-1.5 pt-1">${r.patterns.map(p => `<span class="px-2.5 py-1 rounded-full bg-void/75 border border-white/10 text-xs text-purple-200 font-semibold">${esc(p)}</span>`).join('')}</div>
-          </div>
-          <div class="sub-panel p-5 space-y-3">
-            <span class="text-xs font-bold text-pink-300">Chỉ số thuận lợi</span>
-            <div class="flex items-end gap-2"><span class="font-display text-5xl font-bold cute-gradient-text" id="pct-num">0</span><span class="text-purple-200/75 mb-1.5 font-semibold">/ 100</span></div>
-            <div class="gauge-track"><div id="gauge-fill" class="gauge-fill bg-gradient-to-r ${r.verdict.color}" style="width:0%"></div></div>
-            <p class="text-xs text-purple-200/65 leading-relaxed">Tính từ ý nghĩa từng lá, chiều xuôi/ngược và trọng số vị trí.</p>
+            <div class="sm:col-span-4 rounded-2xl bg-void/65 border border-gold-300/25 p-4 text-center space-y-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-pink-300 block">Độ thuận lợi</span>
+              <div class="flex items-baseline justify-center gap-1">
+                <span class="font-display text-4xl sm:text-5xl font-bold cute-gradient-text" id="pct-num">0</span>
+                <span class="text-xs text-purple-200/70 font-semibold">/100</span>
+              </div>
+              <div class="gauge-track"><div id="gauge-fill" class="gauge-fill bg-gradient-to-r ${r.verdict.color}" style="width:0%"></div></div>
+            </div>
           </div>
         </div>
-        <div class="sub-panel p-5 border-pink-300/30 reading-prose fade-up">
-          <span class="text-xs font-bold text-pink-300">${esc(r.direct.title)}</span>
-          <h4 class="font-display text-lg sm:text-xl text-white font-bold my-1.5">${esc(plain(r.direct.headline))}</h4>
-          ${r.direct.text.split('\n').map(p => `<p class="last:!mb-0">${md(p)}</p>`).join('')}
+
+        <div class="sub-panel p-5 sm:p-6 border-l-4 border-l-pink-300 border-pink-300/25 bg-gradient-to-r from-[#28183d]/70 to-transparent reading-prose fade-up">
+          <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-pink-300 mb-1.5">
+            <i class="fa-solid fa-comment-dots"></i>
+            <span>${esc(r.direct.title)}</span>
+          </div>
+          <h4 data-summary-point class="font-display text-lg sm:text-xl text-gold-100 font-bold mb-2">${esc(plain(r.direct.headline))}</h4>
+          <div class="space-y-2 text-sm sm:text-[15px] text-purple-100/95 leading-relaxed">
+            ${r.direct.text.split('\n').map(p => `<p class="last:!mb-0">${md(p)}</p>`).join('')}
+          </div>
         </div>
-        ${r.encouragement ? `<div class="sub-panel p-4 border border-gold-300/35 bg-mystic/30 space-y-1.5 fade-up"><div class="text-xs font-bold text-gold-300"><i class="fa-solid fa-hand-holding-heart mr-1.5 text-pink-300"></i>Lời động viên từ Mystic Cat</div><p class="text-xs sm:text-sm text-purple-100/95 leading-relaxed">${md(r.encouragement)}</p></div>` : ''}
+
+        ${r.encouragement ? `<div class="rounded-2xl p-4 sm:p-5 border border-gold-300/30 bg-mystic/25 flex items-start gap-3 fade-up"><div class="w-9 h-9 rounded-xl bg-pink-400/15 border border-pink-300/35 text-pink-300 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-hand-holding-heart"></i></div><div class="space-y-1"><div class="text-xs font-bold text-gold-300">Lời nhắn từ Mèo Tiên Tri Mây</div><p data-summary-point class="text-xs sm:text-sm text-purple-100/95 leading-relaxed">${md(r.encouragement)}</p></div></div>` : ''}
+
         <div class="flex gap-2 overflow-x-auto pb-1" role="tablist">
           <button class="tab-btn active" data-tab="overview" onclick="showReadingTab('overview')">Tổng quan</button>
-          <button class="tab-btn" data-tab="cards" onclick="showReadingTab('cards')">Chi tiết từng lá (${r.cards.length})</button>
-          <button class="tab-btn" data-tab="east" onclick="showReadingTab('east')">Ngũ Hành & Thời gian</button>
-          <button class="tab-btn" data-tab="action" onclick="showReadingTab('action')">Kế hoạch hành động</button>
-          <button class="tab-btn" data-tab="trace" onclick="showReadingTab('trace')">Cách suy luận</button>
+          <button class="tab-btn" data-tab="cards" onclick="showReadingTab('cards')">Từng lá (${r.cards.length})</button>
+          <button class="tab-btn" data-tab="east" onclick="showReadingTab('east')">Ngũ Hành</button>
+          <button class="tab-btn" data-tab="action" onclick="showReadingTab('action')">Hành động</button>
+          <button class="tab-btn" data-tab="trace" onclick="showReadingTab('trace')">Mạch luận giải</button>
         </div>
-        <div id="rtab-overview" class="rtab reading-prose sub-panel p-5 sm:p-6"><p>${md(r.intro)}</p>${mdList(r.overview)}${r.caution ? `<p class="!text-xs !text-amber-200/85 !mb-0">${esc(r.caution)}</p>` : ''}</div>
+
+        <div id="rtab-overview" class="rtab reading-prose sub-panel p-5 sm:p-6 space-y-3"><p>${md(r.intro)}</p>${mdList(r.overview)}${r.caution ? `<p class="!text-xs !text-amber-200/85 !mb-0 pt-2 border-t border-white/10">${esc(r.caution)}</p>` : ''}</div>
         <div id="rtab-cards" class="rtab hidden space-y-4">${cardsHtml}${teaHtml}</div>
         <div id="rtab-east" class="rtab hidden reading-prose sub-panel p-5 sm:p-6">${elBars}${mdList(r.east)}</div>
         <div id="rtab-action" class="rtab hidden space-y-4">
@@ -2941,11 +2963,10 @@
           <div class="sub-panel p-5 space-y-3.5"><h5 class="font-display text-gold-200 font-bold"><i class="fa-solid fa-route mr-2 text-pink-300"></i>Lộ trình hành động gợi ý</h5>
             ${r.actions.steps.map((s, i) => `<div class="flex gap-3.5"><span class="w-7 h-7 rounded-full bg-pink-400/20 border border-pink-300/45 text-gold-200 text-xs font-bold flex items-center justify-center shrink-0">${i + 1}</span><div class="reading-prose"><div class="text-xs text-pink-300 font-bold mb-0.5">${esc(s.when)}</div><p class="!mb-0">${md(s.text)}</p></div></div>`).join('')}
           </div>
-          <div class="sub-panel p-5 border-purple-300/25 reading-prose"><h5 class="font-display text-purple-200 font-bold mb-1"><i class="fa-solid fa-feather-pointed mr-2 text-pink-300"></i>Câu hỏi tự vấn</h5><p class="!mb-0 font-serif italic !text-xl !text-gold-200">${esc(r.actions.prompt)}</p></div>
+          <div class="sub-panel p-5 border-purple-300/25 reading-prose"><h5 class="font-display text-purple-200 font-bold mb-1"><i class="fa-solid fa-feather-pointed mr-2 text-pink-300"></i>Câu hỏi tự vấn</h5><p data-summary-point class="!mb-0 font-serif italic !text-lg sm:!text-xl !text-gold-200">${esc(r.actions.prompt)}</p></div>
         </div>
         <div id="rtab-trace" class="rtab hidden sub-panel p-5 sm:p-6 space-y-2.5">
-          <p class="text-xs text-purple-200/70 mb-2">Các bước phân tích được thực hiện cục bộ ngay trên trình duyệt của bạn.</p>
-          ${r.trace.map((t, i) => `<div class="flex gap-3 py-2 border-b border-white/10 last:border-0"><span class="w-6 h-6 rounded-full bg-pink-400/20 text-gold-200 text-xs font-bold flex items-center justify-center shrink-0">${i + 1}</span><div><div class="text-sm font-bold text-gold-200">${esc(t.title)}</div><div class="text-xs sm:text-sm text-purple-100/85 leading-relaxed mt-0.5">${esc(t.result)}</div></div></div>`).join('')}
+          ${r.trace.map((t, i) => `<div class="flex gap-3 py-2.5 border-b border-white/10 last:border-0"><span class="w-6 h-6 rounded-full bg-pink-400/20 text-gold-200 text-xs font-bold flex items-center justify-center shrink-0">${i + 1}</span><div><div class="text-sm font-bold text-gold-200">${esc(t.title)}</div><div class="text-xs sm:text-sm text-purple-100/85 leading-relaxed mt-0.5">${esc(t.result)}</div></div></div>`).join('')}
         </div>`;
       requestAnimationFrame(() => setTimeout(() => {
         const f = $('gauge-fill'); if (f) f.style.width = r.pct + '%';
@@ -3224,6 +3245,7 @@
       if (view === 'naming') renderNamingView();
       if (view === 'birthchart') renderBirthChartView();
       if (view === 'history') renderFullHistoryView();
+      if (view !== 'explore' && typeof stopExploreTimer === 'function') stopExploreTimer();
       if (view === 'explore') initExploreTests();
       if (view === 'profile') renderProfileView();
       updateReadingUnlock();
@@ -4805,35 +4827,49 @@
     // --- PHÁT HIỆN: TEST IQ, BMI (IBM), EQ & STRESS ---
     let activeExploreTestTab = null;
     const IQ_QUESTIONS = [
+      // Bộ 1: Quy luật & Dãy số (10 câu)
       { q: 'Tìm số tiếp theo trong dãy: 2, 6, 12, 20, 30, ?', opts: ['38', '40', '42', '44'], ans: 2, exp: 'Khoảng cách tăng dần +4, +6, +8, +10, +12 → 30 + 12 = 42.' },
       { q: 'Tìm số tiếp theo trong dãy: 3, 9, 27, 81, ?', opts: ['162', '243', '216', '324'], ans: 1, exp: 'Mỗi số sau gấp 3 lần số trước → 81 × 3 = 243.' },
       { q: 'Dãy số: 1, 1, 2, 3, 5, 8, 13, ?', opts: ['18', '20', '21', '24'], ans: 2, exp: 'Dãy Fibonacci: mỗi số bằng tổng 2 số liền trước → 8 + 13 = 21.' },
-      { q: 'Tất cả hoa hồng đều là hoa. Một số hoa nhanh tàn. Kết luận nào CHẮC CHẮN đúng?', opts: ['Tất cả hoa hồng nhanh tàn', 'Không có hoa hồng nào nhanh tàn', 'Không thể khẳng định tất cả hoa hồng nhanh tàn', 'Mọi loài hoa đều là hoa hồng'], ans: 2, exp: '“Một số hoa” không nhất thiết bao gồm toàn bộ hoa hồng, nên không thể khẳng định tất cả hoa hồng đều nhanh tàn.' },
-      { q: 'Hình nào khác loại với các hình còn lại?', opts: ['Tam giác', 'Hình vuông', 'Hình tròn', 'Hình lập phương'], ans: 3, exp: 'Hình lập phương là hình khối 3D, ba hình còn lại đều là hình phẳng 2D.' },
-      { q: '5 máy dệt 5 chiếc áo trong 5 phút. Hỏi 100 máy dệt 100 chiếc áo mất bao lâu?', opts: ['1 phút', '5 phút', '20 phút', '100 phút'], ans: 1, exp: 'Mỗi máy dệt 1 chiếc áo mất 5 phút; 100 máy chạy song song vẫn mất đúng 5 phút.' },
-      { q: 'Tìm chữ cái tiếp theo: A, C, F, J, O, ?', opts: ['S', 'T', 'U', 'V'], ans: 2, exp: 'Khoảng cách vị trí bảng chữ cái tăng dần +2, +3, +4, +5, +6 → O(15) + 6 = U(21).' },
-      { q: 'An cao hơn Bình. Chi thấp hơn Bình. Dũng cao hơn An. Ai thấp nhất?', opts: ['An', 'Bình', 'Chi', 'Dũng'], ans: 2, exp: 'Thứ tự từ cao đến thấp: Dũng > An > Bình > Chi → Chi thấp nhất.' },
-      { q: 'Nếu 2 * 3 = 10; 4 * 5 = 18; 6 * 7 = 26 thì 8 * 9 = ?', opts: ['32', '34', '36', '72'], ans: 1, exp: 'Quy luật: a * b = (a + b) × 2 → (8 + 9) × 2 = 34.' },
-      { q: 'Lúc 3 giờ 00 đúng, góc nhỏ giữa kim giờ và kim phút là bao nhiêu độ?', opts: ['60°', '75°', '90°', '120°'], ans: 2, exp: 'Mỗi khoảng 1 giờ trên mặt đồng hồ bằng 360° / 12 = 30°. Lúc 3 giờ là 3 × 30° = 90°.' },
-      { q: 'Một quyển sách và cây bút giá 110.000đ. Sách đắt hơn bút 100.000đ. Cây bút giá bao nhiêu?', opts: ['5.000đ', '10.000đ', '15.000đ', '20.000đ'], ans: 0, exp: 'Gọi giá bút là x, sách là x + 100.000. Tổng 2x + 100.000 = 110.000 nên x = 5.000đ.' },
-      { q: 'Nếu hôm nay là thứ Ba, 100 ngày nữa là thứ mấy?', opts: ['Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'], ans: 1, exp: '100 chia 7 dư 2; tiến thêm 2 ngày từ thứ Ba là thứ Năm.' },
       { q: 'Tìm số còn thiếu: 4, 9, 19, 39, ?', opts: ['59', '69', '79', '89'], ans: 2, exp: 'Mỗi số nhân 2 rồi cộng 1: 39 × 2 + 1 = 79.' },
-      { q: 'Từ các chữ A, B, C có thể tạo bao nhiêu thứ tự khác nhau nếu dùng cả 3 chữ?', opts: ['3', '6', '9', '12'], ans: 1, exp: 'Có 3 × 2 × 1 = 6 hoán vị.' },
-      { q: 'Một chiếc xe đi 60 km trong 1 giờ 30 phút. Tốc độ trung bình là bao nhiêu?', opts: ['30 km/h', '40 km/h', '45 km/h', '60 km/h'], ans: 1, exp: '1 giờ 30 phút = 1,5 giờ; 60 / 1,5 = 40 km/h.' }
-    ];
-    IQ_QUESTIONS.push(
       { q: 'Tìm số tiếp theo: 5, 8, 14, 23, 35, ?', opts: ['47', '48', '50', '52'], ans: 2, exp: 'Hiệu lần lượt là +3, +6, +9, +12; tiếp theo +15 nên kết quả là 50.' },
       { q: 'Tìm số tiếp theo: 81, 27, 9, 3, ?', opts: ['0', '1', '1.5', '2'], ans: 1, exp: 'Mỗi bước chia cho 3; 3 / 3 = 1.' },
-      { q: 'Một nửa của 2/3 của 90 là bao nhiêu?', opts: ['15', '30', '45', '60'], ans: 1, exp: '2/3 của 90 là 60; một nửa của 60 là 30.' },
+      { q: 'Tìm số tiếp theo trong dãy: 2, 3, 5, 8, 12, 17, ?', opts: ['21', '22', '23', '24'], ans: 2, exp: 'Hiệu tăng dần +1, +2, +3, +4, +5, +6 → 17 + 6 = 23.' },
+      { q: 'Tìm số còn thiếu: (3, 9), (4, 16), (5, 25), (6, ?)', opts: ['30', '32', '36', '42'], ans: 2, exp: 'Số thứ hai bằng bình phương số thứ nhất → 6² = 36.' },
+      { q: 'Nếu 2 * 3 = 10; 4 * 5 = 18; 6 * 7 = 26 thì 8 * 9 = ?', opts: ['32', '34', '36', '72'], ans: 1, exp: 'Quy luật: a * b = (a + b) × 2 → (8 + 9) × 2 = 34.' },
+      { q: 'Dãy ký hiệu lặp lại: ▲ ● ■ ▲ ● ■ ... Ký hiệu thứ 8 là gì?', opts: ['▲', '●', '■', '◆'], ans: 1, exp: 'Chu kỳ gồm 3 ký hiệu; vị trí 8 tương ứng vị trí 2 trong chu kỳ là ●.' },
+
+      // Bộ 2: Suy luận Logic & Ngôn ngữ (10 câu)
+      { q: 'Tất cả hoa hồng đều là hoa. Một số hoa nhanh tàn. Kết luận nào CHẮC CHẮN đúng?', opts: ['Tất cả hoa hồng nhanh tàn', 'Không có hoa hồng nào nhanh tàn', 'Không thể khẳng định tất cả hoa hồng nhanh tàn', 'Mọi loài hoa đều là hoa hồng'], ans: 2, exp: '“Một số hoa” không nhất thiết bao gồm toàn bộ hoa hồng, nên không thể khẳng định tất cả hoa hồng đều nhanh tàn.' },
+      { q: 'Hình nào khác loại với các hình còn lại?', opts: ['Tam giác', 'Hình vuông', 'Hình tròn', 'Hình lập phương'], ans: 3, exp: 'Hình lập phương là hình khối 3D, ba hình còn lại đều là hình phẳng 2D.' },
+      { q: 'Tìm chữ cái tiếp theo: A, C, F, J, O, ?', opts: ['S', 'T', 'U', 'V'], ans: 2, exp: 'Khoảng cách vị trí bảng chữ cái tăng dần +2, +3, +4, +5, +6 → O(15) + 6 = U(21).' },
+      { q: 'An cao hơn Bình. Chi thấp hơn Bình. Dũng cao hơn An. Ai thấp nhất?', opts: ['An', 'Bình', 'Chi', 'Dũng'], ans: 2, exp: 'Thứ tự từ cao đến thấp: Dũng > An > Bình > Chi → Chi thấp nhất.' },
       { q: 'Từ nào gần nghĩa nhất với “khách quan”?', opts: ['Công bằng', 'Vội vàng', 'Cảm tính', 'Mơ hồ'], ans: 0, exp: 'Khách quan là xem xét sự việc dựa trên dữ kiện, hạn chế thiên vị; gần nhất là công bằng.' },
       { q: 'Tất cả chim sẻ đều là chim. Không loài chim nào là động vật có vú. Kết luận nào chắc chắn đúng?', opts: ['Một số chim sẻ là thú', 'Chim sẻ không phải động vật có vú', 'Tất cả động vật có vú là chim', 'Không thể kết luận về chim sẻ'], ans: 1, exp: 'Chim sẻ thuộc nhóm chim, còn chim và động vật có vú không giao nhau theo giả thiết.' },
-      { q: 'Bản đồ tỉ lệ 1:100.000, khoảng cách 3 cm tương ứng ngoài thực tế bao xa?', opts: ['300 m', '1 km', '3 km', '30 km'], ans: 2, exp: '1 cm tương ứng 100.000 cm = 1 km; 3 cm tương ứng 3 km.' },
-      { q: 'Một hình vuông được quay 90 độ quanh tâm. Hình thu được có diện tích thế nào so với ban đầu?', opts: ['Bằng một nửa', 'Gấp đôi', 'Không đổi', 'Không thể xác định'], ans: 2, exp: 'Phép quay giữ nguyên kích thước và diện tích hình.' },
+      { q: 'Nếu hôm nay là thứ Ba, 100 ngày nữa là thứ mấy?', opts: ['Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'], ans: 1, exp: '100 chia 7 dư 2; tiến thêm 2 ngày từ thứ Ba là thứ Năm.' },
       { q: 'Nếu hôm kia là Chủ nhật, ngày kia là thứ mấy?', opts: ['Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu'], ans: 2, exp: 'Hôm kia Chủ nhật → hôm qua thứ Hai → hôm nay thứ Ba → ngày mai thứ Tư → ngày kia thứ Năm.' },
-      { q: 'Dãy ký hiệu lặp lại: ▲ ● ■ ▲ ● ■ ... Ký hiệu thứ 8 là gì?', opts: ['▲', '●', '■', '◆'], ans: 1, exp: 'Chu kỳ gồm 3 ký hiệu; vị trí 8 tương ứng vị trí 2 trong chu kỳ là ●.' }
-    );
-    let iqAnswers = new Array(IQ_QUESTIONS.length).fill(-1);
-    let iqSubmitted = false;
+      { q: 'Nếu A = 1, B = 2, C = 3... Tổng giá trị các chữ cái của từ "CAT" là bao nhiêu?', opts: ['21', '24', '26', '27'], ans: 1, exp: 'C(3) + A(1) + T(20) = 24.' },
+      { q: 'Một hình vuông được quay 90 độ quanh tâm. Hình thu được có diện tích thế nào so với ban đầu?', opts: ['Bằng một nửa', 'Gấp đôi', 'Không đổi', 'Không thể xác định'], ans: 2, exp: 'Phép quay giữ nguyên kích thước và diện tích hình.' },
+
+      // Bộ 3: Toán Tư Duy & Phản Xạ (10 câu)
+      { q: '5 máy dệt 5 chiếc áo trong 5 phút. Hỏi 100 máy dệt 100 chiếc áo mất bao lâu?', opts: ['1 phút', '5 phút', '20 phút', '100 phút'], ans: 1, exp: 'Mỗi máy dệt 1 chiếc áo mất 5 phút; 100 máy chạy song song vẫn mất đúng 5 phút.' },
+      { q: 'Lúc 3 giờ 00 đúng, góc nhỏ giữa kim giờ và kim phút là bao nhiêu độ?', opts: ['60°', '75°', '90°', '120°'], ans: 2, exp: 'Mỗi khoảng 1 giờ trên mặt đồng hồ bằng 360° / 12 = 30°. Lúc 3 giờ là 3 × 30° = 90°.' },
+      { q: 'Một quyển sách và cây bút giá 110.000đ. Sách đắt hơn bút 100.000đ. Cây bút giá bao nhiêu?', opts: ['5.000đ', '10.000đ', '15.000đ', '20.000đ'], ans: 0, exp: 'Gọi giá bút là x, sách là x + 100.000. Tổng 2x + 100.000 = 110.000 nên x = 5.000đ.' },
+      { q: 'Từ các chữ A, B, C có thể tạo bao nhiêu thứ tự khác nhau nếu dùng cả 3 chữ?', opts: ['3', '6', '9', '12'], ans: 1, exp: 'Có 3 × 2 × 1 = 6 hoán vị.' },
+      { q: 'Một chiếc xe đi 60 km trong 1 giờ 30 phút. Tốc độ trung bình là bao nhiêu?', opts: ['30 km/h', '40 km/h', '45 km/h', '60 km/h'], ans: 1, exp: '1 giờ 30 phút = 1,5 giờ; 60 / 1,5 = 40 km/h.' },
+      { q: 'Một nửa của 2/3 của 90 là bao nhiêu?', opts: ['15', '30', '45', '60'], ans: 1, exp: '2/3 của 90 là 60; một nửa của 60 là 30.' },
+      { q: 'Bản đồ tỉ lệ 1:100.000, khoảng cách 3 cm tương ứng ngoài thực tế bao xa?', opts: ['300 m', '1 km', '3 km', '30 km'], ans: 2, exp: '1 cm tương ứng 100.000 cm = 1 km; 3 cm tương ứng 3 km.' },
+      { q: 'Một đồng hồ chạy chậm 4 phút mỗi giờ. Nếu chỉnh đúng lúc 6:00 sáng, lúc 12:00 trưa thực tế đồng hồ chỉ mấy giờ?', opts: ['11:36', '11:40', '11:44', '12:24'], ans: 0, exp: 'Từ 6:00 đến 12:00 là 6 giờ; chậm 6 × 4 = 24 phút → chỉ 11:36.' },
+      { q: 'Một người mua món hàng giá 120.000đ, được giảm 25%. Số tiền phải trả là bao nhiêu?', opts: ['80.000đ', '85.000đ', '90.000đ', '95.000đ'], ans: 2, exp: '25% của 120.000đ là 30.000đ; 120.000 - 30.000 = 90.000đ.' },
+      { q: 'Có 4 người bắt tay nhau một lần với mỗi người còn lại. Tổng cộng có bao nhiêu cái bắt tay?', opts: ['4', '6', '8', '12'], ans: 1, exp: 'Số cặp bắt tay là 4 × 3 / 2 = 6 cái.' }
+    ];
+    const IQ_SETS = {
+      iq1: { title: 'Test IQ · Bài 1: Quy Luật & Dãy Số', desc: '10 câu nhận diện quy luật dãy số, cấp số và phép toán ẩn.', start: 0, count: 10, duration: 360 },
+      iq2: { title: 'Test IQ · Bài 2: Logic & Ngôn Ngữ', desc: '10 câu suy luận tam đoạn luận, thứ tự và tư duy ngôn ngữ.', start: 10, count: 10, duration: 360 },
+      iq3: { title: 'Test IQ · Bài 3: Toán Tư Duy & Phản Xạ', desc: '10 câu đố logic thực tế, tỷ lệ, thời gian và tính nhanh.', start: 20, count: 10, duration: 300 }
+    };
+    let iqAnswersMap = { iq1: Array(10).fill(-1), iq2: Array(10).fill(-1), iq3: Array(10).fill(-1) };
+    let iqSubmittedMap = { iq1: false, iq2: false, iq3: false };
 
     const EQ_QUESTIONS = [
       { pillar: 'Tự nhận thức', q: 'Tôi nhận ra ngay khi cảm xúc của mình bắt đầu thay đổi (vui, buồn, cáu gắt).' },
@@ -5012,51 +5048,263 @@
     let mbtiAnswers = Array(MBTI_QUESTIONS.length).fill(-1);
     let mbtiSubmitted = false;
 
-    const EXPLORE_TESTS = [
-      { id:'iq', title:'Tư duy logic', subtitle:'24 câu · Quy luật và suy luận', icon:'fa-brain', color:'text-gold-300' },
-      { id:'eq', title:'Trí tuệ cảm xúc EQ', subtitle:'24 câu · Tự nhận thức và đồng cảm', icon:'fa-heart-circle-bolt', color:'text-pink-300' },
-      { id:'mbti', title:'Tính cách MBTI', subtitle:'40 câu · 4 cặp xu hướng, hồ sơ chi tiết', icon:'fa-shapes', color:'text-fuchsia-300' },
-      { id:'othersView', title:'Bạn trong mắt người khác', subtitle:'16 câu · Ấn tượng bạn nghĩ mình tạo ra', icon:'fa-eye', color:'text-indigo-300' },
-      { id:'loveLanguage', title:'Ngôn ngữ yêu thương', subtitle:'15 câu · Cách trao và nhận quan tâm', icon:'fa-heart', color:'text-rose-300' },
-      { id:'communicationStyle', title:'Phong cách giao tiếp', subtitle:'16 câu · Cách bạn kết nối với người khác', icon:'fa-comments', color:'text-blue-300' },
-      { id:'attachmentStyle', title:'Xu hướng kết nối', subtitle:'16 câu · Tự phản tư trong quan hệ', icon:'fa-link', color:'text-purple-300' },
-      { id:'vark', title:'Cách tiếp nhận thông tin', subtitle:'12 câu · Hình ảnh, nghe, đọc, thực hành', icon:'fa-lightbulb', color:'text-amber-300' },
-      { id:'bigfive', title:'Tính cách Big Five', subtitle:'10 câu · 5 nhóm đặc điểm', icon:'fa-user-astronaut', color:'text-violet-300' },
-      { id:'disc', title:'Phong cách DISC', subtitle:'8 câu · Xu hướng hành vi', icon:'fa-compass', color:'text-orange-300' },
-      { id:'riasec', title:'Sở thích nghề nghiệp RIASEC', subtitle:'12 câu · 6 nhóm sở thích', icon:'fa-briefcase', color:'text-cyan-300' },
-      { id:'aq', title:'Khả năng thích ứng AQ', subtitle:'10 câu · Ứng phó thử thách', icon:'fa-mountain-sun', color:'text-teal-300' },
-      { id:'stress', title:'Căng thẳng & cân bằng', subtitle:'6 câu · Tự đánh giá gần đây', icon:'fa-spa', color:'text-sky-300' },
-      { id:'bmi', title:'Chỉ số cơ thể BMI', subtitle:'Chiều cao · Cân nặng · BMR', icon:'fa-weight-scale', color:'text-emerald-300' }
+    const EXPLORE_GROUPS = [
+      {
+        id: 'iq_group', title: 'Test IQ & Tư Duy Logic', subtitle: '3 bài · Dãy số, Logic, Toán tư duy · Đồng hồ đếm ngược',
+        icon: 'fa-brain', color: 'text-amber-300',
+        tests: [
+          { id: 'iq1', title: 'Bài 1 · Quy Luật & Dãy Số', subtitle: '10 câu · Cấp số & quy luật ẩn', duration: 360, icon: 'fa-arrow-trend-up', color: 'text-amber-300' },
+          { id: 'iq2', title: 'Bài 2 · Logic & Ngôn Ngữ', subtitle: '10 câu · Tam đoạn luận & ngữ nghĩa', duration: 360, icon: 'fa-puzzle-piece', color: 'text-gold-300' },
+          { id: 'iq3', title: 'Bài 3 · Toán Tư Duy & Phản Xạ', subtitle: '10 câu · Đố thực tế & tính nhanh', duration: 300, icon: 'fa-bolt', color: 'text-pink-300' }
+        ]
+      },
+      {
+        id: 'eq_group', title: 'Cảm Xúc & Tâm Lý', subtitle: '3 bài · Chỉ số EQ, Gắn bó, Cân bằng Stress',
+        icon: 'fa-heart-circle-bolt', color: 'text-pink-300',
+        tests: [
+          { id: 'eq', title: 'Bài 1 · Trí Tuệ Cảm Xúc EQ', subtitle: '10 câu · Tự nhận thức & đồng cảm', duration: 300, icon: 'fa-heart-circle-bolt', color: 'text-pink-300' },
+          { id: 'attachmentStyle', title: 'Bài 2 · Xu Hướng Kết Nối', subtitle: '16 câu · Tự phản tư trong quan hệ', duration: 360, icon: 'fa-link', color: 'text-purple-300' },
+          { id: 'stress', title: 'Bài 3 · Căng Thẳng & Cân Bằng', subtitle: '6 câu · Tự đánh giá 7 ngày qua', duration: 180, icon: 'fa-spa', color: 'text-sky-300' }
+        ]
+      },
+      {
+        id: 'personality_group', title: 'Tính Cách & Tình Yêu', subtitle: '4 bài · MBTI, Big Five, DISC, Ngôn ngữ yêu',
+        icon: 'fa-shapes', color: 'text-fuchsia-300',
+        tests: [
+          { id: 'mbti', title: 'Bài 1 · Trắc Nghiệm MBTI', subtitle: '40 câu · 4 trục tính cách chi tiết', duration: 720, icon: 'fa-shapes', color: 'text-fuchsia-300' },
+          { id: 'bigfive', title: 'Bài 2 · Big Five OCEAN', subtitle: '10 câu · 5 nhóm đặc điểm', duration: 240, icon: 'fa-user-astronaut', color: 'text-violet-300' },
+          { id: 'disc', title: 'Bài 3 · Phong Cách DISC', subtitle: '8 câu · Xu hướng hành vi', duration: 240, icon: 'fa-compass', color: 'text-orange-300' },
+          { id: 'loveLanguage', title: 'Bài 4 · Ngôn Ngữ Yêu Thương', subtitle: '15 câu · Cách trao & nhận quan tâm', duration: 300, icon: 'fa-heart', color: 'text-rose-300' }
+        ]
+      },
+      {
+        id: 'career_group', title: 'Nghề Nghiệp & Giao Tiếp', subtitle: '4 bài · RIASEC, AQ, Giao tiếp, VARK',
+        icon: 'fa-briefcase', color: 'text-cyan-300',
+        tests: [
+          { id: 'riasec', title: 'Bài 1 · Nghề Nghiệp RIASEC', subtitle: '12 câu · 6 nhóm sở thích', duration: 300, icon: 'fa-briefcase', color: 'text-cyan-300' },
+          { id: 'aq', title: 'Bài 2 · Khả Năng Thích Ứng AQ', subtitle: '10 câu · Ứng phó thử thách', duration: 240, icon: 'fa-mountain-sun', color: 'text-teal-300' },
+          { id: 'communicationStyle', title: 'Bài 3 · Phong Cách Giao Tiếp', subtitle: '16 câu · Cách bạn kết nối', duration: 300, icon: 'fa-comments', color: 'text-blue-300' },
+          { id: 'vark', title: 'Bài 4 · Tiếp Nhận Thông Tin VARK', subtitle: '12 câu · Nghe, nhìn, đọc, thực hành', duration: 240, icon: 'fa-lightbulb', color: 'text-amber-300' }
+        ]
+      },
+      {
+        id: 'health_group', title: 'Chỉ Số Cơ Thể & Sức Khỏe', subtitle: '3 bài · BMI/BMR, Eo/Chiều cao WHtR, TDEE',
+        icon: 'fa-weight-scale', color: 'text-emerald-300',
+        tests: [
+          { id: 'bmi', title: 'Bài 1 · Chỉ Số Cơ Thể BMI & BMR', subtitle: 'Chuẩn WHO & Châu Á · Cân nặng lý tưởng', duration: 0, icon: 'fa-weight-scale', color: 'text-emerald-300' },
+          { id: 'whtr', title: 'Bài 2 · Tỷ Lệ Eo / Chiều Cao & Mỡ', subtitle: 'WHtR & Ước tính % mỡ cơ thể', duration: 0, icon: 'fa-ruler', color: 'text-teal-300' },
+          { id: 'tdee', title: 'Bài 3 · Calo TDEE & Lượng Nước', subtitle: 'Nhu cầu năng lượng & nước hằng ngày', duration: 0, icon: 'fa-fire-flame-curved', color: 'text-amber-300' }
+        ]
+      }
     ];
+    const EXPLORE_TESTS = EXPLORE_GROUPS.flatMap(g => g.tests.map(t => ({ ...t, groupId: g.id, groupTitle: g.title })));
+
+    let activeExploreGroupId = null;
+    let exploreTimer = { id: null, testId: null, total: 0, left: 0, paused: false, finished: false };
+
+    function fmtClock(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function stopExploreTimer() {
+      if (exploreTimer.id) { clearInterval(exploreTimer.id); exploreTimer.id = null; }
+    }
+
+    function startExploreTimer(testId, duration) {
+      stopExploreTimer();
+      if (!duration || duration <= 0) {
+        exploreTimer = { id: null, testId: null, total: 0, left: 0, paused: false, finished: false };
+        return;
+      }
+      exploreTimer = { id: null, testId, total: duration, left: duration, paused: false, finished: false };
+      exploreTimer.id = setInterval(() => {
+        if (exploreTimer.paused || exploreTimer.finished) return;
+        exploreTimer.left = Math.max(0, exploreTimer.left - 1);
+        updateExploreTimerUI();
+        if (exploreTimer.left === 0) {
+          exploreTimer.finished = true;
+          stopExploreTimer();
+          autoSubmitTimedTest(testId);
+        }
+      }, 1000);
+    }
+
+    function toggleExploreTimerPause() {
+      if (!exploreTimer.total || exploreTimer.finished) return;
+      exploreTimer.paused = !exploreTimer.paused;
+      updateExploreTimerUI();
+    }
+
+    function isExploreTestDone(tab) {
+      if (IQ_SETS[tab]) return iqSubmittedMap[tab];
+      if (tab === 'eq') return eqSubmitted;
+      if (tab === 'stress') return stressSubmitted;
+      if (tab === 'mbti') return mbtiSubmitted;
+      if (PERSONALITY_TESTS[tab]) return personalitySubmitted[tab];
+      return false;
+    }
+
+    function autoSubmitTimedTest(tab) {
+      showToast('Hết thời gian! Đang tổng hợp kết quả hiện tại của bạn...');
+      if (IQ_SETS[tab]) { iqSubmittedMap[tab] = true; renderExploreTestBody(); scrollExploreResultIntoView(); return; }
+      if (tab === 'eq') { eqSubmitted = true; renderExploreTestBody(); scrollExploreResultIntoView(); return; }
+      if (tab === 'stress') { stressSubmitted = true; renderExploreTestBody(); scrollExploreResultIntoView(); return; }
+      if (tab === 'mbti') { mbtiSubmitted = true; renderExploreTestBody(); scrollExploreResultIntoView(); return; }
+      if (PERSONALITY_TESTS[tab]) { personalitySubmitted[tab] = true; renderExploreTestBody(); scrollExploreResultIntoView(); }
+    }
+
+    function updateExploreTimerUI() {
+      const wrap = $('explore-timer-widget');
+      if (!wrap || !exploreTimer.total) return;
+      const done = isExploreTestDone(exploreTimer.testId) || exploreTimer.finished;
+      const ratio = exploreTimer.total ? exploreTimer.left / exploreTimer.total : 0;
+      const circ = 2 * Math.PI * 22;
+      const offset = circ * (1 - ratio);
+      const ringColor = done ? '#34d399' : ratio <= 0.2 ? '#fb7185' : ratio <= 0.5 ? '#fbbf24' : '#e7c477';
+      const ring = $('explore-timer-ring');
+      const clock = $('explore-timer-clock');
+      const status = $('explore-timer-status');
+      const pauseBtn = $('explore-timer-pause');
+      if (ring) {
+        ring.style.strokeDashoffset = String(offset.toFixed(2));
+        ring.style.stroke = ringColor;
+      }
+      if (clock) {
+        clock.textContent = done && !exploreTimer.finished ? fmtClock(exploreTimer.total - exploreTimer.left) : fmtClock(exploreTimer.left);
+        clock.className = `font-display text-lg font-extrabold tracking-wider ${done ? 'text-emerald-300' : ratio <= 0.2 ? 'text-rose-300 animate-pulse' : 'text-gold-100'}`;
+      }
+      if (status) {
+        status.textContent = done
+          ? (exploreTimer.finished ? 'Hết giờ · Đã chốt bài' : 'Đã nộp bài')
+          : (exploreTimer.paused ? 'Đang tạm dừng' : ratio <= 0.2 ? 'Sắp hết thời gian!' : 'Thời gian còn lại');
+      }
+      if (pauseBtn) {
+        pauseBtn.classList.toggle('hidden', done);
+        pauseBtn.innerHTML = exploreTimer.paused
+          ? '<i class="fa-solid fa-play text-[11px]"></i><span>Tiếp tục</span>'
+          : '<i class="fa-solid fa-pause text-[11px]"></i><span>Tạm dừng</span>';
+      }
+    }
+
+    function renderExploreTimerBanner(testMeta) {
+      if (!testMeta || !testMeta.duration) return '';
+      const circ = (2 * Math.PI * 22).toFixed(2);
+      const done = isExploreTestDone(testMeta.id) || exploreTimer.finished;
+      const ratio = exploreTimer.total ? exploreTimer.left / exploreTimer.total : 1;
+      const offset = (2 * Math.PI * 22 * (1 - ratio)).toFixed(2);
+      const ringColor = done ? '#34d399' : ratio <= 0.2 ? '#fb7185' : ratio <= 0.5 ? '#fbbf24' : '#e7c477';
+      return `
+        <div id="explore-timer-widget" class="sticky top-16 z-30 rounded-2xl bg-[#181129]/95 backdrop-blur-md border border-gold-300/35 px-4 py-2.5 shadow-[0_10px_28px_rgba(0,0,0,0.45)] flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="relative w-12 h-12 shrink-0 flex items-center justify-center">
+              <svg viewBox="0 0 52 52" class="w-12 h-12 -rotate-90" aria-hidden="true">
+                <circle cx="26" cy="26" r="22" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="4"/>
+                <circle id="explore-timer-ring" cx="26" cy="26" r="22" fill="none" stroke="${ringColor}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" style="transition: stroke-dashoffset .8s linear, stroke .3s ease"/>
+              </svg>
+              <i class="fa-regular fa-clock absolute text-xs text-gold-200/85"></i>
+            </div>
+            <div>
+              <div id="explore-timer-status" class="text-[11px] font-bold uppercase tracking-wider text-blush-200/80">${done ? 'Đã nộp bài' : exploreTimer.paused ? 'Đang tạm dừng' : 'Thời gian còn lại'}</div>
+              <div id="explore-timer-clock" class="font-display text-lg font-extrabold tracking-wider ${done ? 'text-emerald-300' : 'text-gold-100'}">${done ? fmtClock(exploreTimer.total - exploreTimer.left) : fmtClock(exploreTimer.left)}</div>
+            </div>
+          </div>
+          <button type="button" id="explore-timer-pause" onclick="toggleExploreTimerPause()" class="${done ? 'hidden ' : ''}inline-flex items-center gap-1.5 rounded-full border border-gold-300/35 bg-void/70 px-3.5 py-1.5 text-xs font-bold text-gold-200 hover:border-gold-300 transition">
+            <i class="fa-solid ${exploreTimer.paused ? 'fa-play' : 'fa-pause'} text-[11px]"></i>
+            <span>${exploreTimer.paused ? 'Tiếp tục' : 'Tạm dừng'}</span>
+          </button>
+        </div>`;
+    }
 
     function initExploreTests() {
+      stopExploreTimer();
+      activeExploreGroupId = null;
       activeExploreTestTab = null;
       renderExploreTestMenu();
     }
     function renderExploreTestMenu() {
+      stopExploreTimer();
       const menu = $('explore-test-menu'), body = $('explore-test-body');
       if (!menu || !body) return;
       menu.classList.remove('hidden'); body.classList.add('hidden');
-      menu.innerHTML = EXPLORE_TESTS.map(test => `<button type="button" onclick="setExploreTestTab('${test.id}')" class="sub-panel p-4 text-left flex items-center gap-3 border border-white/10 hover:border-gold-300/45 hover:bg-mystic/35 transition rounded-2xl"><span class="w-11 h-11 rounded-xl bg-void/80 border border-white/10 flex items-center justify-center text-xl ${test.color}"><i class="fa-solid ${test.icon}"></i></span><span class="min-w-0 flex-1"><strong class="block text-sm text-gold-100">${test.title}</strong><span class="block text-[11px] text-blush-200/65 mt-1">${test.subtitle}</span></span><i class="fa-solid fa-chevron-right text-xs text-gold-300"></i></button>`).join('');
+      menu.innerHTML = EXPLORE_GROUPS.map(group => `
+        <button type="button" onclick="openExploreGroup('${group.id}')" class="sub-panel p-4 text-left flex items-center gap-3.5 border border-white/10 hover:border-gold-300/50 hover:bg-mystic/35 transition rounded-2xl">
+          <span class="w-12 h-12 rounded-2xl bg-void/80 border border-gold-300/25 flex items-center justify-center text-xl ${group.color} shrink-0"><i class="fa-solid ${group.icon}"></i></span>
+          <span class="min-w-0 flex-1">
+            <strong class="block text-sm font-bold text-gold-100">${group.title}</strong>
+            <span class="block text-[11px] text-blush-200/70 mt-1">${group.subtitle}</span>
+          </span>
+          <i class="fa-solid fa-chevron-right text-xs text-gold-300"></i>
+        </button>`).join('');
+    }
+    function openExploreGroup(groupId) {
+      stopExploreTimer();
+      activeExploreGroupId = groupId;
+      activeExploreTestTab = null;
+      const group = EXPLORE_GROUPS.find(g => g.id === groupId);
+      const menu = $('explore-test-menu'), body = $('explore-test-body');
+      if (!group || !menu || !body) return;
+      menu.classList.add('hidden');
+      body.classList.remove('hidden');
+      body.innerHTML = `
+        <button type="button" onclick="backToExploreTests()" class="inline-flex items-center gap-2 text-xs font-bold text-gold-200 hover:text-gold-100 px-3 py-2 rounded-full border border-gold-300/25 bg-void/50">
+          <i class="fa-solid fa-arrow-left"></i>Danh mục Phát hiện
+        </button>
+        <div class="sub-panel p-4 border border-gold-300/25 flex items-center gap-3">
+          <span class="w-11 h-11 rounded-xl bg-void/80 border border-white/10 flex items-center justify-center text-xl ${group.color} shrink-0"><i class="fa-solid ${group.icon}"></i></span>
+          <div>
+            <h4 class="font-display text-lg font-bold text-gold-100">${group.title}</h4>
+            <p class="text-xs text-blush-200/75">${group.subtitle}</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-2.5">
+          ${group.tests.map(test => `
+            <button type="button" onclick="setExploreTestTab('${test.id}')" class="sub-panel p-4 text-left flex items-center gap-3 border border-white/10 hover:border-gold-300/50 hover:bg-mystic/35 transition rounded-2xl">
+              <span class="w-10 h-10 rounded-xl bg-void/80 border border-white/10 flex items-center justify-center text-lg ${test.color} shrink-0"><i class="fa-solid ${test.icon}"></i></span>
+              <span class="min-w-0 flex-1">
+                <strong class="block text-sm text-gold-100">${test.title}</strong>
+                <span class="block text-[11px] text-blush-200/70 mt-0.5">${test.subtitle}</span>
+              </span>
+              <span class="shrink-0 inline-flex items-center gap-1 rounded-full bg-void/75 border border-gold-300/25 px-2.5 py-1 text-[10px] font-bold text-gold-200">
+                ${test.duration ? `<i class="fa-regular fa-clock text-[10px]"></i> ${Math.round(test.duration / 60)}p` : 'Tính nhanh'}
+              </span>
+            </button>`).join('')}
+        </div>`;
     }
     function setExploreTestTab(tab) {
       activeExploreTestTab = tab;
+      const meta = EXPLORE_TESTS.find(t => t.id === tab);
+      if (meta && !activeExploreGroupId) activeExploreGroupId = meta.groupId;
       $('explore-test-menu')?.classList.add('hidden');
       $('explore-test-body')?.classList.remove('hidden');
+      if (meta && meta.duration && !isExploreTestDone(tab)) startExploreTimer(tab, meta.duration);
+      else stopExploreTimer();
       renderExploreTestBody();
     }
-    function backToExploreTests() { activeExploreTestTab = null; renderExploreTestMenu(); }
+    function backToExploreTests() { stopExploreTimer(); activeExploreGroupId = null; activeExploreTestTab = null; renderExploreTestMenu(); }
+    function backToExploreGroup() {
+      stopExploreTimer();
+      if (activeExploreGroupId) openExploreGroup(activeExploreGroupId);
+      else backToExploreTests();
+    }
     function renderExploreTestBody() {
       const box = $('explore-test-body');
       if (!box) return;
-      if (activeExploreTestTab === 'iq') renderIQTest(box);
-      else if (activeExploreTestTab === 'bmi') renderBMITest(box);
-      else if (activeExploreTestTab === 'eq') renderEQTest(box);
-      else if (activeExploreTestTab === 'stress') renderStressTest(box);
-      else if (activeExploreTestTab === 'mbti') renderMBTITest(box);
-      else renderPersonalityIndex(box, activeExploreTestTab);
-      const title = EXPLORE_TESTS.find(test => test.id === activeExploreTestTab)?.title || 'Bài trắc nghiệm';
-      box.insertAdjacentHTML('afterbegin', `<button type="button" onclick="backToExploreTests()" class="inline-flex items-center gap-2 text-xs font-bold text-gold-200 hover:text-gold-100 px-3 py-2 rounded-full border border-gold-300/25 bg-void/50"><i class="fa-solid fa-arrow-left"></i>Danh sách bài test <span class="text-blush-200/60">· ${title}</span></button>`);
+      const tab = activeExploreTestTab;
+      if (IQ_SETS[tab]) renderIQTest(box, tab);
+      else if (tab === 'bmi') renderBMITest(box);
+      else if (tab === 'whtr') renderWHtRTest(box);
+      else if (tab === 'tdee') renderTDEETest(box);
+      else if (tab === 'eq') renderEQTest(box);
+      else if (tab === 'stress') renderStressTest(box);
+      else if (tab === 'mbti') renderMBTITest(box);
+      else renderPersonalityIndex(box, tab);
+
+      const meta = EXPLORE_TESTS.find(test => test.id === tab);
+      const timerHtml = renderExploreTimerBanner(meta);
+      const backBtn = `<button type="button" onclick="backToExploreGroup()" class="inline-flex items-center gap-2 text-xs font-bold text-gold-200 hover:text-gold-100 px-3 py-2 rounded-full border border-gold-300/25 bg-void/50"><i class="fa-solid fa-arrow-left"></i>${meta ? esc(meta.groupTitle) : 'Danh sách'} <span class="text-blush-200/60">· ${meta ? esc(meta.title) : 'Bài test'}</span></button>`;
+      box.insertAdjacentHTML('afterbegin', backBtn + timerHtml);
+      if (isExploreTestDone(tab)) stopExploreTimer();
     }
     function scrollExploreResultIntoView() {
       requestAnimationFrame(() => {
@@ -5076,7 +5324,7 @@
       if (mbtiAnswers.some(a=>a<0)) { showToast('Hãy trả lời đủ 40 câu MBTI nhé!'); return; }
       mbtiSubmitted=true; renderExploreTestBody(); scrollExploreResultIntoView();
     }
-    function resetMBTITest() { mbtiAnswers=Array(MBTI_QUESTIONS.length).fill(-1); mbtiSubmitted=false; renderExploreTestBody(); }
+    function resetMBTITest() { mbtiAnswers=Array(MBTI_QUESTIONS.length).fill(-1); mbtiSubmitted=false; startExploreTimer('mbti', 720); renderExploreTestBody(); }
     function renderMBTITest(box) {
       const axes=['EI','SN','TF','JP'];
       const results=axes.map(axis=>{
@@ -5125,70 +5373,160 @@
     }
     function answerPersonalityTest(kind, qi, value) { if (personalitySubmitted[kind]) return; personalityAnswers[kind][qi] = value; renderExploreTestBody(); }
     function submitPersonalityTest(kind) { const answers=personalityAnswers[kind]; if (answers.some(a=>kind==='disc'?a<0:a<=0)) { showToast('Hãy hoàn thành tất cả câu hỏi trước nhé!'); return; } personalitySubmitted[kind]=true; renderExploreTestBody(); scrollExploreResultIntoView(); }
-    function resetPersonalityTest(kind) { personalityAnswers[kind]=Array(PERSONALITY_TESTS[kind].questions.length).fill(kind==='disc'?-1:0); personalitySubmitted[kind]=false; renderExploreTestBody(); }
+    function resetPersonalityTest(kind) { personalityAnswers[kind]=Array(PERSONALITY_TESTS[kind].questions.length).fill(kind==='disc'?-1:0); personalitySubmitted[kind]=false; const meta=EXPLORE_TESTS.find(t=>t.id===kind); if(meta&&meta.duration) startExploreTimer(kind,meta.duration); renderExploreTestBody(); }
 
-    function selectIQOption(qIdx, optIdx) {
-      if (iqSubmitted) return;
-      iqAnswers[qIdx] = optIdx;
+    function selectIQOption(setKey, qIdx, optIdx) {
+      if (iqSubmittedMap[setKey]) return;
+      iqAnswersMap[setKey][qIdx] = optIdx;
       renderExploreTestBody();
     }
-    function submitIQTest() {
-      if (iqAnswers.some(a => a === -1)) { showToast(`Hãy chọn đáp án cho đủ ${IQ_QUESTIONS.length} câu hỏi IQ nhé!`); return; }
-      iqSubmitted = true;
+    function submitIQTest(setKey) {
+      if (iqAnswersMap[setKey].some(a => a === -1)) { showToast('Hãy chọn đáp án cho đủ 10 câu hỏi nhé!'); return; }
+      iqSubmittedMap[setKey] = true;
+      stopExploreTimer();
       renderExploreTestBody();
       scrollExploreResultIntoView();
     }
-    function resetIQTest() {
-      iqAnswers = new Array(IQ_QUESTIONS.length).fill(-1);
-      iqSubmitted = false;
+    function resetIQTest(setKey) {
+      const meta = IQ_SETS[setKey];
+      iqAnswersMap[setKey] = new Array(meta.count).fill(-1);
+      iqSubmittedMap[setKey] = false;
+      startExploreTimer(setKey, meta.duration);
       renderExploreTestBody();
     }
-    function renderIQTest(box) {
-      const correctCount = iqAnswers.reduce((s, a, i) => s + (a === IQ_QUESTIONS[i].ans ? 1 : 0), 0);
-      const iqScore = Math.round(correctCount / IQ_QUESTIONS.length * 100);
-      const iqTier = iqScore >= 80 ? 'Bạn làm tốt bộ câu hỏi này' : iqScore >= 55 ? 'Bạn làm đúng hơn một nửa bộ câu hỏi' : 'Bộ câu hỏi này còn nhiều dạng cần luyện';
+    function renderIQTest(box, setKey) {
+      const meta = IQ_SETS[setKey] || IQ_SETS.iq1;
+      const items = IQ_QUESTIONS.slice(meta.start, meta.start + meta.count);
+      const answers = iqAnswersMap[setKey];
+      const submitted = iqSubmittedMap[setKey];
+      const correctCount = answers.reduce((s, a, i) => s + (a === items[i].ans ? 1 : 0), 0);
+      const iqScore = Math.round(correctCount / items.length * 100);
+      const iqEst = Math.round(85 + (correctCount / items.length) * 45);
+      const iqTier = iqScore >= 80 ? 'Tư duy sắc bén & chính xác cao' : iqScore >= 60 ? 'Nền tảng logic tốt' : 'Cần luyện thêm nhận diện quy luật';
       const iqAdvice = iqScore >= 80
-        ? 'Bạn xử lý đúng phần lớn câu hỏi. Để thử thách hơn, hãy luyện đề suy luận mới có giới hạn thời gian và kiểm tra cách giải thay vì chỉ ghi nhớ đáp án.'
-        : iqScore >= 55
-          ? 'Bạn đã nắm được một phần quy luật. Xem lại lời giải ở các câu sai, ghi chú dạng câu khiến bạn phân vân rồi luyện thêm các dạng đó trước khi làm lại.'
-          : 'Hãy xem từng lời giải, tự làm lại câu sai khi chưa nhìn đáp án, rồi luyện từng nhóm quy luật số, suy luận và ngôn ngữ. Một lần làm chưa phản ánh năng lực cố định.';
+        ? 'Bạn xử lý nhanh và chính xác phần lớn câu hỏi. Hãy thử sức thêm với các bài còn lại để kiểm tra toàn diện cả 3 nhóm tư duy.'
+        : iqScore >= 60
+          ? 'Bạn nắm khá tốt quy luật chính. Hãy xem lại phần giải thích bên dưới ở những câu sai để hoàn thiện kỹ năng.'
+          : 'Đọc kỹ lời giải từng câu để hiểu quy luật số/logic, sau đó thử làm lại trong thời gian giới hạn.';
       box.innerHTML = `
-        <div class="sub-panel p-4 space-y-2 border border-gold-300/20">
+        <div class="sub-panel p-4 space-y-1.5 border border-gold-300/20">
           <div class="flex items-center justify-between gap-2">
-            <h4 class="font-display text-base font-bold text-gold-200">Trắc Nghiệm Tư Duy Logic (${IQ_QUESTIONS.length} câu)</h4>
-            <span class="text-xs font-bold text-gold-300">${iqAnswers.filter(a => a !== -1).length}/${IQ_QUESTIONS.length} câu</span>
+            <h4 class="font-display text-base font-bold text-gold-200">${meta.title}</h4>
+            <span class="text-xs font-bold text-gold-300">${answers.filter(a => a !== -1).length}/${items.length} câu</span>
           </div>
-          <p class="text-xs text-blush-200/80">24 câu suy luận số, ngôn ngữ, quy luật và logic. Kết quả là tỷ lệ đúng của bộ câu hỏi này, không quy đổi thành điểm IQ chuẩn hóa.</p>
+          <p class="text-xs text-blush-200/80">${meta.desc}</p>
         </div>
-        ${iqSubmitted ? `
+        ${submitted ? `
           <div class="sub-panel result-summary p-4 border border-gold-300/45 bg-mystic/30 space-y-2 text-center fade-up scroll-mt-24">
-            <div class="text-xs font-bold text-gold-300 uppercase">Kết quả bộ suy luận</div>
-            <div class="font-display text-4xl font-bold text-gold-200">${iqScore}%</div>
-            <div class="text-sm font-bold text-emerald-300">${iqTier} · Đúng ${correctCount}/${IQ_QUESTIONS.length} câu</div>
-            <p class="text-xs text-purple-100/90 leading-relaxed"><strong class="text-gold-300">Gợi ý theo kết quả:</strong> ${iqAdvice}</p>
-            <p class="text-[11px] text-blush-200/70">Bài tự luyện không được chuẩn hóa theo độ tuổi, thời gian làm hay mẫu dân số; vì vậy không thể kết luận chỉ số IQ cá nhân.</p>
-            <button type="button" onclick="resetIQTest()" class="mt-2 px-5 py-2 rounded-full bg-void/80 border border-gold-300/40 text-xs font-bold text-gold-200">Làm lại bài test</button>
+            <div class="text-xs font-bold text-gold-300 uppercase">Kết quả bài test</div>
+            <div class="font-display text-4xl font-bold text-gold-200">${iqScore}% <span class="text-lg text-pink-200">(~${iqEst} IQ)</span></div>
+            <div class="text-sm font-bold text-emerald-300">${iqTier} · Đúng ${correctCount}/${items.length} câu</div>
+            <p class="text-xs text-purple-100/90 leading-relaxed"><strong class="text-gold-300">Nhận xét:</strong> ${iqAdvice}</p>
+            <button type="button" onclick="resetIQTest('${setKey}')" class="mt-2 px-5 py-2 rounded-full bg-void/80 border border-gold-300/40 text-xs font-bold text-gold-200">Làm lại bài này</button>
           </div>` : ''}
         <div class="space-y-3">
-          ${IQ_QUESTIONS.map((item, qi) => `
+          ${items.map((item, qi) => `
             <div class="sub-panel p-4 space-y-2.5 border border-white/10">
               <div class="text-xs sm:text-sm font-bold text-gold-200">Câu ${qi + 1}: ${esc(item.q)}</div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 ${item.opts.map((opt, oi) => {
-                  const chosen = iqAnswers[qi] === oi;
-                  const isRight = iqSubmitted && oi === item.ans;
-                  const isWrong = iqSubmitted && chosen && oi !== item.ans;
+                  const chosen = answers[qi] === oi;
+                  const isRight = submitted && oi === item.ans;
+                  const isWrong = submitted && chosen && oi !== item.ans;
                   const cls = isRight ? 'border-emerald-400 bg-emerald-400/20 text-emerald-200'
                     : isWrong ? 'border-rose-400 bg-rose-400/20 text-rose-200'
                     : chosen ? 'border-gold-300 bg-mystic/60 text-gold-200'
                     : 'border-white/10 bg-void/70 text-purple-100/85 hover:border-gold-300/40';
-                  return `<button type="button" onclick="selectIQOption(${qi}, ${oi})" class="px-3.5 py-2.5 rounded-xl border text-left text-xs font-semibold transition ${cls}">${String.fromCharCode(65 + oi)}. ${esc(opt)}</button>`;
+                  return `<button type="button" onclick="selectIQOption('${setKey}', ${qi}, ${oi})" class="px-3.5 py-2.5 rounded-xl border text-left text-xs font-semibold transition ${cls}">${String.fromCharCode(65 + oi)}. ${esc(opt)}</button>`;
                 }).join('')}
               </div>
-              ${iqSubmitted ? `<p class="text-xs text-blush-200/85 pt-1 border-t border-white/10"><strong class="text-gold-300">Giải thích:</strong> ${esc(item.exp)}</p>` : ''}
+              ${submitted ? `<p class="text-xs text-blush-200/85 pt-1 border-t border-white/10"><strong class="text-gold-300">Giải thích:</strong> ${esc(item.exp)}</p>` : ''}
             </div>`).join('')}
         </div>
-        ${!iqSubmitted ? `<button type="button" onclick="submitIQTest()" class="w-full py-3 rounded-full bg-gold-300 text-void font-display font-bold text-sm hover:brightness-105 transition">Chấm điểm IQ ngay</button>` : ''}`;
+        ${!submitted ? `<button type="button" onclick="submitIQTest('${setKey}')" class="w-full py-3 rounded-full bg-gold-300 text-void font-display font-bold text-sm hover:brightness-105 transition">Chấm điểm bài này</button>` : ''}`;
+    }
+
+    function calcWHtRResult() {
+      const waist = parseFloat($('whtr-waist')?.value) || 0;
+      const height = parseFloat($('whtr-height')?.value) || 0;
+      const weight = parseFloat($('whtr-weight')?.value) || 0;
+      const age = parseFloat($('whtr-age')?.value) || 23;
+      const sex = $('whtr-sex')?.value || 'male';
+      const out = $('whtr-result-box');
+      if (!out || waist < 40 || height < 100 || weight < 25) return;
+      const ratio = waist / height;
+      const bmi = weight / Math.pow(height / 100, 2);
+      const bodyFat = Math.max(4, Math.min(55, 1.2 * bmi + 0.23 * age - 10.8 * (sex === 'male' ? 1 : 0) - 5.4));
+      const cat = ratio < 0.40 ? { t: 'Thiếu cân / Eo quá nhỏ', c: 'text-sky-300', desc: 'Tỷ lệ vòng eo thấp, cần chú ý dinh dưỡng đầy đủ.' }
+        : ratio < 0.50 ? { t: 'Lý tưởng & Khỏe mạnh', c: 'text-emerald-300', desc: 'Tỷ lệ eo/chiều cao nằm trong ngưỡng an toàn (< 0.50), ít nguy cơ mỡ nội tạng.' }
+        : ratio < 0.60 ? { t: 'Cảnh báo tích mỡ vùng bụng', c: 'text-amber-300', desc: 'Nên kết hợp đi bộ nhanh và giảm tinh bột tinh chế để đưa tỷ lệ về dưới 0.50.' }
+        : { t: 'Nguy cơ mỡ nội tạng cao', c: 'text-rose-300', desc: 'Tỷ lệ ≥ 0.60 cảnh báo nguy cơ chuyển hóa; nên điều chỉnh chế độ ăn và vận động đều đặn.' };
+      out.innerHTML = `
+        <div class="sub-panel result-summary p-4 border border-teal-300/35 bg-mystic/30 space-y-2.5 fade-up">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div><div class="text-xs text-teal-200 font-bold uppercase">Tỷ lệ Eo / Chiều cao (WHtR)</div><div class="font-display text-4xl font-bold text-gold-200">${ratio.toFixed(2)}</div></div>
+            <div class="text-right"><span class="text-sm font-extrabold ${cat.c}">${cat.t}</span><div class="text-xs text-blush-200/80 mt-0.5">Ước tính % mỡ (Deurenberg): <strong class="text-gold-200">${bodyFat.toFixed(1)}%</strong></div></div>
+          </div>
+          <p class="text-xs text-purple-100/90 leading-relaxed">${cat.desc}</p>
+        </div>`;
+    }
+    function renderWHtRTest(box) {
+      box.innerHTML = `
+        <div class="sub-panel p-4 space-y-3 border border-teal-300/25">
+          <h4 class="font-display text-base font-bold text-gold-200">Tỷ Lệ Eo / Chiều Cao (WHtR) &amp; % Mỡ Cơ Thể</h4>
+          <p class="text-xs text-blush-200/80">Công thức chuẩn đánh giá mỡ nội tạng (WHtR = Vòng eo / Chiều cao, ngưỡng an toàn &lt; 0.50) &amp; Deurenberg.</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <div><label class="text-[11px] text-blush-200/80 block mb-1">Vòng eo (cm)</label><input type="number" id="whtr-waist" value="76" oninput="calcWHtRResult()" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"></div>
+            <div><label class="text-[11px] text-blush-200/80 block mb-1">Chiều cao (cm)</label><input type="number" id="whtr-height" value="170" oninput="calcWHtRResult()" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"></div>
+            <div><label class="text-[11px] text-blush-200/80 block mb-1">Cân nặng (kg)</label><input type="number" id="whtr-weight" value="62" oninput="calcWHtRResult()" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"></div>
+            <div><label class="text-[11px] text-blush-200/80 block mb-1">Tuổi</label><input type="number" id="whtr-age" value="23" oninput="calcWHtRResult()" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"></div>
+            <div class="col-span-2 sm:col-span-2"><label class="text-[11px] text-blush-200/80 block mb-1">Giới tính</label><select id="whtr-sex" onchange="calcWHtRResult()" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"><option value="male">Nam</option><option value="female">Nữ</option></select></div>
+          </div>
+        </div>
+        <div id="whtr-result-box"></div>`;
+      calcWHtRResult();
+    }
+
+    function calcTDEEResult() {
+      const h = parseFloat($('tdee-height')?.value) || 0;
+      const w = parseFloat($('tdee-weight')?.value) || 0;
+      const age = parseFloat($('tdee-age')?.value) || 23;
+      const sex = $('tdee-sex')?.value || 'male';
+      const act = parseFloat($('tdee-act')?.value) || 1.375;
+      const out = $('tdee-result-box');
+      if (!out || h < 100 || w < 25) return;
+      const bmr = 10 * w + 6.25 * h - 5 * age + (sex === 'male' ? 5 : -161);
+      const tdee = Math.round(bmr * act);
+      const waterL = (w * 0.035).toFixed(2);
+      out.innerHTML = `
+        <div class="sub-panel result-summary p-4 border border-amber-300/35 bg-mystic/30 space-y-3 fade-up">
+          <div class="text-center">
+            <div class="text-xs text-amber-200 font-bold uppercase">Năng lượng duy trì (TDEE)</div>
+            <div class="font-display text-4xl font-bold text-gold-200">${tdee} <span class="text-base text-blush-200">kcal/ngày</span></div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="rounded-xl bg-void/70 p-2.5 border border-white/10"><div class="text-[10px] text-sky-200">Giảm mỡ nhẹ</div><div class="font-bold text-gold-100 mt-0.5">${Math.max(1200, tdee - 350)} kcal</div></div>
+            <div class="rounded-xl bg-void/70 p-2.5 border border-white/10"><div class="text-[10px] text-emerald-200">Tăng cơ</div><div class="font-bold text-gold-100 mt-0.5">${tdee + 300} kcal</div></div>
+            <div class="rounded-xl bg-void/70 p-2.5 border border-white/10"><div class="text-[10px] text-cyan-200">Nước uống</div><div class="font-bold text-gold-100 mt-0.5">${waterL} Lít</div></div>
+          </div>
+          <p class="text-xs text-purple-100/85">BMR nền (Mifflin-St Jeor): <strong class="text-gold-200">${Math.round(bmr)} kcal/ngày</strong>.</p>
+        </div>`;
+    }
+    function renderTDEETest(box) {
+      box.innerHTML = `
+        <div class="sub-panel p-4 space-y-3 border border-amber-300/25">
+          <h4 class="font-display text-base font-bold text-gold-200">Tính Calo TDEE &amp; Lượng Nước Hằng Ngày</h4>
+          <p class="text-xs text-blush-200/80">Tính lượng calo tiêu thụ thực tế theo mức vận động (Mifflin-St Jeor) và lượng nước chuẩn theo cân nặng.</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div><label class="text-[11px] text-blush-200/80 block mb-1">Chiều cao (cm)</label><input type="number" id="tdee-height" value="170" oninput="calcTDEEResult()" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"></div>
+            <div><label class="text-[11px] text-blush-200/80 block mb-1">Cân nặng (kg)</label><input type="number" id="tdee-weight" value="62" oninput="calcTDEEResult()" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"></div>
+            <div><label class="text-[11px] text-blush-200/80 block mb-1">Tuổi</label><input type="number" id="tdee-age" value="23" oninput="calcTDEEResult()" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"></div>
+            <div><label class="text-[11px] text-blush-200/80 block mb-1">Giới tính</label><select id="tdee-sex" onchange="calcTDEEResult()" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"><option value="male">Nam</option><option value="female">Nữ</option></select></div>
+            <div class="col-span-2"><label class="text-[11px] text-blush-200/80 block mb-1">Mức độ vận động</label><select id="tdee-act" onchange="calcTDEEResult()" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"><option value="1.2">Ít vận động (ngồi văn phòng)</option><option value="1.375" selected>Vận động nhẹ (1–3 buổi/tuần)</option><option value="1.55">Vận động vừa (3–5 buổi/tuần)</option><option value="1.725">Năng động (6–7 buổi/tuần)</option><option value="1.9">Vận động cường độ cao</option></select></div>
+          </div>
+        </div>
+        <div id="tdee-result-box"></div>`;
+      calcTDEEResult();
     }
 
     function calcBMIResult() {
@@ -5268,7 +5606,7 @@
       if (eqAnswers.some(a => a === 0)) { showToast(`Hãy đánh giá đủ ${EQ_QUESTIONS.length} câu hỏi EQ nhé!`); return; }
       eqSubmitted = true; renderExploreTestBody(); scrollExploreResultIntoView();
     }
-    function resetEQTest() { eqAnswers = new Array(EQ_QUESTIONS.length).fill(0); eqSubmitted = false; renderExploreTestBody(); }
+    function resetEQTest() { eqAnswers = new Array(EQ_QUESTIONS.length).fill(0); eqSubmitted = false; startExploreTimer('eq', 300); renderExploreTestBody(); }
     function renderEQTest(box) {
       const sum = eqAnswers.reduce((s, v) => s + v, 0);
       const eqPct = Math.round((sum / (EQ_QUESTIONS.length * 5)) * 100);
@@ -5322,7 +5660,7 @@
       if (stressAnswers.some(a => a === -1)) { showToast('Hãy trả lời đủ 6 câu hỏi nhé!'); return; }
       stressSubmitted = true; renderExploreTestBody(); scrollExploreResultIntoView();
     }
-    function resetStressTest() { stressAnswers = new Array(STRESS_QUESTIONS.length).fill(-1); stressSubmitted = false; renderExploreTestBody(); }
+    function resetStressTest() { stressAnswers = new Array(STRESS_QUESTIONS.length).fill(-1); stressSubmitted = false; startExploreTimer('stress', 180); renderExploreTestBody(); }
     function renderStressTest(box) {
       const score = stressAnswers.reduce((s, v) => s + Math.max(0, v), 0); // 0..18
       const status = score <= 5 ? { t: 'Tâm trí Thư thái & Cân bằng', c: 'text-emerald-300', desc: 'Bạn đang kiểm soát nhịp sống rất tốt. Tiếp tục duy trì giấc ngủ đều và khoảng nghỉ nhỏ trong ngày.' }
@@ -5520,20 +5858,16 @@
         $('full-history-list').innerHTML = h.length ? h.map((x, idx) => `
           <div class="sub-panel p-3.5 space-y-1 border border-gold-300/20">
             <div class="flex items-center justify-between text-[11px] text-blush-200/75">
-              <span>${new Date(x.ts).toLocaleString('vi-VN')}</span>
-              <button type="button" onclick="deleteHistoryItem(${idx})" class="text-rose-300 text-xs" title="Xóa"><i class="fa-solid fa-trash"></i></button>
+              <span>${new Date(x.ts).toLocaleString('vi-VN')} · ${esc(x.spread || x.topic || 'Tarot')}</span>
+              <button type="button" onclick="deleteHistoryItem(${idx})" class="text-rose-300 hover:text-rose-200" aria-label="Xóa mục"><i class="fa-solid fa-trash-can"></i></button>
             </div>
-            <div class="text-sm font-bold text-gold-200">${esc(x.q)}</div>
-            <div class="text-xs text-blush-200">${esc(x.topic)} · ${esc(x.spread)}</div>
-            <div class="text-xs text-gold-200/80">${(x.cards || []).map(esc).join(' • ')}</div>
-            ${x.summary ? `<div class="text-xs text-blush-200/75 italic">${esc(plain(x.summary))}</div>` : ''}
-          </div>`).join('') : '<p class="text-sm text-blush-200/70 text-center py-8">Chưa có phiên đọc nào được lưu.</p>';
+            <div class="text-sm font-bold text-gold-200">${esc(x.q || 'Trải bài Tarot')}</div>
+            <div class="text-xs text-purple-100/85">${esc(x.verdict || '')}${x.pct ? ` (${x.pct}/100)` : ''}</div>
+            ${x.cards && x.cards.length ? `<div class="text-[11px] text-blush-200/75">${x.cards.map(esc).join(' · ')}</div>` : ''}
+          </div>`).join('')
+          : '<p class="text-xs text-blush-200/70 text-center py-6">Chưa có lịch sử trải bài nào.</p>';
       }
     }
-    function openHistoryModal() { switchView('history'); }
-    function clearHistory() { confirmClearHistory(); }
-
-    let activeLibraryFilter = 'all';
     const LIBRARY_TAROT_DECK = [...MAJOR_ARCANA, ...MINOR_ARCANA.filter(c => c.numVal <= 4)];
     const LIB_TABS = [['all', 'Tarot (38)'], ['major', 'Ẩn Chính (22)'], ['minor', 'Ẩn Phụ (16)'], ['wands', 'Bộ Gậy'], ['cups', 'Bộ Cốc'], ['swords', 'Bộ Kiếm'], ['pentacles', 'Bộ Tiền'], ['tea', 'Bài Trà (30)']];
     function renderLibTabs() {
@@ -5855,19 +6189,87 @@
       }
     }
 
+    let activeDatePickerInput = null;
+    let datePickerView = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+    let datePickerSelection = null;
+    const VI_MONTHS = ['Tháng 1','Tháng 2','Tháng 3','Tháng 4','Tháng 5','Tháng 6','Tháng 7','Tháng 8','Tháng 9','Tháng 10','Tháng 11','Tháng 12'];
+    function parsePickerDate(value) {
+      if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+      const [y,m,d]=value.split('-').map(Number);
+      return new Date(y,m-1,d);
+    }
+    function pickerISODate(date) { return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`; }
+    function openDatePicker(input) {
+      activeDatePickerInput=input;
+      const current=parsePickerDate(input.value) || new Date();
+      datePickerSelection=new Date(current.getFullYear(),current.getMonth(),current.getDate());
+      datePickerView=new Date(current.getFullYear(),current.getMonth(),1);
+      renderDatePicker();
+    }
+    function moveDatePickerMonth(delta) { datePickerView=new Date(datePickerView.getFullYear(),datePickerView.getMonth()+delta,1); renderDatePicker(); }
+    function setDatePickerMonth(month) { datePickerView=new Date(datePickerView.getFullYear(),Number(month),1); renderDatePicker(); }
+    function setDatePickerYear(year) { datePickerView=new Date(Number(year),datePickerView.getMonth(),1); renderDatePicker(); }
+    function selectPickerDay(day) { datePickerSelection=new Date(datePickerView.getFullYear(),datePickerView.getMonth(),day); renderDatePicker(); }
+    function renderDatePicker() {
+      let modal=document.getElementById('custom-date-picker');
+      if (!modal) {
+        modal=document.createElement('div'); modal.id='custom-date-picker'; modal.className='date-picker-backdrop'; modal.setAttribute('role','presentation');
+        modal.addEventListener('click',event=>{if(event.target===modal)closeDatePicker(false);});
+        document.body.appendChild(modal);
+      }
+      const y=datePickerView.getFullYear(), m=datePickerView.getMonth();
+      const selected=datePickerSelection;
+      const startOffset=(new Date(y,m,1).getDay()+6)%7;
+      const daysInMonth=new Date(y,m+1,0).getDate();
+      const current=new Date();
+      const years=Array.from({length:131},(_,i)=>current.getFullYear()+5-i);
+      const cells=Array.from({length:startOffset},()=>'<span></span>');
+      for(let day=1;day<=daysInMonth;day++){
+        const isSelected=!!selected&&selected.getFullYear()===y&&selected.getMonth()===m&&selected.getDate()===day;
+        const isToday=current.getFullYear()===y&&current.getMonth()===m&&current.getDate()===day;
+        cells.push(`<button type="button" onclick="selectPickerDay(${day})" aria-pressed="${isSelected}" class="date-picker-day ${isSelected?'selected':''} ${isToday?'today':''}">${day}</button>`);
+      }
+      modal.innerHTML=`<section class="date-picker-card" role="dialog" aria-modal="true" aria-labelledby="date-picker-title"><header class="p-5 pb-3 flex items-start justify-between gap-3"><div><div class="text-[10px] uppercase tracking-[.2em] text-gold-300">Lịch ngày sinh</div><h2 id="date-picker-title" class="font-display text-xl font-bold text-gold-100 mt-1">Chọn ngày sinh</h2><p class="text-xs text-blush-200/70 mt-1">Chạm vào ngày bạn muốn chọn</p></div><button type="button" onclick="closeDatePicker(false)" aria-label="Đóng lịch" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 text-blush-100"><i class="fa-solid fa-xmark"></i></button></header><div class="px-5 pb-5 space-y-4"><div class="flex items-center justify-between gap-2"><button type="button" onclick="moveDatePickerMonth(-1)" aria-label="Tháng trước" class="w-10 h-10 rounded-xl border border-gold-300/20 bg-void/60 text-gold-200"><i class="fa-solid fa-chevron-left"></i></button><div class="flex items-center gap-2"><select aria-label="Tháng" onchange="setDatePickerMonth(this.value)" class="date-picker-select">${VI_MONTHS.map((month,i)=>`<option value="${i}" ${i===m?'selected':''}>${month}</option>`).join('')}</select><select aria-label="Năm" onchange="setDatePickerYear(this.value)" class="date-picker-select">${years.map(year=>`<option value="${year}" ${year===y?'selected':''}>${year}</option>`).join('')}</select></div><button type="button" onclick="moveDatePickerMonth(1)" aria-label="Tháng sau" class="w-10 h-10 rounded-xl border border-gold-300/20 bg-void/60 text-gold-200"><i class="fa-solid fa-chevron-right"></i></button></div><div class="grid grid-cols-7 gap-1 text-center"><span class="text-[10px] font-bold text-blush-200/55 py-1">T2</span><span class="text-[10px] font-bold text-blush-200/55 py-1">T3</span><span class="text-[10px] font-bold text-blush-200/55 py-1">T4</span><span class="text-[10px] font-bold text-blush-200/55 py-1">T5</span><span class="text-[10px] font-bold text-blush-200/55 py-1">T6</span><span class="text-[10px] font-bold text-blush-200/55 py-1">T7</span><span class="text-[10px] font-bold text-pink-200/75 py-1">CN</span>${cells.join('')}</div><div class="flex items-center justify-between gap-2 pt-1"><button type="button" onclick="setPickerToday()" class="min-h-11 px-3 rounded-full border border-gold-300/25 text-xs font-bold text-gold-200"><i class="fa-regular fa-calendar-check mr-1"></i>Hôm nay</button><div class="flex gap-2"><button type="button" onclick="closeDatePicker(false)" class="min-h-11 px-4 rounded-full border border-white/15 text-xs font-bold text-blush-200">Hủy</button><button type="button" onclick="closeDatePicker(true)" class="min-h-11 px-5 rounded-full bg-gradient-to-r from-amber-200 via-gold-300 to-pink-200 text-xs font-extrabold text-void shadow-lg">Xác nhận</button></div></div></div></section>`;
+      modal.classList.remove('hidden'); modal.style.display='flex'; document.body.classList.add('overflow-hidden');
+      modal.querySelector('button[aria-label="Đóng lịch"]')?.focus();
+    }
+    function setPickerToday() { const today=new Date(); datePickerSelection=new Date(today.getFullYear(),today.getMonth(),today.getDate()); datePickerView=new Date(today.getFullYear(),today.getMonth(),1); renderDatePicker(); }
+    function closeDatePicker(commit) {
+      const modal=document.getElementById('custom-date-picker');
+      if (commit&&activeDatePickerInput&&datePickerSelection) {
+        activeDatePickerInput.value=pickerISODate(datePickerSelection);
+        activeDatePickerInput.dispatchEvent(new Event('input',{bubbles:true}));
+        activeDatePickerInput.dispatchEvent(new Event('change',{bubbles:true}));
+      }
+      if(modal){modal.classList.add('hidden');modal.style.display='none';}
+      document.body.classList.remove('overflow-hidden');
+      if(activeDatePickerInput){const input=activeDatePickerInput;activeDatePickerInput=null;input.blur();}
+    }
+    document.addEventListener('click',event=>{
+      const input=event.target.closest?.('input[type="date"]');
+      if(!input)return;
+      event.preventDefault(); event.stopPropagation();
+      openDatePicker(input);
+    },true);
+    document.addEventListener('keydown',event=>{
+      const input=event.target.closest?.('input[type="date"]');
+      if(input&&['Enter',' '].includes(event.key)){event.preventDefault();openDatePicker(input);}
+      if(event.key==='Escape')closeDatePicker(false);
+    },true);
+
     const SUMMARY_TARGETS = [
-      '#ai-reading-content', '#daily-meaning-box', '#horoscope-content-box', '#compat-result-box',
+      '#ai-reading-content', '#horoscope-content-box', '#compat-result-box',
       '#birthchart-result-box', '#tuvi-chart-result', '#naming-result-box', '#naming-suggestions', '#naming-selected-detail',
-      '#zodiac-detail-box', '#tea-reading-result', '#revealed-cards-grid', '#revealed-tea-grid',
+      '#zodiac-detail-box', '#tea-reading-result', '#revealed-tea-grid',
       '#explore-test-body .result-summary', '#que-result-card'
     ];
     const SUMMARY_CONTEXT = {
-      'ai-reading-content':['Thông điệp Tarot','fa-wand-magic-sparkles'], 'daily-meaning-box':['Tarot hằng ngày','fa-sun'],
+      'ai-reading-content':['Thông điệp Tarot','fa-wand-magic-sparkles'],
       'horoscope-content-box':['Tử vi hằng ngày','fa-star-and-crescent'], 'compat-result-box':['Độ tương thích','fa-heart'],
       'birthchart-result-box':['Bản đồ Thần số học','fa-compass'], 'tuvi-chart-result':['Lá số Tử Vi','fa-scroll'],
       'naming-result-box':['Đặt tên Thần số học','fa-signature'], 'naming-suggestions':['Gợi ý tên','fa-wand-magic-sparkles'],
       'naming-selected-detail':['Phân tích tên','fa-signature'], 'zodiac-detail-box':['Cung Hoàng Đạo','fa-star-and-crescent'],
-      'tea-reading-result':['Bài Trà','fa-mug-hot'], 'revealed-cards-grid':['Trải bài Tarot','fa-clone'],
+      'tea-reading-result':['Bài Trà','fa-mug-hot'],
       'revealed-tea-grid':['Trải bài Trà','fa-mug-saucer'], 'que-result-card':['Kết quả gieo quẻ','fa-scroll']
     };
     function getSummaryContext(root) {
@@ -5879,24 +6281,24 @@
         if (root.querySelector('[data-summary-ui]')) return;
         const text = (root.innerText || '').replace(/\s+/g,' ').trim();
         if (text.length < 140) return;
-        const [context, icon] = getSummaryContext(root);
+        const [context] = getSummaryContext(root);
         const wrap = document.createElement('div');
         wrap.dataset.summaryUi = 'true';
         wrap.className = 'summary-trigger-row';
-        wrap.innerHTML = `<button type="button" onclick="openKeySummary(this)" aria-haspopup="dialog" aria-label="Tóm tắt ý chính: ${context}" class="summary-trigger"><i class="fa-solid ${icon} text-base"></i><span>Tóm tắt ý chính</span></button>`;
+        wrap.innerHTML = `<button type="button" onclick="openKeySummary(this)" aria-haspopup="dialog" aria-label="Tóm tắt ý chính: ${context}" class="summary-trigger"><i class="fa-solid fa-gamepad text-base"></i><span>Tóm tắt ý chính</span></button>`;
         root.insertBefore(wrap, root.firstChild);
       }));
     }
     function getSummaryPoints(root) {
-      const excluded = /^(làm lại|xem kết quả|giải thích:|lưu ý:|bài tự|các bài test|hãy chọn|chọn mức|bấm để|nhấn để)/i;
-      const disclaimer = /(không thay thế|không phải (là )?(bài|công cụ|phép đo)|mang tính tham khảo|không được chuẩn hóa)/i;
+      const excluded = /^(làm lại|xem kết quả|giải thích:|lưu ý:|bài tự|các bài test|hãy chọn|chọn mức|bấm để|nhấn để|chọn ngày)/i;
+      const boilerplate = /(cục bộ|trình duyệt|trên thiết bị|tự động đối chiếu|tính từ ý nghĩa từng lá|không thay thế|không phải (là )?(bài|công cụ|phép đo)|mang tính tham khảo|không được chuẩn hóa|tối đa \d+ ý|nhập đầy đủ họ tên)/i;
       const points = [], seen = new Set();
       const add = raw => {
         let value = (raw || '').replace(/\s+/g,' ').trim();
-        if (value.length < 28 || excluded.test(value) || disclaimer.test(value)) return;
-        if (value.length > 155) {
-          const sentence = value.slice(0,155).split(/(?<=[.!?])\s+/u)[0].trim();
-          value = sentence.length >= 45 ? sentence : `${value.slice(0,150).replace(/\s+\S*$/,'').trim()}…`;
+        if (value.length < 18 || excluded.test(value) || boilerplate.test(value)) return;
+        if (value.length > 165) {
+          const sentence = value.slice(0,165).split(/(?<=[.!?])\s+/u)[0].trim();
+          value = sentence.length >= 40 ? sentence : `${value.slice(0,160).replace(/\s+\S*$/,'').trim()}…`;
         }
         const key = value.toLocaleLowerCase('vi-VN');
         if (!seen.has(key)) { seen.add(key); points.push(value); }
@@ -5905,19 +6307,17 @@
         if (!node.closest('[data-summary-ui],button,script,style,[aria-hidden="true"]')) add(node.innerText || node.textContent);
       });
 
-      // Keep a score or headline result when the section has one.
       const metric = root.querySelector('.text-4xl,.text-3xl');
-      if (metric && !metric.closest('[data-summary-ui]')) {
+      if (points.length < 4 && metric && !metric.closest('[data-summary-ui],.hidden')) {
         const context = metric.closest('.text-center') || metric.parentElement;
         const lines = (context?.innerText || '').split(/\n+/).map(s => s.trim()).filter(Boolean).slice(0,3);
         if (lines.length > 1) add(lines.join(' · '));
       }
 
-      // Sample meaningful text across the whole section so the summary covers its beginning, middle, and end.
       const paragraphs = [...root.querySelectorAll('p,li')]
-        .filter(node => !node.closest('[data-summary-ui],button,script,style,[aria-hidden="true"]'))
+        .filter(node => !node.closest('[data-summary-ui],button,script,style,[aria-hidden="true"],.hidden'))
         .map(node => (node.innerText || node.textContent || '').replace(/\s+/g,' ').trim())
-        .filter(value => value.length >= 38 && !excluded.test(value) && !disclaimer.test(value));
+        .filter(value => value.length >= 34 && !excluded.test(value) && !boilerplate.test(value));
       const remaining = Math.max(0, 4 - points.length);
       for (let i=0; i<remaining && paragraphs.length; i++) {
         const index = remaining === 1 ? Math.floor((paragraphs.length-1)/2) : Math.round(i*(paragraphs.length-1)/Math.max(1,remaining-1));
@@ -5926,12 +6326,12 @@
       }
       if (points.length < 4) {
         [...root.querySelectorAll('h2,h3,h4,h5,.font-display')].forEach(node => {
-          if (points.length >= 4 || node.closest('[data-summary-ui],button')) return;
+          if (points.length >= 4 || node.closest('[data-summary-ui],button,.hidden')) return;
           add(node.innerText || node.textContent);
         });
       }
       let total = 0;
-      return points.filter(point => { if (total + point.length > 600) return false; total += point.length; return true; }).slice(0,4);
+      return points.filter(point => { if (total + point.length > 640) return false; total += point.length; return true; }).slice(0,4);
     }
     function openKeySummary(button) {
       const root = button.closest('[data-summary-ui]')?.parentElement;
@@ -5947,7 +6347,7 @@
         document.body.appendChild(modal);
       }
       const points = getSummaryPoints(root);
-      modal.innerHTML = `<section class="summary-modal-card" role="dialog" aria-modal="true" aria-labelledby="key-summary-title"><header class="flex items-start justify-between gap-4 p-5 sm:p-6 border-b border-white/10"><div class="flex items-center gap-3"><span class="w-11 h-11 rounded-2xl bg-gold-300/15 border border-gold-300/30 text-gold-200 flex items-center justify-center text-lg"><i class="fa-solid fa-sparkles"></i></span><div><div class="text-[10px] uppercase tracking-[.2em] text-blush-200/65">${context}</div><h2 id="key-summary-title" class="font-display text-xl sm:text-2xl font-bold text-gold-100 mt-1">Tóm tắt ý chính</h2></div></div><button type="button" onclick="closeKeySummary()" aria-label="Đóng tóm tắt" class="w-11 h-11 shrink-0 rounded-full bg-white/5 border border-white/10 text-blush-100 hover:text-white hover:bg-white/10"><i class="fa-solid fa-xmark text-lg"></i></button></header><div class="p-5 sm:p-6 space-y-3"><p class="text-xs text-blush-200/75">Tối đa 4 ý, lấy trực tiếp từ nội dung của phần này</p><ul class="space-y-2.5">${(points.length ? points : ['Chưa có đủ nội dung để tạo tóm tắt.']).map(point => `<li class="summary-modal-point"><i class="fa-solid fa-sparkle text-gold-300 mt-1 shrink-0"></i><span>${esc(point)}</span></li>`).join('')}</ul><div class="pt-1 flex justify-end"><button type="button" onclick="closeKeySummary()" class="min-h-11 px-5 rounded-full bg-gradient-to-r from-amber-200 via-gold-300 to-pink-200 text-void text-sm font-bold shadow-lg">Đã hiểu</button></div></div></section>`;
+      modal.innerHTML = `<section class="summary-modal-card" role="dialog" aria-modal="true" aria-labelledby="key-summary-title"><header class="flex items-start justify-between gap-4 p-5 sm:p-6 border-b border-white/10"><div class="flex items-center gap-3"><span class="w-11 h-11 rounded-2xl bg-gold-300/15 border border-gold-300/30 text-gold-200 flex items-center justify-center text-lg"><i class="fa-solid fa-sparkles"></i></span><div><div class="text-[10px] uppercase tracking-[.2em] text-blush-200/65">${context}</div><h2 id="key-summary-title" class="font-display text-xl sm:text-2xl font-bold text-gold-100 mt-1">Tóm tắt ý chính</h2></div></div><button type="button" onclick="closeKeySummary()" aria-label="Đóng tóm tắt" class="w-11 h-11 shrink-0 rounded-full bg-white/5 border border-white/10 text-blush-100 hover:text-white hover:bg-white/10"><i class="fa-solid fa-xmark text-lg"></i></button></header><div class="p-5 sm:p-6 space-y-3"><p class="text-xs text-blush-200/75">Điểm nhấn trọng tâm được chắt lọc từ nội dung</p><ul class="space-y-2.5">${(points.length ? points : ['Chưa có đủ nội dung để tạo tóm tắt.']).map(point => `<li class="summary-modal-point"><i class="fa-solid fa-sparkle text-gold-300 mt-1 shrink-0"></i><span>${esc(point)}</span></li>`).join('')}</ul><div class="pt-1 flex justify-end"><button type="button" onclick="closeKeySummary()" class="min-h-11 px-5 rounded-full bg-gradient-to-r from-amber-200 via-gold-300 to-pink-200 text-void text-sm font-bold shadow-lg">Đã hiểu</button></div></div></section>`;
       modal.classList.remove('hidden');
       modal.style.display = 'flex';
       document.body.classList.add('overflow-hidden');

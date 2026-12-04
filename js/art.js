@@ -243,16 +243,34 @@
       dove: `<path d="M68 128 Q92 104 122 114 Q110 136 134 144 Q98 156 68 128 Z" fill="#F1E5CE" stroke="#C9A8E8" stroke-width="1.5"/>`,
       crossroads: `<line x1="100" y1="90" x2="100" y2="164" stroke="#D8B56D" stroke-width="4"/><polygon points="66,106 122,106 130,113 122,120 66,120" fill="#D8B56D"/><polygon points="136,128 78,128 70,135 78,142 136,142" fill="#C9A8E8"/>`
     };
+    const number = String(card.id || '').replace(/^tea_/, '').padStart(2, '0');
     return `
-      <svg viewBox="0 0 200 280" class="w-full h-full card-svg-crisp" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(card.name)}">
-        <defs><radialGradient id="teabg_${uid}" cx="50%" cy="46%" r="55%"><stop offset="0%" stop-color="#49316B"/><stop offset="100%" stop-color="#17131D"/></radialGradient></defs>
-        <rect x="3" y="3" width="194" height="274" rx="14" fill="url(#teabg_${uid})" stroke="#D8B56D" stroke-opacity="0.8" stroke-width="2"/>
-        <rect x="9" y="9" width="182" height="262" rx="10" fill="none" stroke="#C9A8E8" stroke-opacity="0.45" stroke-width="1.2"/>
-        <path d="M88 42 Q82 32 88 22 M102 44 Q96 30 102 20 M116 42 Q110 32 116 22" stroke="#D8B56D" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
-        <ellipse cx="100" cy="212" rx="66" ry="15" fill="none" stroke="#D8B56D" stroke-width="2" opacity="0.7"/>
-        <circle cx="100" cy="128" r="68" fill="#21152F" stroke="#D8B56D" stroke-width="2.5"/>
-        <circle cx="100" cy="128" r="60" fill="none" stroke="#C9A8E8" stroke-width="1.3" stroke-dasharray="4 3"/>
-        ${sym[card.sym] || sym.clover}
+      <svg viewBox="0 0 200 280" class="w-full h-full card-svg-crisp" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(card.vi || card.name)}">
+        <defs>
+          <linearGradient id="teabg_${uid}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#35234d"/><stop offset=".52" stop-color="#1d1628"/><stop offset="1" stop-color="#12101b"/></linearGradient>
+          <linearGradient id="teaFrame_${uid}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".48" stop-color="#D8B56D"/><stop offset="1" stop-color="#C9A8E8"/></linearGradient>
+          <radialGradient id="teaMedallion_${uid}" cx="50%" cy="42%" r="65%"><stop stop-color="#51376b"/><stop offset=".72" stop-color="#261a37"/><stop offset="1" stop-color="#181321"/></radialGradient>
+          <radialGradient id="teaAura_${uid}"><stop stop-color="#D8B56D" stop-opacity=".28"/><stop offset="1" stop-color="#C9A8E8" stop-opacity="0"/></radialGradient>
+          <filter id="teaShadow_${uid}" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="blur"/><feOffset dy="2" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="3" y="3" width="194" height="274" rx="16" fill="url(#teabg_${uid})" stroke="url(#teaFrame_${uid})" stroke-opacity=".92" stroke-width="2.4"/>
+        <rect x="9" y="9" width="182" height="262" rx="12" fill="none" stroke="#C9A8E8" stroke-opacity=".4" stroke-width="1"/>
+        <path d="M18 54V22Q18 18 22 18H53 M147 18h31q4 0 4 4v32 M18 226v32q0 4 4 4h31 M147 262h31q4 0 4-4v-32" fill="none" stroke="url(#teaFrame_${uid})" stroke-opacity=".72" stroke-width="1.5"/>
+        <circle cx="22" cy="22" r="2" fill="#fff0bd"/><circle cx="178" cy="22" r="2" fill="#fff0bd"/><circle cx="22" cy="258" r="2" fill="#C9A8E8"/><circle cx="178" cy="258" r="2" fill="#C9A8E8"/>
+        <text x="100" y="29" text-anchor="middle" font-family="serif" font-size="7" letter-spacing="2.1" fill="#EAD8AE" opacity=".86">TRÀ ĐẠO  ·  ${number}</text>
+        <path d="M88 55 Q82 44 88 35 M100 53 Q94 40 100 32 M112 55 Q106 44 112 35" stroke="#D8B56D" stroke-width="1.7" fill="none" stroke-linecap="round" opacity=".8"/>
+        <circle cx="100" cy="133" r="82" fill="url(#teaAura_${uid})"/>
+        <circle cx="100" cy="133" r="68" fill="url(#teaMedallion_${uid})" stroke="url(#teaFrame_${uid})" stroke-width="2.2"/>
+        <circle cx="100" cy="133" r="61" fill="none" stroke="#C9A8E8" stroke-opacity=".64" stroke-width="1" stroke-dasharray="1.5 4"/>
+        <circle cx="100" cy="133" r="53" fill="none" stroke="#D8B56D" stroke-opacity=".28" stroke-width=".8"/>
+        <path d="M100 62v8m0 126v8M29 133h8m126 0h8" stroke="#EAD8AE" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>
+        <path d="M100 80l2.6 6.2 6.5.5-5 4.1 1.7 6.4-5.8-3.5-5.8 3.5 1.7-6.4-5-4.1 6.5-.5z" fill="#EAD8AE" opacity=".72"/>
+        <g filter="url(#teaShadow_${uid})">${sym[card.sym] || sym.clover}</g>
+        <ellipse cx="100" cy="219" rx="48" ry="7" fill="url(#teaAura_${uid})"/>
+        <ellipse cx="100" cy="219" rx="39" ry="5" fill="none" stroke="#D8B56D" stroke-width="1.2" opacity=".58"/>
+        <circle cx="58" cy="219" r="2" fill="#C9A8E8"/><circle cx="142" cy="219" r="2" fill="#C9A8E8"/>
+        <text x="100" y="244" text-anchor="middle" font-family="serif" font-size="12" font-weight="700" fill="#FFF0D0" textLength="154" lengthAdjust="spacingAndGlyphs">${esc(card.vi || card.name)}</text>
+        <text x="100" y="258" text-anchor="middle" font-family="sans-serif" font-size="6" letter-spacing="1.8" fill="#C9A8E8" opacity=".9">THÔNG ĐIỆP TỪ TÁCH TRÀ</text>
       </svg>`;
   }
 
