@@ -365,7 +365,11 @@
     #home-cat-mascot::before, #home-cat-mascot::after { content:""; position:absolute; border-radius:50%; pointer-events:none; }
     #home-cat-mascot::before { inset:.2rem; border:1px solid rgba(222,192,124,.42); box-shadow:0 0 28px rgba(132,94,190,.28), inset 0 0 24px rgba(132,94,190,.16); animation: homeAuraPulse 4.8s ease-in-out infinite; }
     #home-cat-mascot::after { inset:.75rem; border:1px dashed rgba(221,183,241,.48); animation: homeOrbit 32s linear infinite; }
-    .home-mystic-cat { position:relative; z-index:1; width:11.25rem; height:11.25rem; object-fit:contain; filter:drop-shadow(0 8px 18px rgba(8,4,22,.62)) drop-shadow(0 0 14px rgba(206,164,244,.32)); animation:catFloat 3.6s ease-in-out infinite; transition:transform .25s ease; }
+    .home-mystic-cat { position:relative; z-index:1; width:11.75rem; height:11.75rem; object-fit:contain; filter:drop-shadow(0 8px 18px rgba(8,4,22,.62)) drop-shadow(0 0 14px rgba(206,164,244,.32)); animation:catFloat 3.6s ease-in-out infinite; transition:filter .25s ease; }
+    #home-cat-mascot:hover::before,#home-cat-mascot:focus-visible::before { border-color:rgba(242,217,151,.72); box-shadow:0 0 38px rgba(132,94,190,.42),inset 0 0 28px rgba(132,94,190,.24); }
+    #home-cat-mascot:hover .home-mystic-cat,#home-cat-mascot:focus-visible .home-mystic-cat { filter:drop-shadow(0 9px 20px rgba(8,4,22,.64)) drop-shadow(0 0 22px rgba(242,217,151,.6)); }
+    #home-cat-mascot:focus-visible { outline:2px solid #F2D997; outline-offset:5px; border-radius:50%; }
+    #home-cat-mascot.cat-ritual-start .home-mystic-cat { animation:catTapBounce .6s cubic-bezier(.22,1.28,.36,1); }
     .cat-ear-l { transform-origin: 76px 86px; animation: catEarTwitchL 5.2s ease-in-out infinite; }
     .cat-ear-r { transform-origin: 144px 86px; animation: catEarTwitchR 6.4s ease-in-out infinite; }
     .cat-eyelid { transform-origin: center; transform-box: fill-box; animation: catBlink 4.4s ease-in-out infinite; }
@@ -420,15 +424,17 @@
     .compat-action-btn { background:linear-gradient(110deg,#F5D88C,#E7B9D9,#F5D88C,#E9C475); background-size:240% 240%; border:1px solid rgba(255,255,255,.55); box-shadow:0 8px 28px rgba(231,196,119,.3),inset 0 1px 0 rgba(255,255,255,.55); animation:compatButtonShimmer 4s ease-in-out infinite; }
     .compat-action-btn:hover { transform:translateY(-2px); box-shadow:0 12px 34px rgba(231,196,119,.42),inset 0 1px 0 rgba(255,255,255,.65); }
     @media(prefers-reduced-motion:reduce) { .compat-action-btn { animation:none; } }
-    .summary-trigger-row { display:flex; justify-content:flex-end; grid-column:1/-1; width:100%; margin:0 0 .65rem; position:relative; z-index:2; }
-    .summary-trigger { min-height:44px; padding:.65rem 1rem; border-radius:999px; display:inline-flex; align-items:center; gap:.55rem; color:#21152e; font-size:.78rem; font-weight:800; background:linear-gradient(110deg,#F4E2B4,#DEC07C 48%,#F0C4D9); border:1px solid rgba(255,255,255,.62); box-shadow:0 5px 18px rgba(222,192,124,.24),inset 0 1px 0 rgba(255,255,255,.7); transition:transform .18s ease,filter .18s ease,box-shadow .18s ease; }
-    .summary-trigger:hover { transform:translateY(-1px); filter:brightness(1.05); box-shadow:0 8px 22px rgba(222,192,124,.36); }
-    .summary-trigger:active { transform:scale(.97); }
-    .summary-trigger:focus-visible { outline:2px solid #fff5d9; outline-offset:3px; }
-    .summary-modal-backdrop { position:fixed; inset:0; z-index:10000; display:flex; align-items:center; justify-content:center; padding:1rem; background:rgba(9,6,20,.76); backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px); animation:summaryFadeIn .18s ease both; }
-    .summary-modal-backdrop.hidden { display:none; }
-    .summary-modal-card { width:min(100%,34rem); max-height:min(82dvh,44rem); overflow:auto; border:1px solid rgba(231,196,119,.42); border-radius:1.5rem; color:#f8f0e8; background:radial-gradient(ellipse at top right,rgba(135,83,160,.25),transparent 58%),linear-gradient(150deg,#211632,#130f21 72%); box-shadow:0 24px 90px rgba(0,0,0,.62),0 0 35px rgba(222,192,124,.12); animation:summaryCardIn .28s cubic-bezier(.2,.85,.25,1) both; }
+    .summary-trigger-row { display:flex; justify-content:flex-end; margin:.25rem 0 .75rem; }
+    .summary-trigger { display:inline-flex; align-items:center; gap:.55rem; min-height:2.7rem; padding:.65rem 1rem; border:1px solid rgba(231,196,119,.38); border-radius:999px; color:#f6dfa0; background:linear-gradient(125deg,rgba(74,48,96,.95),rgba(34,24,49,.96)); box-shadow:0 6px 20px rgba(0,0,0,.2),0 0 18px rgba(222,192,124,.1); font-size:.78rem; font-weight:800; transition:transform .18s ease,box-shadow .18s ease; }
+    .summary-trigger:hover { transform:translateY(-1px); box-shadow:0 9px 24px rgba(0,0,0,.28),0 0 22px rgba(222,192,124,.2); }
+    .summary-modal-backdrop { position:fixed; inset:0; z-index:12000; display:flex; align-items:center; justify-content:center; padding:1rem; background:rgba(8,5,17,.78); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+    .summary-modal-backdrop.hidden { display:none !important; }
+    .summary-modal-card { display:block; width:min(100%,38rem); max-height:88dvh; overflow:auto; overscroll-behavior:contain; border:1px solid rgba(231,196,119,.42); border-radius:1.5rem; color:#f8f0e8; background:radial-gradient(ellipse at top right,rgba(135,83,160,.25),transparent 58%),linear-gradient(150deg,#211632,#130f21 72%); box-shadow:0 24px 90px rgba(0,0,0,.62),0 0 35px rgba(222,192,124,.12); animation:summaryCardIn .28s cubic-bezier(.2,.85,.25,1) both; }
     .summary-modal-point { display:flex; gap:.7rem; padding:.8rem .85rem; border:1px solid rgba(255,255,255,.08); border-radius:1rem; background:rgba(9,6,20,.36); font-size:.86rem; line-height:1.65; color:rgba(248,240,232,.92); }
+    @media(max-width:600px) { .summary-modal-backdrop { align-items:flex-end; padding:.45rem; } .summary-modal-card { max-height:91dvh; border-radius:1.45rem 1.45rem 1rem 1rem; padding-bottom:env(safe-area-inset-bottom); } }
+    @keyframes summaryFadeIn { from {opacity:0} to {opacity:1} }
+    @keyframes summaryCardIn { from {opacity:0;transform:translateY(14px) scale(.97)} to {opacity:1;transform:translateY(0) scale(1)} }
+    @media(prefers-reduced-motion:reduce) { .summary-modal-backdrop,.summary-modal-card { animation:none; } }
     .date-picker-backdrop { position:fixed; inset:0; z-index:11000; display:flex; align-items:center; justify-content:center; padding:1rem; background:rgba(9,6,20,.76); backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px); }
     .date-picker-card { width:min(100%,26rem); max-height:min(88dvh,48rem); overflow-y:auto; overscroll-behavior:contain; border:1px solid rgba(231,196,119,.4); border-radius:1.6rem; background:radial-gradient(ellipse at top right,rgba(135,83,160,.24),transparent 58%),linear-gradient(150deg,#211632,#130f21 72%); color:#f8f0e8; box-shadow:0 24px 80px rgba(0,0,0,.58); animation:summaryCardIn .25s cubic-bezier(.2,.85,.25,1) both; }
     .date-picker-day { min-height:2.65rem; border-radius:.9rem; font-size:.85rem; font-weight:700; color:#eee4f5; transition:background .15s ease,transform .15s ease; }
@@ -439,13 +445,41 @@
     .date-picker-month-option,.date-picker-year-option { min-height:2.8rem; border-radius:.85rem; border:1px solid rgba(231,196,119,.12); color:#eee4f5; font-size:.85rem; font-weight:700; background:rgba(10,7,20,.35); }
     .date-picker-month-option.selected,.date-picker-year-option.selected { color:#21152f; border-color:rgba(231,196,119,.75); background:linear-gradient(135deg,#fff0bd,#e7c477); }
     @media(max-width:600px) { .date-picker-backdrop { align-items:flex-end; padding:.5rem; } .date-picker-card { border-radius:1.6rem 1.6rem 1rem 1rem; padding-bottom:env(safe-area-inset-bottom); } }
-    @keyframes summaryFadeIn { from {opacity:0} to {opacity:1} }
-    @keyframes summaryCardIn { from {opacity:0;transform:translateY(14px) scale(.97)} to {opacity:1;transform:translateY(0) scale(1)} }
-    @media(prefers-reduced-motion:reduce) { .summary-modal-backdrop,.summary-modal-card { animation:none; } }
+    .city-picker-backdrop { position:fixed; inset:0; z-index:11000; display:flex; align-items:center; justify-content:center; padding:1rem; background:rgba(9,6,20,.76); backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px); }
+    .city-picker-card { width:min(100%,30rem); max-height:min(88dvh,48rem); display:flex; flex-direction:column; overflow:hidden; border:1px solid rgba(231,196,119,.4); border-radius:1.6rem; background:radial-gradient(ellipse at top right,rgba(135,83,160,.24),transparent 58%),linear-gradient(150deg,#211632,#130f21 72%); color:#f8f0e8; box-shadow:0 24px 80px rgba(0,0,0,.58); animation:summaryCardIn .25s cubic-bezier(.2,.85,.25,1) both; }
+    .city-picker-list { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-color:rgba(231,196,119,.35) transparent; }
+    .city-picker-option { min-height:3.65rem; border:1px solid rgba(255,255,255,.07); border-radius:1rem; background:rgba(10,7,20,.35); transition:background .15s ease,border-color .15s ease,transform .15s ease; }
+    .city-picker-option:hover { transform:translateY(-1px); border-color:rgba(231,196,119,.4); background:rgba(231,196,119,.08); }
+    .city-picker-option.selected { border-color:rgba(231,196,119,.65); background:linear-gradient(110deg,rgba(231,196,119,.15),rgba(135,83,160,.12)); }
+    @media(max-width:600px) { .city-picker-backdrop { align-items:flex-end; padding:.5rem; } .city-picker-card { max-height:91dvh; border-radius:1.6rem 1.6rem 1rem 1rem; padding-bottom:env(safe-area-inset-bottom); } }
+
     @keyframes homeAuraPulse { 0%,100% { opacity:.7; transform:scale(.98); } 50% { opacity:1; transform:scale(1.025); } }
     @keyframes homeOrbit { to { transform:rotate(360deg); } }
     @keyframes homeSparkle { 0%,100% { opacity:.35; transform:scale(.72) rotate(-12deg); } 50% { opacity:1; transform:scale(1.18) rotate(12deg); } }
     @keyframes homeMoonDrift { 0%,100% { transform:translateY(2px) rotate(-8deg); } 50% { transform:translateY(-5px) rotate(8deg); } }
+    .home-cat-ritual { position:fixed; inset:0; z-index:110; display:flex; align-items:center; justify-content:center; overflow:hidden; padding:1.5rem; color:#f8f0e8; text-align:center; background:radial-gradient(ellipse at 50% 42%,rgba(108,69,154,.5),transparent 40%),radial-gradient(ellipse at 50% 100%,rgba(198,149,66,.16),transparent 55%),#100b1b; opacity:1; transition:opacity .55s ease; }
+    .home-cat-ritual.hidden { display:none !important; }
+    .home-cat-ritual::before,.home-cat-ritual::after { content:""; position:absolute; width:min(90vw,34rem); aspect-ratio:1; border:1px solid rgba(242,217,151,.13); border-radius:50%; pointer-events:none; animation:ritualAura 3.2s ease-out infinite; }
+    .home-cat-ritual::after { animation-delay:1.6s; }
+    .home-cat-ritual.home-ritual-exit { opacity:0; pointer-events:none; }
+    .home-cat-ritual-content { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:.7rem; width:min(100%,28rem); animation:ritualContentIn .7s cubic-bezier(.22,1,.36,1) both; }
+    .home-cat-ritual-orbit { position:relative; display:grid; place-items:center; width:min(70vw,18rem); aspect-ratio:1; margin-bottom:.4rem; }
+    .home-cat-ritual-cat { position:relative; z-index:2; width:60%; height:60%; object-fit:contain; filter:drop-shadow(0 0 24px rgba(239,205,130,.62)); animation:ritualCatFloat 2.1s ease-in-out infinite; }
+    .ritual-orbit-ring { position:absolute; inset:7%; border:1px solid rgba(242,217,151,.62); border-radius:50%; box-shadow:0 0 22px rgba(192,132,252,.22),inset 0 0 22px rgba(192,132,252,.14); }
+    .ritual-orbit-ring-a { animation:homeOrbit 9s linear infinite; }
+    .ritual-orbit-ring-b { inset:17%; border-style:dashed; border-color:rgba(221,183,241,.62); animation:homeOrbitRev 12s linear infinite; }
+    .ritual-sigil { position:absolute; z-index:3; color:#f6dfa0; text-shadow:0 0 18px rgba(242,217,151,.9); animation:ritualSigil 1.8s ease-in-out infinite; }
+    .ritual-sigil-a { top:5%; left:18%; font-size:1.5rem; }
+    .ritual-sigil-b { top:20%; right:7%; color:#e4c4fa; font-size:1.6rem; animation-delay:.35s; }
+    .ritual-sigil-c { bottom:7%; left:14%; font-size:1.2rem; animation-delay:.7s; }
+    .home-cat-ritual-kicker { color:#f2d997; font-size:.68rem; font-weight:800; letter-spacing:.24em; }
+    .home-cat-ritual-message { max-width:22rem; color:#fff2c8; font-family:'Playfair Display','Cormorant Garamond',serif; font-size:clamp(1.45rem,6vw,2rem); font-weight:700; line-height:1.3; text-shadow:0 2px 24px rgba(231,196,119,.35); }
+    .home-cat-ritual-caption { color:rgba(226,213,241,.82); font-size:.85rem; }
+    @keyframes ritualAura { 0% { transform:scale(.72); opacity:0; } 30% { opacity:.65; } 100% { transform:scale(1.16); opacity:0; } }
+    @keyframes ritualContentIn { from { opacity:0; transform:translateY(18px) scale(.96); } to { opacity:1; transform:none; } }
+    @keyframes ritualCatFloat { 0%,100% { transform:translateY(2px) scale(.98); } 50% { transform:translateY(-8px) scale(1.035); } }
+    @keyframes ritualSigil { 0%,100% { opacity:.55; transform:scale(.8) rotate(-10deg); } 50% { opacity:1; transform:scale(1.2) rotate(12deg); } }
+    @media (prefers-reduced-motion:reduce) { .home-cat-ritual,.home-cat-ritual::before,.home-cat-ritual::after,.home-cat-ritual-content,.home-cat-ritual-cat,.ritual-orbit-ring,.ritual-sigil { animation:none !important; transition:none !important; } }
     @media (prefers-reduced-motion: reduce) { #home-cat-mascot::before, #home-cat-mascot::after, .home-mystic-cat, .home-mascot-sparkle, .home-mascot-moon, .naming-suggest-btn { animation:none; } }
     @keyframes bubbleGlowPulse {
       0%, 100% { box-shadow: 0 4px 18px rgba(231, 196, 119, 0.45), 0 0 0 0 rgba(244, 167, 195, 0.45); }
@@ -488,6 +522,22 @@
           <button type="button" onclick="dismissWelcomeSplash()" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gold-300 text-void font-display font-bold text-xs shadow-[0_6px_20px_rgba(231,196,119,0.4)] hover:brightness-110 active:scale-95 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">Khám phá ngay <i class="fa-solid fa-sparkles"></i></button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <div id="home-cat-ritual" class="home-cat-ritual hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Mèo tiên tri đang mở lối khám phá" tabindex="-1">
+    <div class="home-cat-ritual-content">
+      <div class="home-cat-ritual-orbit" aria-hidden="true">
+        <span class="ritual-sigil ritual-sigil-a">✦</span>
+        <span class="ritual-sigil ritual-sigil-b">☾</span>
+        <span class="ritual-sigil ritual-sigil-c">✧</span>
+        <span class="ritual-orbit-ring ritual-orbit-ring-a"></span>
+        <span class="ritual-orbit-ring ritual-orbit-ring-b"></span>
+        <img id="home-cat-ritual-cat" class="home-cat-ritual-cat" src="./assets/mystic-cat-mascot.svg" alt="" />
+      </div>
+      <p class="home-cat-ritual-kicker">MÈO TIÊN TRI ĐANG LÀM PHÉP</p>
+      <h2 id="home-cat-ritual-message" class="home-cat-ritual-message" aria-live="polite">Một chuyến khám phá thú vị đang chờ bạn!</h2>
+      <p id="home-cat-ritual-caption" class="home-cat-ritual-caption">Cùng tui khám phá thông điệp dành riêng cho bạn nhé ✨</p>
     </div>
   </div>
 
@@ -542,7 +592,7 @@
             <span id="home-cat-bubble-text"></span>
             <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rotate-45 bg-[#201436] border-r border-b border-gold-300/60"></span>
           </div>
-          <div id="home-cat-mascot" onclick="tapHomeCat()" class="flex justify-center" role="button" tabindex="0" aria-label="Chạm vào Mèo tiên tri Mystic Cat để tương tác" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tapHomeCat();}"></div>
+          <div id="home-cat-mascot" onclick="tapHomeCat()" class="flex justify-center" role="button" tabindex="0" aria-label="Chạm vào Mèo tiên tri Mystic Cat để mở chuyến khám phá ngẫu nhiên" aria-haspopup="dialog" aria-controls="home-cat-ritual" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tapHomeCat();}"></div>
           <div class="space-y-1">
             <div class="flex items-center justify-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full bg-gold-300/15 border border-gold-300/35 text-[11px] font-bold text-gold-300"><i class="fa-solid fa-fire mr-1"></i><span id="daily-streak-num">1</span> ngày</span>
@@ -603,10 +653,10 @@
             <label class="sub-panel p-3 space-y-1.5 text-xs text-gold-200">Ngày sinh dương lịch<input id="tuvi-chart-date" type="date" onchange="updateTuviSolarPreview()" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2.5 text-sm text-gold-100"></label>
             <label class="sub-panel p-3 space-y-1.5 text-xs text-gold-200">Giờ sinh<input id="tuvi-chart-time" type="time" onchange="updateTuviSolarPreview()" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2.5 text-sm text-gold-100"></label>
             <label class="sub-panel p-3 space-y-1.5 text-xs text-gold-200">Giới tính khi sinh<select id="tuvi-chart-gender" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2.5 text-sm text-gold-100"><option value="female">Nữ</option><option value="male">Nam</option></select></label>
-            <label class="sub-panel p-3 space-y-1.5 text-xs text-gold-200">Tỉnh/thành nơi sinh (Việt Nam)<select id="tuvi-chart-place" onchange="updateTuviSolarPreview()" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2.5 text-sm text-gold-100"></select></label>
+            <div class="sub-panel p-3 space-y-1.5 text-xs text-gold-200"><label for="tuvi-chart-place-button">Thành phố/thị xã nơi sinh (Việt Nam)</label><button id="tuvi-chart-place-button" type="button" onclick="openCityPicker()" aria-haspopup="dialog" aria-label="Chọn thành phố nơi sinh" class="w-full min-h-12 rounded-xl bg-void/70 border border-gold-300/25 px-3 py-2.5 text-sm text-gold-100 flex items-center justify-between gap-3 text-left"><span class="flex items-center gap-2 min-w-0"><i class="fa-solid fa-location-dot text-gold-300"></i><span id="tuvi-chart-place-label" class="truncate">Chọn thành phố</span></span><i class="fa-solid fa-chevron-down text-[10px] text-gold-300"></i></button><select id="tuvi-chart-place" onchange="updateSolarPreviewFromPlace()" aria-hidden="true" tabindex="-1" class="hidden"></select></div>
           </div>
-          <div id="tuvi-solar-time-preview" class="rounded-xl border border-gold-300/15 bg-void/50 p-3 text-[11px] leading-relaxed text-blush-200/75">Chọn ngày, giờ và tỉnh/thành nơi sinh để xem giờ mặt trời quy đổi.</div>
-          <p class="text-[11px] leading-relaxed text-blush-200/65"><i class="fa-solid fa-circle-info text-gold-300 mr-1"></i>Dùng múi giờ lịch sử của nơi sinh tại Việt Nam và hiệu chỉnh giờ mặt trời theo kinh độ địa phương cùng phương trình thời gian. Tọa độ chọn là trung tâm hành chính tỉnh/thành; nếu nơi sinh xa trung tâm, giờ hiệu chỉnh có thể lệch vài phút.</p>
+          <div id="tuvi-solar-time-preview" class="rounded-xl border border-gold-300/15 bg-void/50 p-3 text-[11px] leading-relaxed text-blush-200/75">Chọn ngày, giờ và thành phố nơi sinh để xem giờ mặt trời quy đổi.</div>
+          <p class="text-[11px] leading-relaxed text-blush-200/65"><i class="fa-solid fa-circle-info text-gold-300 mr-1"></i>Dùng múi giờ lịch sử của nơi sinh tại Việt Nam và hiệu chỉnh giờ mặt trời theo kinh độ địa phương cùng phương trình thời gian. Phép tính dùng tọa độ trung tâm thành phố/thị xã đã chọn; nếu nơi sinh ở xa điểm này, giờ hiệu chỉnh có thể lệch vài phút.</p>
           <button type="button" onclick="renderTuviChart()" class="w-full rounded-2xl px-5 py-3.5 bg-gradient-to-r from-amber-300 via-gold-300 to-pink-300 text-void font-display font-bold shadow-[0_8px_24px_rgba(222,192,124,.25)]"><i class="fa-solid fa-sparkles mr-2"></i>Lập lá số</button>
           <div id="tuvi-chart-result" class="hidden space-y-4"></div>
         </div>
@@ -1073,7 +1123,7 @@
         <div class="glass-panel rounded-3xl p-4 sm:p-6 space-y-4">
           <div class="text-center space-y-1">
             <h3 class="font-display text-2xl text-gold-200 font-bold">Phát hiện bản thân</h3>
-            <p class="text-xs sm:text-sm text-blush-200/80">Khám phá các chỉ số và thế mạnh của bạn</p>
+            <p class="text-xs sm:text-sm text-blush-200/80">Các bài tự đánh giá giúp bạn hiểu thêm về xu hướng và sở thích — kết quả chỉ mang tính tham khảo.</p>
           </div>
           <div id="explore-test-menu" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
           <div id="explore-test-body" class="hidden space-y-4"></div>
@@ -3318,20 +3368,37 @@
       'Các vì sao đang sắp xếp một cuộc gặp gỡ hoặc tin vui đáng mong đợi cho bạn.'
     ];
 
-    const HOME_CAT_MEOWS = [
-      'Argh, bạn nhớ tui à? Vậy tìm hiểu tui đi~ 🐾',
-      'Meow~! Chạm nhẹ thôi nha, lông tui đang tích điện sao trời đó ✨',
-      'Này này, xoa đầu tui một cái là hôm nay gặp hên cả ngày luôn á! 🌟',
-      'Tui vừa ngửi thấy mùi cơ hội mới bay ngang qua chỗ bạn nè 🔮',
-      'Đừng nhìn tui đắm đuối nữa, lắc quẻ hoặc rút một lá bài đi nào~ 🌙',
-      'Bí mật nè: tui thích nhất là những người hay quay lại thăm tui đó 💕',
-      'Meowww~ Đang buồn hay đang vui? Kể tui nghe qua từng lá bài đi! ✨',
-      'Chạm trúng mũi tui rồi! Vũ trụ chấm bạn hôm nay 10 điểm đáng yêu 🐾'
+    const HOME_CAT_RITUAL_DESTINATIONS = [
+      { view: 'que', messages: ['Hôm nay là ngày thích hợp để lắc quẻ nè!', 'Một quẻ nhỏ có thể mở ra góc nhìn mới — lắc quẻ cùng tui nha!'], caption: 'Mình cùng lắng nghe lời nhắn từ quẻ nhé.' },
+      { view: 'daily', messages: ['Tui thấy một lá Tarot hôm nay muốn gửi thông điệp cho bạn nè!', 'Cùng rút một lá bài xem hôm nay có điều gì đang chờ bạn nha!'], caption: 'Một lá Tarot hằng ngày đang chờ bạn khám phá.' },
+      { view: 'tarot', messages: ['Có câu hỏi nào đang ở trong tim không? Mình cùng trải Tarot nhé!', 'Đang phân vân điều gì ư? Cùng tui rút bài tìm thêm một góc nhìn nha!'], caption: 'Giữ câu hỏi trong lòng, rồi mình cùng bước vào trải bài.' },
+      { view: 'tea', messages: ['Tách trà thơm rồi, cùng tui tìm dấu hiệu trong lá trà nha!', 'Nhìn vào tách trà nào — biết đâu một thông điệp thú vị đang chờ bạn!'], caption: 'Làn khói đang dẫn lối đến Bài Trà Đạo.' },
+      { view: 'zodiac', messages: ['Các vì sao đang nhắn điều gì về cung hoàng đạo của bạn đó!', 'Tui thấy bầu trời hôm nay có điều muốn kể — ghé xem tử vi nha!'], caption: 'Mình cùng nhìn lên bản đồ sao nhé.' },
+      { view: 'compat', messages: ['Muốn khám phá hai nguồn năng lượng có hòa nhịp không?', 'Có một mối quan hệ bạn muốn hiểu hơn? Mình cùng xem độ tương hợp nhé!'], caption: 'Cùng khám phá sự hòa hợp qua những nét riêng của mỗi người.' },
+      { view: 'explore', messages: ['Tui có vài bài trắc nghiệm vui giúp bạn hiểu mình hơn nè!', 'Một góc nhỏ để khám phá tính cách và sở thích đang chờ bạn đó!'], caption: 'Cùng tìm hiểu thêm những nét riêng của bạn.' },
+      { view: 'tuvi-chart', messages: ['Tui ngửi thấy lá số Tử Vi đang chờ mình khám phá đó!', 'Muốn nhìn kỹ hơn bản đồ vận trình? Mình mở lá số Tử Vi nha!'], caption: 'Ngày giờ sinh sẽ giúp mở lá số chi tiết hơn.' },
+      { view: 'birthchart', messages: ['Những con số ngày sinh của bạn có câu chuyện riêng đó!', 'Cùng tui khám phá bản đồ Thần số học từ ngày sinh nhé!'], caption: 'Một bản đồ con số đang chờ bạn giải mã.' },
+      { view: 'naming', messages: ['Tên gọi cũng mang một câu chuyện thú vị — mình khám phá thử nha!', 'Tò mò về ý nghĩa những con số trong tên bạn không?'], caption: 'Cùng khám phá tên gọi qua lăng kính Thần số học.' }
     ];
 
     let homeGreetingText = '';
     let homeCatTimer = null;
-    let homeCatTapIdx = -1;
+    let homeCatIntroShown = false;
+    let homeCatRitualActive = false;
+    let homeCatRitualTimers = [];
+    let lastHomeCatRitualView = null;
+
+    function chooseHomeCatRitualDestination() {
+      const choices = HOME_CAT_RITUAL_DESTINATIONS.filter(item => item.view !== lastHomeCatRitualView);
+      const destination = choices[Math.floor(Math.random() * choices.length)] || HOME_CAT_RITUAL_DESTINATIONS[0];
+      lastHomeCatRitualView = destination.view;
+      const title = VIEW_META[destination.view].title;
+      return {
+        ...destination,
+        title,
+        message: destination.messages[Math.floor(Math.random() * destination.messages.length)]
+      };
+    }
 
     function getInteractiveHomeCatSVG() {
       return `
@@ -3491,39 +3558,87 @@
       });
     }
 
-    function tapHomeCat() {
+    function showHomeCatMessage(message, duration) {
       const box = $('home-cat-mascot');
       const bubble = $('home-cat-bubble');
       const bubbleText = $('home-cat-bubble-text');
       const svg = box && box.querySelector('.home-mystic-cat');
-      const exprs = ['expr-happy', 'expr-wink', 'expr-star', 'expr-love'];
-      const chosenExpr = exprs[Math.floor(Math.random() * exprs.length)];
-
       if (svg) {
-        svg.classList.remove('cat-react-bounce', 'cat-react-wiggle');
+        svg.classList.remove('cat-react-bounce');
         void svg.offsetWidth;
-        svg.classList.add(chosenExpr === 'expr-wink' ? 'cat-react-wiggle' : 'cat-react-bounce');
+        svg.classList.add('cat-react-bounce');
       }
-      if (box) {
-        box.classList.remove('expr-happy', 'expr-wink', 'expr-star', 'expr-love');
-        box.classList.add(chosenExpr);
-      }
-      spawnCatParticles(box, chosenExpr === 'expr-love' ? ['♥', '✦', '♥', '✨', '♥'] : ['✦', '✨', '✧', '✦', '★']);
-
-      homeCatTapIdx = (homeCatTapIdx + 1 + Math.floor(Math.random() * (HOME_CAT_MEOWS.length - 1))) % HOME_CAT_MEOWS.length;
       if (bubble && bubbleText) {
-        const words = HOME_CAT_MEOWS[homeCatTapIdx].split(' ');
+        const words = message.split(' ');
         bubbleText.innerHTML = words.map((w, idx) => `<span class="cat-word-in" style="animation-delay:${idx * 45}ms">${esc(w)}</span>`).join(' ');
         bubble.classList.remove('hidden', 'cat-bubble-pop');
         void bubble.offsetWidth;
         bubble.classList.add('cat-bubble-pop');
       }
-      if (navigator.vibrate) { try { navigator.vibrate(25); } catch (e) {} }
+      if (box) spawnCatParticles(box, ['✦', '✨', '✧', '✦', '★']);
       clearTimeout(homeCatTimer);
       homeCatTimer = setTimeout(() => {
-        if (box) box.classList.remove('expr-happy', 'expr-wink', 'expr-star', 'expr-love');
+        if (svg) svg.classList.remove('cat-react-bounce');
         if (bubble) bubble.classList.add('hidden');
-      }, 4600);
+      }, duration);
+    }
+
+    function showHomeCatIntro() {
+      if (homeCatIntroShown) return;
+      homeCatIntroShown = true;
+      showHomeCatMessage('Meow~ Có điều thú vị ở đây nè! Chạm vào tui xem hôm nay mình sẽ ghé khám phá điều gì nhé ✨', 6800);
+    }
+
+    function tapHomeCat() {
+      if (homeCatRitualActive) return;
+      const overlay = $('home-cat-ritual');
+      const message = $('home-cat-ritual-message');
+      const caption = $('home-cat-ritual-caption');
+      if (!overlay || !message || !caption) return;
+      const destination = chooseHomeCatRitualDestination();
+
+      homeCatRitualActive = true;
+      clearTimeout(homeCatTimer);
+      homeCatRitualTimers.forEach(clearTimeout);
+      homeCatRitualTimers = [];
+      const bubble = $('home-cat-bubble');
+      if (bubble) bubble.classList.add('hidden');
+      const mascot = $('home-cat-mascot');
+      if (mascot) mascot.classList.add('cat-ritual-start');
+
+      message.textContent = destination.message;
+      caption.textContent = destination.caption;
+      overlay.setAttribute('aria-label', `Mèo tiên tri đang mở lối đến ${destination.title}`);
+      overlay.classList.remove('hidden', 'home-ritual-exit');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('overflow-hidden');
+      overlay.focus({ preventScroll: true });
+
+      const ritualCat = $('home-cat-ritual-cat');
+      if (ritualCat && ritualCat.parentElement) {
+        spawnCatParticles(ritualCat.parentElement, ['✦', '✨', '✧', '★', '☾', '✦', '✧']);
+      }
+      if (navigator.vibrate) { try { navigator.vibrate([35, 45, 70]); } catch (e) {} }
+
+      homeCatRitualTimers.push(setTimeout(() => {
+        caption.textContent = `Ánh sao đã mở lối đến ${destination.title} — đi thôi nào!`;
+      }, 1500));
+      homeCatRitualTimers.push(setTimeout(() => {
+        overlay.classList.add('home-ritual-exit');
+        switchView(destination.view);
+        homeCatRitualTimers.push(setTimeout(() => {
+          overlay.classList.add('hidden');
+          overlay.classList.remove('home-ritual-exit');
+          overlay.setAttribute('aria-hidden', 'true');
+          document.body.classList.remove('overflow-hidden');
+          if (mascot) mascot.classList.remove('cat-ritual-start');
+          homeCatRitualActive = false;
+          homeCatRitualTimers = [];
+          const targetView = $(`view-${destination.view}`);
+          const firstControl = targetView && targetView.querySelector('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])');
+          (firstControl || $('subscreen-back-btn'))?.focus({ preventScroll: true });
+        }, 550));
+      }, 2700));
     }
 
     function renderHomeView() {
@@ -4490,7 +4605,17 @@
       ['lao-cai','Lào Cai (Yên Bái)',21.7050,104.8750],['nghe-an','Nghệ An (Vinh)',18.6796,105.6813],['ninh-binh','Ninh Bình',20.2539,105.9750],['phu-tho','Phú Thọ (Việt Trì)',21.3227,105.4019],
       ['quang-ngai','Quảng Ngãi',15.1200,108.8040],['quang-ninh','Quảng Ninh (Hạ Long)',20.9510,107.0800],['quang-tri','Quảng Trị (Đồng Hới)',17.4689,106.6223],['son-la','Sơn La',21.3256,103.9188],
       ['tay-ninh','Tây Ninh',11.3100,106.1000],['thai-nguyen','Thái Nguyên',21.5944,105.8480],['thanh-hoa','Thanh Hóa',19.8067,105.7852],['tuyen-quang','Tuyên Quang',21.8236,105.2142],
-      ['vinh-long','Vĩnh Long',10.2537,105.9722],['ho-chi-minh','TP. Hồ Chí Minh',10.7769,106.7009]
+      ['vinh-long','Vĩnh Long',10.2537,105.9722],['ho-chi-minh','TP. Hồ Chí Minh',10.7769,106.7009],
+      ['city-ha-giang','Hà Giang · Tuyên Quang',22.8230,104.9780],['city-lao-cai','Lào Cai · Lào Cai',22.4850,103.9700],['city-bac-kan','Bắc Kạn · Thái Nguyên',22.1470,105.8350],
+      ['city-vinh-yen','Vĩnh Yên · Phú Thọ',21.3090,105.5960],['city-hoa-binh','Hòa Bình · Phú Thọ',20.8170,105.3370],['city-bac-ninh-old','Bắc Ninh · Bắc Ninh',21.1860,106.0760],
+      ['city-thai-binh','Thái Bình · Hưng Yên',20.4460,106.3360],['city-nam-dinh','Nam Định · Ninh Bình',20.4380,106.1620],['city-phu-ly','Phủ Lý · Ninh Bình',20.5410,105.9130],
+      ['city-dong-ha','Đông Hà · Quảng Trị',16.8160,107.1000],['city-tam-ky','Tam Kỳ · Đà Nẵng',15.5730,108.4740],['city-hoi-an','Hội An · Đà Nẵng',15.8800,108.3380],
+      ['city-kon-tum','Kon Tum · Quảng Ngãi',14.3545,108.0076],['city-pleiku','Pleiku · Gia Lai',13.9833,108.0000],['city-phan-rang','Phan Rang · Khánh Hòa',11.5700,108.9900],
+      ['city-phan-thiet','Phan Thiết · Lâm Đồng',10.9300,108.1000],['city-gia-nghia','Gia Nghĩa · Lâm Đồng',12.0040,107.6900],['city-tuy-hoa','Tuy Hòa · Đắk Lắk',13.0950,109.2960],
+      ['city-thu-dau-mot','Thủ Dầu Một · TP. Hồ Chí Minh',10.9800,106.6500],['city-vung-tau','Vũng Tàu · TP. Hồ Chí Minh',10.3500,107.0840],['city-dong-xoai','Đồng Xoài · Đồng Nai',11.5300,106.9200],
+      ['city-tan-an','Tân An · Tây Ninh',10.5350,106.4130],['city-soc-trang','Sóc Trăng · Cần Thơ',9.6037,105.9739],['city-vi-thanh','Vị Thanh · Cần Thơ',9.7840,105.4700],
+      ['city-ben-tre','Bến Tre · Vĩnh Long',10.2430,106.3750],['city-tra-vinh','Trà Vinh · Vĩnh Long',9.9340,106.3450],['city-cao-lanh','Cao Lãnh · Đồng Tháp',10.4600,105.6300],
+      ['city-bac-lieu','Bạc Liêu · Cà Mau',9.2900,105.7200],['city-chau-doc','Châu Đốc · An Giang',10.7000,105.1200],['city-long-xuyen','Long Xuyên · An Giang',10.3800,105.4400]
     ].map(([id,name,lat,lon]) => ({ id,name,lat,lon, timeZone:lat >= 17.5 ? 'Asia/Bangkok' : 'Asia/Ho_Chi_Minh' }));
     function populateTuviBirthPlaces() {
       const select = $('tuvi-chart-place');
@@ -4498,6 +4623,55 @@
       select.innerHTML = VIETNAM_BIRTH_PLACES.map(place => `<option value="${place.id}">${place.name}</option>`).join('');
       select.value = 'ho-chi-minh';
       select.dataset.ready = '1';
+      updateSolarPreviewFromPlace();
+    }
+    function updateSolarPreviewFromPlace() {
+      const select = $('tuvi-chart-place');
+      const place = VIETNAM_BIRTH_PLACES.find(item => item.id === select?.value);
+      const label = $('tuvi-chart-place-label');
+      if (label && place) label.textContent = place.name;
+      updateTuviSolarPreview();
+    }
+    function openCityPicker() {
+      renderCityPicker('');
+    }
+    function renderCityPicker(query='') {
+      let modal = document.getElementById('tuvi-city-picker');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'tuvi-city-picker';
+        modal.className = 'city-picker-backdrop';
+        modal.setAttribute('role','presentation');
+        modal.addEventListener('click',event=>{ if(event.target===modal) closeCityPicker(); });
+        modal.addEventListener('keydown',event=>{ if(event.key==='Escape') closeCityPicker(); });
+        modal.innerHTML = `<section class="city-picker-card" role="dialog" aria-modal="true" aria-labelledby="city-picker-title"><header class="p-5 pb-3 flex items-start justify-between gap-3"><div><div class="text-[10px] uppercase tracking-[.2em] text-gold-300"><i class="fa-solid fa-compass mr-1"></i>Địa điểm sinh · Việt Nam</div><h2 id="city-picker-title" class="font-display text-xl font-bold text-gold-100 mt-1">Chọn thành phố</h2><p class="text-xs text-blush-200/70 mt-1">Tìm theo tên thành phố hoặc tỉnh/thành</p></div><button type="button" onclick="closeCityPicker()" aria-label="Đóng bộ chọn thành phố" class="w-10 h-10 shrink-0 rounded-full bg-white/5 border border-white/10 text-blush-100"><i class="fa-solid fa-xmark"></i></button></header><div class="px-5 pb-3"><label class="flex items-center gap-3 rounded-xl border border-gold-300/25 bg-void/65 px-3"><i class="fa-solid fa-magnifying-glass text-gold-300"></i><input id="tuvi-city-search" type="search" placeholder="Ví dụ: Hà Nội, Huế, Cần Thơ..." autocomplete="off" class="w-full min-h-12 bg-transparent outline-none text-sm text-blush-50 placeholder:text-blush-200/40"></label><div id="tuvi-city-featured" class="pt-3"></div></div><div id="tuvi-city-results" class="city-picker-list px-5 pb-3 space-y-2" aria-live="polite"></div><footer id="tuvi-city-picker-note" class="mx-5 border-t border-white/10 py-3 text-[10px] leading-relaxed text-blush-200/55"></footer></section>`;
+        modal.querySelector('#tuvi-city-search').addEventListener('input',event=>renderCityPicker(event.target.value));
+        document.body.appendChild(modal);
+      }
+      const selectedId = $('tuvi-chart-place')?.value;
+      const selected = VIETNAM_BIRTH_PLACES.find(place=>place.id===selectedId);
+      const normalized = query.trim().toLocaleLowerCase('vi-VN').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      const matches = VIETNAM_BIRTH_PLACES.filter(place=>`${place.name} ${place.id}`.toLocaleLowerCase('vi-VN').normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(normalized));
+      const featured = ['ha-noi','da-nang','hue','ho-chi-minh'].map(id=>VIETNAM_BIRTH_PLACES.find(place=>place.id===id)).filter(Boolean);
+      modal.querySelector('#tuvi-city-featured').innerHTML = !query.trim()?`<p class="mb-2 text-[10px] uppercase tracking-wider text-blush-200/55">Thành phố phổ biến</p><div class="flex flex-wrap gap-2">${featured.map(place=>`<button type="button" onclick="selectTuviBirthPlace('${place.id}')" class="rounded-full border border-gold-300/20 bg-gold-300/5 px-3 py-1.5 text-xs text-gold-100">${esc(place.name)}</button>`).join('')}</div>`:'';
+      modal.querySelector('#tuvi-city-results').innerHTML = matches.length?matches.map(place=>`<button type="button" onclick="selectTuviBirthPlace('${place.id}')" aria-pressed="${place.id===selectedId}" class="city-picker-option ${place.id===selectedId?'selected':''} w-full px-3 py-2.5 flex items-center justify-between gap-3 text-left"><span class="flex items-center gap-3 min-w-0"><span class="w-9 h-9 shrink-0 rounded-xl bg-purple-300/10 border border-purple-300/15 flex items-center justify-center text-purple-200"><i class="fa-solid fa-location-dot"></i></span><span class="min-w-0"><span class="block truncate text-sm font-bold text-blush-50">${esc(place.name)}</span><span class="block text-[10px] text-blush-200/55">${place.lat.toFixed(3)}°B · ${place.lon.toFixed(3)}°Đ</span></span></span>${place.id===selectedId?'<i class="fa-solid fa-circle-check text-gold-300"></i>':'<i class="fa-solid fa-chevron-right text-[10px] text-blush-200/35"></i>'}</button>`).join(''):'<div class="rounded-xl border border-white/8 bg-void/45 p-6 text-center"><i class="fa-solid fa-map-location-dot text-2xl text-purple-200/65"></i><p class="mt-2 text-sm text-blush-100">Chưa tìm thấy địa điểm phù hợp</p><p class="mt-1 text-xs text-blush-200/55">Thử tìm bằng tên tỉnh hoặc thành phố khác.</p></div>';
+      modal.querySelector('#tuvi-city-picker-note').innerHTML = `<i class="fa-solid fa-circle-info text-gold-300 mr-1"></i>${selected?`Đang chọn: <strong class="text-gold-100">${esc(selected.name)}</strong>. `:''}Tọa độ trung tâm thành phố được dùng để hiệu chỉnh giờ mặt trời.`;
+      modal.style.display = 'flex';
+      document.body.classList.add('overflow-hidden');
+      if (document.activeElement !== modal.querySelector('#tuvi-city-search')) modal.querySelector('[aria-label="Đóng bộ chọn thành phố"]')?.focus({preventScroll:true});
+    }
+    function selectTuviBirthPlace(id) {
+      const select = $('tuvi-chart-place');
+      if (!VIETNAM_BIRTH_PLACES.some(place=>place.id===id) || !select) return;
+      select.value = id;
+      closeCityPicker();
+      updateSolarPreviewFromPlace();
+    }
+    function closeCityPicker() {
+      const modal = document.getElementById('tuvi-city-picker');
+      if (modal) modal.style.display = 'none';
+      document.body.classList.remove('overflow-hidden');
+      $('tuvi-chart-place-button')?.focus({preventScroll:true});
     }
     function getHistoricalVietnamOffset(dateText,clockText,timeZone) {
       const [year,month,day]=dateText.split('-').map(Number), [hour,minute]=clockText.split(':').map(Number);
@@ -4511,7 +4685,8 @@
         instant=wallTimeUtc-offset*60000;
       }
       return offset;
-    }    function getVietnamSolarTime(dateText, clockText, place) {
+    }
+    function getVietnamSolarTime(dateText, clockText, place) {
       const [year,month,day] = dateText.split('-').map(Number);
       const [hour,minute] = clockText.split(':').map(Number);
       const dayOfYear = Math.floor((Date.UTC(year,month-1,day)-Date.UTC(year,0,0))/86400000);
@@ -4522,8 +4697,10 @@
       const longitudeCorrection = 4*(place.lon-15*utcOffsetMinutes/60); // Solar correction from the local civil-time meridian.
       const correction = longitudeCorrection + equationOfTime;
       const absoluteSolarMinutes = localMinutes + correction;
-      const dayShift = Math.floor(absoluteSolarMinutes/1440);
-      const minuteOfSolarDay = ((Math.round(absoluteSolarMinutes)%1440)+1440)%1440;
+      const correctedMinutes = Math.round(absoluteSolarMinutes);
+      const dayShift = Math.floor(correctedMinutes/1440);
+      const minuteOfSolarDay = ((correctedMinutes%1440)+1440)%1440;
+
       const solarDateObj = new Date(Date.UTC(year,month-1,day+dayShift));
       const solarDate = `${solarDateObj.getUTCFullYear()}-${String(solarDateObj.getUTCMonth()+1).padStart(2,'0')}-${String(solarDateObj.getUTCDate()).padStart(2,'0')}`;
       const solarHour = Math.floor(minuteOfSolarDay/60), solarMinute = minuteOfSolarDay%60;
@@ -4537,20 +4714,22 @@
       const place = VIETNAM_BIRTH_PLACES.find(item => item.id === $('tuvi-chart-place')?.value);
       if (!preview) return;
       if (!date || !time || !place) {
-        preview.innerHTML = 'Chọn ngày, giờ và tỉnh/thành nơi sinh để xem giờ mặt trời quy đổi.';
+        preview.innerHTML = 'Chọn ngày, giờ và thành phố nơi sinh để xem giờ mặt trời quy đổi.';
         return;
       }
       const solar = getVietnamSolarTime(date,time,place);
       const h = solar.solarHour;
       const branch = h === 23 || h < 1 ? 'Tý' : ['','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'][Math.ceil(h/2)];
       const signed = `${solar.correction >= 0 ? '+' : '−'}${Math.abs(solar.correction).toFixed(1)} phút`;
-      preview.innerHTML = `<strong class="text-gold-200">Giờ mặt trời biểu kiến: ${String(solar.solarHour).padStart(2,'0')}:${String(solar.solarMinute).padStart(2,'0')} (${branch}${solar.timeIndex === 12 ? ' · Tý muộn' : ''})</strong><br>Giờ đồng hồ ${esc(time)} · hiệu chỉnh ${signed} tại ${esc(place.name)}.`;
+      const offsetHours = Math.floor(Math.abs(solar.utcOffsetMinutes)/60), offsetMinutes = Math.abs(solar.utcOffsetMinutes)%60;
+      const zoneLabel = `UTC${solar.utcOffsetMinutes >= 0 ? '+' : '−'}${String(offsetHours).padStart(2,'0')}:${String(offsetMinutes).padStart(2,'0')}`;
+      preview.innerHTML = `<strong class="text-gold-200">Giờ mặt trời biểu kiến: ${String(solar.solarHour).padStart(2,'0')}:${String(solar.solarMinute).padStart(2,'0')} (${branch}${solar.timeIndex === 12 ? ' · Tý muộn' : ''})</strong><br>Giờ địa phương ${esc(time)} · ${zoneLabel} · hiệu chỉnh ${signed} tại ${esc(place.name)}.`;
     }
     function initTuviChartView() {
       populateTuviBirthPlaces();
       const profile = loadProfile();
       const dateInput = $('tuvi-chart-date');
-      if (dateInput && !dateInput.value && profile.birth) dateInput.value = profile.birth;
+      if (dateInput && !dateInput.value && profile.birth) dateInput.value = profile.birth; updateTuviSolarPreview();
       renderTuviChart();
     }
     function renderTuviChart() {
@@ -4579,8 +4758,8 @@
       try {
         const [year, month, day] = date.split('-').map(Number);
         const [hour, minute] = time.split(':').map(Number);
-        const dateObj = new Date(year, month - 1, day);
-        if (dateObj.getFullYear() !== year || dateObj.getMonth() !== month - 1 || dateObj.getDate() !== day) throw new Error('Ngày sinh không hợp lệ.');
+        const dateObj = new Date(Date.UTC(year, month - 1, day));
+        if (dateObj.getUTCFullYear() !== year || dateObj.getUTCMonth() !== month - 1 || dateObj.getUTCDate() !== day) throw new Error('Ngày sinh không hợp lệ.');
         // Iztro nhận giờ Tý là index 0 (23:00–00:59), Sửu là 1, ... Hợi là 11.
         const solarInfo = getVietnamSolarTime(date,time,place);
         const timeIndex = solarInfo.timeIndex;
@@ -4605,9 +4784,38 @@
         };
         const mutagenMeanings = { 'Lộc':'cơ hội, nguồn lực và sự mở rộng', 'Quyền':'quyền chủ động, trách nhiệm và sức ảnh hưởng', 'Khoa':'học hỏi, danh tiếng và cách giải quyết ôn hòa', 'Kỵ':'điểm cần rà soát kỹ, tránh vội vàng hoặc cố chấp' };
         const escapeXml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+        const cellW = 250, cellH = 250;
         const branchPositions = { 'Tỵ':[0,0], 'Ngọ':[1,0], 'Mùi':[2,0], 'Thân':[3,0], 'Dậu':[3,1], 'Tuất':[3,2], 'Hợi':[3,3], 'Tý':[2,3], 'Sửu':[1,3], 'Dần':[0,3], 'Mão':[0,2], 'Thìn':[0,1] };
         const byBranch = Object.fromEntries(palaces.map(p => [p.earthlyBranch, p]));
-        const cellW = 250, cellH = 250;
+        const tamHopGroups = [['Thân','Tý','Thìn'],['Dần','Ngọ','Tuất'],['Tỵ','Dậu','Sửu'],['Hợi','Mão','Mùi']];
+        const tamHopColors = ['#9e8ae5','#73cad0','#e899c5','#b5d28a'];
+        const activeTamHopIndex = Math.max(0,tamHopGroups.findIndex(group => group.includes(chart.earthlyBranchOfSoulPalace)));
+        const tamHopBranches = tamHopGroups[activeTamHopIndex];
+        const tamHopPalaces = tamHopBranches.map(branch => byBranch[branch]).filter(Boolean);
+        const tamHopLabel = tamHopPalaces.map(p => p.name).join(' · ');
+        const branchInnerPoint = branch => {
+          const [col,row] = branchPositions[branch];
+          const x=col*cellW,y=row*cellH;
+          if(row===0&&col===0) return [x+cellW,y+cellH];
+          if(row===0&&col===3) return [x,y+cellH];
+          if(row===3&&col===0) return [x+cellW,y];
+          if(row===3&&col===3) return [x,y];
+          if(row===0) return [x+cellW/2,y+cellH];
+          if(row===3) return [x+cellW/2,y];
+          if(col===0) return [x+cellW,y+cellH/2];
+          return [x,y+cellH/2];
+        };
+        const svgTrianglePaths = tamHopGroups.map((group,index) => {
+          const points = [...group,group[0]].map(branch => branchInnerPoint(branch).join(',')).join(' ');
+          const active = index===activeTamHopIndex;
+          const color = active ? '#f2d17c' : tamHopColors[index];
+          const vertices = group.map(branch => { const [x,y]=branchInnerPoint(branch); return `<circle cx="${x}" cy="${y}" r="${active?6:4}" fill="${color}" fill-opacity="${active?'.95':'.68'}"/>`; }).join('');
+          return `<g><polyline points="${points}" fill="none" stroke="${color}" stroke-width="${active?4:2.5}" stroke-opacity="${active?'.82':'.46'}" stroke-linejoin="round" stroke-dasharray="${active?'none':'7 7'}"><title>Tam hợp ${group.join(' – ')}</title></polyline>${vertices}</g>`;
+        }).join('');
+        const branchOrder = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
+        const soulBranchIndex = branchOrder.indexOf(chart.earthlyBranchOfSoulPalace);
+        const oppositePalace = byBranch[branchOrder[(soulBranchIndex+6)%12]];
+        const tamHopEvidence = tamHopPalaces.map(p => `<div class="rounded-xl bg-void/55 border border-white/5 p-3"><strong class="block text-gold-100 text-sm">${esc(p.name)} · ${esc(p.earthlyBranch)}</strong><span class="mt-1 block text-xs text-blush-100/75">${p.majorStars.length ? p.majorStars.map(s => esc(s.name)+(s.mutagen ? ` (Hóa ${esc(s.mutagen)})` : '')).join(', ') : 'Vô chính diệu; cần xét cung đối chiếu'} </span></div>`).join('');
         const svgCells = Object.entries(branchPositions).map(([branch, [col,row]]) => {
           const p = byBranch[branch]; if (!p) return '';
           const x = col * cellW, y = row * cellH;
@@ -4617,7 +4825,7 @@
           return `<g><rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" rx="8" fill="${p.name === 'Mệnh' ? '#342644' : '#191425'}" stroke="${p.name === 'Mệnh' ? '#e7c979' : '#594662'}" stroke-width="2"/><text x="${x+14}" y="${y+27}" fill="#f3d98d" font-size="20" font-weight="700">${escapeXml(p.name)}</text><text x="${x+236}" y="${y+27}" text-anchor="end" fill="#d6b9ef" font-size="15">${escapeXml(p.heavenlyStem)}${escapeXml(branch)}</text>${badge ? `<text x="${x+14}" y="${y+51}" fill="#f0a6c5" font-size="12">${escapeXml(badge)}</text>` : ''}<text x="${x+14}" y="${y+82}" fill="#fff0c4" font-size="15" font-weight="700">${escapeXml(major.slice(0,28))}</text><text x="${x+14}" y="${y+105}" fill="#c9b8d5" font-size="12">${escapeXml(minor.slice(0,32))}</text><line x1="${x+14}" y1="${y+119}" x2="${x+236}" y2="${y+119}" stroke="#44354c"/><text x="${x+14}" y="${y+143}" fill="#c9b8d5" font-size="13">${escapeXml(p.changsheng12 || '')} · ${escapeXml(p.boshi12 || '')}</text><text x="${x+14}" y="${y+168}" fill="#a999b6" font-size="12">Đại hạn ${escapeXml((p.decadal?.range || []).join('–'))}</text><text x="${x+14}" y="${y+193}" fill="#a999b6" font-size="12">Vòng ${escapeXml(p.earthlyBranch)}</text></g>`;
         }).join('');
         const dateText = `${String(day).padStart(2,'0')}/${String(month).padStart(2,'0')}/${year}`;
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-label="Lá số Tử Vi 12 cung"><rect width="1000" height="1000" rx="24" fill="#100d1b"/>${svgCells}<rect x="258" y="258" width="484" height="484" rx="18" fill="#21192d" stroke="#ad8a55" stroke-width="2"/><text x="500" y="325" text-anchor="middle" fill="#f3d98d" font-family="serif" font-size="32" font-weight="700">LÁ SỐ TỬ VI</text><text x="500" y="375" text-anchor="middle" fill="#f4e9d0" font-size="20">${escapeXml(genderLabel)} · ${escapeXml(dateText)} · ${escapeXml(time)}</text><text x="500" y="425" text-anchor="middle" fill="#d6b9ef" font-size="19">Âm lịch ${escapeXml(chart.lunarDate || '')}</text><text x="500" y="470" text-anchor="middle" fill="#f3d98d" font-size="21">${escapeXml(chart.chineseDate || '')}</text><text x="500" y="525" text-anchor="middle" fill="#f4e9d0" font-size="19">${escapeXml(chart.fiveElementsClass || '')}</text><text x="500" y="568" text-anchor="middle" fill="#d6b9ef" font-size="17">Mệnh ${escapeXml(chart.earthlyBranchOfSoulPalace || '')} · Mệnh chủ ${escapeXml(chart.soul || '')}</text><text x="500" y="605" text-anchor="middle" fill="#d6b9ef" font-size="17">Thân ${escapeXml(chart.earthlyBranchOfBodyPalace || '')} · Thân chủ ${escapeXml(chart.body || '')}</text><text x="500" y="670" text-anchor="middle" fill="#a999b6" font-size="14">Múi giờ Việt Nam · giờ mặt trời ${String(solarInfo.solarHour).padStart(2,'0')}:${String(solarInfo.solarMinute).padStart(2,'0')}</text></svg>`;
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-label="Lá số Tử Vi 12 cung"><rect width="1000" height="1000" rx="24" fill="#100d1b"/>${svgCells}<rect x="258" y="258" width="484" height="484" rx="18" fill="#21192d" stroke="#ad8a55" stroke-width="2"/>${svgTrianglePaths}<text x="500" y="325" text-anchor="middle" fill="#f3d98d" font-family="serif" font-size="32" font-weight="700">LÁ SỐ TỬ VI</text><text x="500" y="375" text-anchor="middle" fill="#f4e9d0" font-size="20">${escapeXml(genderLabel)} · ${escapeXml(dateText)} · ${escapeXml(time)}</text><text x="500" y="425" text-anchor="middle" fill="#d6b9ef" font-size="19">Âm lịch ${escapeXml(chart.lunarDate || '')}</text><text x="500" y="470" text-anchor="middle" fill="#f3d98d" font-size="21">${escapeXml(chart.chineseDate || '')}</text><text x="500" y="525" text-anchor="middle" fill="#f4e9d0" font-size="19">${escapeXml(chart.fiveElementsClass || '')}</text><text x="500" y="568" text-anchor="middle" fill="#d6b9ef" font-size="17">Mệnh ${escapeXml(chart.earthlyBranchOfSoulPalace || '')} · Mệnh chủ ${escapeXml(chart.soul || '')}</text><text x="500" y="605" text-anchor="middle" fill="#d6b9ef" font-size="17">Thân ${escapeXml(chart.earthlyBranchOfBodyPalace || '')} · Thân chủ ${escapeXml(chart.body || '')}</text><text x="500" y="642" text-anchor="middle" fill="#d6b9ef" font-size="13">Nơi sinh: ${escapeXml(place.name)}</text><text x="500" y="670" text-anchor="middle" fill="#a999b6" font-size="14">Múi giờ Việt Nam · giờ mặt trời ${String(solarInfo.solarHour).padStart(2,'0')}:${String(solarInfo.solarMinute).padStart(2,'0')}</text><text x="500" y="705" text-anchor="middle" fill="#f3d98d" font-size="12">Tam hợp Mệnh: ${escapeXml(tamHopLabel)}</text><text x="500" y="728" text-anchor="middle" fill="#a999b6" font-size="10">Vàng: tam hợp Mệnh · nét đứt: các tam hợp khác</text></svg>`;
         const svgUrl = URL.createObjectURL(new Blob([svg], {type:'image/svg+xml;charset=utf-8'}));
         const starLines = palace => {
           const groups = [
@@ -4630,7 +4838,30 @@
           return `<article class="sub-panel p-4 space-y-2"><div class="flex items-center justify-between gap-2"><h5 class="font-display text-base font-bold text-gold-200">${esc(p.name)} <span class="text-xs font-normal text-blush-200/60">· ${esc(p.heavenlyStem)}${esc(p.earthlyBranch)}</span></h5><div class="flex gap-1.5">${p.isBodyPalace ? '<span class="px-2 py-1 rounded-full bg-pink-300/10 text-pink-200 text-[10px]">Thân</span>' : ''}${p.isOriginalPalace ? '<span class="px-2 py-1 rounded-full bg-purple-300/10 text-purple-200 text-[10px]">Lai nhân</span>' : ''}</div></div><p class="text-xs leading-relaxed text-blush-100/80">${palaceTopics[p.name] || 'Chủ đề đời sống được truyền thống Tử Vi gắn với cung này.'}</p>${majorNotes ? `<ul class="list-disc pl-4 space-y-1 text-xs leading-relaxed text-blush-100/75">${majorNotes}</ul>` : '<p class="text-xs leading-relaxed text-blush-200/75"><strong class="text-purple-200">Vô chính diệu:</strong> cung không có chính tinh tọa thủ; cần đối chiếu chính tinh ở cung xung chiếu và các cung tam hợp, không luận là tốt hay xấu chỉ từ trạng thái này.</p>'}${starLines(p)}<p class="text-[11px] text-blush-200/55">Vòng Tràng Sinh: ${esc(p.changsheng12 || '—')} · Bác Sĩ: ${esc(p.boshi12 || '—')} · Đại hạn: ${(p.decadal?.range || []).join('–') || '—'}</p></article>`;
         }).join('');
         const majorCount = palaces.filter(p => p.majorStars.length).length;
-        out.innerHTML = `<div class="space-y-4 fade-up"><div class="sub-panel p-4 border border-gold-300/30 space-y-3"><div class="flex items-center justify-between gap-3"><div><h4 class="font-display text-lg font-bold text-gold-200">Bản đồ lá số 12 cung</h4><p class="text-[11px] text-blush-200/65 mt-1">${esc(genderLabel)} · ${esc(dateText)} lúc ${esc(time)} · ${esc(place.name)}</p></div><a href="${svgUrl}" download="la-so-tu-vi-${year}.svg" class="shrink-0 rounded-xl px-3 py-2 bg-gold-300/15 border border-gold-300/30 text-gold-100 text-xs font-bold"><i class="fa-solid fa-download mr-1"></i>Tải ảnh</a></div><div class="overflow-x-auto rounded-2xl border border-gold-300/20 bg-[#100d1b]"><img src="${svgUrl}" alt="Bản đồ lá số Tử Vi 12 cung" class="block w-full min-w-[680px] h-auto"></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"><div class="rounded-xl bg-void/65 p-3"><span class="block text-blush-200/60">Âm lịch</span><strong class="text-gold-100">${esc(chart.lunarDate || '—')}</strong></div><div class="rounded-xl bg-void/65 p-3"><span class="block text-blush-200/60">Can Chi</span><strong class="text-gold-100">${esc(chart.chineseDate || '—')}</strong></div><div class="rounded-xl bg-void/65 p-3"><span class="block text-blush-200/60">Ngũ hành cục</span><strong class="text-gold-100">${esc(chart.fiveElementsClass || '—')}</strong></div><div class="rounded-xl bg-void/65 p-3"><span class="block text-blush-200/60">Mệnh chủ · Thân chủ</span><strong class="text-gold-100">${esc(chart.soul || '—')} · ${esc(chart.body || '—')}</strong></div></div></div><div class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3"><div><h4 class="font-display text-lg text-gold-200 font-bold">Luận giải theo từng cung</h4><p class="text-xs text-blush-200/65 mt-1">Đã an sao cho ${palaces.length} cung; ${majorCount} cung có chính tinh tọa thủ. Đây là cách diễn giải biểu tượng theo Tử Vi truyền thống, không phải kết luận chắc chắn về tương lai.</p></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">${interpretation}</div></div><p class="px-1 text-[11px] leading-relaxed text-blush-200/55">Độ khớp phụ thuộc giờ sinh và quy ước an sao. Hệ thống dùng ngày dương lịch đổi sang lịch âm và giờ địa phương UTC+7; đã hiệu chỉnh giờ mặt trời theo kinh độ và phương trình thời gian tại trung tâm tỉnh/thành đã chọn. Tử Vi là hệ thống chiêm nghiệm văn hóa, không thay thế tư vấn y tế, tài chính hoặc quyết định quan trọng.</p></div>`;
+        const mệnhHouse = palaces.find(p => p.name === 'Mệnh') || byBranch[chart.earthlyBranchOfSoulPalace];
+        const thânHouse = palaces.find(p => p.isBodyPalace) || byBranch[chart.earthlyBranchOfBodyPalace];
+        const starTheme = palace => palace?.majorStars?.length ? palace.majorStars.map(star => `${esc(star.name)}${starMeanings[star.name] ? ` (${starMeanings[star.name]})` : ''}${star.mutagen ? ` · Hóa ${esc(star.mutagen)}` : ''}`).join('; ') : 'Vô chính diệu; cần xét sao xung chiếu và tam hợp';
+        const zoneHours = Math.floor(Math.abs(solarInfo.utcOffsetMinutes)/60), zoneMinutes = Math.abs(solarInfo.utcOffsetMinutes)%60;
+        const zoneText = `UTC${solarInfo.utcOffsetMinutes>=0?'+':'−'}${String(zoneHours).padStart(2,'0')}:${String(zoneMinutes).padStart(2,'0')}`;
+        const transformationPoints = ['Lộc','Quyền','Khoa','Kỵ'].map(type => {
+          const matches = palaces.flatMap(p => [...p.majorStars,...p.minorStars,...p.adjectiveStars].filter(star => star.mutagen === type).map(star => `${esc(star.name)} ở ${esc(p.name)}`));
+          return `${type}: ${matches.length ? matches.join(', ') : 'không có sao Hóa '+type+' được an trong các nhóm sao đang hiển thị'}`;
+        });
+        const toughLocations = palaces.flatMap(p => [...p.majorStars,...p.minorStars].filter(star => star.type === 'tough').map(star => `${esc(star.name)} tại ${esc(p.name)}`)).slice(0,5);
+        const softLocations = palaces.flatMap(p => [...p.majorStars,...p.minorStars].filter(star => ['soft','helper'].includes(star.type)).map(star => `${esc(star.name)} tại ${esc(p.name)}`)).slice(0,5);
+        const summaryPoints = [
+          `Dữ liệu lập số: ngày ${esc(dateText)}, giờ địa phương ${esc(time)} tại ${esc(place.name)} (${place.lat.toFixed(4)}, ${place.lon.toFixed(4)}; ${zoneText}). Sau hiệu chỉnh giờ mặt trời thành ${String(solarInfo.solarHour).padStart(2,'0')}:${String(solarInfo.solarMinute).padStart(2,'0')}, hệ thống an giờ ${esc(chart.time || chart.timeRange || '—')} và đổi ngày dương sang âm lịch ${esc(chart.lunarDate || '—')}.`,
+          `Mệnh đóng tại ${esc(mệnhHouse?.earthlyBranch || chart.earthlyBranchOfSoulPalace)}; chính tinh: ${starTheme(mệnhHouse)}. Ngũ hành cục là ${esc(chart.fiveElementsClass || '—')}; Mệnh chủ ${esc(chart.soul || '—')}. Các ý nghĩa sao là chủ đề theo Tử Vi truyền thống, không phải nhãn tính cách cố định.`,
+          `Trục Mệnh – Tài Bạch – Quan Lộc nối ${tamHopPalaces.map(p => `${esc(p.name)} (${esc(p.earthlyBranch)}): ${starTheme(p)}`).join(' · ')}. Đọc ba cung cùng nhau để thấy cách chủ đề bản thân, nguồn lực và công việc liên hệ; một cung riêng lẻ chưa đủ để kết luận.`,
+          `Cung xung chiếu Mệnh là ${esc(oppositePalace?.name || '—')} (${esc(oppositePalace?.earthlyBranch || '—')}): ${starTheme(oppositePalace)}. Đây là hướng đối chiếu bổ sung cho tam hợp Mệnh, cần xét đồng thời sao tọa thủ và trạng thái sáng/tối của sao.`,
+          `Thân cư ${esc(thânHouse?.name || '—')} tại ${esc(chart.earthlyBranchOfBodyPalace || thânHouse?.earthlyBranch || '—')}; chính tinh: ${starTheme(thânHouse)}. Thân chủ ${esc(chart.body || '—')}. Trong cách đọc truyền thống, cung Thân thường được xem như lớp biểu hiện qua lựa chọn và trải nghiệm thực tế.`,
+          `Tứ Hóa theo lá số: ${transformationPoints.map(point => esc(point)).join(' · ')}. Lộc, Quyền, Khoa, Kỵ cho biết những sao và cung được đánh dấu trong hệ thống an sao; nên đọc kèm toàn bộ bố cục thay vì tách riêng một Hóa.`,
+          `Đối chiếu các nhóm sao phụ: nhóm trợ tinh được an tại ${softLocations.length ? softLocations.join(', ') : 'không có vị trí trong nhóm đang hiển thị'}; nhóm sao tính chất cứng/tạo áp lực tại ${toughLocations.length ? toughLocations.join(', ') : 'không có vị trí trong nhóm đang hiển thị'}. Đây là dữ liệu để đọc sâu từng cung bên dưới, không phải thang điểm tốt/xấu.`
+        ];
+        const overallSynthesis = summaryPoints.map(point => `<p data-summary-point class="rounded-xl border border-white/8 bg-void/45 p-3 text-xs leading-relaxed text-blush-100/85">${point}</p>`).join('');
+        const oppositeStars = oppositePalace?.majorStars?.length ? oppositePalace.majorStars.map(s => esc(s.name)).join(', ') : 'Vô chính diệu; cần đọc cùng các cung tam hợp.';
+        const tamHopPanel = `<section class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3 border border-gold-300/25"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-gold-300/10 border border-gold-300/25 text-gold-200 flex items-center justify-center"><i class="fa-solid fa-draw-polygon"></i></span><div><h4 class="font-display text-lg text-gold-200 font-bold">Tam hợp cung Mệnh</h4><p class="text-xs text-blush-200/65">Bộ ba cung nhìn theo tam phương, kèm cung xung chiếu đối diện.</p></div></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2">${tamHopEvidence}</div><div class="rounded-xl border border-pink-300/15 bg-mystic/25 p-3 text-xs leading-relaxed text-blush-100/80"><strong class="text-pink-200">Xung chiếu:</strong> ${esc(oppositePalace?.name || 'Chưa xác định')} (${esc(oppositePalace?.earthlyBranch || '—')}) · ${oppositeStars}. Đọc tam hợp cùng xung chiếu và các sao tọa thủ; đường nối chỉ biểu diễn quan hệ cung, không tự mang ý nghĩa tốt/xấu.</div><p class="text-[11px] text-blush-200/55">Trên ảnh: nét vàng là tam hợp Mệnh; các nét màu còn lại là ba nhóm tam hợp địa chi.</p></section>`;
+        out.innerHTML = `<div class="space-y-4 fade-up"><div class="sub-panel p-4 border border-gold-300/30 space-y-3"><div class="flex items-center justify-between gap-3"><div><h4 class="font-display text-lg font-bold text-gold-200">Bản đồ lá số 12 cung</h4><p class="text-[11px] text-blush-200/65 mt-1">${esc(genderLabel)} · ${esc(dateText)} lúc ${esc(time)} · ${esc(place.name)}</p></div><a href="${svgUrl}" download="la-so-tu-vi-${year}.svg" class="shrink-0 rounded-xl px-3 py-2 bg-gold-300/15 border border-gold-300/30 text-gold-100 text-xs font-bold"><i class="fa-solid fa-download mr-1"></i>Tải ảnh</a></div><div class="overflow-x-auto rounded-2xl border border-gold-300/20 bg-[#100d1b]"><img src="${svgUrl}" alt="Bản đồ lá số Tử Vi 12 cung" class="block w-full min-w-[680px] h-auto"></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"><div class="rounded-xl bg-void/65 p-3"><span class="block text-blush-200/60">Âm lịch</span><strong class="text-gold-100">${esc(chart.lunarDate || '—')}</strong></div><div class="rounded-xl bg-void/65 p-3"><span class="block text-blush-200/60">Can Chi</span><strong class="text-gold-100">${esc(chart.chineseDate || '—')}</strong></div><div class="rounded-xl bg-void/65 p-3"><span class="block text-blush-200/60">Ngũ hành cục</span><strong class="text-gold-100">${esc(chart.fiveElementsClass || '—')}</strong></div><div class="rounded-xl bg-void/65 p-3"><span class="block text-blush-200/60">Mệnh chủ · Thân chủ</span><strong class="text-gold-100">${esc(chart.soul || '—')} · ${esc(chart.body || '—')}</strong></div></div></div><section class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3 border border-purple-300/20"><div><h4 class="font-display text-lg text-gold-200 font-bold">Tổng hợp các ý chính</h4><p class="text-xs text-blush-200/65 mt-1">Đọc theo dữ liệu an sao, mối liên hệ giữa các cung và giờ sinh đã hiệu chỉnh.</p></div><div class="space-y-2">${overallSynthesis}</div></section>${tamHopPanel}<div class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3"><div><h4 class="font-display text-lg text-gold-200 font-bold">Luận giải theo từng cung</h4><p class="text-xs text-blush-200/65 mt-1">Đã an sao cho ${palaces.length} cung; ${majorCount} cung có chính tinh tọa thủ. Đây là cách diễn giải biểu tượng theo Tử Vi truyền thống, không phải kết luận chắc chắn về tương lai.</p></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">${interpretation}</div></div><p class="px-1 text-[11px] leading-relaxed text-blush-200/55">Độ khớp phụ thuộc giờ sinh và quy ước an sao. Hệ thống dùng ngày dương lịch đổi sang lịch âm và giờ địa phương múi giờ lịch sử phù hợp với địa điểm đã chọn; đã hiệu chỉnh giờ mặt trời theo kinh độ và phương trình thời gian tại thành phố đã chọn. Tử Vi là hệ thống chiêm nghiệm văn hóa, không thay thế tư vấn y tế, tài chính hoặc quyết định quan trọng.</p></div>`;
         out.dataset.chartUrl = svgUrl;
       } catch (error) {
         console.error('Lập lá số Tử Vi thất bại:', error);
@@ -4991,9 +5222,9 @@
       { q: 'Có 4 người bắt tay nhau một lần với mỗi người còn lại. Tổng cộng có bao nhiêu cái bắt tay?', opts: ['4', '6', '8', '12'], ans: 1, exp: 'Số cặp bắt tay là 4 × 3 / 2 = 6 cái.' }
     ];
     const IQ_SETS = {
-      iq1: { title: 'Test IQ · Bài 1: Quy Luật & Dãy Số', desc: '10 câu nhận diện quy luật dãy số, cấp số và phép toán ẩn.', start: 0, count: 10, duration: 360 },
-      iq2: { title: 'Test IQ · Bài 2: Logic & Ngôn Ngữ', desc: '10 câu suy luận tam đoạn luận, thứ tự và tư duy ngôn ngữ.', start: 10, count: 10, duration: 360 },
-      iq3: { title: 'Test IQ · Bài 3: Toán Tư Duy & Phản Xạ', desc: '10 câu đố logic thực tế, tỷ lệ, thời gian và tính nhanh.', start: 20, count: 10, duration: 300 }
+      iq1: { title: 'Tư Duy Logic · Bài 1: Quy Luật & Dãy Số', desc: '10 câu nhận diện quy luật dãy số, cấp số và phép toán ẩn.', start: 0, count: 10, duration: 360 },
+      iq2: { title: 'Tư Duy Logic · Bài 2: Logic & Ngôn Ngữ', desc: '10 câu suy luận tam đoạn luận, thứ tự và tư duy ngôn ngữ.', start: 10, count: 10, duration: 360 },
+      iq3: { title: 'Tư Duy Logic · Bài 3: Toán Tư Duy & Phản Xạ', desc: '10 câu đố logic thực tế, tỷ lệ, thời gian và tính nhanh.', start: 20, count: 10, duration: 300 }
     };
     let iqAnswersMap = { iq1: Array(10).fill(-1), iq2: Array(10).fill(-1), iq3: Array(10).fill(-1) };
     let iqSubmittedMap = { iq1: false, iq2: false, iq3: false };
@@ -5042,11 +5273,15 @@
 
     const PERSONALITY_TESTS = {
       bigfive: {
-        title: 'Khám phá tính cách Big Five', note: '5 nhóm đặc điểm tính cách thường dùng trong nghiên cứu tâm lý học.',
+        title: 'Khám phá tính cách Big Five', note: '30 câu tự soạn, 6 câu cho mỗi nhóm; hãy nghĩ về cách bạn thường cư xử trong 3 tháng gần đây. Đây không phải thang đo chuẩn hóa hay chẩn đoán tâm lý.',
         dimensions: ['Cởi mở', 'Tận tâm', 'Hướng ngoại', 'Dễ chịu', 'Ổn định cảm xúc'],
         questions: [
-          ['Tôi thích thử những ý tưởng và trải nghiệm mới.',0],['Tôi thường hoàn thành việc đã bắt đầu đúng hạn.',1],['Tôi thấy hào hứng khi gặp gỡ nhiều người.',2],['Tôi sẵn lòng giúp đỡ và hợp tác với người khác.',3],['Tôi giữ được bình tĩnh khi gặp áp lực.',4],
-          ['Tôi tò mò về nghệ thuật, văn hóa hoặc cách nghĩ khác biệt.',0],['Tôi sắp xếp công việc có kế hoạch rõ ràng.',1],['Tôi dễ bắt chuyện trong nhóm mới.',2],['Tôi cố gắng nhìn sự việc từ góc nhìn của người khác.',3],['Tôi ít bị cảm xúc tiêu cực cuốn đi.',4]
+          ['Tôi chủ động tìm hiểu những chủ đề mình chưa biết.',0],['Tôi chia việc lớn thành các bước nhỏ để dễ hoàn thành.',1],['Sau một ngày nhiều tương tác, tôi thường vẫn muốn gặp gỡ hoặc trò chuyện thêm.',2],['Tôi cố gắng hiểu góc nhìn của người khác trước khi phản hồi.',3],['Tôi giữ được bình tĩnh khi kế hoạch thay đổi bất ngờ.',4],
+          ['Tôi tò mò về nghệ thuật, văn hóa hoặc những cách nghĩ khác biệt.',0],['Tôi thường hoàn thành việc đã nhận đúng thời hạn.',1],['Tôi dễ chủ động bắt chuyện trong một nhóm mới.',2],['Tôi sẵn lòng giúp đỡ khi người khác cần hỗ trợ.',3],['Tôi có thể hồi phục tinh thần sau một lần thất vọng.',4],
+          ['Tôi thường chỉ muốn tìm một cách giải quen thuộc thay vì cân nhắc phương án mới.',0,true],['Tôi thường bắt tay vào việc mà chưa nghĩ trước các bước cần làm.',1,true],['Trong nhóm, tôi thường ngại chia sẻ ý kiến trừ khi được hỏi.',2,true],['Tôi ít khi cố gắng tìm hiểu vì sao người khác nghĩ khác mình.',3,true],['Tôi ít bị một chuyện không vui ảnh hưởng tâm trạng cả ngày.',4],
+          ['Tôi ít hứng thú với chủ đề xa lạ dù có cơ hội tìm hiểu.',0,true],['Tôi hay trì hoãn việc quan trọng dù đã có thời gian chuẩn bị.',1,true],['Trong nhóm đông, tôi thường muốn quan sát thay vì tham gia trò chuyện.',2,true],['Khi bất đồng, tôi thường chỉ tập trung chứng minh mình đúng.',3,true],['Những điều chưa chắc chắn thường khiến tôi lo lắng trong thời gian dài.',4,true],
+          ['Tôi thích thử cách làm mới khi cách quen thuộc không còn hiệu quả.',0],['Tôi kiểm tra lại những chi tiết quan trọng trước khi gửi hoặc nộp việc.',1],['Tôi chủ động tìm hoạt động có cơ hội giao tiếp với mọi người.',2],['Tôi cân nhắc cảm nhận của người khác khi góp ý.',3],['Khi có nhiều việc cần xử lý, tôi thường khó giữ bình tĩnh.',4,true],
+          ['Tôi thường chỉ quan tâm đến những việc quen thuộc và cụ thể.',0,true],['Tôi đôi khi bỏ dở việc đang làm khi chuyển sang một mối quan tâm mới.',1,true],['Tôi thường tránh các dịp gặp người mới dù cảm thấy an toàn.',2,true],['Tôi dễ cáu gắt với người khác khi họ làm việc theo cách khác mình.',3,true],['Một trở ngại nhỏ có thể khiến tâm trạng tôi thay đổi rõ rệt.',4,true]
         ]
       },
       disc: {
@@ -5125,10 +5360,30 @@
           ['Bất đồng không khiến tôi nghĩ mối quan hệ sẽ chấm dứt.',0],['Tin nhắn chậm phản hồi dễ làm tôi nghĩ đến điều xấu.',1],['Tôi thấy khó nói về cảm xúc dễ tổn thương.',2],['Tôi chờ người khác chứng minh lâu dài mới yên tâm.',3],
           ['Tôi có thể tìm hỗ trợ mà không thấy mất tự chủ.',0],['Tâm trạng tôi dễ phụ thuộc vào sự chú ý của người kia.',1],['Tôi ưu tiên tự xử lý mọi việc dù đang cần giúp đỡ.',2],['Tôi khó tin người khác sẽ ở bên khi tôi cần.',3]
         ]
+      },
+      values: {
+        title: 'Khám phá giá trị cá nhân', note: '20 câu tự phản tư về điều bạn coi trọng; hãy chọn mức giống với ưu tiên thực tế của mình, không phải điều bạn nghĩ mình nên chọn.',
+        dimensions: ['Tự chủ', 'Kết nối', 'Phát triển', 'An toàn', 'Đóng góp'],
+        questions: [
+          ['Tôi coi trọng việc được tự quyết định cách mình thực hiện công việc.',0],['Tôi ưu tiên dành thời gian chất lượng cho những người thân thiết.',1],['Tôi muốn có cơ hội học kỹ năng hoặc kiến thức mới.',2],['Tôi cảm thấy yên tâm khi có kế hoạch và nguồn lực ổn định.',3],['Tôi muốn công việc mình làm tạo ích lợi cho người khác.',4],
+          ['Tôi cần có không gian để lựa chọn hướng đi phù hợp với mình.',0],['Tôi coi trọng những mối quan hệ tin cậy và bền vững.',1],['Tôi sẵn lòng thử thách bản thân để tiến bộ.',2],['Tôi ưu tiên môi trường sống và làm việc có thể dự đoán được.',3],['Tôi muốn góp phần cải thiện cộng đồng hoặc nhóm mình thuộc về.',4],
+          ['Tôi muốn được tự đưa ra quyết định quan trọng về cuộc sống.',0],['Tôi coi trọng cảm giác thuộc về một nhóm hoặc cộng đồng.',1],['Tôi thích đặt mục tiêu giúp mình phát triển lâu dài.',2],['Tôi quan tâm đến sức khỏe, sự an toàn và nền tảng tài chính ổn định.',3],['Tôi thấy ý nghĩa khi chia sẻ thời gian hoặc kỹ năng để giúp đỡ.',4],
+          ['Tôi muốn có quyền linh hoạt chọn cách tiếp cận vấn đề.',0],['Tôi ưu tiên giữ gìn sự gắn bó với gia đình và bạn bè.',1],['Tôi muốn việc mình làm có cơ hội tạo ra điều mới mẻ.',2],['Tôi coi trọng nhịp sống cân bằng và ít biến động không cần thiết.',3],['Tôi muốn những thành quả của mình mang lại giá trị vượt ra ngoài lợi ích cá nhân.',4]
+        ]
+      },
+      decisionStyle: {
+        title: 'Phong cách ra quyết định', note: '16 câu phản tư về cách bạn thường đưa ra lựa chọn; xu hướng có thể thay đổi theo mức độ rủi ro và hoàn cảnh.',
+        dimensions: ['Phân tích', 'Trực giác', 'Tham vấn', 'Thử nghiệm'],
+        questions: [
+          ['Tôi thường so sánh ưu và nhược điểm trước khi chọn.',0],['Tôi để ý cảm nhận ban đầu của mình khi cân nhắc một lựa chọn.',1],['Tôi hỏi ý kiến người bị ảnh hưởng bởi quyết định.',2],['Khi phù hợp, tôi thử một bước nhỏ rồi điều chỉnh theo kết quả.',3],
+          ['Tôi tìm thêm dữ kiện nếu lựa chọn có thể gây hậu quả lớn.',0],['Kinh nghiệm trước đây giúp tôi nhận ra hướng đi có vẻ phù hợp.',1],['Tôi muốn nghe một vài góc nhìn khác trước khi chốt việc quan trọng.',2],['Tôi thích bắt đầu bằng hành động có thể đảo ngược thay vì chờ đủ chắc chắn.',3],
+          ['Tôi xác định tiêu chí cần đạt rồi mới chọn phương án.',0],['Đôi khi tôi nhận ra phương án phù hợp trước khi giải thích được vì sao.',1],['Tôi trao đổi với người có chuyên môn khi quyết định vượt quá hiểu biết của mình.',2],['Tôi học từ kết quả thực tế và sẵn sàng đổi hướng nếu cần.',3],
+          ['Tôi cân nhắc các hệ quả ngắn hạn lẫn dài hạn.',0],['Tôi nhận ra những mẫu hình quen thuộc khi gặp tình huống mới.',1],['Tôi hỏi người đáng tin cậy để kiểm tra điểm mù của mình.',2],['Tôi chia quyết định lớn thành các bước nhỏ có thể thử trước.',3]
+        ]
       }
     };
-    const personalityAnswers = { bigfive: Array(10).fill(0), disc: Array(8).fill(-1), aq: Array(10).fill(0), riasec: Array(12).fill(0), othersView:Array(16).fill(0), loveLanguage:Array(15).fill(0), communicationStyle:Array(16).fill(0), vark:Array(12).fill(0), attachmentStyle:Array(16).fill(0) };
-    const personalitySubmitted = { bigfive: false, disc: false, aq: false, riasec: false, othersView:false, loveLanguage:false, communicationStyle:false, vark:false, attachmentStyle:false };
+    const personalityAnswers = Object.fromEntries(Object.entries(PERSONALITY_TESTS).map(([kind, test]) => [kind, Array(test.questions.length).fill(kind === 'disc' ? -1 : 0)]));
+    const personalitySubmitted = Object.fromEntries(Object.keys(PERSONALITY_TESTS).map(kind => [kind, false]));
 
     const MBTI_QUESTIONS = [
       ['Sau một ngày nhiều tương tác, tôi thường muốn:', 'Gặp gỡ hoặc trò chuyện thêm', 'Có thời gian yên tĩnh một mình', 'EI'],
@@ -5177,7 +5432,7 @@
 
     const EXPLORE_GROUPS = [
       {
-        id: 'iq_group', title: 'Test IQ & Tư Duy Logic', subtitle: '3 bài · Dãy số, Logic, Toán tư duy · Đồng hồ đếm ngược',
+        id: 'iq_group', title: 'Tư Duy & Logic', subtitle: '3 bài · Dãy số, suy luận và toán tư duy · Có giới hạn thời gian',
         icon: 'fa-brain', color: 'text-amber-300',
         tests: [
           { id: 'iq1', title: 'Bài 1 · Quy Luật & Dãy Số', subtitle: '10 câu · Cấp số & quy luật ẩn', duration: 360, icon: 'fa-arrow-trend-up', color: 'text-amber-300' },
@@ -5186,32 +5441,34 @@
         ]
       },
       {
-        id: 'eq_group', title: 'Cảm Xúc & Tâm Lý', subtitle: '3 bài · Chỉ số EQ, Gắn bó, Cân bằng Stress',
+        id: 'eq_group', title: 'Cảm Xúc & Mối Quan Hệ', subtitle: '3 bài · Tự đánh giá EQ, xu hướng gắn bó và căng thẳng',
         icon: 'fa-heart-circle-bolt', color: 'text-pink-300',
         tests: [
-          { id: 'eq', title: 'Bài 1 · Trí Tuệ Cảm Xúc EQ', subtitle: '10 câu · Tự nhận thức & đồng cảm', duration: 300, icon: 'fa-heart-circle-bolt', color: 'text-pink-300' },
-          { id: 'attachmentStyle', title: 'Bài 2 · Xu Hướng Kết Nối', subtitle: '16 câu · Tự phản tư trong quan hệ', duration: 360, icon: 'fa-link', color: 'text-purple-300' },
-          { id: 'stress', title: 'Bài 3 · Căng Thẳng & Cân Bằng', subtitle: '6 câu · Tự đánh giá 7 ngày qua', duration: 180, icon: 'fa-spa', color: 'text-sky-300' }
+          { id: 'eq', title: 'Bài 1 · Trí Tuệ Cảm Xúc EQ', subtitle: '24 câu · Tự nhận thức & đồng cảm', duration: 0, untimed: true, icon: 'fa-heart-circle-bolt', color: 'text-pink-300' },
+          { id: 'attachmentStyle', title: 'Bài 2 · Xu Hướng Kết Nối', subtitle: '16 câu · Tự phản tư trong quan hệ', duration: 0, untimed: true, icon: 'fa-link', color: 'text-purple-300' },
+          { id: 'stress', title: 'Bài 3 · Căng Thẳng & Cân Bằng', subtitle: '6 câu · Tự đánh giá tuần qua', duration: 0, untimed: true, icon: 'fa-spa', color: 'text-sky-300' }
         ]
       },
       {
-        id: 'personality_group', title: 'Tính Cách & Tình Yêu', subtitle: '4 bài · MBTI, Big Five, DISC, Ngôn ngữ yêu',
+        id: 'personality_group', title: 'Tính Cách, Giá Trị & Tình Yêu', subtitle: '6 bài · Big Five, DISC, sở thích và các xu hướng cá nhân',
         icon: 'fa-shapes', color: 'text-fuchsia-300',
         tests: [
-          { id: 'mbti', title: 'Bài 1 · Trắc Nghiệm MBTI', subtitle: '40 câu · 4 trục tính cách chi tiết', duration: 720, icon: 'fa-shapes', color: 'text-fuchsia-300' },
-          { id: 'bigfive', title: 'Bài 2 · Big Five OCEAN', subtitle: '10 câu · 5 nhóm đặc điểm', duration: 240, icon: 'fa-user-astronaut', color: 'text-violet-300' },
-          { id: 'disc', title: 'Bài 3 · Phong Cách DISC', subtitle: '8 câu · Xu hướng hành vi', duration: 240, icon: 'fa-compass', color: 'text-orange-300' },
-          { id: 'loveLanguage', title: 'Bài 4 · Ngôn Ngữ Yêu Thương', subtitle: '15 câu · Cách trao & nhận quan tâm', duration: 300, icon: 'fa-heart', color: 'text-rose-300' }
+          { id: 'mbti', title: 'Bài 1 · Xu Hướng Tính Cách', subtitle: '40 câu · 4 trục tự phản tư', duration: 0, untimed: true, icon: 'fa-shapes', color: 'text-fuchsia-300' },
+          { id: 'bigfive', title: 'Bài 2 · Big Five OCEAN', subtitle: '30 câu · 6 câu cho mỗi nhóm', duration: 0, untimed: true, icon: 'fa-user-astronaut', color: 'text-violet-300' },
+          { id: 'disc', title: 'Bài 3 · Phong Cách DISC', subtitle: '8 câu · Xu hướng hành vi', duration: 0, untimed: true, icon: 'fa-compass', color: 'text-orange-300' },
+          { id: 'loveLanguage', title: 'Bài 4 · Cách Trao & Nhận Quan Tâm', subtitle: '15 câu · Các cách thể hiện tình cảm', duration: 0, untimed: true, icon: 'fa-heart', color: 'text-rose-300' },
+          { id: 'values', title: 'Bài 5 · Giá Trị Cá Nhân', subtitle: '20 câu · 5 nhóm điều bạn coi trọng', duration: 0, untimed: true, icon: 'fa-gem', color: 'text-amber-300' },
+          { id: 'decisionStyle', title: 'Bài 6 · Phong Cách Ra Quyết Định', subtitle: '16 câu · Phân tích, trực giác & thử nghiệm', duration: 0, untimed: true, icon: 'fa-scale-balanced', color: 'text-cyan-300' }
         ]
       },
       {
         id: 'career_group', title: 'Nghề Nghiệp & Giao Tiếp', subtitle: '4 bài · RIASEC, AQ, Giao tiếp, VARK',
         icon: 'fa-briefcase', color: 'text-cyan-300',
         tests: [
-          { id: 'riasec', title: 'Bài 1 · Nghề Nghiệp RIASEC', subtitle: '12 câu · 6 nhóm sở thích', duration: 300, icon: 'fa-briefcase', color: 'text-cyan-300' },
-          { id: 'aq', title: 'Bài 2 · Khả Năng Thích Ứng AQ', subtitle: '10 câu · Ứng phó thử thách', duration: 240, icon: 'fa-mountain-sun', color: 'text-teal-300' },
-          { id: 'communicationStyle', title: 'Bài 3 · Phong Cách Giao Tiếp', subtitle: '16 câu · Cách bạn kết nối', duration: 300, icon: 'fa-comments', color: 'text-blue-300' },
-          { id: 'vark', title: 'Bài 4 · Tiếp Nhận Thông Tin VARK', subtitle: '12 câu · Nghe, nhìn, đọc, thực hành', duration: 240, icon: 'fa-lightbulb', color: 'text-amber-300' }
+          { id: 'riasec', title: 'Bài 1 · Nghề Nghiệp RIASEC', subtitle: '12 câu · 6 nhóm sở thích', duration: 0, untimed: true, icon: 'fa-briefcase', color: 'text-cyan-300' },
+          { id: 'aq', title: 'Bài 2 · Khả Năng Thích Ứng AQ', subtitle: '10 câu · Ứng phó thử thách', duration: 0, untimed: true, icon: 'fa-mountain-sun', color: 'text-teal-300' },
+          { id: 'communicationStyle', title: 'Bài 3 · Phong Cách Giao Tiếp', subtitle: '16 câu · Cách bạn kết nối', duration: 0, untimed: true, icon: 'fa-comments', color: 'text-blue-300' },
+          { id: 'vark', title: 'Bài 4 · Tiếp Nhận Thông Tin VARK', subtitle: '12 câu · Nghe, nhìn, đọc, thực hành', duration: 0, untimed: true, icon: 'fa-lightbulb', color: 'text-amber-300' }
         ]
       },
       {
@@ -5344,7 +5601,20 @@
     }
 
     const EKEY = 'mc_explore_stats_v1';
-    function loadExploreStats() { try { return JSON.parse(localStorage.getItem(EKEY) || '{}'); } catch (e) { return {}; } }
+    function loadExploreStats() {
+      try {
+        const stats = JSON.parse(localStorage.getItem(EKEY) || '{}');
+        if (!stats || typeof stats !== 'object' || Array.isArray(stats)) return {};
+        ['iq1', 'iq2', 'iq3'].forEach(id => {
+          const item = stats[id];
+          if (!item || typeof item !== 'object') return;
+          item.title = IQ_SETS[id].title;
+          item.display = String(item.display || '').replace(/\s*\(~?\d+\s*IQ\)/i, '').trim();
+          item.tip = 'Điểm chỉ phản ánh số câu đúng trong bộ câu hỏi này, không phải điểm IQ chuẩn hóa.';
+        });
+        return stats;
+      } catch (e) { return {}; }
+    }
     function saveExploreStat(id, data) {
       if (!id || !data) return;
       const stats = loadExploreStats();
@@ -5364,7 +5634,7 @@
             </div>
             <div class="space-y-1">
               <h4 class="font-display text-lg font-bold text-gold-100">Chỉ Số Phát Hiện Bản Thân</h4>
-              <p class="text-xs text-blush-200/75 max-w-sm mx-auto leading-relaxed">Hoàn thành các bài test ở mục <strong>Phát hiện</strong> (IQ, EQ, MBTI, Stress, BMI...) để hệ thống tự động thống kê <strong>chỉ số tốt nhất</strong> và <strong>điểm cần cải thiện</strong> của bạn tại đây.</p>
+              <p class="text-xs text-blush-200/75 max-w-sm mx-auto leading-relaxed">Hoàn thành bài test ở mục <strong>Phát hiện</strong> để lưu lại kết quả riêng của từng bài. Mỗi bài có thang đo khác nhau nên không xếp hạng chung.</p>
             </div>
             <button type="button" onclick="switchView('explore')" class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-300 via-gold-300 to-rose-300 px-5 py-2.5 text-xs font-extrabold text-void shadow-md hover:brightness-105 transition">
               <span>Khám phá bài test ngay</span>
@@ -5374,76 +5644,28 @@
         return;
       }
 
-      const sorted = [...entries].sort((a, b) => b.score - a.score);
-      const best = sorted[0];
-      const worst = sorted.length > 1 ? sorted[sorted.length - 1] : null;
+      const sorted = [...entries].sort((a, b) => (b.ts || 0) - (a.ts || 0));
 
       box.innerHTML = `
         <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-4 border border-gold-300/30 shadow-[0_14px_40px_rgba(0,0,0,0.4)]">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
             <div>
-              <p class="text-[10px] font-bold uppercase tracking-[.2em] text-gold-300/80">Tổng Hợp Phát Hiện Bản Thân</p>
-              <h4 class="font-display text-lg sm:text-xl font-bold text-gold-100">Hồ Sơ Năng Lực Cá Nhân</h4>
+              <p class="text-[10px] font-bold uppercase tracking-[.2em] text-gold-300/80">Kết quả tự khám phá</p>
+              <h4 class="font-display text-lg sm:text-xl font-bold text-gold-100">Các bài test đã lưu</h4>
             </div>
             <button type="button" onclick="switchView('explore')" class="inline-flex items-center gap-1.5 rounded-full border border-gold-300/35 bg-void/70 px-3 py-1.5 text-[11px] font-bold text-gold-200 hover:border-gold-300 transition">
               <i class="fa-solid fa-plus text-[10px]"></i>
               <span>Làm thêm (${entries.length})</span>
             </button>
           </div>
-
-          <div class="grid grid-cols-1 ${worst ? 'sm:grid-cols-2' : ''} gap-3">
-            <div class="rounded-2xl p-4 border border-emerald-300/45 bg-gradient-to-br from-emerald-500/15 via-[#1a142d] to-gold-300/10 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-[10px] font-extrabold uppercase tracking-wider text-emerald-200">
-                  <i class="fa-solid fa-trophy text-amber-300"></i>Chỉ số tốt nhất
-                </span>
-                <span class="font-display text-2xl font-extrabold text-emerald-300">${best.score}%</span>
-              </div>
-              <div>
-                <div class="text-sm font-bold text-gold-100">${esc(best.title)}</div>
-                <div class="text-xs font-semibold text-emerald-200/90 mt-0.5">${esc(best.display || '')}</div>
-              </div>
-              <div class="h-2 rounded-full bg-white/10 overflow-hidden">
-                <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-gold-300" style="width:${Math.min(100, Math.max(4, best.score))}%"></div>
-              </div>
-              ${best.tip ? `<p class="text-[11px] text-purple-100/85 leading-relaxed">${esc(best.tip)}</p>` : ''}
-            </div>
-
-            ${worst ? `
-            <div class="rounded-2xl p-4 border border-rose-300/40 bg-gradient-to-br from-rose-500/15 via-[#1a142d] to-amber-300/10 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-400/20 border border-rose-300/40 text-[10px] font-extrabold uppercase tracking-wider text-rose-200">
-                  <i class="fa-solid fa-bullseye text-rose-300"></i>Cần cải thiện nhất
-                </span>
-                <span class="font-display text-2xl font-extrabold text-rose-300">${worst.score}%</span>
-              </div>
-              <div>
-                <div class="text-sm font-bold text-gold-100">${esc(worst.title)}</div>
-                <div class="text-xs font-semibold text-rose-200/90 mt-0.5">${esc(worst.display || '')}</div>
-              </div>
-              <div class="h-2 rounded-full bg-white/10 overflow-hidden">
-                <div class="h-full rounded-full bg-gradient-to-r from-rose-400 to-amber-300" style="width:${Math.min(100, Math.max(4, worst.score))}%"></div>
-              </div>
-              ${worst.tip ? `<p class="text-[11px] text-purple-100/85 leading-relaxed">${esc(worst.tip)}</p>` : ''}
-            </div>` : `
-            <div class="rounded-2xl p-4 border border-white/10 bg-void/55 flex flex-col justify-center items-center text-center space-y-2">
-              <i class="fa-solid fa-layer-group text-gold-300/80 text-lg"></i>
-              <p class="text-xs text-blush-200/80">Làm thêm ít nhất <strong>1 bài test khác</strong> để so sánh điểm mạnh nhất và điểm cần cải thiện.</p>
-            </div>`}
-          </div>
-
-          <div class="space-y-2 pt-1">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-blush-200/70">Tất cả chỉ số đã lưu</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              ${sorted.map(item => `
-                <div class="rounded-xl bg-void/65 border border-white/10 px-3 py-2 flex items-center justify-between gap-2">
-                  <div class="min-w-0">
-                    <div class="text-xs font-bold text-gold-100 truncate">${esc(item.title)}</div>
-                    <div class="text-[10px] text-blush-200/70 truncate">${esc(item.display || '')}</div>
-                  </div>
-                  <span class="shrink-0 font-display text-sm font-extrabold ${item.score >= 75 ? 'text-emerald-300' : item.score >= 55 ? 'text-amber-300' : 'text-rose-300'}">${item.score}%</span>
-                </div>`).join('')}
-            </div>
+          <p class="text-xs text-blush-200/70">Mỗi bài dùng cách tính riêng; hãy xem điểm trong đúng ngữ cảnh của bài đó, không so sánh giữa các bài.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${sorted.map(item => `
+              <article class="rounded-xl bg-void/65 border border-white/10 p-3 space-y-1.5">
+                <h5 class="text-xs font-bold text-gold-100">${esc(item.title)}</h5>
+                <p class="text-[11px] text-blush-200/85">${esc(item.display || '')}</p>
+                ${item.tip ? `<p class="text-[10px] text-blush-200/60 leading-relaxed">${esc(item.tip)}</p>` : ''}
+              </article>`).join('')}
           </div>
         </div>`;
     }
@@ -5498,7 +5720,7 @@
                 <span class="block text-[11px] text-blush-200/70 mt-0.5">${test.subtitle}</span>
               </span>
               <span class="shrink-0 inline-flex items-center gap-1 rounded-full bg-void/75 border border-gold-300/25 px-2.5 py-1 text-[10px] font-bold text-gold-200">
-                ${test.duration ? `<i class="fa-regular fa-clock text-[10px]"></i> ${Math.round(test.duration / 60)}p` : 'Tính nhanh'}
+                ${test.duration ? `<i class="fa-regular fa-clock text-[10px]"></i> ${Math.round(test.duration / 60)}p` : test.untimed ? 'Không giới hạn' : 'Tính nhanh'}
               </span>
             </button>`).join('')}
         </div>`;
@@ -5556,17 +5778,18 @@
       if (mbtiAnswers.some(a=>a<0)) { showToast('Hãy trả lời đủ 40 câu MBTI nhé!'); return; }
       mbtiSubmitted=true; renderExploreTestBody(); scrollExploreResultIntoView();
     }
-    function resetMBTITest() { mbtiAnswers=Array(MBTI_QUESTIONS.length).fill(-1); mbtiSubmitted=false; startExploreTimer('mbti', 720); renderExploreTestBody(); }
+    function resetMBTITest() { mbtiAnswers=Array(MBTI_QUESTIONS.length).fill(-1); mbtiSubmitted=false; stopExploreTimer(); renderExploreTestBody(); }
     function renderMBTITest(box) {
       const axes=['EI','SN','TF','JP'];
       const results=axes.map(axis=>{
         const items=MBTI_QUESTIONS.map((q,i)=>q[3]===axis?i:-1).filter(i=>i>=0);
         const firstCount=items.filter(i=>mbtiAnswers[i]===0).length;
         const secondCount=items.filter(i=>mbtiAnswers[i]===1).length;
-        const info=MBTI_AXIS_INFO[axis], firstChosen=firstCount>=secondCount;
-        return {axis,info,firstCount,secondCount,items,letter:firstChosen?info.first:info.second,preferredName:firstChosen?info.names[0]:info.names[1],focus:info.focus[firstChosen?0:1],strength:Math.round(Math.max(firstCount,secondCount)/items.length*100),balance:Math.round(Math.min(firstCount,secondCount)/items.length*100)};
+        const info=MBTI_AXIS_INFO[axis], gap=firstCount-secondCount;
+        const chosenIndex=gap===0?-1:gap>0?0:1;
+        return {axis,info,firstCount,secondCount,items,letter:chosenIndex<0?null:chosenIndex===0?info.first:info.second,preferredName:chosenIndex<0?`Chưa nghiêng rõ (${firstCount}–${secondCount})`:info.names[chosenIndex],focus:chosenIndex<0?'Câu trả lời của bạn đang cân bằng giữa hai xu hướng trong trục này.':info.focus[chosenIndex],strength:Math.round(Math.abs(gap)/items.length*100),balance:Math.round(Math.min(firstCount,secondCount)/items.length*100)};
       });
-      const type=results.map(r=>r.letter).join('');
+      const type=results.map(r=>r.letter||'X').join('');
       const count=mbtiAnswers.filter(a=>a>=0).length;
       const typeNotes={
         ISTJ:'Thực tế, có trách nhiệm và coi trọng cam kết.', ISFJ:'Chu đáo, đáng tin và thường để ý nhu cầu của người khác.', INFJ:'Sâu sắc, hướng tới ý nghĩa và quan tâm tác động lâu dài.', INTJ:'Độc lập, có tầm nhìn và thích xây dựng kế hoạch hiệu quả.',
@@ -5576,11 +5799,11 @@
       };
       if (mbtiSubmitted) {
         const avgClarity = Math.round(results.reduce((s, r) => s + r.strength, 0) / results.length);
-        saveExploreStat('mbti', { title: 'Trắc Nghiệm MBTI', score: avgClarity, display: `${type} (${avgClarity}% rõ nét)`, tip: typeNotes[type] });
+        saveExploreStat('mbti', { title: 'Khám phá xu hướng tính cách', score: avgClarity, display: `${type} · mức nghiêng trung bình ${avgClarity}/100`, tip: 'X cho biết câu trả lời cân bằng trên trục đó. Đây là bài tự khám phá lấy cảm hứng từ MBTI, không phải công cụ MBTI® chính thức.' });
       }
       box.innerHTML=`
-        <div class="sub-panel p-4 space-y-2 border border-fuchsia-300/25"><div class="flex justify-between items-center gap-2"><h4 class="font-display text-base font-bold text-gold-200">Trắc nghiệm MBTI · 40 câu</h4><span class="text-xs font-bold text-fuchsia-200">${count}/40</span></div><p class="text-xs text-blush-200/80">Chọn phương án gần với xu hướng tự nhiên của bạn hơn, không chọn điều bạn nghĩ mình “nên” làm. Mỗi trục được hỏi qua 10 tình huống.</p></div>
-        ${mbtiSubmitted?`<div class="sub-panel result-summary scroll-mt-24 p-4 space-y-3 border border-fuchsia-300/35 fade-up"><div class="text-center"><div class="text-xs text-fuchsia-200 font-bold uppercase">Kiểu xu hướng nổi trội trong bài này</div><div class="font-display text-5xl text-gold-200 font-bold mt-1">${type}</div><p class="text-sm text-purple-100 mt-1">${typeNotes[type]}</p></div><div class="space-y-3">${results.map(r=>`<div class="rounded-xl bg-void/60 p-3"><div class="flex justify-between gap-2 text-xs"><strong class="text-gold-100">${r.preferredName}</strong><span class="text-fuchsia-200">${r.strength}% · ${r.firstCount} / ${r.secondCount}</span></div><p class="text-xs text-blush-200/80 mt-1">${r.focus}</p><div class="h-2 rounded-full bg-white/10 overflow-hidden mt-2"><div class="h-full bg-gradient-to-r from-fuchsia-400 to-gold-300" style="width:${r.strength}%"></div></div></div>`).join('')}</div><div class="rounded-xl border border-gold-300/20 bg-void/50 p-3 space-y-2"><strong class="text-xs text-gold-300">Gợi ý ứng dụng</strong>${results.map(r=>`<p class="text-xs text-purple-100"><strong>${r.info.first}/${r.info.second}:</strong> ${r.info.tip}</p>`).join('')}</div><p class="text-[11px] text-blush-200/65">Đây là bài tự khám phá lấy cảm hứng từ MBTI, không phải công cụ MBTI® chính thức hay đánh giá tâm lý. Kết quả có thể thay đổi theo bối cảnh; các trục thể hiện mức nghiêng trong câu trả lời, không phải nhãn cố định.</p><button onclick="resetMBTITest()" class="w-full py-2 rounded-full bg-void/80 border border-gold-300/35 text-xs font-bold text-gold-200">Làm lại bài MBTI</button></div>`:''}
+        <div class="sub-panel p-4 space-y-2 border border-fuchsia-300/25"><div class="flex justify-between items-center gap-2"><h4 class="font-display text-base font-bold text-gold-200">Khám phá xu hướng tính cách · 40 câu</h4><span class="text-xs font-bold text-fuchsia-200">${count}/40</span></div><p class="text-xs text-blush-200/80">Chọn phương án gần với xu hướng tự nhiên của bạn hơn, không chọn điều bạn nghĩ mình “nên” làm. Mỗi trục được hỏi qua 10 tình huống; bạn có thể làm không giới hạn thời gian.</p></div>
+        ${mbtiSubmitted?`<div class="sub-panel result-summary scroll-mt-24 p-4 space-y-3 border border-fuchsia-300/35 fade-up"><div class="text-center"><div class="text-xs text-fuchsia-200 font-bold uppercase">Hồ sơ xu hướng trong bài tự đánh giá này</div><div class="font-display text-5xl text-gold-200 font-bold mt-1">${type}</div><p class="text-sm text-purple-100 mt-1">${typeNotes[type] || 'Có trục chưa nghiêng rõ; ký tự X biểu thị câu trả lời cân bằng trên trục đó. Hãy xem từng trục thay vì coi mã bốn chữ là kết luận cố định.'}</p></div><div class="space-y-3">${results.map(r=>`<div class="rounded-xl bg-void/60 p-3"><div class="flex justify-between gap-2 text-xs"><strong class="text-gold-100">${r.preferredName}</strong><span class="text-fuchsia-200">Mức nghiêng ${r.strength}/100 · ${r.firstCount} / ${r.secondCount}</span></div><p class="text-xs text-blush-200/80 mt-1">${r.focus}</p><div class="h-2 rounded-full bg-white/10 overflow-hidden mt-2"><div class="h-full bg-gradient-to-r from-fuchsia-400 to-gold-300" style="width:${r.strength}%"></div></div></div>`).join('')}</div><div class="rounded-xl border border-gold-300/20 bg-void/50 p-3 space-y-2"><strong class="text-xs text-gold-300">Gợi ý ứng dụng</strong>${results.map(r=>`<p class="text-xs text-purple-100"><strong>${r.info.first}/${r.info.second}:</strong> ${r.info.tip}</p>`).join('')}</div><p class="text-[11px] text-blush-200/65">Đây là bài tự khám phá lấy cảm hứng từ MBTI, không phải công cụ MBTI® chính thức hay đánh giá tâm lý. Kết quả có thể thay đổi theo bối cảnh; trục cân bằng được hiển thị là X thay vì gán một chữ cái.</p><button onclick="resetMBTITest()" class="w-full py-2 rounded-full bg-void/80 border border-gold-300/35 text-xs font-bold text-gold-200">Làm lại bài test</button></div>`:''}
         <div class="space-y-2.5">${MBTI_QUESTIONS.map((q,i)=>`<div class="sub-panel p-3.5 space-y-2 border border-white/10"><div class="text-xs sm:text-sm text-gold-100 font-semibold">${i+1}. ${q[0]}</div><div class="grid grid-cols-1 gap-1.5">${[q[1],q[2]].map((option,choice)=>`<button type="button" onclick="answerMBTIQuestion(${i},${choice})" class="p-3 rounded-xl border text-left text-xs ${mbtiAnswers[i]===choice?'border-fuchsia-300 bg-mystic/70 text-gold-100':'border-white/10 bg-void/70 text-blush-200/80'}">${choice===0?'A':'B'}. ${option}</button>`).join('')}</div></div>`).join('')}</div>
         ${!mbtiSubmitted?`<button type="button" onclick="submitMBTITest()" class="w-full py-3 rounded-full bg-gold-300 text-void font-display font-bold text-sm">Xem hồ sơ MBTI</button>`:''}`;
     }
@@ -5593,21 +5816,54 @@
       const counts = test.dimensions.map((_, di) => answers.reduce((sum, value, qi) => {
         const q = test.questions[qi];
         if (kind === 'disc' ? value < 0 : value <= 0) return sum;
-        return kind === 'disc' ? sum + (value === di + 1 ? 1 : 0) : sum + (q[1] === di ? value : 0);
+        if (kind === 'disc') return sum + (value === di ? 1 : 0);
+        if (q[1] !== di) return sum;
+        return sum + (q[2] === true ? 6 - value : value);
       }, 0));
-      const maxPerDimension = kind === 'disc' ? test.questions.length : Math.max(...test.dimensions.map((_,di) => test.questions.filter(q => q[1] === di).length)) * 5;
-      const ranked = counts.map((score, i) => ({ score, name: test.dimensions[i], pct: Math.round(score / maxPerDimension * 100) })).sort((a,b) => b.score-a.score);
+      const ranked = counts.map((score, i) => {
+        const questionCount = kind === 'disc' ? test.questions.length : test.questions.filter(q => q[1] === i).length;
+        const mean = questionCount ? score / questionCount : 0;
+        const pct = kind === 'disc' ? mean * 100 : ((mean - 1) / 4) * 100;
+        return { score, name: test.dimensions[i], pct: Math.round(Math.max(0, Math.min(100, pct))) };
+      }).sort((a,b) => b.pct-a.pct);
+      const leadingDimensions = ranked.filter(item => item.pct === ranked[0]?.pct).map(item => item.name);
+      const resultHeadings = {
+        bigfive: 'Hồ sơ tự đánh giá theo 5 nhóm',
+        disc: 'Phong cách DISC được chọn nhiều nhất',
+        aq: 'Cách bạn tự đánh giá khả năng thích ứng',
+        riasec: 'Nhóm sở thích nghề nghiệp nổi bật',
+        othersView: 'Ấn tượng bạn tự dự đoán mình tạo ra',
+        loveLanguage: 'Cách trao và nhận quan tâm được ưu tiên',
+        communicationStyle: 'Xu hướng giao tiếp được tự chấm cao',
+        vark: 'Cách tiếp nhận thông tin được ưu tiên',
+        attachmentStyle: 'Xu hướng kết nối trong câu trả lời',
+        values: 'Những giá trị được bạn ưu tiên',
+        decisionStyle: 'Xu hướng ra quyết định trong câu trả lời'
+      };
+      const resultNotes = {
+        bigfive: 'Bộ câu hỏi tự soạn, chưa chuẩn hóa theo dân số. Điểm cao hơn chỉ có nghĩa bạn tự nhận thấy đặc điểm đó xuất hiện thường xuyên hơn.',
+        disc: 'Bài tự khám phá ngắn, không phải đánh giá DISC chuẩn hóa; một người có thể dùng nhiều phong cách tùy tình huống.',
+        aq: 'Kết quả phản ánh câu trả lời tự báo cáo, không dự đoán chắc chắn cách bạn sẽ ứng phó trong mọi biến cố.',
+        riasec: 'Điểm gợi ý hoạt động bạn quan tâm, không quyết định nghề nào phù hợp hoặc bảo đảm thành công.',
+        othersView: 'Đây là dự đoán của chính bạn, không thay thế phản hồi thực tế từ những người hiểu bạn.',
+        loveLanguage: 'Các cách quan tâm có thể cùng quan trọng và thay đổi theo mối quan hệ; không nên dùng kết quả để gán nhãn cho người khác.',
+        communicationStyle: 'Xu hướng giao tiếp có thể thay đổi theo người đối thoại và hoàn cảnh.',
+        vark: 'Đây là sở thích tự nhận, không chứng minh bạn chỉ học tốt bằng một kiểu; hãy chọn cách phù hợp với từng nội dung.',
+        attachmentStyle: 'Đây là tự phản tư, không phải đánh giá lâm sàng hoặc kiểu gắn bó cố định.',
+        values: 'Điểm cao biểu thị mức ưu tiên bạn tự báo cáo, không phải năng lực hay phẩm chất tốt hơn.',
+        decisionStyle: 'Các xu hướng có thể phối hợp với nhau; điểm thấp không đồng nghĩa với cách ra quyết định kém.'
+      };
       if (submitted) {
         const avgPct = Math.round(ranked.reduce((s, r) => s + r.pct, 0) / ranked.length);
-        saveExploreStat(kind, { title: test.title, score: kind === 'disc' ? ranked[0].pct : avgPct, display: `${ranked[0].name} (${ranked[0].pct}%)`, tip: `Nổi trội: ${ranked[0].name}. Có thể bồi dưỡng thêm: ${ranked[ranked.length - 1].name} (${ranked[ranked.length - 1].pct}%).` });
+        saveExploreStat(kind, { title: test.title, score: avgPct, display: `${ranked[0].name} (${ranked[0].pct}/100)`, tip: resultNotes[kind] });
       }
       box.innerHTML = `
         <div class="sub-panel p-4 space-y-2 border border-violet-300/25">
           <div class="flex items-center justify-between gap-2"><h4 class="font-display text-base font-bold text-gold-200">${test.title}</h4><span class="text-xs font-bold text-gold-300">${answered}/${test.questions.length}</span></div>
           <p class="text-xs text-blush-200/80">${test.note}</p>
-          <p class="text-[11px] text-blush-200/60">Chọn mức phù hợp: 1 = Không giống tôi, 5 = Rất giống tôi.</p>
+          <p class="text-[11px] text-blush-200/60">Chọn mức phù hợp: 1 = Không giống tôi, 5 = Rất giống tôi. Điểm kết quả quy đổi về thang 0–100, không phải xác suất hay thứ hạng so với người khác.</p>
         </div>
-        ${submitted ? `<div class="sub-panel result-summary scroll-mt-24 p-4 space-y-3 border border-gold-300/35 fade-up"><div class="text-xs text-gold-300 font-bold uppercase">${kind === 'disc' ? 'Phong cách nổi trội' : 'Kết quả tham khảo'}</div><div class="text-lg font-display text-gold-100 font-bold">${esc(ranked[0].name)}${kind === 'disc' && ranked[1] ? ` · ${esc(ranked[1].name)}` : ''}</div><div class="space-y-2">${test.dimensions.map((name,i) => `<div><div class="flex justify-between text-xs mb-1"><span>${esc(name)}</span><span class="text-gold-300">${Math.round(counts[i]/maxPerDimension*100)}%</span></div><div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-gradient-to-r from-violet-400 to-gold-300" style="width:${Math.min(100,counts[i]/maxPerDimension*100)}%"></div></div></div>`).join('')}</div><p class="text-[11px] text-blush-200/65">Các bài test trong mục này nhằm tự khám phá, không thay thế công cụ đánh giá chuyên môn.</p><button onclick="resetPersonalityTest('${kind}')" class="w-full py-2 rounded-full bg-void/80 border border-gold-300/35 text-xs font-bold text-gold-200">Làm lại bài test</button></div>` : ''}
+        ${submitted ? `<div class="sub-panel result-summary scroll-mt-24 p-4 space-y-3 border border-gold-300/35 fade-up"><div class="text-xs text-gold-300 font-bold uppercase">${resultHeadings[kind] || 'Kết quả tự đánh giá'}</div><div class="text-lg font-display text-gold-100 font-bold">${leadingDimensions.map(name => esc(name)).join(' · ')}</div><div class="space-y-2">${ranked.map(item => `<div><div class="flex justify-between text-xs mb-1"><span>${esc(item.name)}</span><span class="text-gold-300">${item.pct}/100</span></div><div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-gradient-to-r from-violet-400 to-gold-300" style="width:${item.pct}%"></div></div></div>`).join('')}</div><p class="text-[11px] text-blush-200/65">${resultNotes[kind] || 'Kết quả chỉ mang tính tự khám phá, không thay thế đánh giá chuyên môn.'}</p><button onclick="resetPersonalityTest('${kind}')" class="w-full py-2 rounded-full bg-void/80 border border-gold-300/35 text-xs font-bold text-gold-200">Làm lại bài test</button></div>` : ''}
         <div class="space-y-2.5">${test.questions.map((q,qi) => `<div class="sub-panel p-3.5 space-y-2 border border-white/10"><div class="text-xs sm:text-sm text-gold-200 font-semibold">${qi+1}. ${esc(q[0])}</div>${kind === 'disc' ? `<div class="grid grid-cols-1 gap-1.5">${q[2].map((option,oi) => `<button onclick="answerPersonalityTest('disc',${qi},${oi})" class="px-3 py-2 rounded-xl border text-left text-xs ${answers[qi]===oi?'border-gold-300 bg-mystic/70 text-gold-100':'border-white/10 bg-void/70 text-blush-200/80'}">${String.fromCharCode(65+oi)}. ${esc(option)}</button>`).join('')}</div>` : `<div class="grid grid-cols-5 gap-1.5">${[1,2,3,4,5].map(v=>`<button onclick="answerPersonalityTest('${kind}',${qi},${v})" class="py-2 rounded-xl border text-xs font-bold ${answers[qi]===v?'border-violet-300 bg-mystic/70 text-gold-100':'border-white/10 bg-void/70 text-blush-200/80'}">${v}</button>`).join('')}</div>`}</div>`).join('')}</div>
         ${!submitted ? `<button onclick="submitPersonalityTest('${kind}')" class="w-full py-3 rounded-full bg-gold-300 text-void font-display font-bold text-sm">Xem kết quả ${kind.toUpperCase()}</button>` : ''}`;
     }
@@ -5640,16 +5896,15 @@
       const answers = iqAnswersMap[setKey];
       const submitted = iqSubmittedMap[setKey];
       const correctCount = answers.reduce((s, a, i) => s + (a === items[i].ans ? 1 : 0), 0);
-      const iqScore = Math.round(correctCount / items.length * 100);
-      const iqEst = Math.round(85 + (correctCount / items.length) * 45);
-      const iqTier = iqScore >= 80 ? 'Tư duy sắc bén & chính xác cao' : iqScore >= 60 ? 'Nền tảng logic tốt' : 'Cần luyện thêm nhận diện quy luật';
-      const iqAdvice = iqScore >= 80
+      const correctPct = Math.round(correctCount / items.length * 100);
+      const iqTier = correctPct >= 80 ? 'Làm đúng phần lớn câu hỏi của bộ này' : correctPct >= 60 ? 'Nắm được một phần quy luật của bộ này' : 'Có thể luyện thêm các dạng câu hỏi này';
+      const iqAdvice = correctPct >= 80
         ? 'Bạn xử lý nhanh và chính xác phần lớn câu hỏi. Hãy thử sức thêm với các bài còn lại để kiểm tra toàn diện cả 3 nhóm tư duy.'
-        : iqScore >= 60
+        : correctPct >= 60
           ? 'Bạn nắm khá tốt quy luật chính. Hãy xem lại phần giải thích bên dưới ở những câu sai để hoàn thiện kỹ năng.'
           : 'Đọc kỹ lời giải từng câu để hiểu quy luật số/logic, sau đó thử làm lại trong thời gian giới hạn.';
       if (submitted) {
-        saveExploreStat(setKey, { title: meta.title, score: iqScore, display: `Đúng ${correctCount}/${items.length} (~${iqEst} IQ)`, tip: iqAdvice });
+        saveExploreStat(setKey, { title: meta.title, score: correctPct, display: `Đúng ${correctCount}/${items.length} câu · ${correctPct}/100`, tip: `${iqAdvice} Đây là điểm của bộ câu hỏi tự soạn, không phải điểm IQ chuẩn hóa.` });
       }
       box.innerHTML = `
         <div class="sub-panel p-4 space-y-1.5 border border-gold-300/20">
@@ -5658,11 +5913,12 @@
             <span class="text-xs font-bold text-gold-300">${answers.filter(a => a !== -1).length}/${items.length} câu</span>
           </div>
           <p class="text-xs text-blush-200/80">${meta.desc}</p>
+          <p class="text-[11px] text-blush-200/60">Bài luyện tư duy tự soạn; kết quả không phải phép đo IQ chuẩn hóa.</p>
         </div>
         ${submitted ? `
           <div class="sub-panel result-summary p-4 border border-gold-300/45 bg-mystic/30 space-y-2 text-center fade-up scroll-mt-24">
-            <div class="text-xs font-bold text-gold-300 uppercase">Kết quả bài test</div>
-            <div class="font-display text-4xl font-bold text-gold-200">${iqScore}% <span class="text-lg text-pink-200">(~${iqEst} IQ)</span></div>
+            <div class="text-xs font-bold text-gold-300 uppercase">Tỉ lệ câu trả lời đúng</div>
+            <div class="font-display text-4xl font-bold text-gold-200">${correctPct}/100</div>
             <div class="text-sm font-bold text-emerald-300">${iqTier} · Đúng ${correctCount}/${items.length} câu</div>
             <p class="text-xs text-purple-100/90 leading-relaxed"><strong class="text-gold-300">Nhận xét:</strong> ${iqAdvice}</p>
             <button type="button" onclick="resetIQTest('${setKey}')" class="mt-2 px-5 py-2 rounded-full bg-void/80 border border-gold-300/40 text-xs font-bold text-gold-200">Làm lại bài này</button>
@@ -5853,14 +6109,14 @@
       if (eqAnswers.some(a => a === 0)) { showToast(`Hãy đánh giá đủ ${EQ_QUESTIONS.length} câu hỏi EQ nhé!`); return; }
       eqSubmitted = true; renderExploreTestBody(); scrollExploreResultIntoView();
     }
-    function resetEQTest() { eqAnswers = new Array(EQ_QUESTIONS.length).fill(0); eqSubmitted = false; startExploreTimer('eq', 300); renderExploreTestBody(); }
+    function resetEQTest() { eqAnswers = new Array(EQ_QUESTIONS.length).fill(0); eqSubmitted = false; stopExploreTimer(); renderExploreTestBody(); }
     function renderEQTest(box) {
       const sum = eqAnswers.reduce((s, v) => s + v, 0);
-      const eqPct = Math.round((sum / (EQ_QUESTIONS.length * 5)) * 100);
-      const eqLevel = eqPct >= 82 ? 'Tự đánh giá tích cực ở nhiều tình huống' : eqPct >= 66 ? 'Tự đánh giá khá cân bằng' : 'Có thể luyện thêm nhận diện và điều tiết cảm xúc';
+      const eqPct = Math.round((((sum / EQ_QUESTIONS.length) - 1) / 4) * 100);
+      const eqLevel = 'Điểm quy đổi từ câu trả lời của chính bạn; không phải chuẩn so sánh với người khác.';
       const pillars = ['Tự nhận thức', 'Tự điều chỉnh', 'Đồng cảm', 'Kỹ năng xã hội'].map(p => {
         const idxs = EQ_QUESTIONS.map((q, i) => q.pillar === p ? i : -1).filter(i => i >= 0);
-        const avg = idxs.reduce((s, i) => s + eqAnswers[i], 0) / (idxs.length * 5);
+        const avg = ((idxs.reduce((s, i) => s + eqAnswers[i], 0) / idxs.length) - 1) / 4;
         return { name: p, pct: Math.round(avg * 100) };
       });
       const rankedPillars = [...pillars].sort((a,b) => b.pct-a.pct);
@@ -5873,7 +6129,7 @@
       const lowestPillar = [...pillars].sort((a,b) => a.pct-b.pct)[0];
       const highestPillar = rankedPillars[0];
       if (eqSubmitted) {
-        saveExploreStat('eq', { title: 'Trí Tuệ Cảm Xúc EQ', score: eqPct, display: `${eqPct}% · Mạnh: ${highestPillar.name}`, tip: `Ưu tiên rèn ${lowestPillar.name} (${lowestPillar.pct}%): ${eqAdvice[lowestPillar.name]}` });
+        saveExploreStat('eq', { title: 'Trí Tuệ Cảm Xúc EQ', score: eqPct, display: `${eqPct}/100 · Tự chấm cao nhất: ${highestPillar.name}`, tip: `Nhóm tự chấm thấp nhất: ${lowestPillar.name} (${lowestPillar.pct}/100): ${eqAdvice[lowestPillar.name]}` });
       }
       box.innerHTML = `
         <div class="sub-panel p-4 space-y-1.5 border border-gold-300/20">
@@ -5910,28 +6166,28 @@
       if (stressAnswers.some(a => a === -1)) { showToast('Hãy trả lời đủ 6 câu hỏi nhé!'); return; }
       stressSubmitted = true; renderExploreTestBody(); scrollExploreResultIntoView();
     }
-    function resetStressTest() { stressAnswers = new Array(STRESS_QUESTIONS.length).fill(-1); stressSubmitted = false; startExploreTimer('stress', 180); renderExploreTestBody(); }
+    function resetStressTest() { stressAnswers = new Array(STRESS_QUESTIONS.length).fill(-1); stressSubmitted = false; stopExploreTimer(); renderExploreTestBody(); }
     function renderStressTest(box) {
       const score = stressAnswers.reduce((s, v) => s + Math.max(0, v), 0); // 0..18
-      const status = score <= 5 ? { t: 'Tâm trí Thư thái & Cân bằng', c: 'text-emerald-300', desc: 'Bạn đang kiểm soát nhịp sống rất tốt. Tiếp tục duy trì giấc ngủ đều và khoảng nghỉ nhỏ trong ngày.' }
-        : score <= 11 ? { t: 'Căng thẳng mức Nhẹ — Trung bình', c: 'text-amber-300', desc: 'Có dấu hiệu hơi quá tải nhẹ. Hãy bớt ôm việc và dành 15–20 phút buổi tối tách khỏi điện thoại.' }
-        : { t: 'Đang Quá tải — Cần Nghỉ Ngơi', c: 'text-rose-300', desc: 'Tâm trí và cơ thể bạn đang phát tín hiệu cần được chăm sóc. Hãy ưu tiên ngủ đủ, hít thở sâu và chia sẻ bớt áp lực với người tin cậy.' };
+      const status = score <= 5 ? { t: 'Ít biểu hiện được ghi nhận trong câu trả lời', c: 'text-emerald-300', desc: 'Bạn ít chọn các mức thường xuyên trong bộ câu hỏi này. Tiếp tục để ý cảm nhận và sinh hoạt của mình.' }
+        : score <= 11 ? { t: 'Một số biểu hiện xuất hiện gần đây', c: 'text-amber-300', desc: 'Cân nhắc dành thời gian nghỉ ngơi, xem lại điều đang gây áp lực và chia sẻ với người bạn tin cậy.' }
+        : { t: 'Nhiều biểu hiện xuất hiện gần đây', c: 'text-rose-300', desc: 'Hãy ưu tiên chăm sóc bản thân và cân nhắc tìm hỗ trợ từ người tin cậy hoặc chuyên gia, nhất là khi tình trạng kéo dài hay ảnh hưởng sinh hoạt.' };
       const labels = ['Không bao giờ', 'Thỉnh thoảng', 'Thường xuyên', 'Rất hay gặp'];
       if (stressSubmitted) {
-        const balancePct = Math.round(((18 - score) / 18) * 100);
-        saveExploreStat('stress', { title: 'Cân Bằng Tâm Lý & Stress', score: balancePct, display: `${balancePct}% cân bằng (${score}/18 stress)`, tip: status.desc });
+        saveExploreStat('stress', { title: 'Tự đánh giá căng thẳng gần đây', score, display: `Tổng điểm câu trả lời: ${score}/18`, tip: status.desc });
       }
       box.innerHTML = `
         <div class="sub-panel p-4 space-y-1.5 border border-gold-300/20">
-          <div class="flex items-center justify-between"><h4 class="font-display text-base font-bold text-gold-200">Kiểm Tra Căng Thẳng &amp; Cân Bằng (6 câu)</h4><span class="text-xs font-bold text-gold-300">${stressAnswers.filter(a => a !== -1).length}/6</span></div>
-          <p class="text-xs text-blush-200/80">Đánh giá nhanh trạng thái tinh thần của bạn trong 7 ngày gần nhất:</p>
+          <div class="flex items-center justify-between"><h4 class="font-display text-base font-bold text-gold-200">Tự Đánh Giá Căng Thẳng Gần Đây (6 câu)</h4><span class="text-xs font-bold text-gold-300">${stressAnswers.filter(a => a !== -1).length}/6</span></div>
+          <p class="text-xs text-blush-200/80">Trong 7 ngày gần nhất, bạn gặp những biểu hiện này thường xuyên đến mức nào? Đây là bộ câu hỏi tham khảo tự soạn, không phải công cụ chẩn đoán.</p>
         </div>
         ${stressSubmitted ? `
           <div class="sub-panel result-summary scroll-mt-24 p-4 border border-sky-300/35 bg-mystic/30 space-y-2 text-center fade-up">
-            <div class="text-xs font-bold text-sky-300 uppercase">Mức độ căng thẳng</div>
+            <div class="text-xs font-bold text-sky-300 uppercase">Tổng điểm tự đánh giá</div>
             <div class="font-display text-3xl font-bold text-gold-200">${score} / 18 điểm</div>
             <div class="text-sm font-bold ${status.c}">${status.t}</div>
             <p class="text-xs sm:text-sm text-purple-100/90 leading-relaxed">${status.desc}</p>
+            <p class="text-[11px] text-blush-200/70">Các ngưỡng hiển thị chỉ để tham khảo trong bộ câu hỏi này; điểm số không xác định tình trạng sức khỏe tâm thần.</p>
             <button type="button" onclick="resetStressTest()" class="mt-1 px-5 py-2 rounded-full bg-void/80 border border-gold-300/35 text-xs font-bold text-gold-200">Kiểm tra lại</button>
           </div>` : ''}
         <div class="space-y-2.5">
@@ -6504,7 +6760,8 @@
       if (datePickerMode==='year') requestAnimationFrame(()=>modal.querySelector(`[data-picker-year="${y}"]`)?.scrollIntoView({block:'center'}));
       modal.querySelector('button[aria-label="Đóng lịch"]')?.focus();
     }
-    function setPickerToday() { const today=getVietnamCalendarDate(); datePickerSelection=new Date(today.getFullYear(),today.getMonth(),today.getDate()); datePickerView=new Date(today.getFullYear(),today.getMonth(),1); datePickerMode='calendar'; renderDatePicker(); }    function closeDatePicker(commit) {
+    function setPickerToday() { const today=getVietnamCalendarDate(); datePickerSelection=new Date(today.getFullYear(),today.getMonth(),today.getDate()); datePickerView=new Date(today.getFullYear(),today.getMonth(),1); datePickerMode='calendar'; renderDatePicker(); }
+    function closeDatePicker(commit) {
       const modal=document.getElementById('custom-date-picker');
       if (commit&&activeDatePickerInput&&datePickerSelection) {
         activeDatePickerInput.value=pickerISODate(datePickerSelection);
@@ -6531,7 +6788,7 @@
       '#ai-reading-content', '#horoscope-content-box', '#compat-result-box',
       '#birthchart-result-box', '#tuvi-chart-result', '#naming-result-box', '#naming-suggestions', '#naming-selected-detail',
       '#zodiac-detail-box', '#tea-reading-result', '#revealed-tea-grid',
-      '#explore-test-body .result-summary', '#que-result-card'
+      '#que-result-card'
     ];
     const SUMMARY_CONTEXT = {
       'ai-reading-content':['Thông điệp Tarot','fa-wand-magic-sparkles'],
@@ -6543,7 +6800,6 @@
       'revealed-tea-grid':['Trải bài Trà','fa-mug-saucer'], 'que-result-card':['Kết quả gieo quẻ','fa-scroll']
     };
     function getSummaryContext(root) {
-      if (root.id === 'explore-test-body') return ['Kết quả bài test','fa-chart-pie'];
       return SUMMARY_CONTEXT[root.id] || ['Nội dung chính','fa-list-check'];
     }
     function refreshSummaryControls() {
@@ -6560,6 +6816,15 @@
       }));
     }
     function getSummaryPoints(root) {
+      if (root?.id === 'tuvi-chart-result') {
+        const dedicated = [...root.querySelectorAll('[data-summary-point]')]
+          .filter(node => !node.closest('[data-summary-ui],button,script,style,[aria-hidden="true"]'))
+          .map(node => (node.innerText || node.textContent || '').replace(/\s+/g,' ').trim())
+          .filter(Boolean).slice(0,7);
+        let total = 0;
+        return dedicated.map(point => point.length > 480 ? `${point.slice(0,470).replace(/\s+\S*$/,'').trim()}…` : point)
+          .filter(point => { if (total + point.length > 2800) return false; total += point.length; return true; });
+      }
       const excluded = /^(làm lại|xem kết quả|giải thích:|lưu ý:|bài tự|các bài test|hãy chọn|chọn mức|bấm để|nhấn để|chọn ngày)/i;
       const boilerplate = /(cục bộ|trình duyệt|trên thiết bị|tự động đối chiếu|tính từ ý nghĩa từng lá|không thay thế|không phải (là )?(bài|công cụ|phép đo)|mang tính tham khảo|không được chuẩn hóa|tối đa \d+ ý|nhập đầy đủ họ tên)/i;
       const points = [], seen = new Set();
@@ -6640,10 +6905,13 @@
       if (welcomeDismissed) return;
       welcomeDismissed = true;
       const el = $('welcome-splash');
-      if (!el) return;
+      if (!el) { showHomeCatIntro(); return; }
       el.style.opacity = '0';
       el.style.pointerEvents = 'none';
-      setTimeout(() => el.classList.add('hidden'), 520);
+      setTimeout(() => {
+        el.classList.add('hidden');
+        showHomeCatIntro();
+      }, 520);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
