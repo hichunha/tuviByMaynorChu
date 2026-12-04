@@ -16,6 +16,16 @@
   };
   const BASE_VOWELS = new Set(['a', 'e', 'i', 'o', 'u']);
 
+  function getVietnamCalendarParts(date = new Date()) {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Ho_Chi_Minh',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).formatToParts(date);
+    return Object.fromEntries(parts.filter(part => part.type !== 'literal').map(part => [part.type, Number(part.value)]));
+  }
+
   function isVowelAt(word, idx) {
     const ch = word[idx];
     if (BASE_VOWELS.has(ch)) return true;
@@ -195,6 +205,11 @@
   function analyzeBirthChart(dateStr) {
     if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
     const [y, m, d] = dateStr.split('-').map(Number);
+    if (y < 1 || m < 1 || m > 12 || d < 1 || d > 31) return null;
+    const checkedDate = new Date(0);
+    checkedDate.setUTCHours(0, 0, 0, 0);
+    checkedDate.setUTCFullYear(y, m - 1, d);
+    if (checkedDate.getUTCFullYear() !== y || checkedDate.getUTCMonth() !== m - 1 || checkedDate.getUTCDate() !== d) return null;
     const digits = `${d}${m}${y}`.split('').map(Number).filter(n => n >= 1 && n <= 9);
     const grid = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 };
     digits.forEach(n => grid[n]++);
@@ -205,11 +220,10 @@
     const lifePath = reduceNum(rm + rd + ry, true);
     const birthdayNum = reduceNum(d, true);
     const attitudeNum = reduceNum(d + m, false);
-    const curYear = new Date().getFullYear();
+    const { year: curYear, month: curMonth, day: curDay } = getVietnamCalendarParts();
     const personalYear = reduceNum(reduceNum(d, false) + reduceNum(m, false) + reduceNum(String(curYear).split('').reduce((s, c) => s + Number(c), 0), false), false);
-    const curMonth = new Date().getMonth() + 1;
     const personalMonth = reduceNum(personalYear + curMonth, false);
-    const personalDay = reduceNum(personalMonth + new Date().getDate(), false);
+    const personalDay = reduceNum(personalMonth + curDay, false);
     const monthNum = reduceNum(m, false), dayNum = reduceNum(d, false);
     const yearNum = reduceNum(String(y).split('').reduce((s, c) => s + Number(c), 0), false);
     const pinnacles = [
@@ -271,14 +285,18 @@
 
   function getNumerologyCompatibility(num1, num2) {
     const a = reduceNum(num1, false), b = reduceNum(num2, false);
+    const [first, second] = [a, b].sort((left, right) => left - right);
     const HARMONY = {
       1: [1, 3, 5, 9], 2: [2, 4, 6, 8], 3: [1, 3, 5, 6, 9],
       4: [2, 4, 6, 7, 8], 5: [1, 3, 5, 7, 9], 6: [2, 3, 4, 6, 9],
       7: [4, 5, 7, 9], 8: [2, 4, 8], 9: [1, 3, 5, 6, 7, 9]
     };
-    if (a === b) return { score: 88, desc: `Cùng tần số số ${a}: dễ đồng cảm sâu sắc về nhịp sống và giá trị cốt lõi.` };
-    if ((HARMONY[a] || []).includes(b)) return { score: 90, desc: `Tần số số ${a} và ${b} cộng hưởng tự nhiên, hỗ trợ lẫn nhau phát triển.` };
-    return { score: 70, desc: `Tần số số ${a} và ${b} mang màu sắc khác biệt, cần sự lắng nghe để bù trừ khéo léo.` };
+    if (a === b) return { score: 66, desc: `Cùng tần số số ${a} gợi ý một số ưu tiên tương tự; điều đó không thay thế việc tìm hiểu nhu cầu riêng của nhau.` };
+    const aHarmonizesWithB = (HARMONY[a] || []).includes(b);
+    const bHarmonizesWithA = (HARMONY[b] || []).includes(a);
+    if (aHarmonizesWithB && bHarmonizesWithA) return { score: 78, desc: `Cặp số ${first} và ${second} được xem là có nét cộng hưởng hai chiều; sự đồng hành vẫn cần giao tiếp và tôn trọng khác biệt.` };
+    if (aHarmonizesWithB || bHarmonizesWithA) return { score: 62, desc: `Cặp số ${first} và ${second} có một số nét bổ trợ theo một chiều; trao đổi rõ kỳ vọng giúp cân bằng mối quan hệ.` };
+    return { score: 48, desc: `Cặp số ${first} và ${second} có cách tiếp cận khác nhau theo hệ quy chiếu này; lắng nghe và thỏa thuận cụ thể sẽ giúp bù trừ.` };
   }
 
   function generatePersonalizedEnglishNames(fullName, birthDate, system = 'pythagorean') {
@@ -398,7 +416,7 @@
     const lpBase = reduceNum(birth.lifePath, false);
     const maturity = nameRes ? reduceNum(birth.lifePath + nameRes.destiny, true) : null;
 
-    const curMonth = new Date().getMonth() + 1;
+    const { month: curMonth } = getVietnamCalendarParts();
     const personalMonth = reduceNum(birth.personalYear + curMonth, false);
 
     const rm = reduceNum(birth.m, false), rd = reduceNum(birth.d, false);

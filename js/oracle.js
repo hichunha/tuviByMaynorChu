@@ -320,7 +320,7 @@
     }
 
     const finalScore = numScore !== null ? Math.round(zRes.score * 0.52 + numScore * 0.48) : zRes.score;
-    const finalLabel = finalScore >= 88 ? 'Cực kỳ hòa hợp' : finalScore >= 75 ? 'Rất hòa hợp' : finalScore >= 64 ? 'Cân bằng & Bù trừ' : 'Cần kiên nhẫn thấu hiểu';
+    const finalLabel = finalScore >= 75 ? 'Nhiều điểm đồng điệu' : finalScore >= 65 ? 'Có điểm hòa hợp' : finalScore >= 55 ? 'Khác biệt cần điều chỉnh' : 'Cần kiên nhẫn thấu hiểu';
 
     const p1Tag = `${zRes.z1.name}${b1 ? ` · Số chủ đạo ${b1.lifePath}` : ''}${n1 ? ` · Tên ${n1.destiny}` : ''}`;
     const p2Tag = `${zRes.z2.name}${b2 ? ` · Số chủ đạo ${b2.lifePath}` : ''}${n2 ? ` · Tên ${n2.destiny}` : ''}`;
@@ -328,18 +328,18 @@
     const sameQual = zRes.z1.quality === zRes.z2.quality;
 
     const synthesis = (b1 && b2)
-      ? `Giữa ${zRes.z1.name} (${zRes.z1.element}) mang Số chủ đạo ${b1.lifePath} và ${zRes.z2.name} (${zRes.z2.element}) mang Số chủ đạo ${b2.lifePath} có một sợi dây kết nối khá thú vị với mức hòa hợp ${finalScore}%. ${sameEl ? 'Vì cùng chung nguyên tố nên hai bạn thường hiểu nhau rất nhanh, đôi khi chỉ qua một ánh nhìn hay một câu nói ngắn.' : `Sự gặp gỡ giữa ${zRes.z1.element} và ${zRes.z2.element} tạo ra sức hút tự nhiên: người này có điều mà người kia đang tìm kiếm.`} Khi đặt cạnh cặp số ${b1.lifePath} – ${b2.lifePath}, mối quan hệ sẽ sâu sắc nhất khi cả hai cho nhau không gian để là chính mình.`
+      ? `Giữa ${zRes.z1.name} (${zRes.z1.element}) mang Số chủ đạo ${b1.lifePath} và ${zRes.z2.name} (${zRes.z2.element}) mang Số chủ đạo ${b2.lifePath}, thang biểu tượng ghi nhận mức ${finalScore}%. ${sameEl ? 'Cùng nguyên tố có thể gợi ý một vài cách tiếp cận gần nhau, nhưng không đồng nghĩa hai người luôn thấu hiểu nhau.' : `Khác biệt giữa ${zRes.z1.element} và ${zRes.z2.element} có thể đem lại góc nhìn bổ sung nếu hai bên trao đổi cởi mở.`} Cặp số ${b1.lifePath} – ${b2.lifePath} cũng chỉ là một lăng kính tham khảo, không quyết định chất lượng mối quan hệ.`
       : `Ở góc độ Hoàng Đạo, ${zRes.z1.name} (${zRes.z1.element}) và ${zRes.z2.name} (${zRes.z2.element}) chạm mức ${zRes.score}%. Nếu bạn nhập thêm ngày sinh và họ tên của cả hai, Mèo sẽ ghép thêm Số Chủ Đạo và chỉ số Linh Hồn để bức tranh giữa hai người hiện lên sâu và sát thực tế hơn.`;
 
     const love = (b1 && b2)
-      ? `Trong tình cảm, sự kết hợp giữa ${zRes.z1.name} – ${zRes.z2.name} và cặp Số chủ đạo ${b1.lifePath} – ${b2.lifePath}${soulScore ? ` (đồng điệu Linh hồn ${soulScore}%)` : ''} cho thấy: ${numScore >= 85 ? 'hai bạn dễ mang lại cho nhau cảm giác an toàn, tin tưởng và muốn đồng hành đường dài.' : 'cảm xúc dành cho nhau là thật, nhưng cách thể hiện đôi lúc lệch nhịp — chỉ cần nói thẳng điều mình cần thay vì giữ trong lòng, mọi nút thắt sẽ dịu xuống rất nhanh.'}`
+      ? `Trong tình cảm, sự kết hợp giữa ${zRes.z1.name} – ${zRes.z2.name} và cặp Số chủ đạo ${b1.lifePath} – ${b2.lifePath}${soulScore ? ` (chỉ số Linh hồn tham khảo ${soulScore}%)` : ''} gợi ra một vài điểm để cùng suy ngẫm: ${numScore >= 74 ? 'hai bạn có thể có những ưu tiên tương đồng; hãy tiếp tục hỏi han và xác nhận nhu cầu của nhau.' : 'cách thể hiện hoặc ưu tiên có thể lệch nhịp — nói rõ điều mình cần và lắng nghe phản hồi sẽ hữu ích hơn suy đoán.'}`
       : `${sameEl ? 'Cùng nguyên tố giúp hai bạn dễ đồng điệu cảm xúc và chia sẻ những điều thầm kín một cách tự nhiên.' : `Khác biệt giữa ${zRes.z1.element} và ${zRes.z2.element} mang lại nét mới mẻ, hấp dẫn, miễn là cả hai kiên nhẫn lắng nghe nhịp cảm xúc của đối phương.`}`;
 
     const work = `Khi đồng hành trong công việc hay mục tiêu chung: ${sameQual ? `Cả hai đều có cá tính ${zRes.z1.quality.toLowerCase()} và chủ kiến rõ ràng, nên nếu chia rõ phần việc từ đầu thì tiến độ sẽ rất bứt phá.` : `Một người giữ nhịp ${zRes.z1.quality.toLowerCase()} (${zRes.z1.name}), người kia bổ sung nét ${zRes.z2.quality.toLowerCase()} (${zRes.z2.name}) — cặp bài này rất dễ hỗ trợ nhau lấp chỗ trống.`}${n1 && n2 ? ` Tần số tên ${n1.destiny} & ${n2.destiny} cũng gợi ý hai bạn hợp tác hiệu quả nhất khi trao đổi thẳng thắn nhưng nhẹ nhàng.` : ''}`;
 
-    const advice = finalScore >= 82
-      ? 'Nền tảng Hoàng Đạo và Thần Số Học đang nâng đỡ hai bạn rất tốt. Đừng quên dành cho nhau những cuộc trò chuyện không vội vã và giữ thói quen trân trọng những điều nhỏ bé hằng ngày.'
-      : 'Khác biệt không phải là rào cản, mà là nơi hai bạn học cách thấu hiểu nhau sâu hơn. Lúc căng thẳng, hãy chậm lại một nhịp, đặt mình vào góc nhìn của đối phương trước khi phản hồi.';
+    const advice = finalScore >= 74
+      ? 'Các hệ quy chiếu biểu tượng gợi ý một vài điểm đồng điệu; hãy nuôi dưỡng chúng bằng những cuộc trò chuyện chân thành và tôn trọng ranh giới của nhau.'
+      : 'Điểm số thấp không dự đoán kết cục của mối quan hệ. Hãy xem khác biệt là lời nhắc để hỏi rõ kỳ vọng, lắng nghe và cùng thống nhất cách giải quyết khi bất đồng.';
 
     return {
       z1: zRes.z1, z2: zRes.z2,
@@ -403,10 +403,24 @@
     return h >>> 0;
   }
 
+  function getVietnamCalendarParts(date = new Date()) {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Ho_Chi_Minh',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23'
+    }).formatToParts(date);
+    return Object.fromEntries(parts.filter(part => part.type !== 'literal').map(part => [part.type, Number(part.value)]));
+  }
+
   function generateSmartEncouragement(opts = {}) {
     const type = opts.type || 'horoscope';
     const now = new Date();
-    const dayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+    const { year, month, day } = getVietnamCalendarParts(now);
+    const dayKey = `${year}-${month}-${day}`;
     const seed = hashSeed(`${type}|${dayKey}|${opts.seedKey || ''}|${opts.signName || ''}|${opts.cardName || ''}`);
     const openers = ENCOURAGEMENT_OPENERS[type] || ENCOURAGEMENT_OPENERS.horoscope;
     const openFn = openers[seed % openers.length];
@@ -424,10 +438,10 @@
     const signs = KB.ZODIAC_SIGNS;
     const sign = signs.find(z => z.id === signId) || signs[0];
     const now = new Date();
-    const y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
-    const hr = now.getHours(), min = now.getMinutes();
+    const { year: y, month: m, day: d, hour: hr, minute: min } = getVietnamCalendarParts(now);
     const weekdays = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
-    const weekday = weekdays[now.getDay()];
+    const calendarDate = new Date(y, m - 1, d, hr, min);
+    const weekday = weekdays[calendarDate.getDay()];
 
     const chiHours = [
       { name: 'Giờ Tý (23h–1h)', el: 'Thủy' },
@@ -449,7 +463,7 @@
     const timeStr = `${String(hr).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
 
     const startOfYear = new Date(y, 0, 1);
-    const weekNum = Math.ceil((((now - startOfYear) / 86400000) + startOfYear.getDay() + 1) / 7);
+    const weekNum = Math.ceil((((calendarDate - startOfYear) / 86400000) + startOfYear.getDay() + 1) / 7);
     const timeKey = period === 'month' ? `${y}-${m}` : period === 'week' ? `${y}-W${weekNum}` : `${y}-${m}-${d}`;
     const periodLabel = period === 'month'
       ? `Tháng ${String(m).padStart(2, '0')}/${y}`
@@ -543,7 +557,7 @@
     const careerStars = 3 + ((h >>> 6) % 3);   // 3..5
     const healthStars = 3 + ((h >>> 11) % 3);  // 3..5
 
-    const sameOrSupport = signs.filter(z => z.id !== sign.id && (z.elementKey === sign.elementKey || KB.getZodiacCompatibility(sign.id, z.id).score >= 85));
+    const sameOrSupport = signs.filter(z => z.id !== sign.id && (z.elementKey === sign.elementKey || KB.getZodiacCompatibility(sign.id, z.id).score >= 75));
     const match1 = sameOrSupport[(h >>> 2) % sameOrSupport.length] || signs[0];
     const match2 = sameOrSupport[((h >>> 5) + 1) % sameOrSupport.length] || signs[1];
     const colorPalette = [

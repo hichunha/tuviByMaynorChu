@@ -404,12 +404,59 @@
   }
 
   function getBirthMandalaSVG(lifePath) {
+    const value = String(lifePath ?? '?');
+    const hasLifePath = /^\d{1,2}$/.test(value);
+    const ariaLabel = hasLifePath ? `Số chủ đạo ${value}` : 'Bản đồ số đang chờ thông tin ngày sinh';
+    const pageFeature = hasLifePath
+      ? `<text x="157" y="91" text-anchor="middle" font-size="${value.length > 1 ? 22 : 29}" font-weight="700" fill="#633A91" font-family="Georgia,serif">${esc(value)}</text>
+         <text x="157" y="104" text-anchor="middle" font-size="6.5" font-weight="700" letter-spacing="1" fill="#8A668A">SỐ CHỦ ĐẠO</text>`
+      : `<path d="M157 66l4.2 10.8 10.8 4.2-10.8 4.2-4.2 10.8-4.2-10.8-10.8-4.2 10.8-4.2z" fill="#8C67A1" stroke="#C49365" stroke-width="1"/>
+         <circle cx="157" cy="81" r="2.4" fill="#FFF2D6"/>
+         <text x="157" y="105" text-anchor="middle" font-size="6.5" font-weight="700" letter-spacing=".8" fill="#8A668A">KHÁM PHÁ</text>`;
     return `
-      <svg viewBox="0 0 180 180" class="w-40 h-40 mx-auto select-none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="90" cy="90" r="78" fill="none" stroke="#E7C477" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="4 4"/>
-        <circle cx="90" cy="90" r="56" fill="#291642" stroke="#E7C477" stroke-width="2"/>
-        <polygon points="90,22 104,68 152,68 114,96 128,144 90,116 52,144 66,96 28,68 76,68" fill="none" stroke="#DFA5D2" stroke-opacity="0.55" stroke-width="1.5"/>
-        <text x="90" y="102" text-anchor="middle" font-size="36" font-weight="bold" fill="#E7C477">${esc(lifePath)}</text>
+      <svg viewBox="0 0 220 180" class="birth-book-art w-52 h-44 mx-auto select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${ariaLabel}">
+        <defs>
+          <linearGradient id="birthBookCover" x1="20" y1="45" x2="200" y2="145" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#4B2B68"/>
+            <stop offset=".52" stop-color="#291642"/>
+            <stop offset="1" stop-color="#56336F"/>
+          </linearGradient>
+          <linearGradient id="birthBookPageLeft" x1="30" y1="50" x2="108" y2="140" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FFF8E8"/>
+            <stop offset="1" stop-color="#EED9B8"/>
+          </linearGradient>
+          <linearGradient id="birthBookPageRight" x1="112" y1="50" x2="194" y2="140" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#F8EBD3"/>
+            <stop offset="1" stop-color="#E6CCAA"/>
+          </linearGradient>
+          <radialGradient id="birthBookAura">
+            <stop stop-color="#E7C477" stop-opacity=".24"/>
+            <stop offset="1" stop-color="#E7C477" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g class="birth-book-motion">
+        <ellipse cx="110" cy="105" rx="102" ry="68" fill="url(#birthBookAura)"/>
+        <path d="M18 47C47 35 79 37 108 54Q110 55 112 54C141 37 173 35 202 47V143C170 131 140 134 110 153C80 134 50 131 18 143Z" fill="url(#birthBookCover)" stroke="#E7C477" stroke-width="2.2" stroke-linejoin="round"/>
+        <g class="birth-book-page-left">
+          <path d="M25 51C52 42 79 45 106 59L108 139C79 126 53 125 25 136Z" fill="url(#birthBookPageLeft)" stroke="#FFF0CF" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M34 61C53 55 76 57 96 67M34 68C53 62 76 64 96 74M34 113C55 108 77 110 97 119" fill="none" stroke="#B79877" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M55 91a15 15 0 1 0 20-20 12 12 0 1 1-20 20z" fill="#725084" stroke="#A77B72" stroke-width="1"/>
+          <path d="M84 79l1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8 4.2-1.8z" fill="#C09254"/>
+          <circle cx="48" cy="78" r="1.8" fill="#C09254"/>
+          <circle cx="91" cy="97" r="1.5" fill="#8C67A1"/>
+        </g>
+        <g class="birth-book-page-right">
+          <path d="M195 51C168 42 141 45 114 59L112 139C141 126 167 125 195 136Z" fill="url(#birthBookPageRight)" stroke="#F6E3C2" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M126 67C146 57 169 55 186 61M126 74C146 64 169 62 186 68M123 119C143 110 165 108 186 113" fill="none" stroke="#B79877" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/>
+          ${pageFeature}
+        </g>
+        <path d="M110 56V148M106 59L108 139M114 59L112 139" fill="none" stroke="#A77B72" stroke-opacity=".75" stroke-width="1.4"/>
+        <path d="M20 148C50 137 80 140 108 156C136 140 168 137 200 148" fill="none" stroke="#E7C477" stroke-opacity=".65" stroke-width="1.4"/>
+        <path d="M110 152v8" stroke="#E7C477" stroke-width="1.5" stroke-linecap="round"/>
+        <g class="birth-book-sparkles">
+          <path d="M110 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM25 84l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3zM195 82l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z" fill="#E7C477"/>
+        </g>
+        </g>
       </svg>`;
   }
 
@@ -419,7 +466,7 @@
       tarot: `<svg viewBox="0 0 48 48" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="10" width="18" height="28" rx="4" transform="rotate(-12 18 24)" fill="#291642" stroke="#DFA5D2" stroke-width="1.6"/><rect x="20" y="9" width="20" height="30" rx="4" transform="rotate(8 30 24)" fill="#160D27" stroke="#E7C477" stroke-width="1.8"/><polygon points="30,17 31.8,22 36.8,23.5 31.8,25 30,30 28.2,25 23.2,23.5 28.2,22" fill="#E7C477"/></svg>`,
       tea: `<svg viewBox="0 0 48 48" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg"><path d="M12 22h22l-3 11c-1 3.5-15 3.5-16 0z" fill="#F8F0E8" stroke="#E7C477" stroke-width="1.8"/><path d="M34 24c4.5 0 4.5 6.5-.5 6.5" stroke="#F8F0E8" stroke-width="2" fill="none"/><ellipse cx="23" cy="38" rx="13" ry="2.6" fill="#E7C477" opacity="0.7"/><path d="M18 16q-2-4 1-7M24 15q-2-4 1-7M30 16q-2-4 1-7" stroke="#DFA5D2" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`,
       zodiac: `<svg viewBox="0 0 48 48" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="15" fill="none" stroke="#E7C477" stroke-width="1.7"/><circle cx="24" cy="24" r="10" fill="none" stroke="#DFA5D2" stroke-width="1.2" stroke-dasharray="2.5 2.5"/><path d="M22 15a9 9 0 1 0 10 13 7 7 0 1 1-10-13z" fill="#E7C477"/><circle cx="32" cy="15" r="1.8" fill="#DFA5D2"/></svg>`,
-      compat: `<svg viewBox="0 0 48 48" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg"><path d="M24 38C12 29 11 16 19 14c3.2-.8 5 1.8 5 3.8 0-2 1.8-4.6 5-3.8 8 2 7 15-5 24z" fill="#633A91" stroke="#DFA5D2" stroke-width="1.8"/><path d="M10 34q14 8 28 0" fill="none" stroke="#E7C477" stroke-width="1.8" stroke-linecap="round"/><circle cx="24" cy="24" r="2.2" fill="#E7C477"/></svg>`,
+      compat: `<svg viewBox="0 0 48 48" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="compatTileHeart" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#F4B6D7"/><stop offset="1" stop-color="#8056B0"/></linearGradient></defs><path d="M24 36.5C20.8 33.9 11 27.2 11 19.8c0-4.3 3-7.3 7.1-7.3 2.8 0 4.7 1.5 5.9 3.6 1.2-2.1 3.1-3.6 5.9-3.6 4.1 0 7.1 3 7.1 7.3 0 7.4-9.8 14.1-13 16.7z" fill="url(#compatTileHeart)" stroke="#FFE9A8" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.5 26.5c4.2 6 10.6 9.5 18.5 9.5s14.3-3.5 18.5-9.5" fill="none" stroke="#E7C477" stroke-width="1.6" stroke-linecap="round"/><path d="m8 13 1.2 2.8L12 17l-2.8 1.2L8 21l-1.2-2.8L4 17l2.8-1.2L8 13zM40 17l.9 2.1L43 20l-2.1.9L40 23l-.9-2.1L37 20l2.1-.9L40 17z" fill="#FFE9A8"/></svg>`,
       naming: `<svg viewBox="0 0 48 48" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="15" fill="#291642" stroke="#E7C477" stroke-width="1.7"/><text x="16" y="21" font-size="9" font-weight="bold" fill="#DFA5D2" text-anchor="middle">3</text><text x="32" y="21" font-size="9" font-weight="bold" fill="#DFA5D2" text-anchor="middle">7</text><text x="24" y="33" font-size="13" font-weight="bold" fill="#E7C477" text-anchor="middle">1</text></svg>`,
       birthchart: `<svg viewBox="0 0 48 48" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="16" fill="none" stroke="#E7C477" stroke-width="1.7"/><polygon points="24,10 27.5,20.5 38,24 27.5,27.5 24,38 20.5,27.5 10,24 20.5,20.5" fill="#633A91" stroke="#E7C477" stroke-width="1.4"/><circle cx="24" cy="24" r="3.5" fill="#DFA5D2"/></svg>`,
       'tuvi-chart': `<svg viewBox="0 0 48 48" class="w-10 h-10" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="17" fill="#21152F" stroke="#E7C477" stroke-width="1.5"/><circle cx="24" cy="24" r="12" fill="none" stroke="#C9A8E8" stroke-width="1" stroke-dasharray="2 2"/><path d="M24 8v5M24 35v5M8 24h5M35 24h5M12.7 12.7l3.6 3.6M31.7 31.7l3.6 3.6M35.3 12.7l-3.6 3.6M16.3 31.7l-3.6 3.6" stroke="#E7C477" stroke-width="1.2"/><path d="M24 15l2.4 6.6L33 24l-6.6 2.4L24 33l-2.4-6.6L15 24l6.6-2.4z" fill="#633A91" stroke="#DFA5D2" stroke-width="1.2"/><circle cx="24" cy="24" r="2.3" fill="#F8F0E8"/></svg>`

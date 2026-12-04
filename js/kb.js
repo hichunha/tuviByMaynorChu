@@ -291,16 +291,16 @@
   ];
 
   const ELEMENT_COMPAT = {
-    'Lửa-Lửa': { score: 86, label: 'Rực rỡ & Đồng điệu', desc: 'Hai ngọn lửa cộng hưởng tạo nhiệt huyết và cảm hứng lớn, chỉ cần nhường nhau khi nóng tính.' },
-    'Khí-Khí': { score: 85, label: 'Tâm đầu ý hợp', desc: 'Giao tiếp cực kỳ ăn ý, nhiều ý tưởng mới mẻ; cần thêm hành động thực tế để gắn kết bền.' },
-    'Đất-Đất': { score: 88, label: 'Vững chãi & Tin cậy', desc: 'Cùng trân trọng sự ổn định và thực tế, dễ xây dựng nền tảng lâu dài; hãy thêm chút bất ngờ lãng mạn.' },
-    'Nước-Nước': { score: 87, label: 'Thấu cảm sâu sắc', desc: 'Hiểu nhau không cần nhiều lời, kết nối cảm xúc mạnh; nhớ giữ ranh giới tích cực để không bị cuốn theo nỗi buồn chung.' },
-    'Lửa-Khí': { score: 92, label: 'Cặp đôi Lý tưởng', desc: 'Khí thổi bùng ngọn lửa sáng tạo, Lửa truyền động lực cho Khí hành động — cực kỳ ăn ý và truyền cảm hứng.' },
-    'Đất-Nước': { score: 91, label: 'Nuôi dưỡng & Bền lâu', desc: 'Nước tưới mát Đất, Đất ôm trọn và bảo vệ Nước — sự kết hợp hài hòa giữa cảm xúc và thực tế.' },
-    'Lửa-Đất': { score: 66, label: 'Bù trừ Cần Kiên Nhẫn', desc: 'Lửa thích tiến nhanh, Đất thích chắc chắn; nếu tôn trọng nhịp độ của nhau sẽ bù đắp khuyết điểm rất tốt.' },
-    'Lửa-Nước': { score: 62, label: 'Hấp dẫn Nhưng Khác Nhịp', desc: 'Sức hút đối lập mạnh mẽ; Lửa cần dịu lại để lắng nghe Nước, Nước cần cởi mở trước sự thẳng thắn của Lửa.' },
-    'Khí-Đất': { score: 64, label: 'Ý tưởng Gặp Thực tế', desc: 'Khí bay bổng, Đất thực dụng; hợp tác rất tốt nếu phân chia rõ vai trò sáng tạo và thực thi.' },
-    'Khí-Nước': { score: 68, label: 'Lý trí & Cảm xúc', desc: 'Khí phân tích bằng lời nói, Nước cảm nhận bằng trực giác; học cách diễn đạt dịu dàng sẽ rất hòa hợp.' }
+    'Lửa-Lửa': { score: 68, label: 'Cùng nhịp, cần cân bằng', desc: 'Theo lăng kính nguyên tố, hai bên có thể chia sẻ nhịp hành động mạnh mẽ; chủ động nhường nhau giúp tránh cạnh tranh không cần thiết.' },
+    'Khí-Khí': { score: 68, label: 'Cùng nhịp, cần cân bằng', desc: 'Cả hai có thể coi trọng trao đổi ý tưởng và giao tiếp; sự nhất quán trong hành động giúp kết nối bền hơn.' },
+    'Đất-Đất': { score: 68, label: 'Cùng nhịp, cần cân bằng', desc: 'Hai bên có thể cùng coi trọng tính ổn định và thực tế; linh hoạt trước thay đổi giúp tránh trở nên cứng nhắc.' },
+    'Nước-Nước': { score: 68, label: 'Cùng nhịp, cần cân bằng', desc: 'Hai bên có thể nhạy với cảm xúc và cần sự an toàn; nói rõ nhu cầu giúp tránh suy diễn thay cho nhau.' },
+    'Lửa-Khí': { score: 78, label: 'Có nét bổ trợ', desc: 'Lửa và Khí thường được xem là dễ khơi gợi hành động, ý tưởng cho nhau; kết quả thực tế vẫn tùy cách hai bên giao tiếp.' },
+    'Đất-Nước': { score: 76, label: 'Có nét bổ trợ', desc: 'Đất và Nước thường được xem là có thể cân bằng tính thực tế với sự nhạy cảm; hãy trao đổi rõ thay vì mặc định đã hiểu nhau.' },
+    'Lửa-Đất': { score: 56, label: 'Khác nhịp, cần kiên nhẫn', desc: 'Tốc độ hành động và nhu cầu ổn định có thể khác nhau; thống nhất nhịp độ và kỳ vọng sẽ giúp giảm va chạm.' },
+    'Lửa-Nước': { score: 50, label: 'Khác biệt cần thấu hiểu', desc: 'Cách thể hiện trực tiếp và nhạy cảm có thể lệch nhịp; lắng nghe trước khi phản hồi giúp hai bên hiểu đúng ý nhau hơn.' },
+    'Khí-Đất': { score: 54, label: 'Khác nhịp, cần kiên nhẫn', desc: 'Ý tưởng mới và ưu tiên tính thực tế đôi khi kéo hai bên theo hướng khác nhau; thống nhất bước làm cụ thể sẽ hữu ích.' },
+    'Khí-Nước': { score: 56, label: 'Khác biệt cần thấu hiểu', desc: 'Lý giải bằng lời và cảm nhận cảm xúc có thể khác nhịp; hỏi lại và diễn đạt nhu cầu rõ ràng giúp hạn chế hiểu lầm.' }
   };
 
   function getZodiacByDate(month, day) {
@@ -316,8 +316,10 @@
     const z2 = ZODIAC_SIGNS.find(z => z.id === id2) || ZODIAC_SIGNS[0];
     const k1 = `${z1.element}-${z2.element}`, k2 = `${z2.element}-${z1.element}`;
     const base = ELEMENT_COMPAT[k1] || ELEMENT_COMPAT[k2] || { score: 72, label: 'Hài hòa', desc: 'Có thể đồng hành tốt nhờ sự tôn trọng lẫn nhau.' };
-    const bonus = z1.bestMatch.includes(z2.id) ? 4 : (z1.id === z2.id ? 2 : 0);
-    const score = Math.min(98, base.score + bonus);
+    const z1RecommendsZ2 = z1.bestMatch.includes(z2.id);
+    const z2RecommendsZ1 = z2.bestMatch.includes(z1.id);
+    const bonus = z1.id === z2.id ? 1 : z1RecommendsZ2 && z2RecommendsZ1 ? 4 : z1RecommendsZ2 || z2RecommendsZ1 ? 2 : 0;
+    const score = base.score + bonus;
     return { z1, z2, score, label: base.label, desc: base.desc };
   }
 
