@@ -28,5 +28,14 @@ function copyDirRecursive(src, dest) {
     else fs.copyFileSync(s, d);
   }
 }
+const fontAwesomeSrc = path.join(root, 'node_modules', '@fortawesome', 'fontawesome-free');
+if (!fs.existsSync(fontAwesomeSrc)) {
+  throw new Error('Font Awesome is missing. Run npm install before building www.');
+}
+const fontAwesomeDest = path.join(root, 'assets', 'vendor', 'fontawesome');
+const fontAwesomeCssDest = path.join(fontAwesomeDest, 'css');
+fs.mkdirSync(fontAwesomeCssDest, { recursive: true });
+fs.copyFileSync(path.join(fontAwesomeSrc, 'css', 'all.min.css'), path.join(fontAwesomeCssDest, 'all.min.css'));
+copyDirRecursive(path.join(fontAwesomeSrc, 'webfonts'), path.join(fontAwesomeDest, 'webfonts'));
 copyDirRecursive(path.join(root, 'assets'), path.join(wwwDir, 'assets'));
 console.log('Synced index.html, manifest.json, icon.svg, js/ & assets/ -> www/');

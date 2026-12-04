@@ -10,33 +10,12 @@
   <link rel="icon" type="image/png" href="./assets/app-icon-192.png" />
   <link rel="apple-touch-icon" href="./assets/app-icon-512.png" />
   <title>Mystic Cat — Huyền Học Các</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./assets/tailwind.generated.css" />
+  <link rel="stylesheet" href="./assets/vendor/fontawesome/css/all.min.css" />
   <script src="./js/kb.js"></script>
   <script src="./js/art.js"></script>
   <script src="./js/oracle.js"></script>
   <script src="./js/numerology.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['Playfair Display', 'Cormorant Garamond', 'Noto Serif', 'Georgia', 'serif'],
-            serif: ['Cormorant Garamond', 'Playfair Display', 'Noto Serif', 'Georgia', 'serif'],
-            sans: ['Be Vietnam Pro', 'Nunito', 'Roboto', 'system-ui', 'sans-serif']
-          },
-          colors: {
-            void: '#13111c', abyss: '#1e1a2d', mystic: '#48346c',
-            gold: { 200: '#F2EDE4', 300: '#DEC07C', 400: '#DEC07C', 500: '#c7a45e', 600: '#a68544' },
-            blush: { 200: '#C9BDD8', 300: '#C9BDD8', 400: '#b39ec9' }
-          }
-        }
-      }
-    };
-  </script>
   <style>
     html { scroll-behavior: smooth; }
     body {
@@ -487,11 +466,11 @@
       box-shadow:0 5px 12px rgba(0,0,0,.38); will-change:transform,opacity;
     }
     .tea-shuffle-scene.is-shuffling .tea-ritual-card {
-      animation:teaRiffleShuffle 1.5s cubic-bezier(.3,.72,.24,1) both;
+      animation:teaRiffleShuffle .85s cubic-bezier(.3,.72,.24,1) both;
       animation-delay:var(--card-delay,0s);
       box-shadow:0 7px 17px rgba(0,0,0,.42),0 0 12px rgba(231,196,119,.36);
     }
-    .tea-shuffle-scene.is-merging .tea-ritual-card { animation:teaCardCollapse .34s ease-in both; animation-delay:var(--card-delay,0s); }
+    .tea-shuffle-scene.is-merging .tea-ritual-card { animation:teaCardCollapse .22s ease-in both; animation-delay:var(--card-delay,0s); }
     .tea-merged-deck {
       position:absolute; left:50%; top:50%; width:3.35rem; height:5.1rem;
       opacity:0; transform:translate(-50%,-50%) scale(.6) rotate(-8deg);
@@ -509,7 +488,7 @@
       display:grid; place-items:center; opacity:0; box-shadow:0 7px 16px rgba(0,0,0,.4);
     }
     .tea-shuffle-scene.is-dealing .tea-deal-card {
-      animation:teaDealOut .58s cubic-bezier(.22,1,.36,1) both;
+      animation:teaDealOut .4s cubic-bezier(.22,1,.36,1) both;
       animation-delay:var(--deal-delay,0s);
     }
     .tea-shuffle-scene.is-dealing .tea-deal-card:nth-child(even) { box-shadow:0 0 15px rgba(231,196,119,.36),0 7px 16px rgba(0,0,0,.4); }
@@ -790,6 +769,32 @@
     #view-home .home-hero-panel::after { z-index:0; background:radial-gradient(circle at 8% 24%,rgba(255,231,173,.85) 0 1px,transparent 1.8px),radial-gradient(circle at 18% 76%,rgba(218,185,244,.8) 0 1px,transparent 1.8px),radial-gradient(circle at 86% 20%,rgba(255,231,173,.8) 0 1px,transparent 1.8px),radial-gradient(circle at 92% 64%,rgba(218,185,244,.75) 0 1px,transparent 1.8px),radial-gradient(circle at 74% 91%,rgba(255,231,173,.7) 0 1px,transparent 1.8px),radial-gradient(circle at 30% 12%,rgba(255,231,173,.72) 0 1px,transparent 1.8px),radial-gradient(circle at 63% 9%,rgba(218,185,244,.68) 0 1px,transparent 1.8px),radial-gradient(circle at 5% 61%,rgba(255,231,173,.65) 0 1px,transparent 1.8px),radial-gradient(circle at 96% 39%,rgba(255,231,173,.7) 0 1px,transparent 1.8px); opacity:.58; animation:homeHeroStarTwinkle 5.8s ease-in-out infinite; }
     #view-home .home-hero-panel > * { position:relative; z-index:1; }
     @keyframes homeHeroStarTwinkle { 0%,100% { opacity:.32; } 50% { opacity:.78; } }
+    .home-daily-journey { position:relative; isolation:isolate; overflow:hidden; border:1px solid rgba(231,196,119,.24); background:radial-gradient(ellipse at 100% 0%,rgba(192,132,252,.14),transparent 44%),radial-gradient(ellipse at 0% 100%,rgba(231,196,119,.08),transparent 46%),linear-gradient(135deg,rgba(37,29,53,.96),rgba(21,17,32,.98)); box-shadow:0 12px 32px rgba(8,6,16,.3),inset 0 1px 0 rgba(255,255,255,.06); }
+    .home-daily-journey::after { position:absolute; top:-3.5rem; right:-2rem; z-index:0; width:9rem; height:9rem; border:1px solid rgba(242,217,151,.1); border-radius:50%; box-shadow:0 0 0 1.1rem rgba(242,217,151,.025),0 0 0 2.2rem rgba(192,132,252,.025); content:""; pointer-events:none; }
+    .home-daily-journey > * { position:relative; z-index:1; }
+    body.light-theme .home-daily-journey { border-color:rgba(154,108,42,.22); background:radial-gradient(ellipse at 100% 0%,rgba(192,132,252,.12),transparent 44%),radial-gradient(ellipse at 0% 100%,rgba(245,190,92,.14),transparent 46%),linear-gradient(135deg,rgba(255,255,255,.96),rgba(250,245,255,.98)); box-shadow:0 12px 30px rgba(55,35,75,.08),inset 0 1px 0 #fff; }
+    body.light-theme .home-daily-journey::after { border-color:rgba(154,108,42,.12); }
+    .daily-action-option { border:1px solid rgba(231,196,119,.18); background:rgba(9,7,17,.28); color:rgba(255,238,216,.78); transition:background .2s,border-color .2s,color .2s,transform .2s; }
+    .daily-action-option:hover { border-color:rgba(231,196,119,.48); color:#fff0c8; }
+    .daily-action-option[aria-pressed="true"] { border-color:rgba(231,196,119,.72); background:linear-gradient(115deg,rgba(231,196,119,.17),rgba(192,132,252,.12)); color:#fff0c8; box-shadow:0 0 0 1px rgba(231,196,119,.1),0 6px 18px rgba(8,6,16,.18); }
+    body.light-theme .daily-action-option { border-color:rgba(154,108,42,.2); background:rgba(255,255,255,.68); color:#51435f; }
+    body.light-theme .daily-action-option[aria-pressed="true"] { border-color:rgba(154,108,42,.48); background:linear-gradient(115deg,rgba(245,190,92,.2),rgba(192,132,252,.12)); color:#342443; }
+    .daily-card-drop-zone { border:1px dashed rgba(231,196,119,.38); background:rgba(28,21,40,.92); transition:border-color .2s,background .2s,box-shadow .2s; }
+    .daily-card-drop-zone.is-over { border-style:solid; border-color:rgba(255,222,140,.9); background:rgba(231,196,119,.14); box-shadow:0 0 0 3px rgba(231,196,119,.1),0 0 28px rgba(231,196,119,.2); }
+    body.light-theme .daily-card-drop-zone { background:rgba(255,255,255,.94); }
+    .card-drag-drop-zone { border:1px dashed rgba(231,196,119,.38); background:rgba(28,21,40,.76); transition:border-color .2s,background .2s,box-shadow .2s; }
+    .card-drag-drop-zone.is-over { border-style:solid; border-color:rgba(255,222,140,.9); background:rgba(231,196,119,.14); box-shadow:0 0 0 3px rgba(231,196,119,.1),0 0 24px rgba(231,196,119,.18); }
+    body.light-theme .card-drag-drop-zone { background:rgba(255,255,255,.92); }
+    @media (hover:none) and (pointer:coarse) { .card-drag-drop-zone { display:none; } }
+    #daily-meaning-box details[open] > summary > i:last-child { transform:rotate(180deg); }
+    .badge-unlock-panel { animation:badgeUnlockPanelIn .52s cubic-bezier(.2,.85,.25,1) both; }
+    .badge-unlock-emblem { animation:badgeUnlockEmblemIn .72s cubic-bezier(.2,1.4,.4,1) both,badgeUnlockGlow 2.4s ease-in-out .72s infinite; }
+    .badge-unlock-spark { animation:badgeUnlockSpark .9s ease-out both; }
+    @keyframes badgeUnlockPanelIn { from { opacity:0; transform:translateY(16px) scale(.96); } to { opacity:1; transform:none; } }
+    @keyframes badgeUnlockEmblemIn { from { opacity:0; transform:scale(.3) rotate(-35deg); } to { opacity:1; transform:scale(1) rotate(0); } }
+    @keyframes badgeUnlockGlow { 0%,100% { filter:drop-shadow(0 0 12px rgba(231,196,119,.35)); } 50% { filter:drop-shadow(0 0 28px rgba(231,196,119,.85)); } }
+    @keyframes badgeUnlockSpark { 0% { opacity:0; transform:scale(.2) rotate(-25deg); } 50% { opacity:1; transform:scale(1.25) rotate(12deg); } 100% { opacity:.65; transform:scale(1) rotate(0); } }
+    @media (prefers-reduced-motion: reduce) { .badge-unlock-panel,.badge-unlock-emblem,.badge-unlock-spark { animation:none; } }
     .home-info-button { border:1px solid rgba(242,217,151,.42); background:linear-gradient(135deg,rgba(242,217,151,.16),rgba(192,132,252,.12)); box-shadow:0 4px 14px rgba(8,6,16,.2),inset 0 1px 0 rgba(255,255,255,.09); }
     .home-info-card { position:relative; isolation:isolate; overflow:hidden; border:1px solid rgba(242,217,151,.35); background:radial-gradient(ellipse at 100% 0%,rgba(192,132,252,.18),transparent 48%),linear-gradient(145deg,rgba(42,33,60,.98),rgba(20,16,32,.99)); box-shadow:0 24px 80px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.09); }
     .home-info-card::before { position:absolute; inset:.55rem; z-index:0; border:1px solid rgba(242,217,151,.08); border-radius:1.15rem; content:""; pointer-events:none; }
@@ -1480,6 +1485,24 @@
       color: #8a5a19 !important;
       background: rgba(255, 248, 232, 0.9) !important;
     }
+    body.light-theme .date-picker-card button[aria-label="Đóng lịch"],
+    body.light-theme .city-picker-card button[aria-label="Đóng bộ chọn thành phố"] {
+      background: rgba(244, 236, 252, 0.9) !important;
+      border-color: rgba(154, 108, 42, 0.25) !important;
+      color: #4b3463 !important;
+    }
+    body.light-theme .city-picker-card footer {
+      border-top-color: rgba(154, 108, 42, 0.18) !important;
+    }
+    body.light-theme .badge-unlock-panel {
+      background: radial-gradient(ellipse at 50% 0%, rgba(212, 168, 83, 0.22), transparent 58%), linear-gradient(145deg, #fffdf9, #f5ecfb) !important;
+      border-color: rgba(154, 108, 42, 0.38) !important;
+      box-shadow: 0 24px 72px rgba(42, 25, 61, 0.22) !important;
+    }
+    body.light-theme input::placeholder,
+    body.light-theme textarea::placeholder {
+      color: rgba(74, 51, 98, 0.5) !important;
+    }
     :where(button,a,input,select,textarea,summary,[tabindex]):focus-visible {
       outline:2px solid #f5d88c;
       outline-offset:3px;
@@ -1720,8 +1743,42 @@
           </div>
         </div>
 
-        <!-- Quick Grid matching Reference (3x2 + 1) -->
-        <div class="grid grid-cols-3 gap-2.5">
+        <section id="home-daily-journey" class="home-daily-journey space-y-3 rounded-3xl p-4 sm:p-5" aria-labelledby="home-daily-title">
+          <div class="flex items-start gap-3">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-gold-300/25 bg-gold-300/10 text-lg text-gold-300">
+              <i class="fa-solid fa-feather-pointed" aria-hidden="true"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-[10px] font-extrabold uppercase tracking-[.2em] text-gold-300/85">Một phút cho mình</p>
+              <h3 id="home-daily-title" class="font-display text-base font-bold text-gold-100 sm:text-lg">Một lá bài, một góc nhìn mới</h3>
+            </div>
+            <span id="home-daily-status" class="shrink-0 rounded-full border border-gold-300/20 bg-gold-300/10 px-2.5 py-1 text-[10px] font-bold text-gold-200" aria-live="polite">2 bước</span>
+          </div>
+          <div class="rounded-2xl border border-white/[0.07] bg-black/10 px-3.5 py-3">
+            <p class="mb-1 text-[10px] font-bold uppercase tracking-wider text-blush-200/60">Câu hỏi hôm nay</p>
+            <p id="home-daily-prompt" class="text-xs leading-relaxed text-blush-100/90">Chủ đề nào đang lặp lại trong cuộc sống và mình có thể học gì từ nó?</p>
+          </div>
+          <div id="home-mini-ritual"></div>
+          <div id="home-weekly-challenge"></div>
+          <div id="home-season-note"></div>
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p id="home-daily-description" class="text-[11px] leading-relaxed text-blush-200/65">Rút một lá Tarot, rồi ghi lại điều bạn muốn nhớ. Ghi chú chỉ lưu trên thiết bị này.</p>
+            <button type="button" id="home-daily-cta" onclick="openDailyJourney()" class="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-amber-200 via-gold-300 to-pink-200 px-4 py-2 text-xs font-extrabold text-void shadow-[0_6px_20px_rgba(231,196,119,.22)] transition hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-100">
+              Bắt đầu <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="home-daily-rewards" class="rounded-2xl border border-white/[0.07] bg-black/10 px-3.5 py-3"></div>
+        </section>
+
+        <div class="flex items-end justify-between gap-3">
+          <div>
+            <h3 class="font-display text-base font-bold text-gold-200">Khám phá thêm</h3>
+            <p class="text-[11px] text-blush-200/65">Chọn một chủ đề bạn đang quan tâm.</p>
+          </div>
+        </div>
+
+        <!-- Explore tools -->
+        <div class="grid grid-cols-3 gap-2.5" aria-label="Khám phá các tiện ích">
           <button type="button" onclick="switchView('daily')" class="home-tile">
             <div data-tile-icon="daily" class="home-tile-icon" aria-hidden="true"></div>
             <span class="font-display text-xs font-bold text-gold-200 leading-tight">Tarot<br>Hằng Ngày</span>
@@ -1769,7 +1826,7 @@
             <p class="text-xs sm:text-sm text-blush-200/75">Nhập thông tin ngày giờ sinh để mở bản đồ khám phá vận mệnh.</p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label class="sub-panel p-3 space-y-1.5 text-xs text-gold-200">Ngày sinh dương lịch<input id="tuvi-chart-date" type="date" onchange="updateTuviSolarPreview()" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2.5 text-sm text-gold-100"></label>
+            <label class="sub-panel p-3 space-y-1.5 text-xs text-gold-200"><span class="block font-semibold">Ngày sinh dương lịch</span><input id="tuvi-chart-date" type="date" onchange="updateTuviSolarPreview()" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2.5 text-sm text-gold-100"></label>
             <label class="sub-panel p-3 space-y-1.5 text-xs text-gold-200">
               <span class="block font-semibold">Giờ sinh</span>
               <span class="relative block">
@@ -1807,6 +1864,7 @@
         </div>
         <div id="daily-card-stage" class="flex justify-center"></div>
         <div id="daily-meaning-box" class="glass-panel rounded-3xl p-5 space-y-4"></div>
+        <div id="daily-mini-ritual"></div>
       </section>
 
       <!-- VIEW: TAROT -->
@@ -1926,7 +1984,10 @@
       <!-- STEP 2: Picking -->
       <section id="picking-stage" class="hidden glass-panel rounded-3xl p-5 sm:p-8 space-y-6">
         <div id="card-pool-container" class="hidden space-y-3">
-          <p id="pool-fan-caption" class="text-xs text-blush-200/90 text-center"><i class="fa-solid fa-arrows-left-right mr-1.5 text-gold-300"></i>Vuốt để xem bài — chạm chọn lá thu hút bạn nhất.</p>
+          <p id="pool-fan-caption" class="text-xs text-blush-200/90 text-center"><i class="fa-solid fa-arrows-left-right mr-1.5 text-gold-300"></i>Vuốt để xem bài — chạm chọn, hoặc kéo lá bằng chuột.</p>
+          <div id="tarot-card-drop-zone" class="card-drag-drop-zone flex min-h-12 items-center justify-center gap-2 rounded-2xl px-3 py-2 text-center text-xs font-semibold text-gold-200" data-pool-flow="tarot" ondragover="allowPoolCardDrop(event)" ondragleave="clearPoolCardDropZone(event)" ondrop="dropPoolCard(event)">
+            <i class="fa-solid fa-hand-pointer text-gold-300" aria-hidden="true"></i><span>Kéo lá bài vào đây để đặt vào vị trí tiếp theo · hoặc chạm để chọn</span>
+          </div>
           <div id="card-pool-grid" class="pool-grid sub-panel"></div>
         </div>
 
@@ -2047,9 +2108,11 @@
           </div>
           <div class="space-y-2">
             <div class="tea-section-label"><span class="tea-step-mark">02</span><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Số lá Trà muốn rút</span></div>
-            <div class="grid grid-cols-2 gap-2.5">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               <button type="button" onclick="setTeaCount(1)" id="tea-cnt-1" class="chip tea-count-button py-2.5 text-center">1 Lá • Tín hiệu nhanh</button>
+              <button type="button" onclick="setTeaCount(2)" id="tea-cnt-2" class="chip tea-count-button py-2.5 text-center">2 Lá • Hai góc nhìn</button>
               <button type="button" onclick="setTeaCount(3)" id="tea-cnt-3" class="chip tea-count-button on py-2.5 text-center">3 Lá • Dòng chảy thời gian</button>
+              <button type="button" onclick="setTeaCount(5)" id="tea-cnt-5" class="chip tea-count-button py-2.5 text-center">5 Lá • Bản đồ chủ đề</button>
             </div>
           </div>
           <div class="space-y-2">
@@ -2096,7 +2159,10 @@
             <p id="tea-shuffle-caption" class="tea-shuffle-caption font-serif italic text-base sm:text-lg text-gold-200">Hai chồng bài Trà đang được chuẩn bị...</p>
           </div>
           <div id="tea-pool-container" class="hidden space-y-2.5">
-            <p class="text-xs text-blush-200/75 text-center">Chạm vào các lá Bài Trà úp mặt để bốc chọn.</p>
+            <p class="text-xs text-blush-200/75 text-center">Chạm chọn, hoặc kéo lá Bài Trà bằng chuột.</p>
+            <div id="tea-card-drop-zone" class="card-drag-drop-zone flex min-h-12 items-center justify-center gap-2 rounded-2xl px-3 py-2 text-center text-xs font-semibold text-gold-200" data-pool-flow="tea" ondragover="allowPoolCardDrop(event)" ondragleave="clearPoolCardDropZone(event)" ondrop="dropPoolCard(event)">
+              <i class="fa-solid fa-hand-pointer text-gold-300" aria-hidden="true"></i><span>Kéo lá vào đây để rút · hoặc chạm để chọn</span>
+            </div>
             <div id="tea-pool-grid" class="pool-grid sub-panel"></div>
           </div>
         </div>
@@ -2113,7 +2179,7 @@
               <button type="button" id="tea-reading-btn" disabled onclick="renderDetailedTeaReading()" class="px-4 py-2 rounded-full bg-gold-300 text-void text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed">Lật đủ lá để luận giải</button>
             </div>
           </div>
-          <div id="tea-board-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-6 justify-items-center items-start"></div>
+          <div id="tea-board-grid" class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-6 justify-items-center items-start"></div>
         </div>
 
         <!-- Step 4: Detailed Tea Reading -->
@@ -2404,6 +2470,17 @@
 
             <div id="profile-summary-box" class="rounded-2xl bg-void/65 border border-gold-300/20 p-4 text-xs text-gold-200/90 leading-relaxed"></div>
 
+            <section class="rounded-2xl border border-gold-300/20 bg-gold-300/[0.035] p-4" aria-labelledby="profile-badges-title">
+              <div class="mb-3 flex items-center justify-between gap-3">
+                <div>
+                  <h3 id="profile-badges-title" class="text-xs font-bold uppercase tracking-wider text-gold-200">Huy hiệu hành trình</h3>
+                  <p id="profile-badges-count" class="mt-1 text-[10px] text-blush-200/60">Chưa mở khóa huy hiệu nào</p>
+                </div>
+                <button type="button" onclick="openBadgeNotebook()" class="shrink-0 rounded-full border border-gold-300/25 px-3 py-1.5 text-[10px] font-bold text-gold-200 transition hover:bg-gold-300/10" aria-haspopup="dialog" aria-controls="badge-notebook-modal">Sổ tay</button>
+              </div>
+              <div id="profile-badges-list" class="grid grid-cols-2 gap-2"></div>
+            </section>
+
             <div class="pt-1 flex justify-center">
               <button type="button" onclick="confirmClearAllData()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-rose-400/35 text-rose-200/90 hover:bg-rose-500/10 text-xs font-semibold transition">
                 <i class="fa-solid fa-arrow-right-from-bracket text-[11px]"></i>
@@ -2629,7 +2706,7 @@
   <div id="history-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-3 sm:p-6" onclick="if(event.target.id==='history-modal')hideModal('history-modal')">
     <div class="bg-abyss border border-white/15 rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
       <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between gap-3 bg-mystic/60">
-        <div><h3 class="font-display text-lg sm:text-xl text-gold-200 font-bold">Nhật ký trải bài</h3><p class="text-xs text-purple-200/75">Lưu 20 lần gần nhất ngay trên máy của bạn</p></div>
+        <div><h3 class="font-display text-lg sm:text-xl text-gold-200 font-bold">Nhật ký trải bài</h3><p class="text-xs text-purple-200/75">Lưu tối đa 365 mục gần nhất ngay trên thiết bị của bạn</p></div>
         <div class="flex items-center gap-2">
           <button onclick="clearHistory()" class="text-xs px-3 py-1.5 rounded-full border border-rose-400/40 text-rose-200 hover:bg-rose-500/10 font-semibold">Xóa hết</button>
           <button onclick="hideModal('history-modal')" class="text-purple-200 hover:text-pink-300 p-2" aria-label="Đóng"><i class="fa-solid fa-xmark text-xl"></i></button>
@@ -2637,6 +2714,32 @@
       </div>
       <div id="history-list" class="p-4 sm:p-5 overflow-y-auto space-y-3"></div>
     </div>
+  </div>
+
+  <div id="badge-notebook-modal" class="fixed inset-0 z-[70] hidden bg-black/80 backdrop-blur-sm items-center justify-center p-3 sm:p-6" onclick="closeBadgeNotebook(event)">
+    <section class="w-full max-w-xl max-h-[88vh] overflow-hidden rounded-3xl border border-gold-300/30 bg-[#1b142b] shadow-[0_24px_80px_rgba(0,0,0,.65)]" role="dialog" aria-modal="true" aria-labelledby="badge-notebook-title" onclick="event.stopPropagation()">
+      <header class="flex items-center justify-between gap-3 border-b border-white/10 bg-gradient-to-r from-[#302048] via-[#211832] to-[#171222] p-4 sm:p-5">
+        <div class="flex min-w-0 items-center gap-3">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-gold-300/35 bg-gold-300/10 text-gold-300"><i class="fa-solid fa-award text-lg" aria-hidden="true"></i></div>
+          <div class="min-w-0"><p class="text-[10px] font-bold uppercase tracking-[.2em] text-gold-300/80">Hành trình của bạn</p><h2 id="badge-notebook-title" class="font-display text-lg font-bold text-gold-100">Sổ tay huy hiệu</h2></div>
+        </div>
+        <button type="button" onclick="hideModal('badge-notebook-modal')" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-void/60 text-blush-200 hover:border-gold-300/50 hover:text-gold-200" aria-label="Đóng sổ tay huy hiệu"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </header>
+      <div id="badge-notebook-content" class="max-h-[calc(88vh-5rem)] space-y-4 overflow-y-auto p-4 sm:p-5"></div>
+    </section>
+  </div>
+
+  <div id="badge-unlock-modal" class="fixed inset-0 z-[90] hidden bg-black/80 backdrop-blur-md items-center justify-center p-4" onclick="closeBadgeUnlock(event)">
+    <section class="badge-unlock-panel relative w-full max-w-md overflow-hidden rounded-3xl border border-gold-200/45 bg-[radial-gradient(ellipse_at_50%_0%,rgba(231,196,119,.22),transparent_58%),linear-gradient(145deg,#2a1c40,#120e1d)] p-6 text-center shadow-[0_24px_90px_rgba(0,0,0,.7)]" role="dialog" aria-modal="true" aria-labelledby="badge-unlock-title" onclick="event.stopPropagation()">
+      <button type="button" onclick="hideModal('badge-unlock-modal')" class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-void/50 text-blush-200 hover:text-gold-100" aria-label="Đóng thông báo huy hiệu"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <i class="badge-unlock-spark absolute left-[16%] top-[23%] text-gold-200">✦</i>
+        <i class="badge-unlock-spark absolute right-[17%] top-[32%] text-pink-200" style="animation-delay:.15s">✧</i>
+        <i class="badge-unlock-spark absolute bottom-[28%] left-[22%] text-purple-200" style="animation-delay:.3s">✦</i>
+        <i class="badge-unlock-spark absolute bottom-[25%] right-[21%] text-gold-100" style="animation-delay:.45s">✧</i>
+      </div>
+      <div id="badge-unlock-content" class="relative z-10"></div>
+    </section>
   </div>
 
   <script src="./js/iztro.min.js"></script>
@@ -3276,6 +3379,11 @@
       note.classList.toggle('hidden', !nearTet);
       if (nearTet) note.textContent = 'Lưu ý: ngày sinh gần Tết, tuổi Can Chi tính theo năm âm lịch có thể lệch 1 năm.';
     }
+    function getBirthProfileSummary() {
+      const profile = state.easternProfile;
+      if (!profile) return '';
+      return `Mệnh ${profile.menh} · Số chủ đạo ${profile.lifePath} (${LIFE_PATH[profile.lifePath] || 'góc nhìn cá nhân'})`;
+    }
 
     // =========================================================================
     // 7. SHUFFLE & PICK
@@ -3323,10 +3431,47 @@
       const cardBackArt = !isTea && window.MYSTIC_ART && MYSTIC_ART.getCatCardBackSVG
         ? MYSTIC_ART.getCatCardBackSVG(false)
         : `<i class="fa-solid ${iconCls} text-lg"></i>`;
+      const dragEnabled = supportsCardDrag();
       return Array.from({ length: total }, (_, i) => {
         const delay = Math.min(i * 11, 560);
-        return `<button type="button" id="${idPrefix}-${i}" onclick="${clickHandlerName}(${i})" aria-label="Chọn lá bài số ${i + 1}" style="animation-delay:${delay}ms" class="pool-tile ${backCls} p-1 overflow-hidden shadow-lg">${cardBackArt}</button>`;
+        const dragAttrs = idPrefix === 'daily-pool-card'
+          ? ` draggable="true" ondragstart="startDailyCardDrag(event,${i})" ondragend="clearDailyCardDropState()"`
+          : idPrefix === 'pool-card' && dragEnabled
+            ? ` draggable="true" ondragstart="startPoolCardDrag(event,'tarot',${i})" ondragend="clearPoolCardDropZones()"`
+            : '';
+        return `<button type="button" id="${idPrefix}-${i}" onclick="${clickHandlerName}(${i})"${dragAttrs} aria-label="Chọn lá bài số ${i + 1}" style="animation-delay:${delay}ms" class="pool-tile ${backCls} p-1 overflow-hidden shadow-lg">${cardBackArt}</button>`;
       }).join('');
+    }
+    function supportsCardDrag() {
+      return !window.matchMedia || window.matchMedia('(any-pointer:fine)').matches || window.matchMedia('(pointer:fine)').matches;
+    }
+    function startPoolCardDrag(event, flow, index) {
+      if (!event.dataTransfer) return;
+      event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', `${flow}:${index}`);
+    }
+    function allowPoolCardDrop(event) {
+      event.preventDefault();
+      if (event.dataTransfer) event.dataTransfer.dropEffect = 'move';
+      event.currentTarget.classList.add('is-over');
+    }
+    function clearPoolCardDropZone(event) {
+      const zone = event.currentTarget;
+      if (event.relatedTarget && zone.contains(event.relatedTarget)) return;
+      zone.classList.remove('is-over');
+    }
+    function clearPoolCardDropZones() {
+      document.querySelectorAll('.card-drag-drop-zone').forEach(zone => zone.classList.remove('is-over'));
+    }
+    function dropPoolCard(event) {
+      event.preventDefault();
+      const zone = event.currentTarget;
+      zone.classList.remove('is-over');
+      const [flow, rawIndex] = String(event.dataTransfer && event.dataTransfer.getData('text/plain') || '').split(':');
+      const index = Number(rawIndex);
+      if (flow !== zone.dataset.poolFlow || !Number.isInteger(index) || index < 0) return;
+      if (flow === 'tarot' && index < state.pool.length) pickCardFromPool(index);
+      if (flow === 'tea' && index < teaState.pool.length) pickTeaFromPool(index);
     }
     let tarotRitualTimers = [];
     function clearTarotRitualTimers() {
@@ -3396,7 +3541,7 @@
         $('pick-slots').classList.remove('hidden');
         $('auto-pick-btn').classList.remove('hidden');
         $('picking-phase-label').textContent = `Bước 3/3 • Đủ ${state.pool.length} lá đã bày ra`;
-        $('picking-instruction').textContent = `Chạm chọn ${state.spreadCount} lá bài thu hút bạn nhất`;
+        $('picking-instruction').textContent = `Chạm hoặc kéo chọn ${state.spreadCount} lá bài thu hút bạn nhất`;
         if ($('pool-fan-caption')) $('pool-fan-caption').innerHTML = `<i class="fa-solid fa-arrows-left-right mr-1.5 text-gold-300"></i>Vuốt trái / phải qua đủ ${state.pool.length} lá bài — chạm chọn lá thu hút bạn nhất.`;
         renderFaceDownPool(); renderSlots();
       }, 2280));
@@ -3958,7 +4103,7 @@
       const score = tSum / wSum;
       const pct = Math.round(Math.max(0, Math.min(100, (score + 1.5) / 3 * 100)));
       const verdict = verdictOf(pct);
-      trace.push({ title: 'Chấm điểm năng lượng có trọng số vị trí', result: items.map((it, i) => `${it.card.vi}${it.isReversed ? ' (ngược)' : ''}: ${interps[i].tone > 0 ? '+' : ''}${interps[i].tone.toFixed(1)}`).join(' · ') + `. Chỉ số thuận lợi: ${pct}/100.` });
+      trace.push({ title: 'Tổng hợp sắc thái theo trọng số vị trí', result: items.map((it, i) => `${it.card.vi}${it.isReversed ? ' (ngược)' : ''}: ${interps[i].tone > 0 ? '+' : ''}${interps[i].tone.toFixed(1)}`).join(' · ') + `. Chỉ số biểu tượng: ${pct}/100.` });
 
       const tarotItems = items.filter(i => i.type === 'tarot');
       const majors = tarotItems.filter(i => i.card.category === 'major');
@@ -4045,7 +4190,7 @@
       if (intent === 'yesno') {
         const s = score * .5 + outcomeTone * .5;
         const yn = s >= .65 ? 'Nghiêng rõ về CÓ' : s >= .12 ? 'CÓ, nhưng kèm điều kiện' : s >= -.35 ? 'CHƯA RÕ — nên chờ thêm dữ kiện' : 'Nghiêng về CHƯA NÊN vội';
-        const why = `Chỉ số thuận lợi đạt **${pct}/100**, với lá trụ cột **${key.card.vi}** và lá kết quả **${outcomeItem.card.vi}${outcomeItem.isReversed ? ' (ngược)' : ''}** (*${interps[items.indexOf(outcomeItem)].core}*).${obstacleItem ? ` Nút thắt cần tháo nằm ở **${obstacleItem.card.vi}**: *${interpretCard(obstacleItem, topic, question).core}*.` : ''}\n🐾 *Mèo Tiên Tri nhắn nhỏ:* Nếu bạn đáp ứng được điều kiện thực tế và giữ nhịp ${lens.act}, cán cân sẽ nghiêng rất thuận về phía bạn.`;
+        const why = `Chỉ số biểu tượng quy ước là **${pct}/100**, với lá trụ cột **${key.card.vi}** và lá kết quả **${outcomeItem.card.vi}${outcomeItem.isReversed ? ' (ngược)' : ''}** (*${interps[items.indexOf(outcomeItem)].core}*).${obstacleItem ? ` Nút thắt cần tháo nằm ở **${obstacleItem.card.vi}**: *${interpretCard(obstacleItem, topic, question).core}*.` : ''}\n🐾 *Mèo Tiên Tri nhắn nhỏ:* Nếu bạn đáp ứng được điều kiện thực tế và giữ nhịp ${lens.act}, cán cân sẽ nghiêng rất thuận về phía bạn.`;
         direct = { title: 'Kết luận cho câu hỏi Có / Không', headline: yn, text: why };
       } else if (intent === 'choice' && total >= 2) {
         const t0 = interps[0].tone, t1 = interps[1].tone;
@@ -4146,6 +4291,8 @@
     function toneBadge(cls, label) { return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold tone-${cls}">${label}</span>`; }
     function renderReading(r) {
       const mdList = arr => `<ul>${arr.map(x => `<li>${md(x)}</li>`).join('')}</ul>`;
+      const directLines = r.direct.text.split('\n').filter(line => line.trim());
+      const birthProfileSummary = getBirthProfileSummary();
       const elColors = { Hỏa: 'bg-rose-400', Thủy: 'bg-sky-400', Kim: 'bg-amber-200', Thổ: 'bg-amber-400', Mộc: 'bg-emerald-400' };
       const elBars = r.tarotCount ? `
         <div class="sub-panel p-5 space-y-3 mb-4">
@@ -4159,21 +4306,30 @@
         </div>` : '';
 
       const cardsHtml = r.cards.map(c => `
-        <div class="sub-panel p-5 flex flex-col sm:flex-row gap-4 items-start">
-          <div class="w-20 h-[105px] shrink-0 rounded-xl overflow-hidden shadow-md ${c.item.isReversed ? 'rotate-180' : ''}">${generateCardSVG(c.item.card, c.item.type === 'tealeaf', state.deckStyle)}</div>
-          <div class="min-w-0 flex-1 reading-prose">
-            <div class="flex flex-wrap items-center gap-2 mb-1.5">
-              <span class="text-xs font-bold text-pink-300">${c.idx + 1}. ${esc(c.position)}</span>${toneBadge(c.cls, c.toneLabel)}
-            </div>
-            <h5 class="font-display font-bold text-white text-lg">${esc(c.title)} <span class="font-serif italic text-purple-200/75 text-sm font-medium">${esc(c.en)}</span></h5>
-            <p class="!text-xs !text-purple-200/70 !mb-3">${esc(c.suit)}</p>
-            ${c.lines.map(l => `<p class="!mb-2.5">${md(l)}</p>`).join('')}
-            <div class="pt-2 mt-2 border-t border-white/10 text-xs text-purple-200/85 space-y-1">
-              <div><span class="text-gold-200 font-bold">Từ khóa gốc:</span> ${esc(c.kw)}.</div>
-              ${c.compat ? `<div><span class="text-pink-300 font-bold">Ngũ Hành bản mệnh:</span> ${esc(c.compat)}</div>` : ''}
+        <details class="sub-panel rounded-2xl p-3">
+          <summary class="flex cursor-pointer list-none items-start gap-3">
+            <span class="w-11 h-14 shrink-0 overflow-hidden rounded-lg ${c.item.isReversed ? 'rotate-180' : ''}">${generateCardSVG(c.item.card, c.item.type === 'tealeaf', state.deckStyle)}</span>
+            <span class="min-w-0 flex-1">
+              <span class="flex flex-wrap items-center gap-1.5"><span class="text-[10px] font-bold text-pink-300">${c.idx + 1}. ${esc(c.position)}</span>${toneBadge(c.cls, c.toneLabel)}</span>
+              <strong class="mt-1 block text-sm text-gold-100">${esc(c.title)} <span class="font-serif text-xs italic font-normal text-purple-200/70">${esc(c.en)}</span></strong>
+              <span class="mt-1 line-clamp-2 block text-[11px] leading-relaxed text-blush-200/70">${esc(plain(c.lines[0] || c.kw))}</span>
+            </span>
+            <i class="fa-solid fa-chevron-down mt-1 text-[10px] text-gold-300" aria-hidden="true"></i>
+          </summary>
+          <div class="mt-3 border-t border-white/10 pt-3">
+            <div class="flex items-start gap-3">
+              <div class="hidden w-20 shrink-0 overflow-hidden rounded-xl sm:block ${c.item.isReversed ? 'rotate-180' : ''}">${generateCardSVG(c.item.card, c.item.type === 'tealeaf', state.deckStyle)}</div>
+              <div class="min-w-0 flex-1 reading-prose text-xs">
+                <p class="!mb-2 text-[10px] text-purple-200/70">${esc(c.suit)}</p>
+                ${c.lines.map(l => `<p class="!mb-2">${md(l)}</p>`).join('')}
+                <div class="mt-2 space-y-1 border-t border-white/10 pt-2 text-[10px] text-purple-200/85">
+                  <div><span class="font-bold text-gold-200">Từ khóa:</span> ${esc(c.kw)}.</div>
+                  ${c.compat ? `<div><span class="font-bold text-pink-300">Đối chiếu Ngũ Hành:</span> ${esc(c.compat)}</div>` : ''}
+                </div>
+              </div>
             </div>
           </div>
-        </div>`).join('');
+        </details>`).join('');
       const teaHtml = r.tea.length ? `<div class="sub-panel p-5 border-amber-300/30 reading-prose"><h5 class="font-display text-amber-200 font-bold mb-2"><i class="fa-solid fa-mug-hot mr-2"></i>Tín hiệu từ Bài Trà</h5>${mdList(r.tea.map(t => `**${t.title}** (${t.time}): ${t.meaning}`))}</div>` : '';
 
       $('ai-reading-content').innerHTML = `
@@ -4190,12 +4346,13 @@
               <div class="flex flex-wrap gap-1.5 pt-0.5">${r.patterns.map(p => `<span class="px-2.5 py-0.5 rounded-full bg-void/75 border border-white/10 text-[11px] text-purple-200 font-semibold">${esc(p)}</span>`).join('')}</div>
             </div>
             <div class="sm:col-span-4 rounded-2xl bg-void/65 border border-gold-300/25 p-4 text-center space-y-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-pink-300 block">Độ thuận lợi</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-pink-300 block">Chỉ số biểu tượng</span>
               <div class="flex items-baseline justify-center gap-1">
                 <span class="font-display text-4xl sm:text-5xl font-bold cute-gradient-text" id="pct-num">0</span>
                 <span class="text-xs text-purple-200/70 font-semibold">/100</span>
               </div>
               <div class="gauge-track"><div id="gauge-fill" class="gauge-fill bg-gradient-to-r ${r.verdict.color}" style="width:0%"></div></div>
+              <p class="text-[10px] leading-relaxed text-blush-200/65">Điểm quy ước từ sắc thái lá bài; không phải xác suất hay bảo đảm kết quả.</p>
             </div>
           </div>
         </div>
@@ -4207,11 +4364,13 @@
           </div>
           <h4 data-summary-point class="font-display text-lg sm:text-xl text-gold-100 font-bold mb-2">${esc(plain(r.direct.headline))}</h4>
           <div class="space-y-2 text-sm sm:text-[15px] text-purple-100/95 leading-relaxed">
-            ${r.direct.text.split('\n').map(p => `<p class="last:!mb-0">${md(p)}</p>`).join('')}
+            ${directLines.slice(0, 1).map(p => `<p class="last:!mb-0">${md(p)}</p>`).join('')}
+            ${directLines.length > 1 ? `<details class="mt-2 border-t border-white/10 pt-2 text-xs"><summary class="cursor-pointer font-semibold text-gold-200">Đọc thêm góc nhìn</summary><div class="mt-2 space-y-2">${directLines.slice(1).map(p => `<p>${md(p)}</p>`).join('')}</div></details>` : ''}
           </div>
         </div>
 
         ${r.encouragement ? `<div class="rounded-2xl p-4 sm:p-5 border border-gold-300/30 bg-mystic/25 flex items-start gap-3 fade-up"><div class="w-9 h-9 rounded-xl bg-pink-400/15 border border-pink-300/35 text-pink-300 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-hand-holding-heart"></i></div><div class="space-y-1"><div class="text-xs font-bold text-gold-300">Lời nhắn từ Mèo Tiên Tri Mây</div><p data-summary-point class="text-xs sm:text-sm text-purple-100/95 leading-relaxed">${md(r.encouragement)}</p></div></div>` : ''}
+        ${birthProfileSummary ? `<div class="rounded-xl border border-purple-300/20 bg-purple-300/[0.05] px-3 py-2 text-[10px] leading-relaxed text-purple-100/75"><i class="fa-solid fa-fingerprint mr-1.5 text-purple-200" aria-hidden="true"></i><strong class="text-purple-100">Góc nhìn theo ngày sinh:</strong> ${esc(birthProfileSummary)}. Hãy xem đây là lăng kính tự chiêm nghiệm, không phải dự đoán cố định.</div>` : ''}
 
         <div class="flex gap-2 overflow-x-auto pb-1" role="tablist">
           <button class="tab-btn active" data-tab="overview" onclick="showReadingTab('overview')">Tổng quan</button>
@@ -4221,7 +4380,7 @@
           <button class="tab-btn" data-tab="trace" onclick="showReadingTab('trace')">Mạch luận giải</button>
         </div>
 
-        <div id="rtab-overview" class="rtab reading-prose sub-panel p-5 sm:p-6 space-y-3"><p>${md(r.intro)}</p>${mdList(r.overview)}${r.caution ? `<p class="!text-xs !text-amber-200/85 !mb-0 pt-2 border-t border-white/10">${esc(r.caution)}</p>` : ''}</div>
+        <div id="rtab-overview" class="rtab reading-prose sub-panel p-5 sm:p-6 space-y-3"><p>${md(r.intro)}</p>${mdList(r.overview.slice(0, 2))}${r.overview.length > 2 ? `<details class="border-t border-white/10 pt-2 text-xs"><summary class="cursor-pointer font-semibold text-gold-200">Mở thêm các góc nhìn</summary><div class="mt-2">${mdList(r.overview.slice(2))}</div></details>` : ''}${r.caution ? `<p class="!text-xs !text-amber-200/85 !mb-0 pt-2 border-t border-white/10">${esc(r.caution)}</p>` : ''}</div>
         <div id="rtab-cards" class="rtab hidden space-y-4">${cardsHtml}${teaHtml}</div>
         <div id="rtab-east" class="rtab hidden reading-prose sub-panel p-5 sm:p-6">${elBars}${mdList(r.east)}</div>
         <div id="rtab-action" class="rtab hidden space-y-4">
@@ -4251,7 +4410,7 @@
     function readingToPlain(r) {
       const L = [];
       L.push('HUYỀN HỌC CÁC — LUẬN GIẢI BỞI MÈO TIÊN TRI MÂY', `Ngày: ${new Date().toLocaleString('vi-VN')}`, `Câu hỏi: ${r.question}`, `Chủ đề: ${r.topic} | Trải bài: ${r.spread}`, '');
-      L.push(`KẾT LUẬN: ${r.verdict.label} (${r.pct}/100)`, plain(r.headline), '', `${r.direct.title.toUpperCase()}: ${plain(r.direct.headline)}`, plain(r.direct.text), '');
+      L.push(`KẾT LUẬN BIỂU TƯỢNG: ${r.verdict.label} (${r.pct}/100; không phải xác suất)`, plain(r.headline), '', `${r.direct.title.toUpperCase()}: ${plain(r.direct.headline)}`, plain(r.direct.text), '');
       L.push('TỔNG QUAN'); r.overview.forEach(o => L.push('- ' + plain(o))); L.push('');
       L.push('CHI TIẾT TỪNG LÁ BÀI'); r.cards.forEach(c => { L.push(`${c.idx + 1}. [${c.position}] ${c.title} (${c.en})`); c.lines.forEach(l => L.push('   ' + plain(l))); L.push('   Từ khóa: ' + c.kw); if (c.compat) L.push('   Ngũ Hành: ' + c.compat); });
       if (r.tea.length) { L.push('', 'BÀI TRÀ'); r.tea.forEach(t => L.push(`- ${t.title} (${t.time}): ${t.meaning}`)); }
@@ -4297,9 +4456,9 @@
       state.thinkFinish = finish;
       const next = () => {
         if (i > 0) { const p = $('think-' + (i - 1)); p.classList.remove('active'); p.classList.add('done'); $('think-ic-' + (i - 1)).innerHTML = '<i class="fa-solid fa-check"></i>'; }
-        if (i >= r.trace.length) { state.thinkTimer = setTimeout(() => { state.thinkFinish = null; finish(); }, 250); return; }
+        if (i >= r.trace.length) { state.thinkTimer = setTimeout(() => { state.thinkFinish = null; finish(); }, 60); return; }
         $('think-' + i).classList.add('active'); $('think-res-' + i).classList.remove('hidden');
-        i++; state.thinkTimer = setTimeout(next, 450);
+        i++; state.thinkTimer = setTimeout(next, 110);
       };
       next();
     }
@@ -4408,7 +4567,7 @@
       }
       if (/(tien toi|cho them|mao hiem|nen lam ngay|doi)/.test(q)) {
         const go = r.pct >= 62;
-        return `Với chỉ số thuận lợi **${r.pct}/100** và lá kết quả **${last.card.vi}**: ${go ? 'bạn hoàn toàn có thể **chủ động tiến từng bước chắc chắn** ngay từ tuần này' : 'nên **chuẩn bị kỹ và quan sát thêm một nhịp** trước khi chốt quyết định lớn'}.\n- **Lý do:** ${r.actions.doList[0]}\n- **Lưu ý bảo vệ mình:** ${r.actions.avoidList[0]}` + warmEnd('pace');
+        return `Theo chỉ số biểu tượng quy ước **${r.pct}/100** và lá kết quả **${last.card.vi}**: ${go ? 'bạn có thể cân nhắc **tiến từng bước chắc chắn**' : 'nên **chuẩn bị kỹ và quan sát thêm một nhịp** trước khi chốt quyết định lớn'}. Đây không phải xác suất hay bảo đảm kết quả.\n- **Lý do:** ${r.actions.doList[0]}\n- **Lưu ý bảo vệ mình:** ${r.actions.avoidList[0]}` + warmEnd('pace');
       }
       if (/(hoa giai|vuot qua|khac phuc|tro ngai|kho khan|xau)/.test(q)) {
         let w = 0; r.interps.forEach((ip, i) => { if (ip.tone < r.interps[w].tone) w = i; });
@@ -4417,7 +4576,7 @@
       if (/(nguoi cu|quay lai|tai hop)/.test(q)) {
         const o = items[r.outcomeIdx];
         const positive = r.pct >= 58;
-        return `Nhìn tổng thể trải bài (${r.pct}/100) cùng lá kết quả **${o.card.vi}**: ${positive ? 'giữa hai người vẫn còn một sợi dây kết nối và cơ hội mở lòng trò chuyện lại' : 'năng lượng hiện tại đang khuyên bạn ưu tiên chữa lành và bình yên cho bản thân trước khi nghĩ đến chuyện quay lại'}.\n- Nếu có nối lại, điều quan trọng nhất là cả hai thật sự giải quyết gốc rễ hiểu lầm cũ chứ không chỉ lặp lại cảm xúc nhất thời.` + warmEnd('ex');
+        return `Nhìn tổng thể trải bài (chỉ số biểu tượng ${r.pct}/100) cùng lá kết quả **${o.card.vi}**: ${positive ? 'cách đọc nghiêng về khả năng mở lòng trò chuyện lại' : 'cách đọc gợi ý ưu tiên chữa lành và bình yên cho bản thân trước khi nghĩ đến chuyện quay lại'}.\n- Nếu có nối lại, điều quan trọng nhất là cả hai thật sự giải quyết gốc rễ hiểu lầm cũ chứ không chỉ lặp lại cảm xúc nhất thời.` + warmEnd('ex');
       }
       if (/(7 ngay|hanh dong|lam gi|nen lam|ke hoach|buoc tiep)/.test(q))
         return `Để 7 ngày tới nhẹ nhàng mà vẫn hiệu quả, Mây gợi ý bạn đi theo lộ trình từ trải bài:\n` + r.actions.steps.map(s => `- **${s.when}:** ${s.text}`).join('\n') + warmEnd('plan');
@@ -4441,7 +4600,7 @@
       }
       if (/(co nen|duoc khong|co the|lieu)/.test(q)) {
         const s = r.pct;
-        return `Cảm nhận tổng thể từ trải bài đang ${s >= 65 ? 'nghiêng nhiều về phía **CÓ**' : s >= 45 ? 'ở mức **CÓ ĐIỀU KIỆN**' : 'khuyên bạn **TẠM CHỜ hoặc điều chỉnh thêm**'} (${s}/100, kết ở **${last.card.vi}**).\n- **Điểm thuận lợi:** ${r.actions.doList[0]}\n- **Điều nên né:** ${r.actions.avoidList[0]}` + warmEnd('yesno');
+        return `Cách đọc biểu tượng đang ${s >= 65 ? 'nghiêng về phía **CÓ**' : s >= 45 ? 'ở mức **CÓ ĐIỀU KIỆN**' : 'gợi ý **TẠM CHỜ hoặc điều chỉnh thêm**'} (chỉ số quy ước ${s}/100, kết ở **${last.card.vi}**; không phải xác suất).\n- **Điểm thuận lợi:** ${r.actions.doList[0]}\n- **Điều nên né:** ${r.actions.avoidList[0]}` + warmEnd('yesno');
       }
       return `Khi đặt câu hỏi *“${question}”* cạnh trải bài này, điểm lắng đọng nhất nằm ở **${last.card.vi}** (*${last.position.replace(/^\d+\.\s*/, '')}*): ${last.type === 'tealeaf' ? lc(last.card.meaning) : r.interps[items.length - 1].core}.\n- Cả mạch bài đi từ **${first.card.vi}** sang **${last.card.vi}** (${r.verdict.label}). Bạn có thể bấm các gợi ý phía trên để Mây giải sâu hơn về tâm ý đối phương, bài học, thời điểm hoặc kế hoạch 7 ngày tới nhé.` + warmEnd('general');
     }
@@ -4453,6 +4612,50 @@
     const PKEY = 'hhc_profile_v1';
     const SKEY = 'hhc_streak_v1';
     const DKEY = 'hhc_daily_v1';
+    const DAILY_RECENT_KEY = 'hhc_daily_recent_v1';
+    const DEVICE_KEY = 'hhc_device_seed_v1';
+    const MINI_RITUAL_KEY = 'hhc_mini_ritual_v1';
+    const WEEKLY_CHALLENGE_KEY = 'hhc_weekly_challenge_v1';
+    const HISTORY_LIMIT = 365;
+    const DAILY_MINI_RITUALS = [
+      { title: 'Ba hơi thở có chủ ý', duration: '30 giây', prompt: 'Thả lỏng vai, hít vào nhẹ nhàng rồi thở ra chậm. Lặp lại ba lần và để ý cơ thể đang cần gì.' },
+      { title: 'Neo mình vào hiện tại', duration: '45 giây', prompt: 'Nhìn quanh và gọi tên 3 điều bạn thấy, 2 âm thanh bạn nghe, rồi 1 cảm giác trong cơ thể.' },
+      { title: 'Một dòng rõ lòng', duration: '1 phút', prompt: 'Hoàn thành câu: “Hôm nay, điều mình có thể chủ động là…” — chỉ cần viết hoặc nghĩ một câu.' },
+      { title: 'Nới lỏng một chút', duration: '30 giây', prompt: 'Thả lỏng hàm và bàn tay, hạ vai xuống. Chọn một việc chưa cần giải quyết ngay lúc này.' },
+      { title: 'Ghi nhận điều nhỏ', duration: '1 phút', prompt: 'Nhớ lại một điều nhỏ vừa giúp ngày hôm nay dễ chịu hơn và dành một nhịp để ghi nhận nó.' },
+      { title: 'Dọn một góc nhỏ', duration: '2 phút', prompt: 'Chọn một góc thật nhỏ quanh bạn để sắp xếp lại — dừng khi hết hai phút, không cần làm hoàn hảo.' },
+      { title: 'Gửi một lời ấm áp', duration: '1 phút', prompt: 'Nghĩ về một người bạn trân trọng. Nếu thấy phù hợp, gửi họ một lời hỏi thăm chân thành.' }
+    ];
+    const WEEKLY_CHALLENGES = [
+      { title: 'Tuần lắng nghe mình', steps: ['Gọi tên một cảm xúc mà không phán xét.', 'Nói rõ một nhu cầu nhỏ với người phù hợp.', 'Dành 10 phút nghỉ ngơi không màn hình.'] },
+      { title: 'Tuần gieo một hạt mới', steps: ['Bắt đầu một việc bạn đã trì hoãn trong 10 phút.', 'Hỏi một câu để làm rõ thay vì tự suy đoán.', 'Ghi nhận một tiến bộ nhỏ của bản thân.'] },
+      { title: 'Tuần làm nhẹ tâm trí', steps: ['Viết ra một việc mình có thể chủ động.', 'Sắp xếp lại một góc nhỏ quanh bạn.', 'Tạm buông một điều không cần giải quyết hôm nay.'] },
+      { title: 'Tuần kết nối dịu dàng', steps: ['Gửi lời hỏi thăm chân thành đến người bạn quý.', 'Lắng nghe ai đó thêm một phút trước khi trả lời.', 'Nói một lời cảm ơn thật cụ thể.'] },
+      { title: 'Tuần nuôi dưỡng năng lượng', steps: ['Nhận ra một dấu hiệu cơ thể đang cần nghỉ.', 'Dành một khoảng nghỉ ngắn không tự trách mình.', 'Chọn một việc có thể làm chậm hoặc đơn giản hơn.'] },
+      { title: 'Tuần khơi nguồn sáng tạo', steps: ['Thử một cách mới cho việc quen thuộc.', 'Ghi lại ba ý tưởng mà chưa cần đánh giá.', 'Dành 15 phút học hoặc khám phá điều khiến bạn tò mò.'] },
+      { title: 'Tuần giữ ranh giới lành mạnh', steps: ['Xác định một việc không cần nhận thêm lúc này.', 'Nói rõ một giới hạn hoặc mong muốn với người phù hợp.', 'Giữ lại một khoảng thời gian riêng trong lịch tuần.'] },
+      { title: 'Tuần ghi nhận tiến bộ', steps: ['Viết lại một điều bạn đã làm tốt gần đây.', 'Nhìn lại một thói quen nhỏ đang giúp ích cho mình.', 'Tự cảm ơn bản thân vì đã tiếp tục cố gắng.'] }
+    ];
+    const MONTHLY_THEMES = {
+      0: { theme: 'Giữ nhịp sống dịu dàng', prompt: 'Chọn một điều giúp cơ thể và tâm trí được nghỉ ngơi đủ hơn.' },
+      1: { theme: 'Gieo khởi đầu nhỏ', prompt: 'Một thay đổi nào bạn muốn nuôi dưỡng từng chút trong tháng này?' },
+      2: { theme: 'Nới chỗ cho điều mới', prompt: 'Có điều gì bạn muốn thử mà chưa cần phải làm thật hoàn hảo?' },
+      3: { theme: 'Chăm điều đang lớn', prompt: 'Bước đều đặn nhỏ nào đang giúp một mục tiêu của bạn bén rễ?' },
+      4: { theme: 'Giữ năng lượng cân bằng', prompt: 'Điều gì đáng ưu tiên, và điều gì có thể chờ thêm một nhịp?' },
+      5: { theme: 'Tạo khoảng thở', prompt: 'Bạn có thể thêm một khoảng nghỉ ngắn nào vào ngày hôm nay?' },
+      6: { theme: 'Làm mới góc nhìn', prompt: 'Thử nhìn một việc quen thuộc từ góc nhìn nào khác?' },
+      7: { theme: 'Thu hoạch điều đã học', prompt: 'Bạn đã tiến bộ ở điều gì dù kết quả chưa thật nổi bật?' },
+      8: { theme: 'Sắp xếp ưu tiên', prompt: 'Điều gì xứng đáng nhận thêm thời gian và sự chú ý của bạn?' },
+      9: { theme: 'Buông bớt gánh nặng', prompt: 'Một việc nào bạn có thể làm đơn giản hơn trong tuần này?' },
+      10: { theme: 'Chậm lại để hồi sức', prompt: 'Dấu hiệu nào cho thấy bạn đang cần nghỉ thay vì cố thêm?' },
+      11: { theme: 'Khép năm bằng dịu dàng', prompt: 'Điều nhỏ nào trong năm nay bạn muốn cảm ơn chính mình?' }
+    };
+    const DAILY_STREAK_BADGES = [
+      { id: 'first-light', days: 3, title: 'Ánh Sao Đầu Tiên', icon: 'fa-sparkles' },
+      { id: 'steady-orbit', days: 7, title: 'Quỹ Đạo Bền Bỉ', icon: 'fa-moon' },
+      { id: 'starlight-keeper', days: 14, title: 'Người Giữ Ánh Sao', icon: 'fa-star' },
+      { id: 'cosmic-journey', days: 30, title: 'Hành Trình Tinh Tú', icon: 'fa-award' }
+    ];
     let activeView = 'home';
     let teaTopic = 'Tổng quan vận trình';
     let teaCarouselIdx = 0;
@@ -4463,6 +4666,8 @@
     const comparedNames = [];
     const oracleChatMemory = [];
     let dailyFlipped = false;
+    let dailyReflectionAction = '';
+    let dailyReflectionActionDate = '';
 
     const VIEW_META = {
       home: { title: 'Mystic Cat', icon: 'fa-star' },
@@ -4539,33 +4744,338 @@
 
     function updateDailyStreak() {
       const today = getVietnamCalendarDateKey();
-      let s = { count: 1, last: today };
+      let saved = null;
       try {
-        const saved = JSON.parse(localStorage.getItem(SKEY) || 'null');
-        if (saved && saved.last) {
-          if (saved.last === today) s = saved;
-          else {
-            const diff = Math.round((new Date(today) - new Date(saved.last)) / 86400000);
-            s = { count: diff === 1 ? saved.count + 1 : 1, last: today };
-          }
-        }
-        localStorage.setItem(SKEY, JSON.stringify(s));
+        saved = JSON.parse(localStorage.getItem(SKEY) || 'null');
       } catch (e) {}
+      let count = 1;
+      if (saved && saved.last) {
+        if (saved.last === today) count = Math.max(1, Number(saved.count) || 1);
+        else {
+          const diff = Math.round((new Date(today) - new Date(saved.last)) / 86400000);
+          count = diff === 1 ? (Math.max(1, Number(saved.count) || 1) + 1) : 1;
+        }
+      }
+      const badges = new Set(Array.isArray(saved && saved.badges) ? saved.badges : []);
+      const newlyUnlocked = [];
+      DAILY_STREAK_BADGES.forEach(badge => {
+        if (count >= badge.days && !badges.has(badge.id)) {
+          badges.add(badge.id);
+          newlyUnlocked.push(badge.id);
+        }
+      });
+      const s = { count, last: today, badges: Array.from(badges) };
+      try { localStorage.setItem(SKEY, JSON.stringify(s)); } catch (e) {}
       if ($('daily-streak-num')) $('daily-streak-num').textContent = s.count;
+      return { ...s, newlyUnlocked };
+    }
+
+    function renderBadgeNotebook() {
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch (e) {}
+      const count = Math.max(1, Number(saved && saved.count) || 1);
+      const unlockedIds = new Set(Array.isArray(saved && saved.badges) ? saved.badges : []);
+      const isUnlocked = badge => unlockedIds.has(badge.id) || count >= badge.days;
+      const nextBadge = DAILY_STREAK_BADGES.find(badge => !isUnlocked(badge));
+      const progress = nextBadge ? Math.min(100, Math.round(count / nextBadge.days * 100)) : 100;
+      const daysLeft = nextBadge ? Math.max(0, nextBadge.days - count) : 0;
+      $('badge-notebook-content').innerHTML = `
+        <div class="rounded-2xl border border-gold-300/20 bg-gold-300/[0.06] p-4">
+          <div class="flex items-center justify-between gap-3">
+            <div><p class="text-[10px] font-bold uppercase tracking-wider text-gold-200/75">Chuỗi hiện tại</p><p class="mt-1 font-display text-2xl font-bold text-gold-100">${count} ngày</p></div>
+            <i class="fa-solid fa-fire text-2xl text-orange-300" aria-hidden="true"></i>
+          </div>
+          <div class="mt-3 h-2 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label="${nextBadge ? `Tiến độ tới huy hiệu ${nextBadge.title}` : 'Đã mở khóa tất cả huy hiệu'}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}">
+            <div class="h-full rounded-full bg-gradient-to-r from-gold-300 to-pink-300 transition-[width] duration-500" style="width:${progress}%"></div>
+          </div>
+          <p class="mt-2 text-xs text-blush-200/75">${nextBadge ? daysLeft ? `Còn ${daysLeft} ngày để mở “${nextBadge.title}”.` : `Bạn vừa mở “${nextBadge.title}”.` : 'Bạn đã sưu tập đủ tất cả huy hiệu.'}</p>
+        </div>
+        <p class="text-xs leading-relaxed text-blush-200/70">Huy hiệu ghi nhận nhịp quay lại của bạn; mọi trải bài vẫn luôn mở, không cần mở khóa.</p>
+        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2" aria-label="Bộ sưu tập huy hiệu">
+          ${DAILY_STREAK_BADGES.map(badge => {
+            const unlocked = isUnlocked(badge);
+            const remaining = Math.max(0, badge.days - count);
+            return `<article class="flex items-center gap-3 rounded-2xl border ${unlocked ? 'border-gold-300/35 bg-gold-300/[0.08]' : 'border-white/10 bg-white/[0.025]'} p-3">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${unlocked ? 'bg-gold-300/15 text-gold-200' : 'bg-white/5 text-blush-200/40'}"><i class="fa-solid ${unlocked ? badge.icon : 'fa-lock'} text-lg" aria-hidden="true"></i></div>
+              <div class="min-w-0"><h3 class="truncate text-xs font-bold ${unlocked ? 'text-gold-100' : 'text-blush-200/65'}">${badge.title}</h3><p class="mt-1 text-[10px] ${unlocked ? 'text-emerald-200/80' : 'text-blush-200/50'}">${unlocked ? 'Đã mở khóa' : `${remaining} ngày nữa · mốc ${badge.days} ngày`}</p></div>
+            </article>`;
+          }).join('')}
+        </div>`;
+    }
+
+    function openBadgeNotebook() {
+      renderBadgeNotebook();
+      showModal('badge-notebook-modal');
+    }
+
+    function showBadgeUnlockCelebration(badgeIds) {
+      const unlocked = DAILY_STREAK_BADGES.filter(badge => badgeIds.includes(badge.id));
+      if (!unlocked.length) return;
+      $('badge-unlock-content').innerHTML = `
+        <div class="badge-unlock-emblem mx-auto mb-4 flex h-24 w-24 items-center justify-center rounded-full border border-gold-200/65 bg-gradient-to-br from-amber-200/25 via-gold-300/15 to-pink-300/20 text-gold-100 shadow-[inset_0_0_24px_rgba(231,196,119,.15)]">
+          <i class="fa-solid ${unlocked.length === 1 ? unlocked[0].icon : 'fa-award'} text-4xl" aria-hidden="true"></i>
+        </div>
+        <p class="text-[10px] font-extrabold uppercase tracking-[.24em] text-gold-300">Một dấu mốc mới</p>
+        <h2 id="badge-unlock-title" class="mt-1 font-display text-2xl font-bold text-gold-100">${unlocked.length === 1 ? 'Bạn nhận được huy hiệu!' : `Bạn nhận được ${unlocked.length} huy hiệu!`}</h2>
+        <p class="mt-2 text-xs leading-relaxed text-blush-200/75">Cảm ơn bạn đã dành thời gian cho hành trình của mình.</p>
+        <div class="my-5 grid gap-2 ${unlocked.length > 1 ? 'sm:grid-cols-2' : ''}">
+          ${unlocked.map(badge => `<div class="flex items-center gap-3 rounded-2xl border border-gold-300/25 bg-gold-300/[0.07] p-3 text-left">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold-300/15 text-gold-200"><i class="fa-solid ${badge.icon}" aria-hidden="true"></i></span>
+            <span><strong class="block text-xs text-gold-100">${badge.title}</strong><span class="text-[10px] text-blush-200/65">${badge.days} ngày liên tiếp</span></span>
+          </div>`).join('')}
+        </div>
+        <div class="flex flex-col gap-2 sm:flex-row">
+          <button type="button" onclick="hideModal('badge-unlock-modal');openBadgeNotebook()" class="min-h-11 flex-1 rounded-full bg-gradient-to-r from-amber-200 via-gold-300 to-pink-300 px-4 py-2.5 text-xs font-extrabold text-void">Xem sổ tay huy hiệu</button>
+          <button type="button" onclick="hideModal('badge-unlock-modal')" class="min-h-11 rounded-full border border-white/15 px-4 py-2.5 text-xs font-semibold text-blush-200 hover:border-gold-300/40">Tiếp tục</button>
+        </div>`;
+      showModal('badge-unlock-modal');
+    }
+
+    function closeBadgeUnlock(event) {
+      if (event.target.id === 'badge-unlock-modal') hideModal('badge-unlock-modal');
+    }
+
+    function closeBadgeNotebook(event) {
+      if (event.target.id === 'badge-notebook-modal') hideModal('badge-notebook-modal');
     }
 
     function getDailyFortune() {
       const today = getVietnamCalendarDateKey();
+      const profile = loadProfile();
+      let deviceSeed = '';
+      try {
+        deviceSeed = localStorage.getItem(DEVICE_KEY) || '';
+        if (!deviceSeed) {
+          const bytes = new Uint32Array(2);
+          if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+          else { bytes[0] = Math.random() * 0xffffffff; bytes[1] = Math.random() * 0xffffffff; }
+          deviceSeed = Array.from(bytes, value => value.toString(36)).join('-');
+          localStorage.setItem(DEVICE_KEY, deviceSeed);
+        }
+      } catch (e) {
+        deviceSeed = 'local-session';
+      }
+      const identity = hash(`${deviceSeed}|${profile.birth || ''}`);
       try {
         const cached = JSON.parse(localStorage.getItem(DKEY) || 'null');
-        if (cached && cached.date === today) return cached;
+        if (cached && cached.date === today && cached.identity === identity) return cached;
       } catch (e) {}
-      const seed = hash(today + '_mystic_cat');
-      const card = FULL_TAROT_DECK[seed % FULL_TAROT_DECK.length];
-      const isRev = (seed % 5) === 0;
-      const item = { date: today, cardId: card.id, isReversed: isRev };
+      let recent = [];
+      try {
+        const savedRecent = JSON.parse(localStorage.getItem(DAILY_RECENT_KEY) || '[]');
+        if (Array.isArray(savedRecent)) recent = savedRecent.filter(entry => entry && entry.date !== today && entry.cardId);
+      } catch (e) {}
+      const cutoff = new Date(`${today}T00:00:00`);
+      cutoff.setDate(cutoff.getDate() - 14);
+      recent = recent.filter(entry => new Date(`${entry.date}T00:00:00`) >= cutoff);
+      const recentIds = new Set(recent.map(entry => entry.cardId));
+      const seed = hash(`${today}|${identity}|mystic_cat`);
+      let cardIndex = seed % FULL_TAROT_DECK.length;
+      for (let offset = 0; offset < FULL_TAROT_DECK.length && recentIds.has(FULL_TAROT_DECK[cardIndex].id); offset++) {
+        cardIndex = (cardIndex + 1) % FULL_TAROT_DECK.length;
+      }
+      const card = FULL_TAROT_DECK[cardIndex];
+      const isRev = (hash(`${seed}|orientation`) % 5) === 0;
+      const item = { date: today, cardId: card.id, isReversed: isRev, identity };
+      recent.push({ date: today, cardId: card.id });
+      try { localStorage.setItem(DAILY_RECENT_KEY, JSON.stringify(recent.slice(-15))); } catch (e) {}
       try { localStorage.setItem(DKEY, JSON.stringify(item)); } catch (e) {}
       return item;
+    }
+
+    function getCurrentMonthTheme() {
+      return MONTHLY_THEMES[getVietnamCalendarDate().getMonth()] || MONTHLY_THEMES[0];
+    }
+
+    function getWeeklyChallenge() {
+      const today = getVietnamCalendarDate();
+      today.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+      const weekStart = pickerISODate(today);
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(WEEKLY_CHALLENGE_KEY) || 'null'); } catch (e) {}
+      let challengeIndex = hash(`${weekStart}_mystic_challenge`) % WEEKLY_CHALLENGES.length;
+      const savedIndexIsValid = saved && Number.isInteger(saved.challengeIndex) && saved.challengeIndex >= 0 && saved.challengeIndex < WEEKLY_CHALLENGES.length;
+      if (saved && saved.weekStart === weekStart && savedIndexIsValid) challengeIndex = saved.challengeIndex;
+      else if (savedIndexIsValid && saved.challengeIndex === challengeIndex) challengeIndex = (challengeIndex + 1) % WEEKLY_CHALLENGES.length;
+      const completed = saved && saved.weekStart === weekStart && Array.isArray(saved.completed)
+        ? Array.from(new Set(saved.completed.filter(index => Number.isInteger(index) && index >= 0 && index < WEEKLY_CHALLENGES[challengeIndex].steps.length)))
+        : [];
+      const completedWeeks = saved && Array.isArray(saved.completedWeeks)
+        ? saved.completedWeeks.filter(item => item && typeof item.weekStart === 'string' && typeof item.title === 'string').slice(-52)
+        : [];
+      let migratedCompletion = false;
+      if (saved && savedIndexIsValid && typeof saved.weekStart === 'string' && Array.isArray(saved.completed)) {
+        const previousChallenge = WEEKLY_CHALLENGES[saved.challengeIndex];
+        const previousProgress = new Set(saved.completed.filter(index => Number.isInteger(index) && index >= 0 && index < previousChallenge.steps.length));
+        if (previousProgress.size === previousChallenge.steps.length && !completedWeeks.some(item => item.weekStart === saved.weekStart)) {
+          completedWeeks.push({ weekStart: saved.weekStart, title: previousChallenge.title });
+          migratedCompletion = true;
+        }
+      }
+      const currentComplete = saved && saved.weekStart === weekStart && completed.length === WEEKLY_CHALLENGES[challengeIndex].steps.length;
+      if (currentComplete && !completedWeeks.some(item => item.weekStart === weekStart)) {
+        completedWeeks.push({ weekStart, title: WEEKLY_CHALLENGES[challengeIndex].title });
+        migratedCompletion = true;
+      }
+      if (completedWeeks.length > 52) completedWeeks.splice(0, completedWeeks.length - 52);
+      if (!saved || saved.weekStart !== weekStart || !savedIndexIsValid || !Array.isArray(saved.completed) || !Array.isArray(saved.completedWeeks) || migratedCompletion) {
+        try { localStorage.setItem(WEEKLY_CHALLENGE_KEY, JSON.stringify({ weekStart, challengeIndex, completed, completedWeeks })); }
+        catch (error) {
+          console.error('Lưu thử thách tuần thất bại:', error);
+          showToast('Không thể lưu tiến trình thử thách tuần trên thiết bị này.', 'error');
+        }
+      }
+      return { ...WEEKLY_CHALLENGES[challengeIndex], weekStart, challengeIndex, completed, completedWeeks };
+    }
+
+    function toggleWeeklyChallengeStep(index) {
+      const challenge = getWeeklyChallenge();
+      if (index < 0 || index >= challenge.steps.length) return;
+      if (challenge.completed.length === challenge.steps.length) return;
+      const completed = new Set(challenge.completed);
+      if (completed.has(index)) completed.delete(index);
+      else completed.add(index);
+      const completedNow = completed.size === challenge.steps.length;
+      const completedWeeks = challenge.completedWeeks.slice();
+      if (completedNow && !completedWeeks.some(item => item.weekStart === challenge.weekStart)) {
+        completedWeeks.push({ weekStart: challenge.weekStart, title: challenge.title });
+      }
+      try {
+        localStorage.setItem(WEEKLY_CHALLENGE_KEY, JSON.stringify({ weekStart: challenge.weekStart, challengeIndex: challenge.challengeIndex, completed: Array.from(completed), completedWeeks: completedWeeks.slice(-52) }));
+      } catch (error) {
+        console.error('Lưu tiến trình thử thách tuần thất bại:', error);
+        showToast('Không thể lưu tiến trình thử thách tuần trên thiết bị này.', 'error');
+        return;
+      }
+      renderHomeView();
+      if (completedNow) showToast(`Bạn đã hoàn thành thử thách tuần! Đã ghi nhận ${completedWeeks.length} tuần hoàn thành.`);
+    }
+
+    function renderHomeFreshContent() {
+      const monthTheme = getCurrentMonthTheme();
+      const seasonBox = $('home-season-note');
+      if (seasonBox) seasonBox.innerHTML = `
+        <div class="rounded-2xl border border-pink-300/15 bg-pink-300/[0.035] px-3.5 py-3">
+          <p class="text-[9px] font-extrabold uppercase tracking-[.18em] text-pink-200/75">Chủ đề tháng · ${esc(monthTheme.theme)}</p>
+          <p class="mt-1 text-[11px] leading-relaxed text-blush-100/75">${esc(monthTheme.prompt)}</p>
+        </div>`;
+      const challenge = getWeeklyChallenge();
+      const challengeBox = $('home-weekly-challenge');
+      if (!challengeBox) return;
+      const progress = challenge.completed.length;
+      const isComplete = progress === challenge.steps.length;
+      challengeBox.innerHTML = `
+        <section class="rounded-2xl border border-emerald-300/15 bg-emerald-300/[0.035] p-3.5" aria-label="Thử thách tuần">
+          <div class="flex items-center justify-between gap-2">
+            <div><p class="text-[9px] font-extrabold uppercase tracking-[.18em] text-emerald-200/75">Thử thách tuần · ${progress}/${challenge.steps.length}</p><h3 class="mt-0.5 text-xs font-bold text-gold-100">${esc(challenge.title)}</h3></div>
+            <i class="fa-solid fa-seedling text-emerald-200/80" aria-hidden="true"></i>
+          </div>
+          <div class="mt-2 rounded-xl border border-emerald-300/15 bg-emerald-300/[0.04] px-2.5 py-2 text-[10px] leading-relaxed text-emerald-100/80">
+            ${isComplete ? '<i class="fa-solid fa-award mr-1.5 text-gold-300" aria-hidden="true"></i>Tuần này đã hoàn thành — tiến trình được ghi nhận.' : 'Hoàn thành đủ 3 bước để ghi nhận dấu mốc tuần.'}
+            <span class="block mt-0.5 text-blush-200/60">Tổng cộng: ${challenge.completedWeeks.length} tuần hoàn thành</span>
+          </div>
+          <div class="mt-2.5 space-y-1.5">${challenge.steps.map((step, index) => {
+            const checked = challenge.completed.includes(index);
+            return `<button type="button" aria-pressed="${checked}" ${isComplete ? 'disabled' : ''} onclick="toggleWeeklyChallengeStep(${index})" class="flex w-full items-start gap-2 rounded-xl px-2 py-1.5 text-left text-[10px] leading-relaxed transition ${checked ? 'text-emerald-200/60' : 'text-blush-100/80 hover:bg-white/[0.035]'}">
+              <span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${checked ? 'border-emerald-300/60 bg-emerald-300/20' : 'border-white/20'}"><i class="fa-solid ${checked ? 'fa-check' : 'fa-plus'} text-[8px]" aria-hidden="true"></i></span>
+              <span class="${checked ? 'line-through' : ''}">${esc(step)}</span>
+            </button>`;
+          }).join('')}</div>
+        </section>`;
+    }
+
+    function getDailyMiniRitual() {
+      const today = getVietnamCalendarDateKey();
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(MINI_RITUAL_KEY) || 'null'); } catch (e) {}
+      if (saved && saved.date === today && Number.isInteger(saved.index) && DAILY_MINI_RITUALS[saved.index]) {
+        return DAILY_MINI_RITUALS[saved.index];
+      }
+      let index = hash(`${today}_mystic_mini_ritual`) % DAILY_MINI_RITUALS.length;
+      if (saved && Number.isInteger(saved.index) && saved.index === index) index = (index + 1) % DAILY_MINI_RITUALS.length;
+      try { localStorage.setItem(MINI_RITUAL_KEY, JSON.stringify({ date: today, index, done: false })); } catch (e) {}
+      return DAILY_MINI_RITUALS[index];
+    }
+
+    function isDailyMiniRitualComplete() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(MINI_RITUAL_KEY) || 'null');
+        return Boolean(saved && saved.date === getVietnamCalendarDateKey() && saved.done);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function renderDailyMiniRitual(containerId) {
+      const container = $(containerId);
+      if (!container) return;
+      const ritual = getDailyMiniRitual();
+      const complete = isDailyMiniRitualComplete();
+      container.innerHTML = `
+        <section class="rounded-2xl border border-purple-300/20 bg-gradient-to-br from-purple-400/[0.08] via-gold-300/[0.035] to-transparent p-3.5" aria-label="Nghi thức nhỏ hôm nay">
+          <div class="flex items-start gap-2.5">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-purple-200/20 bg-purple-300/10 text-purple-200"><i class="fa-solid fa-wand-sparkles" aria-hidden="true"></i></span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <h3 class="text-xs font-bold text-gold-100">Ngẫu hứng hôm nay · ${esc(ritual.title)}</h3>
+                <span class="text-[9px] font-semibold text-purple-200/65">${esc(ritual.duration)}</span>
+              </div>
+              <p class="mt-1 text-[11px] leading-relaxed text-blush-100/80">${esc(ritual.prompt)}</p>
+            </div>
+          </div>
+          <div class="mt-2.5 flex items-center justify-between gap-2">
+            <span class="text-[10px] ${complete ? 'text-emerald-200' : 'text-blush-200/55'}" role="status" aria-live="polite">${complete ? 'Đã dành một nhịp cho mình hôm nay' : 'Một nghi thức mới sẽ xuất hiện vào ngày mai'}</span>
+            <button type="button" onclick="completeDailyMiniRitual()" ${complete ? 'disabled' : ''} class="shrink-0 rounded-full border border-gold-300/30 bg-gold-300/10 px-3 py-1.5 text-[10px] font-bold text-gold-100 transition hover:bg-gold-300/20 disabled:cursor-default disabled:border-emerald-300/20 disabled:bg-emerald-300/10 disabled:text-emerald-200">${complete ? 'Đã hoàn thành' : 'Thử ngay'}</button>
+          </div>
+        </section>`;
+    }
+
+    function completeDailyMiniRitual() {
+      if (isDailyMiniRitualComplete()) return;
+      getDailyMiniRitual();
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(MINI_RITUAL_KEY) || 'null'); } catch (e) {}
+      try {
+        localStorage.setItem(MINI_RITUAL_KEY, JSON.stringify({ date: getVietnamCalendarDateKey(), index: saved && saved.index, done: true }));
+      } catch (e) {}
+      renderDailyMiniRitual('home-mini-ritual');
+      renderDailyMiniRitual('daily-mini-ritual');
+      showToast('Bạn đã hoàn thành nghi thức nhỏ hôm nay. Hẹn gặp lại vào ngày mai!');
+    }
+
+    function getDailyReflectionQuestion(card) {
+      return card.category === 'cups' ? 'Mình đang cảm nhận điều gì, và mình đã nói nhu cầu đó một cách rõ ràng chưa?'
+        : card.category === 'swords' ? 'Đâu là sự thật mình đã kiểm chứng, đâu là điều mình đang tự suy diễn?'
+        : card.category === 'wands' ? 'Bước khởi đầu nhỏ nào sẽ đưa mình gần hơn tới điều đang mong muốn?'
+        : card.category === 'pentacles' ? 'Việc thực tế nào hôm nay sẽ tạo nền tảng tốt hơn cho tuần tới?'
+        : 'Chủ đề nào đang lặp lại trong cuộc sống và mình có thể học gì từ nó?';
+    }
+
+    function getDailyActionOptions(card) {
+      const options = {
+        cups: ['Dành 2 phút gọi tên cảm xúc mình đang có.', 'Nói một nhu cầu bằng câu bắt đầu với “Mình cần…”.', 'Gửi một lời hỏi thăm chân thành đến người mình tin.'],
+        swords: ['Viết ra một điều đã biết chắc và một điều còn đang suy đoán.', 'Đặt một câu hỏi để làm rõ thay vì tự đoán ý người khác.', 'Tạm dừng 10 phút trước khi trả lời lúc cảm xúc đang cao.'],
+        wands: ['Bắt đầu việc đang mong muốn bằng 10 phút đầu tiên.', 'Chọn một ý tưởng và viết ra bước khởi đầu nhỏ nhất.', 'Dành 15 phút tập trung cho việc quan trọng nhất.'],
+        pentacles: ['Hoàn thành một việc thực tế đang chờ mình.', 'Chuẩn bị một điều giúp buổi sáng mai dễ dàng hơn.', 'Ghi rõ một bước tiếp theo cho công việc hoặc kế hoạch.']
+      };
+      return options[card.category] || ['Chọn một điều mình thật sự có thể chủ động hôm nay.', 'Dành 2 phút nhìn lại chủ đề đang lặp lại trong tuần.', 'Buông một việc không nằm trong quyền kiểm soát của mình.'];
+    }
+
+    function selectDailyReflectionAction(button) {
+      dailyReflectionAction = button.dataset.action || '';
+      document.querySelectorAll('#daily-reflection-actions .daily-action-option').forEach(option => {
+        option.setAttribute('aria-pressed', String(option === button));
+      });
+      const saveButton = $('daily-save-button');
+      if (saveButton) saveButton.innerHTML = dailyReflectionAction
+        ? '<i class="fa-solid fa-sparkles mr-1.5"></i>Lưu chiêm nghiệm &amp; bước nhỏ'
+        : '<i class="fa-solid fa-bookmark mr-1.5"></i>Chỉ lưu chiêm nghiệm';
+    }
+
+    function openDailyJourney() {
+      const today = getVietnamCalendarDateKey();
+      const completed = loadHistory().some(entry => entry.kind === 'daily' && entry.date === today);
+      switchView(completed ? 'history' : 'daily');
     }
 
     const HOME_GREETING_QUOTES = [
@@ -4875,7 +5385,8 @@
           el.innerHTML = MYSTIC_ART.getTileIcon(el.dataset.tileIcon);
         });
       }
-      updateDailyStreak();
+      const streak = updateDailyStreak();
+      if (streak.newlyUnlocked.length) setTimeout(() => showBadgeUnlockCelebration(streak.newlyUnlocked), 450);
       const prof = loadProfile();
       const profileName = String(prof.name || '').trim();
       const hasCompleteProfile = Boolean(profileName && prof.birth);
@@ -4904,6 +5415,46 @@
         }
       }
       const h = loadHistory();
+      const dailyFortune = getDailyFortune();
+      const dailyCard = FULL_TAROT_DECK.find(card => card.id === dailyFortune.cardId) || FULL_TAROT_DECK[0];
+      const dailyEntry = h.find(entry => entry.kind === 'daily' && entry.date === getVietnamCalendarDateKey());
+      const dailyAction = String(dailyEntry && dailyEntry.reflectionAction || '').trim();
+      const dailyEntryCount = h.filter(entry => entry.kind === 'daily').length;
+      const earnedBadges = DAILY_STREAK_BADGES.filter(badge => streak.badges.includes(badge.id));
+      const nextBadge = DAILY_STREAK_BADGES.find(badge => !streak.badges.includes(badge.id));
+      if ($('home-daily-rewards')) {
+        const progress = nextBadge ? Math.min(100, Math.round(streak.count / nextBadge.days * 100)) : 100;
+        const daysLeft = nextBadge ? Math.max(0, nextBadge.days - streak.count) : 0;
+        $('home-daily-rewards').innerHTML = `
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-gold-200/85">Mở khóa huy hiệu</p>
+              <p class="mt-1 text-[10px] text-blush-200/65">${streak.count} ngày liên tiếp · ${dailyEntryCount} ngày đã ghi nhận</p>
+            </div>
+            <button type="button" onclick="openBadgeNotebook()" class="shrink-0 rounded-full border border-gold-300/20 px-3 py-1.5 text-[10px] font-bold text-gold-200 transition hover:border-gold-300/50" aria-haspopup="dialog" aria-controls="badge-notebook-modal">Sổ tay huy hiệu <i class="fa-solid fa-award ml-1" aria-hidden="true"></i></button>
+          </div>
+          <div class="mt-2.5 h-1.5 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label="${nextBadge ? `Tiến độ mở khóa ${nextBadge.title}` : 'Đã mở khóa tất cả huy hiệu'}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}">
+            <div class="h-full rounded-full bg-gradient-to-r from-gold-300 to-pink-300 transition-[width] duration-500" style="width:${progress}%"></div>
+          </div>
+          <p class="mt-1.5 text-[10px] text-blush-200/60">${nextBadge ? daysLeft ? `Còn ${daysLeft} ngày để mở khóa “${nextBadge.title}”` : `Bạn đã mở khóa “${nextBadge.title}”` : 'Bạn đã mở khóa trọn bộ huy hiệu hành trình.'}</p>
+          <div class="mt-2 flex flex-wrap gap-1.5" aria-label="Huy hiệu đã mở khóa">
+            ${earnedBadges.length ? earnedBadges.map(badge => `<span class="inline-flex items-center gap-1 rounded-full border border-gold-300/20 bg-gold-300/[0.07] px-2 py-1 text-[9px] font-bold text-gold-200"><i class="fa-solid ${badge.icon}" aria-hidden="true"></i>${badge.title}</span>`).join('') : '<span class="text-[10px] text-blush-200/55">Huy hiệu đầu tiên sẽ mở ở mốc 3 ngày.</span>'}
+          </div>`;
+      }
+      if ($('home-daily-prompt')) $('home-daily-prompt').textContent = getDailyReflectionQuestion(dailyCard);
+      renderDailyMiniRitual('home-mini-ritual');
+      renderHomeFreshContent();
+      if ($('home-daily-status')) $('home-daily-status').textContent = dailyEntry ? 'Đã lưu hôm nay' : '2 bước nhỏ';
+      if ($('home-daily-description')) {
+        $('home-daily-description').textContent = dailyEntry
+          ? dailyAction ? `Bước nhỏ bạn chọn: ${dailyAction}` : 'Bạn đã lưu lá bài và chiêm nghiệm vào nhật ký hôm nay.'
+          : 'Rút một lá Tarot, ghi lại điều bạn nhận ra và chọn một bước nhỏ để thử.';
+      }
+      if ($('home-daily-cta')) {
+        $('home-daily-cta').innerHTML = dailyEntry
+          ? 'Xem nhật ký <i class="fa-solid fa-book-open text-[10px]" aria-hidden="true"></i>'
+          : 'Bắt đầu <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i>';
+      }
       if ($('home-recent-list')) {
         $('home-recent-list').innerHTML = h.length
           ? h.slice(0, 2).map(x => `<div class="flex items-center justify-between gap-2 py-1 border-b border-white/5 last:border-0"><span class="truncate text-gold-200">${esc(x.q)}</span><span class="text-[10px] text-gold-300 shrink-0">${esc(x.spread)}</span></div>`).join('')
@@ -4955,9 +5506,34 @@
       dailyRitualPhase = 'revealed';
       renderDailyView();
     }
+    function startDailyCardDrag(event, index) {
+      if (!event.dataTransfer) return;
+      event.dataTransfer.setData('text/plain', String(index));
+      event.dataTransfer.effectAllowed = 'move';
+    }
+    function allowDailyCardDrop(event) {
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'move';
+      event.currentTarget.classList.add('is-over');
+    }
+    function clearDailyCardDropState() {
+      $('daily-card-drop-zone')?.classList.remove('is-over');
+    }
+    function dropDailyCard(event) {
+      event.preventDefault();
+      const index = Number(event.dataTransfer && event.dataTransfer.getData('text/plain'));
+      clearDailyCardDropState();
+      if (!Number.isInteger(index) || index < 0 || index >= dailyPool.length) return;
+      pickDailyFanCard(index);
+    }
     function renderDailyView() {
       const df = getDailyFortune();
       const card = FULL_TAROT_DECK.find(c => c.id === df.cardId) || FULL_TAROT_DECK[0];
+      const savedDailyEntry = loadHistory().find(entry => entry.kind === 'daily' && entry.date === df.date && entry.identity === df.identity);
+      if (dailyReflectionActionDate !== df.date) {
+        dailyReflectionActionDate = df.date;
+        dailyReflectionAction = String(savedDailyEntry && savedDailyEntry.reflectionAction || '');
+      }
       if ($('daily-date-label')) $('daily-date-label').textContent = new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date());
       const art = generateCardSVG(card, false, state.deckStyle);
       const backCls = `deck-back-${state.deckStyle || 'rws'}`;
@@ -5132,7 +5708,10 @@
           const fanHtml = renderFullDeckFanHTML(total, backCls, 'fa-cat text-gold-200/80', 'pickDailyFanCard', 'daily-pool-card');
           $('daily-card-stage').innerHTML = `
             <div class="w-full flex flex-col items-center gap-2.5">
-              <div class="text-xs text-gold-300 font-semibold text-center"><i class="fa-solid fa-arrows-left-right mr-1.5"></i>Vuốt trái / phải qua đủ ${total} lá Tarot — Chạm chọn 1 lá hôm nay</div>
+              <div id="daily-card-drop-zone" class="daily-card-drop-zone sticky top-20 z-20 flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl px-3 py-2 text-center text-xs font-semibold text-gold-200" ondragover="allowDailyCardDrop(event)" ondragleave="clearDailyCardDropState()" ondrop="dropDailyCard(event)">
+                <i class="fa-solid fa-hand-pointer text-gold-300" aria-hidden="true"></i>
+                <span><span class="hidden sm:inline">Kéo một lá vào đây để rút · </span><span>Chạm chọn 1 lá hôm nay</span></span>
+              </div>
               <div class="w-full pool-grid sub-panel">${fanHtml}</div>
               <button type="button" onclick="startDailyRitual(true)" class="px-4 py-1.5 rounded-full bg-void/70 border border-gold-300/25 text-xs text-blush-200/85 hover:text-gold-200 transition"><i class="fa-solid fa-rotate mr-1"></i>Xào lại cả bộ</button>
             </div>`;
@@ -5157,11 +5736,11 @@
         const dailyNuance = df.isReversed
           ? `Ở chiều ngược, ${esc(card.vi)} không có nghĩa là điều xấu chắc chắn xảy ra. Năng lượng của lá có thể đang bị chậm, dồn vào bên trong hoặc biểu hiện quá mức; hãy kiểm tra phần nào đang thiếu cân bằng trước khi hành động.`
           : `Ở chiều xuôi, ${esc(card.vi)} gợi ý năng lượng của lá đang dễ được biểu lộ hơn. Đây là xu hướng để bạn chủ động phối hợp, không phải lời hứa rằng mọi việc sẽ tự diễn ra.`;
-        const reflection = card.category === 'cups' ? 'Mình đang cảm nhận điều gì, và mình đã nói nhu cầu đó một cách rõ ràng chưa?'
-          : card.category === 'swords' ? 'Đâu là sự thật mình đã kiểm chứng, đâu là điều mình đang tự suy diễn?'
-          : card.category === 'wands' ? 'Bước khởi đầu nhỏ nào sẽ đưa mình gần hơn tới điều đang mong muốn?'
-          : card.category === 'pentacles' ? 'Việc thực tế nào hôm nay sẽ tạo nền tảng tốt hơn cho tuần tới?'
-          : 'Chủ đề nào đang lặp lại trong cuộc sống và mình có thể học gì từ nó?';
+        const reflection = getDailyReflectionQuestion(card);
+        const actionOptions = getDailyActionOptions(card);
+        const birthProfile = state.easternProfile;
+        const profileAction = birthProfile ? actionOptions[birthProfile.lifePath % actionOptions.length] : '';
+        const savedAction = String(savedDailyEntry && savedDailyEntry.reflectionAction || '').trim();
         $('daily-meaning-box').innerHTML = dailyFlipped ? `
           <div class="text-center space-y-1">
             <h3 class="font-display text-xl font-bold text-gold-200">${esc(card.vi)} ${df.isReversed ? '(Ngược)' : ''}</h3>
@@ -5169,27 +5748,55 @@
           </div>
           <div class="space-y-2.5 text-sm text-gold-200/90 leading-relaxed">
             <p><strong>Thông điệp cốt lõi:</strong> ${esc(meaning)}.</p>
-            <p class="text-xs"><strong>Diễn giải chiều lá:</strong> ${dailyNuance}</p>
-            <p class="text-xs"><strong>Trọng tâm hôm nay:</strong> ${dailyFocus}</p>
-            <p class="text-xs"><strong>Tình cảm &amp; Giao tiếp:</strong> ${df.isReversed ? 'Giữ bình tĩnh, tránh suy diễn vội vàng; lắng nghe nhiều hơn nói.' : 'Cởi mở chia sẻ chân thành sẽ giúp kết nối hài hòa hơn.'}</p>
-            <p class="text-xs"><strong>Công việc &amp; Nhịp sống:</strong> ${esc(suitAdvice)}</p>
           </div>
           <div class="sub-panel p-3.5 space-y-1">
             <div class="text-xs font-bold text-gold-300"><i class="fa-solid fa-star mr-1"></i>Lời khuyên hành động</div>
-            <p class="text-xs text-gold-200/85 leading-relaxed">${df.isReversed ? 'Chậm lại một nhịp để kiểm tra kỹ chi tiết trước khi quyết định.' : 'Chọn một việc quan trọng nhất hôm nay và hoàn thành trọn vẹn với tâm thế vững vàng.'} ${dailyFocus}</p>
+            <p class="text-xs text-gold-200/85 leading-relaxed">${birthProfile ? `<span class="font-semibold text-purple-200">Gợi ý theo hồ sơ · ${esc(getBirthProfileSummary())}:</span> ${esc(profileAction)}` : df.isReversed ? 'Chậm lại một nhịp để kiểm tra kỹ chi tiết trước khi quyết định.' : 'Chọn một việc quan trọng nhất hôm nay và hoàn thành trọn vẹn với tâm thế vững vàng.'}</p>
           </div>
+          <details class="sub-panel rounded-2xl p-3.5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-xs font-bold text-gold-200">
+              <span><i class="fa-solid fa-book-open mr-1.5 text-gold-300" aria-hidden="true"></i>Luận giải chi tiết</span>
+              <i class="fa-solid fa-chevron-down text-[10px] text-gold-300 transition-transform" aria-hidden="true"></i>
+            </summary>
+            <div class="mt-3 space-y-3 text-xs text-gold-200/85 leading-relaxed">
+              <p><strong>Diễn giải chiều lá:</strong> ${dailyNuance}</p>
+              <p><strong>Trọng tâm hôm nay:</strong> ${dailyFocus}</p>
+              <p><strong>Tình cảm &amp; Giao tiếp:</strong> ${df.isReversed ? 'Giữ bình tĩnh, tránh suy diễn vội vàng; lắng nghe nhiều hơn nói.' : 'Cởi mở chia sẻ chân thành sẽ giúp kết nối hài hòa hơn.'}</p>
+              <p><strong>Công việc &amp; Nhịp sống:</strong> ${esc(suitAdvice)}</p>
           ${(df.isReversed || ['tower', 'death', 'devil', 'moon', 'swords_3', 'swords_5', 'swords_8', 'swords_9', 'swords_10', 'cups_5', 'pentacles_5'].includes(card.id)) ? `
-          <div class="sub-panel p-3.5 space-y-1 border border-gold-300/30 bg-mystic/30 fade-up">
-            <div class="text-xs font-bold text-gold-300"><i class="fa-solid fa-hand-holding-heart mr-1.5 text-pink-300"></i>Lời động viên hôm nay</div>
-            <p class="text-xs text-purple-100/90 leading-relaxed">${md(window.MYSTIC_ORACLE && MYSTIC_ORACLE.generateSmartEncouragement ? MYSTIC_ORACLE.generateSmartEncouragement({ type: 'daily', cardName: card.vi, isReversed: df.isReversed, seedKey: `${df.date}|${card.id}|${df.isReversed}` }) : 'Một lá bài thử thách chỉ là lời nhắc bạn đối xử dịu dàng với chính mình hơn và tin rằng mọi đám mây rồi sẽ tan.')}</p>
-          </div>` : ''}
+              <div class="sub-panel p-3.5 space-y-1 border border-gold-300/30 bg-mystic/30 fade-up">
+                <div class="text-xs font-bold text-gold-300"><i class="fa-solid fa-hand-holding-heart mr-1.5 text-pink-300"></i>Lời động viên hôm nay</div>
+                <p class="text-xs text-purple-100/90 leading-relaxed">${md(window.MYSTIC_ORACLE && MYSTIC_ORACLE.generateSmartEncouragement ? MYSTIC_ORACLE.generateSmartEncouragement({ type: 'daily', cardName: card.vi, isReversed: df.isReversed, seedKey: `${df.date}|${card.id}|${df.isReversed}` }) : 'Một lá bài thử thách chỉ là lời nhắc bạn đối xử dịu dàng với chính mình hơn và tin rằng mọi đám mây rồi sẽ tan.')}</p>
+              </div>` : ''}
+            </div>
+          </details>
           <div class="sub-panel p-3.5 space-y-1 border-pink-300/20">
             <div class="text-xs font-bold text-pink-200"><i class="fa-solid fa-feather-pointed mr-1"></i>Câu hỏi chiêm nghiệm</div>
             <p class="text-xs text-purple-100/85 leading-relaxed italic">${reflection}</p>
             <p class="text-[11px] text-purple-200/60 leading-relaxed">Tarot là gợi ý để tự chiêm nghiệm, không khẳng định chắc chắn tương lai hay thay thế tư vấn chuyên môn.</p>
           </div>
-          <button type="button" onclick="saveDailyToHistory()" class="w-full py-3 rounded-full bg-gold-300 text-void text-xs font-bold"><i class="fa-solid fa-bookmark mr-1.5"></i>Lưu vào lịch sử</button>` : `<p class="text-center text-sm text-blush-200/80 py-2">${dailyRitualPhase === 'idle' ? 'Khi đã sẵn sàng, nhấn “Xào bài” để bắt đầu và chọn lá bài hôm nay.' : ['floating','shuffling','merging','dealing'].includes(dailyRitualPhase) ? 'Bộ bài đang được chuẩn bị — hãy chờ một chút nhé.' : 'Chạm vào lá bài phía trên để lật mở thông điệp chi tiết hôm nay.'}</p>`;
+          <label class="block space-y-1.5">
+            <span class="text-xs font-bold text-gold-200">Điều mình nhận ra <span class="font-normal text-blush-200/55">(không bắt buộc)</span></span>
+            <textarea id="daily-reflection-note" rows="3" maxlength="500" placeholder="Một suy nghĩ, cảm xúc hoặc bước nhỏ bạn muốn nhớ..." class="w-full resize-y rounded-xl border border-gold-300/20 bg-void/55 px-3 py-2.5 text-xs leading-relaxed text-gold-100 placeholder:text-blush-200/40 focus:border-gold-300 focus:outline-none focus:ring-2 focus:ring-gold-300/15">${esc(savedDailyEntry ? savedDailyEntry.reflectionNote || '' : '')}</textarea>
+            <span class="block text-[10px] text-blush-200/50">Ghi chú chỉ lưu trên thiết bị này và có thể xóa trong Nhật ký.</span>
+          </label>
+          <section class="space-y-2.5 rounded-2xl border border-gold-300/15 bg-gold-300/[0.035] p-3" aria-labelledby="daily-action-title">
+            <div>
+              <h4 id="daily-action-title" class="text-xs font-bold text-gold-200">Biến điều nhận ra thành một bước nhỏ</h4>
+              <p class="mt-1 text-[10px] leading-relaxed text-blush-200/60">Chọn một việc có thể thử hôm nay, dựa trên chủ đề của lá bài.</p>
+            </div>
+            <div id="daily-reflection-actions" class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              ${actionOptions.map(action => `<button type="button" class="daily-action-option rounded-xl px-3 py-2.5 text-left text-[11px] leading-relaxed" data-action="${esc(action)}" aria-pressed="${dailyReflectionAction === action}" onclick="selectDailyReflectionAction(this)"><i class="fa-solid fa-sparkles mr-1.5 text-gold-300" aria-hidden="true"></i>${esc(action)}</button>`).join('')}
+              <button type="button" class="daily-action-option rounded-xl px-3 py-2.5 text-left text-[11px] leading-relaxed" data-action="" aria-pressed="${!dailyReflectionAction}" onclick="selectDailyReflectionAction(this)"><i class="fa-solid fa-feather-pointed mr-1.5 text-gold-300" aria-hidden="true"></i>Chỉ lưu điều mình nhận ra</button>
+            </div>
+          </section>
+          <button type="button" id="daily-save-button" onclick="saveDailyToHistory()" class="w-full rounded-full bg-gold-300 py-3 text-xs font-bold text-void transition hover:brightness-105">${dailyReflectionAction ? '<i class="fa-solid fa-sparkles mr-1.5"></i>Lưu chiêm nghiệm &amp; bước nhỏ' : '<i class="fa-solid fa-bookmark mr-1.5"></i>Chỉ lưu chiêm nghiệm'}</button>
+          ${savedDailyEntry ? `<div id="daily-save-result" class="fade-up space-y-1.5 rounded-2xl border border-gold-300/25 bg-gradient-to-br from-gold-300/[0.09] to-purple-400/[0.08] p-4" role="status" aria-live="polite">
+            <p class="text-xs font-bold text-gold-200"><i class="fa-solid fa-cat mr-1.5 text-gold-300"></i>Đã cất vào Nhật ký của bạn</p>
+            ${savedAction ? `<p class="text-xs leading-relaxed text-blush-100/85"><strong>Bước nhỏ hôm nay:</strong> ${esc(savedAction)}</p>` : '<p class="text-xs leading-relaxed text-blush-100/75">Bạn đã lưu điều mình nhận ra. Lần tới, thử chọn một việc nhỏ để đưa suy nghĩ thành hành động.</p>'}
+          </div>` : ''}` : `<p class="text-center text-sm text-blush-200/80 py-2">${dailyRitualPhase === 'idle' ? 'Khi đã sẵn sàng, nhấn “Xào bài” để bắt đầu và chọn lá bài hôm nay.' : ['floating','shuffling','merging','dealing'].includes(dailyRitualPhase) ? 'Bộ bài đang được chuẩn bị — hãy chờ một chút nhé.' : 'Chạm vào lá bài phía trên để lật mở thông điệp chi tiết hôm nay.'}</p>`;
       }
+      renderDailyMiniRitual('daily-mini-ritual');
     }
     function openDailyCardZoom() {
       const df = getDailyFortune();
@@ -5213,18 +5820,42 @@
     function saveDailyToHistory() {
       const df = getDailyFortune();
       const card = FULL_TAROT_DECK.find(c => c.id === df.cardId) || FULL_TAROT_DECK[0];
+      const reflectionNote = String(($('daily-reflection-note') && $('daily-reflection-note').value) || '').trim();
+      const reflectionAction = String(dailyReflectionAction || '').trim();
       const h = loadHistory();
-      h.unshift({ ts: Date.now(), kind: 'tarot', q: 'Tarot Hằng Ngày', topic: 'Thông điệp trong ngày', spread: '1 Lá Hằng Ngày', pct: 85, verdict: df.isReversed ? 'Ngược' : 'Xuôi', cards: [card.vi + (df.isReversed ? ' (N)' : '')], summary: df.isReversed ? card.rev : card.up });
-      storeHistory(h.slice(0, 25)); updateHistoryBadge();
-      showToast('Đã lưu Tarot Hằng Ngày vào lịch sử!');
+      const existingIndex = h.findIndex(entry => entry.kind === 'daily' && entry.date === df.date && entry.identity === df.identity);
+      const entry = {
+        ts: existingIndex >= 0 ? h[existingIndex].ts : Date.now(),
+        date: df.date,
+        identity: df.identity,
+        kind: 'daily',
+        q: 'Tarot Hằng Ngày',
+        topic: 'Thông điệp trong ngày',
+        spread: '1 Lá Hằng Ngày',
+        verdict: df.isReversed ? 'Ngược' : 'Xuôi',
+        cards: [card.vi + (df.isReversed ? ' (N)' : '')],
+        summary: df.isReversed ? card.rev : card.up,
+        reflectionNote,
+        reflectionAction
+      };
+      if (existingIndex >= 0) h[existingIndex] = entry;
+      else h.unshift(entry);
+      if (!storeHistory(h.slice(0, HISTORY_LIMIT))) return;
+      updateHistoryBadge();
+      renderHomeView();
+      renderDailyView();
+      showToast(reflectionAction ? 'Đã lưu chiêm nghiệm cùng một bước nhỏ cho hôm nay!' : reflectionNote ? 'Đã lưu lá bài và chiêm nghiệm vào nhật ký!' : 'Đã lưu Tarot Hằng Ngày vào nhật ký!');
+      $('daily-save-result')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
     // --- D. BÀI TRÀ ĐẠO (Xào -> Chia -> Bốc -> Luận giải chi tiết) ---
-    const teaState = { count: 3, pool: [], picked: [], poolPicked: new Set() };
+    const teaState = { count: 3, pool: [], picked: [], poolPicked: new Set(), readingRendered: false, readingTimer: null, generation: 0 };
     let teaRitualTimers = [];
     const TEA_POSITIONS = {
       1: ['Thông Điệp Trà Đạo Cốt Lõi'],
-      3: ['1. Tín Hiệu Khởi Nguồn (Quá khứ gần)', '2. Diễn Biến Hiện Tại (Thành tách)', '3. Kết Quả & Mốc Thời Gian (Vành tách)']
+      2: ['1. Điều đang nâng đỡ', '2. Bước tiếp theo'],
+      3: ['1. Tín Hiệu Khởi Nguồn (Quá khứ gần)', '2. Diễn Biến Hiện Tại (Thành tách)', '3. Kết Quả & Mốc Thời Gian (Vành tách)'],
+      5: ['1. Nền tảng hiện tại', '2. Nguồn lực sẵn có', '3. Điều cần nhìn rõ', '4. Bước nên thử', '5. Hướng phát triển']
     };
     function clearTeaRitualTimers() {
       teaRitualTimers.forEach(clearTimeout);
@@ -5270,12 +5901,31 @@
     }
     function setTeaTopic(k) { teaTopic = k; initTeaView(); }
     function setTeaCount(n) {
+      if (!TEA_POSITIONS[n]) return;
       teaState.count = n;
-      if ($('tea-cnt-1')) $('tea-cnt-1').classList.toggle('on', n === 1);
-      if ($('tea-cnt-3')) $('tea-cnt-3').classList.toggle('on', n === 3);
+      [1, 2, 3, 5].forEach(count => {
+        const button = $('tea-cnt-' + count);
+        if (button) button.classList.toggle('on', n === count);
+      });
+    }
+    function beginTeaSession() {
+      if (teaState.readingTimer) clearTimeout(teaState.readingTimer);
+      teaState.readingTimer = null;
+      teaState.generation += 1;
+      teaState.readingRendered = false;
+    }
+    function scheduleDetailedTeaReading() {
+      if (teaState.readingRendered || teaState.readingTimer) return;
+      const generation = teaState.generation;
+      teaState.readingTimer = setTimeout(() => {
+        teaState.readingTimer = null;
+        if (generation !== teaState.generation) return;
+        renderDetailedTeaReading();
+      }, 460);
     }
     function resetTeaFlow() {
       clearTeaRitualTimers();
+      beginTeaSession();
       teaState.picked = []; teaState.poolPicked = new Set();
       $('tea-setup-stage').classList.remove('hidden');
       $('tea-picking-stage').classList.add('hidden');
@@ -5284,6 +5934,7 @@
     }
     function startTeaShuffleRitual() {
       clearTeaRitualTimers();
+      beginTeaSession();
       teaState.picked = []; teaState.poolPicked = new Set();
       teaState.pool = MYSTIC_ORACLE.shuffleDeckControlled(TEA_LEAF_DECK);
       renderTeaShuffleCards();
@@ -5301,8 +5952,8 @@
       setTeaShufflePhase('gathering', 'Hai chồng bài Trà đang được chuẩn bị...', 'Chuẩn bị bộ Bài Trà');
       const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const phaseTimes = reducedMotion
-        ? { shuffle: 250, merge: 1700, deal: 2050, finish: 2700 }
-        : { shuffle: 350, merge: 2100, deal: 2600, finish: 3450 };
+        ? { shuffle: 120, merge: 1370, deal: 1850, finish: 2510 }
+        : { shuffle: 150, merge: 1250, deal: 1680, finish: 2550 };
       teaRitualTimers.push(setTimeout(() => {
         setTeaShufflePhase('shuffling', `Đang xào trộn đủ ${teaState.pool.length} lá Bài Trà...`, 'Đang xào trộn bài');
       }, phaseTimes.shuffle));
@@ -5318,14 +5969,15 @@
         $('tea-pick-slots').classList.remove('hidden');
         $('tea-auto-btn').classList.remove('hidden');
         $('tea-pick-label').textContent = `${teaState.pool.length} lá Bài Trà đã được chia`;
-        $('tea-pick-title').textContent = `Chạm chọn ${teaState.count} lá Bài Trà thu hút bạn`;
+        $('tea-pick-title').textContent = `Chạm hoặc kéo chọn ${teaState.count} lá Bài Trà thu hút bạn`;
         renderTeaPool(); renderTeaSlots();
         teaRitualTimers = [];
       }, phaseTimes.finish));
     }
     function renderTeaPool() {
+      const dragEnabled = supportsCardDrag();
       $('tea-pool-grid').innerHTML = teaState.pool.map((_, i) => `
-        <button type="button" id="tea-pool-${i}" onclick="pickTeaFromPool(${i})" style="animation-delay:${Math.min(i * 12, 350)}ms"
+        <button type="button" id="tea-pool-${i}" onclick="pickTeaFromPool(${i})"${dragEnabled ? ` draggable="true" ondragstart="startPoolCardDrag(event,'tea',${i})" ondragend="clearPoolCardDropZones()"` : ''} style="animation-delay:${Math.min(i * 12, 350)}ms"
           class="pool-tile deck-back-tealeaf"><i class="fa-solid fa-mug-hot text-gold-300/80 text-[11px]"></i></button>`).join('');
     }
     function renderTeaSlots() {
@@ -5407,23 +6059,31 @@
       it.flipped = true;
       renderTeaDealBoard();
       if (teaState.picked.length === teaState.count && teaState.picked.every(p => p.flipped)) {
-        setTimeout(() => renderDetailedTeaReading(), 460);
+        scheduleDetailedTeaReading();
       }
     }
     function flipAllTeaDealCards() {
       teaState.picked.forEach(p => (p.flipped = true));
       renderTeaDealBoard();
       if (teaState.picked.length === teaState.count) {
-        setTimeout(() => renderDetailedTeaReading(), 460);
+        scheduleDetailedTeaReading();
       }
     }
     function renderDetailedTeaReading() {
+      if (teaState.readingRendered) return;
       if (!teaState.picked.length || teaState.picked.some(card => !card.flipped)) {
         showToast('Hãy lật tất cả lá Bài Trà trước khi xem luận giải chi tiết.');
         return;
       }
+      teaState.readingRendered = true;
+      const readingButton = $('tea-reading-btn');
+      if (readingButton) {
+        readingButton.disabled = true;
+        readingButton.textContent = 'Đã xem luận giải';
+      }
       const q = ($('tea-question').value || '').trim() || 'Thông điệp Trà Đạo cho giai đoạn hiện tại';
       const lens = TOPIC_LENS[teaTopic] || TOPIC_LENS['Tổng quan vận trình'];
+      const birthProfileSummary = getBirthProfileSummary();
       const symbols = teaState.picked.map(p => p.card);
       const tr = MYSTIC_ORACLE.buildTeaReading({ topic: teaTopic, question: q, symbols, photoAnalysis: null });
 
@@ -5452,25 +6112,31 @@
       resBox.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div class="min-w-0 flex-1">
-            <span class="text-xs font-bold text-gold-300">Luận giải Bài Trà Đạo Chi Tiết</span>
+            <span class="text-xs font-bold text-gold-300">Thông điệp Bài Trà Đạo</span>
             <h3 class="tea-result-title font-display text-lg font-bold text-gold-200">${esc(teaTopic)} — “${esc(q)}”</h3>
           </div>
           <button type="button" onclick="resetTeaFlow()" class="shrink-0 px-3.5 py-1.5 rounded-full bg-abyss border border-gold-300/35 text-xs font-bold text-gold-200">Trải Trà Mới</button>
         </div>
-        <div class="space-y-4">${cardsHtml}</div>
         <div class="tea-result-summary sub-panel p-4 sm:p-5 reading-prose space-y-2 text-xs sm:text-sm">
           <p><strong>Mạch câu chuyện tổng thể:</strong> ${symbols.map(s => `<strong>${esc(s.vi)}</strong>`).join(' → ')}.</p>
           <p><strong>Tổng kết thông điệp:</strong> ${md(tr.conclusion)}</p>
-          <p><strong>Nên làm:</strong> Giữ nhịp quan sát bình tĩnh, áp dụng ${esc(lens.act)} đúng thời điểm gợi ý (${esc(symbols[symbols.length - 1].time)}).</p>
-          <p><strong>Nên tránh:</strong> Tránh ${esc(lens.risk)} hoặc nóng vội kết luận khi thông tin chưa rõ ràng.</p>
+          <p><strong>Một bước nhỏ:</strong> ${esc(lens.act)}. Nhịp biểu tượng gợi ý: ${esc(symbols[symbols.length - 1].time)}.</p>
+          ${birthProfileSummary ? `<p><strong>Góc nhìn theo ngày sinh:</strong> ${esc(birthProfileSummary)}. Hãy dùng như lăng kính chiêm nghiệm, không phải dự đoán cố định.</p>` : ''}
           <p class="!text-[11px] !text-blush-200/75 !mb-0">${esc(tr.caution)}</p>
-        </div>`;
+        </div>
+        <details class="sub-panel rounded-2xl p-4">
+          <summary class="cursor-pointer list-none text-xs font-bold text-gold-200">Xem từng lá trà &amp; diễn giải chi tiết <i class="fa-solid fa-chevron-down ml-1 text-[10px] text-gold-300" aria-hidden="true"></i></summary>
+          <div class="mt-4 space-y-4">${cardsHtml}</div>
+          <p class="mt-4 text-[11px] text-blush-200/70"><strong>Nên tránh:</strong> ${esc(lens.risk)} hoặc nóng vội kết luận khi thông tin chưa rõ ràng.</p>
+        </details>`;
 
       const h = loadHistory();
-      h.unshift({ ts: tr.timestamp, kind: 'tea', q: tr.question, topic: tr.topic, spread: `${teaState.count} Lá Trà Đạo`, pct: 84, verdict: 'Trà Đạo', cards: symbols.map(i => i.vi), summary: tr.conclusion });
-      storeHistory(h.slice(0, 25)); updateHistoryBadge();
+      h.unshift({ ts: tr.timestamp, kind: 'tea', q: tr.question, topic: tr.topic, spread: `${teaState.count} Lá Trà Đạo`, verdict: 'Trà Đạo', cards: symbols.map(i => i.vi), summary: tr.conclusion });
+      if (storeHistory(h.slice(0, HISTORY_LIMIT))) {
+        updateHistoryBadge();
+        showToast('Đã hoàn tất luận giải & lưu Bài Trà Đạo!');
+      }
       resBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      showToast('Đã hoàn tất luận giải & lưu Bài Trà Đạo!');
     }
 
     // --- E. CUNG HOÀNG ĐẠO ---
@@ -5530,6 +6196,21 @@
         period: horoscopePeriod
       });
       const cur = h.sign;
+      const personalProfile = state.easternProfile;
+      const personalPrompts = {
+        1: 'Chọn một việc bạn có thể chủ động bắt đầu.',
+        2: 'Ưu tiên một cuộc trao đổi chân thành trước khi kết luận.',
+        3: 'Thử diễn đạt ý tưởng theo một cách mới.',
+        4: 'Chia việc cần làm thành một bước nhỏ, rõ ràng.',
+        5: 'Linh hoạt thử một lựa chọn mới nhưng giữ giới hạn an toàn.',
+        6: 'Dành sự quan tâm cho một mối quan hệ quan trọng.',
+        7: 'Tạm lắng để kiểm tra dữ kiện và suy nghĩ của mình.',
+        8: 'Đặt nguồn lực vào một mục tiêu thực tế.',
+        9: 'Khép lại một việc cũ để dành chỗ cho điều cần thiết.',
+        11: 'Ghi nhận trực giác, rồi kiểm chứng bằng thông tin cụ thể.',
+        22: 'Biến mục tiêu dài hạn thành một bước có thể làm hôm nay.',
+        33: 'Chăm sóc người khác mà vẫn giữ thời gian cho chính mình.'
+      };
       const stars = n => Array.from({ length: 5 }, (_, i) => `<i class="fa-solid fa-star text-xs ${i < n ? 'text-amber-400' : 'text-white/15'}"></i>`).join(' ');
       if ($('horoscope-banner')) {
         $('horoscope-banner').innerHTML = `
@@ -5572,6 +6253,7 @@
             </div>
           </div>
           <div class="space-y-3 text-sm leading-relaxed text-purple-100/95">
+            ${personalProfile ? `<div class="sub-panel p-3.5 border border-purple-300/25 bg-purple-300/[0.05] space-y-1"><div class="text-xs font-bold text-purple-200"><i class="fa-solid fa-fingerprint mr-1.5"></i>Lăng kính ngày sinh của bạn</div><p class="text-xs text-purple-100/85">${esc(personalProfile.canChi)} · Nạp Âm ${esc(personalProfile.napAm)} · Số chủ đạo ${personalProfile.lifePath} (${esc(LIFE_PATH[personalProfile.lifePath] || 'góc nhìn cá nhân')}).</p><p class="text-xs text-gold-100/90"><strong>Gợi ý cá nhân:</strong> ${esc(personalPrompts[personalProfile.lifePath] || 'Chọn một hành động nhỏ phù hợp với điều bạn đang ưu tiên.')}</p><p class="text-[10px] text-blush-200/60">Phần tử vi nền dựa trên cung ${esc(cur.name)}; gợi ý này dùng hồ sơ ngày sinh làm lăng kính chiêm nghiệm, không phải dự đoán khoa học.</p></div>` : ''}
             <div class="sub-panel p-4 border border-gold-300/20 space-y-1.5">
               <h4 class="font-display text-base font-bold text-gold-200">${esc(cur.name)} · Tổng quan theo ngày giờ</h4>
               <p class="text-sm leading-relaxed text-purple-100/95">${esc(h.overview)}</p>
@@ -5725,8 +6407,21 @@
       if (!wrap) return;
       wrap.classList.remove('hidden');
       renderZodiacCompat();
+      if (lastCompatSnapshot) {
+        const saved = saveFeatureHistory('compat', {
+          q: lastCompatSnapshot.pair,
+          topic: 'Độ tương thích',
+          spread: 'Tương thích',
+          verdict: lastCompatSnapshot.verdict,
+          summary: lastCompatSnapshot.summary,
+          cards: [],
+          detail: lastCompatSnapshot.detail
+        });
+        if (saved) $('compat-result-box')?.insertAdjacentHTML('beforeend', featureHistoryActions('compat', saved.q));
+      }
       requestAnimationFrame(() => wrap.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     }
+    let lastCompatSnapshot = null;
     function renderCompatView() {
       if ($('compat-results-wrap')) $('compat-results-wrap').classList.add('hidden');
       const signs = MYSTIC_KB.ZODIAC_SIGNS;
@@ -5769,6 +6464,12 @@
       }
       if ($('compat-result-box')) {
         const ai = res.aiAnalysis || {};
+        lastCompatSnapshot = {
+          pair: `${res.z1.name} × ${res.z2.name}`,
+          verdict: `${res.label} · ${res.score}/100`,
+          summary: `Điểm tương hợp ${res.score}/100. ${ai.synthesis || res.zDesc}`,
+          detail: [ai.love, ai.work, ai.advice].filter(Boolean).join('\n')
+        };
         $('compat-result-box').innerHTML = `
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pb-2 border-b border-white/10">
             <div class="rounded-xl bg-void/70 border border-gold-300/25 p-2.5 text-xs">
@@ -5891,6 +6592,16 @@
       const selectedItem = lastSuggestedItems.find(item => item.name === name);
       if (!selectedItem) return;
       selectedSuggestedName = name;
+      const selectedMetrics = MYSTIC_NUMEROLOGY.analyzeName(selectedItem.name, activeNumSystem);
+      saveFeatureHistory('naming', {
+        q: `Tên được chọn: ${selectedItem.name}`,
+        topic: 'Gợi ý tên',
+        spread: 'Đặt tên theo Thần Số Học',
+        verdict: `Định mệnh ${selectedItem.destiny} · Linh hồn ${selectedItem.soul}`,
+        summary: selectedItem.reason,
+        cards: [selectedItem.name],
+        detail: selectedMetrics ? `Hệ ${activeNumSystem}: Định mệnh ${selectedMetrics.destiny}, Linh hồn ${selectedMetrics.soul}, Nhân cách ${selectedMetrics.personality}.` : ''
+      });
       const list = $('naming-suggestions');
       if (!list) return;
       const previous = list.querySelector('.naming-option-card[aria-pressed="true"]');
@@ -6009,6 +6720,7 @@
             </div>
           </details>
           <p class="naming-analysis-disclaimer"><i class="fa-solid fa-circle-info mr-1" aria-hidden="true"></i>Tên gợi ý giữ họ hiện tại để duy trì liên kết với tên gốc; bạn có thể đổi họ hoặc chọn tên khác theo sở thích.</p>
+          ${featureHistoryActions('naming', s.name)}
         </div>`;
     }
 
@@ -6397,6 +7109,18 @@
         out.innerHTML = `<div class="space-y-4 fade-up"><div class="sub-panel p-4 border border-gold-300/30 space-y-3"><div class="flex items-center justify-between gap-3"><div><h4 class="font-display text-lg font-bold text-gold-200">Bản đồ lá số 12 cung</h4><p class="text-[11px] text-blush-200/65 mt-1">${esc(genderLabel)} · ${esc(dateText)} lúc ${esc(time)} · ${esc(place.name)}</p></div><a href="${svgUrl}" download="la-so-tu-vi-${year}.svg" class="shrink-0 rounded-xl px-3 py-2 bg-gold-300/15 border border-gold-300/30 text-gold-100 text-xs font-bold"><i class="fa-solid fa-download mr-1"></i>Tải ảnh</a></div><div class="overflow-x-auto rounded-2xl border border-gold-300/20 bg-[#100d1b]"><img src="${svgUrl}" alt="Bản đồ lá số Tử Vi 12 cung" class="block w-full min-w-[680px] h-auto"></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"><div class="rounded-xl bg-void/65 p-3"><span class="block text-blush-200/60">Âm lịch</span><strong class="text-gold-100">${esc(chart.lunarDate || '—')}</strong></div><div class="rounded-xl bg-void/65 p-3"><span class="block text-blush-200/60">Can Chi</span><strong class="text-gold-100">${esc(chart.chineseDate || '—')}</strong></div><div class="rounded-xl bg-void/65 p-3"><span class="block text-blush-200/60">Ngũ hành cục</span><strong class="text-gold-100">${esc(chart.fiveElementsClass || '—')}</strong></div><div class="rounded-xl bg-void/65 p-3"><span class="block text-blush-200/60">Mệnh chủ · Thân chủ</span><strong class="text-gold-100">${esc(chart.soul || '—')} · ${esc(chart.body || '—')}</strong></div></div></div><section class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3 border border-purple-300/20"><div><h4 class="font-display text-lg text-gold-200 font-bold">Tổng hợp các ý chính</h4><p class="text-xs text-blush-200/65 mt-1">Đọc theo dữ liệu an sao, mối liên hệ giữa các cung và giờ sinh đã hiệu chỉnh.</p></div><div class="space-y-2">${overallSynthesis}</div></section>${tamHopPanel}<div class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3"><div><h4 class="font-display text-lg text-gold-200 font-bold">Luận giải theo từng cung</h4><p class="text-xs text-blush-200/65 mt-1">Đã an sao cho ${palaces.length} cung; ${majorCount} cung có chính tinh tọa thủ. Đây là cách diễn giải biểu tượng theo Tử Vi truyền thống, không phải kết luận chắc chắn về tương lai.</p></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">${interpretation}</div></div><p class="px-1 text-[11px] leading-relaxed text-blush-200/55">Độ khớp phụ thuộc giờ sinh và quy ước an sao. Hệ thống dùng ngày dương lịch đổi sang lịch âm và giờ địa phương múi giờ lịch sử phù hợp với địa điểm đã chọn; đã hiệu chỉnh giờ mặt trời theo kinh độ và phương trình thời gian tại thành phố đã chọn. Tử Vi là hệ thống chiêm nghiệm văn hóa, không thay thế tư vấn y tế, tài chính hoặc quyết định quan trọng.</p></div>`;
         out.insertAdjacentHTML('afterbegin', keySummary);
         out.dataset.chartUrl = svgUrl;
+        if (fromSubmit) {
+          const savedChart = saveFeatureHistory('tuvi-chart', {
+            q: 'Lá số Tử Vi',
+            topic: 'Lá số',
+            spread: `Lá số Tử Vi · ${place.name}`,
+            verdict: chart.fiveElementsClass || 'Đã lập lá số',
+            summary: `${chart.chineseDate || 'Can Chi đã lập'} · Mệnh ${chart.earthlyBranchOfSoulPalace || '—'} · Mệnh chủ ${chart.soul || '—'} · Thân chủ ${chart.body || '—'}`,
+            cards: [chart.fiveElementsClass, chart.soul, chart.body].filter(Boolean),
+            detail: `Tam hợp cung Mệnh: ${tamHopLabel}.`
+          });
+          if (savedChart) out.insertAdjacentHTML('afterbegin', featureHistoryActions('tuvi-chart', savedChart.summary));
+        }
       } catch (error) {
         console.error('Lập lá số Tử Vi thất bại:', error);
         out.innerHTML = `<div class="sub-panel p-4 text-center text-sm text-pink-100">${esc(error.message || 'Không thể lập lá số với thông tin này.')}</div>`;
@@ -6689,14 +7413,22 @@
           ${res.missing.length ? `<div class="sub-panel p-3.5 text-xs text-blush-200/85"><strong class="text-gold-300">Các số còn thiếu (${res.missing.join(', ')}):</strong> Đây là những bài học bạn có thể bồi đắp thêm thông qua rèn luyện thói quen hoặc chọn tên tiếng Anh mang tần số bổ trợ.</div>` : ''}
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <button type="button" onclick="switchView('naming')" class="py-3 rounded-full bg-abyss border border-gold-300/45 text-gold-200 font-bold text-xs">Tìm tên tiếng Anh bổ trợ →</button>
-            <button type="button" onclick="saveBirthChartReport('${res.dateStr}', ${res.lifePath})" class="py-3 rounded-full bg-gold-300 text-void font-bold text-xs"><i class="fa-solid fa-bookmark mr-1.5"></i>Lưu báo cáo</button>
+            <button type="button" onclick="saveBirthChartReport(${res.lifePath})" class="py-3 rounded-full bg-gold-300 text-void font-bold text-xs"><i class="fa-solid fa-bookmark mr-1.5"></i>Lưu báo cáo</button>
           </div>
         </div>`;
     }
-    function saveBirthChartReport(dateStr, lp) {
-      const h = loadHistory();
-      h.unshift({ ts: Date.now(), kind: 'birth', q: `Bản đồ Thần Số Học (${dateStr})`, topic: 'Thần Số Học', spread: `Số chủ đạo ${lp}`, pct: 90, verdict: `Life Path ${lp}`, cards: [`Chủ đạo ${lp}`], summary: MYSTIC_NUMEROLOGY.NUM_MEANINGS[lp]?.desc || '' });
-      storeHistory(h.slice(0, 25)); updateHistoryBadge();
+    function saveBirthChartReport(lp) {
+      const entry = saveFeatureHistory('birth', {
+        q: 'Bản đồ Thần Số Học',
+        topic: 'Thần Số Học',
+        spread: `Số chủ đạo ${lp}`,
+        verdict: `Life Path ${lp}`,
+        cards: [`Chủ đạo ${lp}`],
+        summary: MYSTIC_NUMEROLOGY.NUM_MEANINGS[lp]?.desc || ''
+      });
+      if (!entry) return;
+      document.querySelectorAll('.feature-history-actions-birth').forEach(actions => actions.remove());
+      $('birthchart-result-box')?.insertAdjacentHTML('beforeend', featureHistoryActions('birth', entry.q));
       showToast('Đã lưu báo cáo Bản Đồ Thần Số Học!');
     }
 
@@ -7123,6 +7855,14 @@
     }
 
     const EKEY = 'mc_explore_stats_v1';
+    const exploreAttemptTokens = Object.create(null);
+    function getExploreAttemptToken(id) {
+      if (!exploreAttemptTokens[id]) exploreAttemptTokens[id] = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      return exploreAttemptTokens[id];
+    }
+    function beginExploreAttempt(id) {
+      exploreAttemptTokens[id] = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    }
     function loadExploreStats() {
       try {
         const stats = JSON.parse(localStorage.getItem(EKEY) || '{}');
@@ -7134,14 +7874,39 @@
           item.display = String(item.display || '').replace(/\s*\(~?\d+\s*IQ\)/i, '').trim();
           item.tip = 'Điểm chỉ phản ánh số câu đúng trong bộ câu hỏi này, không phải điểm IQ chuẩn hóa.';
         });
+        Object.values(stats).forEach(item => {
+          if (!item || typeof item !== 'object') return;
+          if (!Array.isArray(item.history)) item.history = typeof item.score === 'number' ? [{ score: item.score, display: item.display || '', ts: item.ts || 0 }] : [];
+          item.history = item.history.filter(entry => entry && typeof entry.score === 'number').slice(-8);
+        });
         return stats;
       } catch (e) { return {}; }
     }
     function saveExploreStat(id, data) {
       if (!id || !data) return;
       const stats = loadExploreStats();
-      stats[id] = { id, ...data, ts: Date.now() };
+      const attemptToken = getExploreAttemptToken(id);
+      const existing = stats[id];
+      if (existing && existing.latestAttemptToken === attemptToken) return;
+      const ts = Date.now();
+      let history = existing && Array.isArray(existing.history) ? existing.history : [];
+      if (data.unit === 'BMI' || data.unit === 'WHtR') history = history.filter(entry => entry.unit === data.unit);
+      const entry = { score: data.score, unit: data.unit || 'điểm', display: data.display || '', ts };
+      stats[id] = { ...existing, id, ...data, ts, latestAttemptToken: attemptToken, history: [...history, entry].slice(-8) };
       try { localStorage.setItem(EKEY, JSON.stringify(stats)); } catch (e) {}
+    }
+    function renderExploreHistorySummary(id, stats = loadExploreStats()) {
+      const item = stats[id];
+      const attempts = item && Array.isArray(item.history) ? item.history : [];
+      if (!attempts.length) return '<span class="text-[10px] text-blush-200/50">Chưa có lần làm nào được lưu</span>';
+      const latest = attempts[attempts.length - 1];
+      const previous = attempts[attempts.length - 2];
+      const difference = previous ? latest.score - previous.score : 0;
+      const delta = item && item.unit === 'BMI' ? difference.toFixed(1) : String(difference);
+      const trend = previous
+        ? ` · ${difference === 0 ? 'không đổi' : `${difference > 0 ? '+' : ''}${delta} ${esc(item.unit || 'điểm')} so với lần trước`}`
+        : ' · làm lại để xem thay đổi';
+      return `<span class="text-[10px] text-gold-200/75">${attempts.length} lần · ${esc(latest.display || `${latest.score} điểm`)}${esc(trend)}</span>`;
     }
 
     function renderProfileExploreInsights() {
@@ -7186,6 +7951,7 @@
               <article class="rounded-xl bg-void/65 border border-white/10 p-3 space-y-1.5">
                 <h5 class="text-xs font-bold text-gold-100">${esc(item.title)}</h5>
                 <p class="text-[11px] text-blush-200/85">${esc(item.display || '')}</p>
+                <p>${renderExploreHistorySummary(item.id)}</p>
                 ${item.tip ? `<p class="text-[10px] text-blush-200/60 leading-relaxed">${esc(item.tip)}</p>` : ''}
               </article>`).join('')}
           </div>
@@ -7220,6 +7986,7 @@
       const group = EXPLORE_GROUPS.find(g => g.id === groupId);
       const menu = $('explore-test-menu'), body = $('explore-test-body');
       if (!group || !menu || !body) return;
+      const exploreStats = loadExploreStats();
       menu.classList.add('hidden');
       body.classList.remove('hidden');
       body.innerHTML = `
@@ -7235,7 +8002,7 @@
         </div>
         <div class="grid grid-cols-1 gap-2.5">
           ${group.tests.map(test => `
-            <button type="button" onclick="setExploreTestTab('${test.id}')" class="sub-panel p-4 text-left flex items-center gap-3 border border-white/10 hover:border-gold-300/50 hover:bg-mystic/35 transition rounded-2xl">
+            <button type="button" onclick="setExploreTestTab('${test.id}')" class="sub-panel relative p-4 pb-9 text-left flex items-center gap-3 border border-white/10 hover:border-gold-300/50 hover:bg-mystic/35 transition rounded-2xl">
               <span class="w-10 h-10 rounded-xl bg-void/80 border border-white/10 flex items-center justify-center text-lg ${test.color} shrink-0"><i class="fa-solid ${test.icon}"></i></span>
               <span class="min-w-0 flex-1">
                 <strong class="block text-sm text-gold-100">${test.title}</strong>
@@ -7244,6 +8011,7 @@
               <span class="shrink-0 inline-flex items-center gap-1 rounded-full bg-void/75 border border-gold-300/25 px-2.5 py-1 text-[10px] font-bold text-gold-200">
                 ${test.duration ? `<i class="fa-regular fa-clock text-[10px]"></i> ${Math.round(test.duration / 60)}p` : test.untimed ? 'Không giới hạn' : 'Tính nhanh'}
               </span>
+              <span class="absolute bottom-2.5 left-4 right-4">${renderExploreHistorySummary(test.id, exploreStats)}</span>
             </button>`).join('')}
         </div>`;
     }
@@ -7802,7 +8570,7 @@
       if (mbtiAnswers.some(a=>a<0)) { showToast('Hãy trả lời đủ 40 câu MBTI nhé!'); return; }
       mbtiSubmitted=true; renderExploreTestBody(); scrollExploreResultIntoView();
     }
-    function resetMBTITest() { mbtiAnswers=Array(MBTI_QUESTIONS.length).fill(-1); mbtiSubmitted=false; stopExploreTimer(); renderExploreTestBody(); }
+    function resetMBTITest() { beginExploreAttempt('mbti'); mbtiAnswers=Array(MBTI_QUESTIONS.length).fill(-1); mbtiSubmitted=false; stopExploreTimer(); renderExploreTestBody(); }
     function renderMBTITest(box) {
       const axes=['EI','SN','TF','JP'];
       const results=axes.map(axis=>{
@@ -7827,7 +8595,7 @@
       }
       box.innerHTML=`
         <div class="sub-panel p-4 space-y-2 border border-fuchsia-300/25"><div class="flex justify-between items-center gap-2"><h4 class="font-display text-base font-bold text-gold-200">Khám phá xu hướng tính cách · 40 câu</h4><span class="text-xs font-bold text-fuchsia-200">${count}/40</span></div><p class="text-xs text-blush-200/80">Chọn phương án gần với xu hướng tự nhiên của bạn hơn, không chọn điều bạn nghĩ mình “nên” làm. Mỗi trục được hỏi qua 10 tình huống; bạn có thể làm không giới hạn thời gian.</p></div>
-        ${mbtiSubmitted?`<div class="sub-panel result-summary scroll-mt-24 p-4 space-y-3 border border-fuchsia-300/35 fade-up"><div class="text-center"><div class="text-xs text-fuchsia-200 font-bold uppercase">Hồ sơ xu hướng trong bài tự đánh giá này</div><div class="font-display text-5xl text-gold-200 font-bold mt-1">${type}</div><p class="text-sm text-purple-100 mt-1">${typeNotes[type] || 'Có trục chưa nghiêng rõ; ký tự X biểu thị câu trả lời cân bằng trên trục đó. Hãy xem từng trục thay vì coi mã bốn chữ là kết luận cố định.'}</p></div><div class="space-y-3">${results.map(r=>`<div class="rounded-xl bg-void/60 p-3"><div class="flex justify-between gap-2 text-xs"><strong class="text-gold-100">${r.preferredName}</strong><span class="text-fuchsia-200">Mức nghiêng ${r.strength}/100 · ${r.firstCount} / ${r.secondCount}</span></div><p class="text-xs text-blush-200/80 mt-1">${r.focus}</p><div class="h-2 rounded-full bg-white/10 overflow-hidden mt-2"><div class="h-full bg-gradient-to-r from-fuchsia-400 to-gold-300" style="width:${r.strength}%"></div></div></div>`).join('')}</div><div class="rounded-xl border border-gold-300/20 bg-void/50 p-3 space-y-2"><strong class="text-xs text-gold-300">Gợi ý ứng dụng</strong>${results.map(r=>`<p class="text-xs text-purple-100"><strong>${r.info.first}/${r.info.second}:</strong> ${r.info.tip}</p>`).join('')}</div><p class="text-[11px] text-blush-200/65">Đây là bài tự khám phá lấy cảm hứng từ MBTI, không phải công cụ MBTI® chính thức hay đánh giá tâm lý. Kết quả có thể thay đổi theo bối cảnh; trục cân bằng được hiển thị là X thay vì gán một chữ cái.</p><button onclick="resetMBTITest()" class="w-full py-2 rounded-full bg-void/80 border border-gold-300/35 text-xs font-bold text-gold-200">Làm lại bài test</button></div>`:''}
+        ${mbtiSubmitted?`<div class="sub-panel result-summary scroll-mt-24 p-4 space-y-3 border border-fuchsia-300/35 fade-up"><div class="text-center"><div class="text-xs text-fuchsia-200 font-bold uppercase">Hồ sơ xu hướng trong bài tự đánh giá này</div><div class="font-display text-5xl text-gold-200 font-bold mt-1">${type}</div><p class="text-sm text-purple-100 mt-1">${typeNotes[type] || 'Có trục chưa nghiêng rõ; ký tự X biểu thị câu trả lời cân bằng trên trục đó. Hãy xem từng trục thay vì coi mã bốn chữ là kết luận cố định.'}</p></div><div class="space-y-3">${results.map(r=>`<div class="rounded-xl bg-void/60 p-3"><div class="flex justify-between gap-2 text-xs"><strong class="text-gold-100">${r.preferredName}</strong><span class="text-fuchsia-200">Mức nghiêng ${r.strength}/100 · ${r.firstCount} / ${r.secondCount}</span></div><p class="text-xs text-blush-200/80 mt-1">${r.focus}</p><div class="h-2 rounded-full bg-white/10 overflow-hidden mt-2"><div class="h-full bg-gradient-to-r from-fuchsia-400 to-gold-300" style="width:${r.strength}%"></div></div></div>`).join('')}</div><div class="rounded-xl border border-gold-300/20 bg-void/50 p-3 space-y-2"><strong class="text-xs text-gold-300">Gợi ý ứng dụng</strong>${results.map(r=>`<p class="text-xs text-purple-100"><strong>${r.info.first}/${r.info.second}:</strong> ${r.info.tip}</p>`).join('')}</div><p>${renderExploreHistorySummary('mbti')}</p><p class="text-[11px] text-blush-200/65">Đây là bài tự khám phá lấy cảm hứng từ MBTI, không phải công cụ MBTI® chính thức hay đánh giá tâm lý. Kết quả có thể thay đổi theo bối cảnh; trục cân bằng được hiển thị là X thay vì gán một chữ cái.</p><button onclick="resetMBTITest()" class="w-full py-2 rounded-full bg-void/80 border border-gold-300/35 text-xs font-bold text-gold-200">Làm lại bài test</button></div>`:''}
         <div class="space-y-2.5">${MBTI_QUESTIONS.map((q,i)=>`<div class="sub-panel p-3.5 space-y-2 border border-white/10"><div class="text-xs sm:text-sm text-gold-100 font-semibold">${i+1}. ${q[0]}</div><div class="grid grid-cols-1 gap-1.5">${[q[1],q[2]].map((option,choice)=>`<button type="button" onclick="answerMBTIQuestion(${i},${choice})" class="p-3 rounded-xl border text-left text-xs ${mbtiAnswers[i]===choice?'border-fuchsia-300 bg-mystic/70 text-gold-100':'border-white/10 bg-void/70 text-blush-200/80'}">${choice===0?'A':'B'}. ${option}</button>`).join('')}</div></div>`).join('')}</div>
         ${!mbtiSubmitted?`<button type="button" onclick="submitMBTITest()" class="w-full py-3 rounded-full bg-gold-300 text-void font-display font-bold text-sm">Xem hồ sơ MBTI</button>`:''}`;
     }
@@ -7887,13 +8655,13 @@
           <p class="text-xs text-blush-200/80">${test.note}</p>
           <p class="text-[11px] text-blush-200/60">Chọn mức phù hợp: 1 = Không giống tôi, 5 = Rất giống tôi. Điểm kết quả quy đổi về thang 0–100, không phải xác suất hay thứ hạng so với người khác.</p>
         </div>
-        ${submitted ? `<div class="sub-panel result-summary scroll-mt-24 p-4 space-y-3 border border-gold-300/35 fade-up"><div class="text-xs text-gold-300 font-bold uppercase">${resultHeadings[kind] || 'Kết quả tự đánh giá'}</div><div class="text-lg font-display text-gold-100 font-bold">${leadingDimensions.map(name => esc(name)).join(' · ')}</div><div class="space-y-2">${ranked.map(item => `<div><div class="flex justify-between text-xs mb-1"><span>${esc(item.name)}</span><span class="text-gold-300">${item.pct}/100</span></div><div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-gradient-to-r from-violet-400 to-gold-300" style="width:${item.pct}%"></div></div></div>`).join('')}</div><p class="text-[11px] text-blush-200/65">${resultNotes[kind] || 'Kết quả chỉ mang tính tự khám phá, không thay thế đánh giá chuyên môn.'}</p><button onclick="resetPersonalityTest('${kind}')" class="w-full py-2 rounded-full bg-void/80 border border-gold-300/35 text-xs font-bold text-gold-200">Làm lại bài test</button></div>` : ''}
+        ${submitted ? `<div class="sub-panel result-summary scroll-mt-24 p-4 space-y-3 border border-gold-300/35 fade-up"><div class="text-xs text-gold-300 font-bold uppercase">${resultHeadings[kind] || 'Kết quả tự đánh giá'}</div><div class="text-lg font-display text-gold-100 font-bold">${leadingDimensions.map(name => esc(name)).join(' · ')}</div><div class="space-y-2">${ranked.map(item => `<div><div class="flex justify-between text-xs mb-1"><span>${esc(item.name)}</span><span class="text-gold-300">${item.pct}/100</span></div><div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-gradient-to-r from-violet-400 to-gold-300" style="width:${item.pct}%"></div></div></div>`).join('')}</div><p>${renderExploreHistorySummary(kind)}</p><p class="text-[11px] text-blush-200/65">${resultNotes[kind] || 'Kết quả chỉ mang tính tự khám phá, không thay thế đánh giá chuyên môn.'}</p><button onclick="resetPersonalityTest('${kind}')" class="w-full py-2 rounded-full bg-void/80 border border-gold-300/35 text-xs font-bold text-gold-200">Làm lại bài test</button></div>` : ''}
         <div class="space-y-2.5">${test.questions.map((q,qi) => `<div class="sub-panel p-3.5 space-y-2 border border-white/10"><div class="text-xs sm:text-sm text-gold-200 font-semibold">${qi+1}. ${esc(q[0])}</div>${kind === 'disc' ? `<div class="grid grid-cols-1 gap-1.5">${q[2].map((option,oi) => `<button onclick="answerPersonalityTest('disc',${qi},${oi})" class="px-3 py-2 rounded-xl border text-left text-xs ${answers[qi]===oi?'border-gold-300 bg-mystic/70 text-gold-100':'border-white/10 bg-void/70 text-blush-200/80'}">${String.fromCharCode(65+oi)}. ${esc(option)}</button>`).join('')}</div>` : `<div class="grid grid-cols-5 gap-1.5">${[1,2,3,4,5].map(v=>`<button onclick="answerPersonalityTest('${kind}',${qi},${v})" class="py-2 rounded-xl border text-xs font-bold ${answers[qi]===v?'border-violet-300 bg-mystic/70 text-gold-100':'border-white/10 bg-void/70 text-blush-200/80'}">${v}</button>`).join('')}</div>`}</div>`).join('')}</div>
         ${!submitted ? `<button onclick="submitPersonalityTest('${kind}')" class="w-full py-3 rounded-full bg-gold-300 text-void font-display font-bold text-sm">Xem kết quả ${kind.toUpperCase()}</button>` : ''}`;
     }
     function answerPersonalityTest(kind, qi, value) { if (personalitySubmitted[kind]) return; personalityAnswers[kind][qi] = value; renderExploreTestBody(); }
     function submitPersonalityTest(kind) { const answers=personalityAnswers[kind]; if (answers.some(a=>kind==='disc'?a<0:a<=0)) { showToast('Hãy hoàn thành tất cả câu hỏi trước nhé!'); return; } personalitySubmitted[kind]=true; renderExploreTestBody(); scrollExploreResultIntoView(); }
-    function resetPersonalityTest(kind) { personalityAnswers[kind]=Array(PERSONALITY_TESTS[kind].questions.length).fill(kind==='disc'?-1:0); personalitySubmitted[kind]=false; const meta=EXPLORE_TESTS.find(t=>t.id===kind); if(meta&&meta.duration) startExploreTimer(kind,meta.duration); renderExploreTestBody(); }
+    function resetPersonalityTest(kind) { beginExploreAttempt(kind); personalityAnswers[kind]=Array(PERSONALITY_TESTS[kind].questions.length).fill(kind==='disc'?-1:0); personalitySubmitted[kind]=false; const meta=EXPLORE_TESTS.find(t=>t.id===kind); if(meta&&meta.duration) startExploreTimer(kind,meta.duration); renderExploreTestBody(); }
 
     function selectIQOption(setKey, qIdx, optIdx) {
       if (iqSubmittedMap[setKey]) return;
@@ -7909,6 +8677,7 @@
     }
     function resetIQTest(setKey) {
       const meta = IQ_SETS[setKey];
+      beginExploreAttempt(setKey);
       iqAnswersMap[setKey] = new Array(meta.count).fill(-1);
       iqSubmittedMap[setKey] = false;
       startExploreTimer(setKey, meta.duration);
@@ -7945,6 +8714,7 @@
             <div class="font-display text-4xl font-bold text-gold-200">${correctPct}/100</div>
             <div class="text-sm font-bold text-emerald-300">${iqTier} · Đúng ${correctCount}/${items.length} câu</div>
             <p class="text-xs text-purple-100/90 leading-relaxed"><strong class="text-gold-300">Nhận xét:</strong> ${iqAdvice}</p>
+            <p>${renderExploreHistorySummary(setKey)}</p>
             <button type="button" onclick="resetIQTest('${setKey}')" class="mt-2 px-5 py-2 rounded-full bg-void/80 border border-gold-300/40 text-xs font-bold text-gold-200">Làm lại bài này</button>
           </div>` : ''}
         <div class="space-y-3">
@@ -8018,7 +8788,7 @@
         : ratio < 0.60 ? { t: 'Cảnh báo tích mỡ vùng bụng', c: 'text-amber-300', desc: 'Nên kết hợp đi bộ nhanh và giảm tinh bột tinh chế để đưa tỷ lệ về dưới 0.50.' }
         : { t: 'Nguy cơ mỡ nội tạng cao', c: 'text-rose-300', desc: 'Tỷ lệ ≥ 0.60 cảnh báo nguy cơ chuyển hóa; nên điều chỉnh chế độ ăn và vận động đều đặn.' };
       const whtrScore = ratio < 0.40 ? 72 : ratio < 0.50 ? 96 : ratio < 0.60 ? 68 : 48;
-      saveExploreStat('whtr', { title: 'Tỷ Lệ Eo / Chiều Cao (WHtR)', score: whtrScore, display: `WHtR ${ratio.toFixed(2)} · ${cat.t}`, tip: cat.desc });
+      window.currentWHtRResult = { ratio, whtrScore, category: cat.t, advice: cat.desc };
       out.innerHTML = `
         <div class="sub-panel result-summary p-4 border border-teal-300/35 bg-mystic/30 space-y-2.5 fade-up">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -8026,7 +8796,26 @@
             <div class="text-right"><span class="text-sm font-extrabold ${cat.c}">${cat.t}</span><div class="text-xs text-blush-200/80 mt-0.5">Ước tính % mỡ (Deurenberg): <strong class="text-gold-200">${bodyFat.toFixed(1)}%</strong></div></div>
           </div>
           <p class="text-xs text-purple-100/90 leading-relaxed">${cat.desc}</p>
+          <p class="text-[10px] text-blush-200/60">Chỉ lưu kết quả trên thiết bị khi bạn chủ động nhấn.</p>
+          <button type="button" onclick="saveCurrentWHtRResult()" class="w-full rounded-full border border-teal-300/30 bg-teal-300/10 py-2 text-xs font-bold text-teal-100 hover:bg-teal-300/20">Lưu lần đo để so sánh</button>
+          ${renderExploreHistorySummary('whtr')}
         </div>`;
+    }
+    function saveCurrentWHtRResult() {
+      const result = window.currentWHtRResult;
+      if (!result) return;
+      beginExploreAttempt('whtr');
+      saveExploreStat('whtr', {
+        title: 'Tỷ Lệ Eo / Chiều Cao (WHtR)',
+        score: result.ratio,
+        unit: 'WHtR',
+        display: `WHtR ${result.ratio.toFixed(2)} · ${result.category}`,
+        tip: 'Chỉ số vòng eo/chiều cao chỉ mang tính tham khảo, không phải chẩn đoán.'
+      });
+      const button = $('whtr-result-box')?.querySelector('button[onclick="saveCurrentWHtRResult()"]');
+      if (button) { button.textContent = 'Đã lưu trên thiết bị'; button.disabled = true; }
+      showToast('Đã lưu kết quả WHtR trên thiết bị này.');
+      renderProfileExploreInsights();
     }
     function renderWHtRTest(box) {
       box.innerHTML = `
@@ -8121,8 +8910,7 @@
         advice = 'Nên xây dựng lộ trình ăn uống khoa học kết hợp vận động an toàn cho khớp, có thể tham khảo thêm chuyên gia dinh dưỡng.';
       }
       const barPct = Math.max(5, Math.min(95, Math.round(((bmi - 14) / 22) * 100)));
-      const bmiScore = bmi < 18.5 ? 68 : bmi < 23 ? 96 : bmi < 25 ? 78 : bmi < 30 ? 62 : 48;
-      saveExploreStat('bmi', { title: 'Chỉ Số Cơ Thể BMI', score: bmiScore, display: `BMI ${bmi} · ${status}`, tip: advice });
+      window.currentBMIResult = { bmi, status, advice };
       out.innerHTML = `
         <div class="sub-panel p-4 space-y-3 border border-gold-300/35 fade-up">
           <div class="flex items-center justify-between">
@@ -8143,13 +8931,32 @@
             <div class="rounded-xl bg-void/70 border border-white/10 p-3"><div class="text-blush-200/75">Năng lượng nền (BMR)</div><div class="font-bold text-gold-200 mt-0.5">~${bmr} kcal/ngày</div></div>
           </div>
           <p class="text-xs sm:text-sm text-purple-100/90 leading-relaxed"><strong class="text-gold-300">Khuyến nghị:</strong> ${advice}</p>
+          <p class="text-[10px] text-blush-200/60">Chỉ lưu lịch sử BMI trên thiết bị này khi bạn chủ động nhấn nút bên dưới.</p>
+          <button type="button" onclick="saveCurrentBMIResult()" class="w-full rounded-full border border-gold-300/35 bg-gold-300/10 py-2 text-xs font-bold text-gold-100 hover:bg-gold-300/20">Lưu lần đo để so sánh</button>
+          ${renderExploreHistorySummary('bmi')}
         </div>`;
+    }
+    function saveCurrentBMIResult() {
+      const result = window.currentBMIResult;
+      if (!result) return;
+      beginExploreAttempt('bmi');
+      saveExploreStat('bmi', {
+        title: 'Chỉ Số Cơ Thể BMI',
+        score: result.bmi,
+        unit: 'BMI',
+        display: `BMI ${result.bmi.toFixed(1)} · ${result.status}`,
+        tip: 'Chỉ số BMI là công cụ sàng lọc thô, không thay thế đánh giá y tế cá nhân.'
+      });
+      const button = $('bmi-result-box')?.querySelector('button[onclick="saveCurrentBMIResult()"]');
+      if (button) { button.textContent = 'Đã lưu trên thiết bị'; button.disabled = true; }
+      showToast('Đã lưu kết quả BMI trên thiết bị này.');
+      renderProfileExploreInsights();
     }
     function renderBMITest(box) {
       box.innerHTML = `
         <div class="sub-panel p-4 space-y-3 border border-gold-300/20">
           <h4 class="font-display text-base font-bold text-gold-200">Tính Chỉ Số Khối Cơ Thể BMI (IBM)</h4>
-          <p class="text-xs text-blush-200/80">Áp dụng công thức chuẩn WHO (BMI = Cân nặng / Chiều cao²) &amp; thang đánh giá thể trạng Châu Á.</p>
+          <p class="text-xs text-blush-200/80">Ước tính BMI và ngưỡng tham khảo dành cho người trưởng thành. BMI không chẩn đoán sức khỏe; lịch sử chỉ lưu khi bạn chủ động chọn lưu trên thiết bị.</p>
           <div class="grid grid-cols-2 gap-2.5">
             <div><label class="text-[11px] text-blush-200/80 block mb-1">Chiều cao (cm)</label><input type="number" id="bmi-height" value="170" oninput="calcBMIResult()" placeholder="170" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"></div>
             <div><label class="text-[11px] text-blush-200/80 block mb-1">Cân nặng (kg)</label><input type="number" id="bmi-weight" value="62" oninput="calcBMIResult()" placeholder="62" class="w-full rounded-xl bg-void/85 border border-gold-300/30 px-3 py-2 text-sm text-gold-200 focus:outline-none"></div>
@@ -8166,7 +8973,7 @@
       if (eqAnswers.some(a => a === 0)) { showToast(`Hãy đánh giá đủ ${EQ_QUESTIONS.length} câu hỏi EQ nhé!`); return; }
       eqSubmitted = true; renderExploreTestBody(); scrollExploreResultIntoView();
     }
-    function resetEQTest() { eqAnswers = new Array(EQ_QUESTIONS.length).fill(0); eqSubmitted = false; stopExploreTimer(); renderExploreTestBody(); }
+    function resetEQTest() { beginExploreAttempt('eq'); eqAnswers = new Array(EQ_QUESTIONS.length).fill(0); eqSubmitted = false; stopExploreTimer(); renderExploreTestBody(); }
     function renderEQTest(box) {
       const sum = eqAnswers.reduce((s, v) => s + v, 0);
       const eqPct = Math.round((((sum / EQ_QUESTIONS.length) - 1) / 4) * 100);
@@ -8202,6 +9009,7 @@
             </div>
             <div class="space-y-2">${pillars.map(p => `<div><div class="flex justify-between text-xs mb-1"><span class="text-purple-100">${p.name}</span><span class="text-gold-300 font-bold">${p.pct}%</span></div><div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-gradient-to-r from-pink-400 to-gold-300" style="width:${p.pct}%"></div></div></div>`).join('')}</div>
             <div class="rounded-xl bg-void/55 p-3 space-y-1.5 text-xs"><p class="text-purple-100"><strong class="text-emerald-300">Nhóm bạn tự chấm cao nhất:</strong> ${highestPillar.name} (${highestPillar.pct}%).</p><p class="text-purple-100"><strong class="text-gold-300">Nhóm có thể ưu tiên rèn:</strong> ${lowestPillar.name} (${lowestPillar.pct}%). ${eqAdvice[lowestPillar.name]}</p><p class="text-[11px] text-blush-200/70">Đây là so sánh giữa các câu trả lời của chính bạn; chênh lệch nhỏ không nhất thiết có ý nghĩa thực tế.</p></div>
+            <p>${renderExploreHistorySummary('eq')}</p>
             <p class="text-[11px] text-blush-200/70">Điểm phản ánh câu trả lời tự báo cáo của bạn, không phải phép đo EQ chuẩn hóa hay chẩn đoán tâm lý.</p>
             <button type="button" onclick="resetEQTest()" class="w-full py-2 rounded-full bg-void/80 border border-gold-300/35 text-xs font-bold text-gold-200">Làm lại bài test EQ</button>
           </div>` : ''}
@@ -8223,7 +9031,7 @@
       if (stressAnswers.some(a => a === -1)) { showToast('Hãy trả lời đủ 6 câu hỏi nhé!'); return; }
       stressSubmitted = true; renderExploreTestBody(); scrollExploreResultIntoView();
     }
-    function resetStressTest() { stressAnswers = new Array(STRESS_QUESTIONS.length).fill(-1); stressSubmitted = false; stopExploreTimer(); renderExploreTestBody(); }
+    function resetStressTest() { beginExploreAttempt('stress'); stressAnswers = new Array(STRESS_QUESTIONS.length).fill(-1); stressSubmitted = false; stopExploreTimer(); renderExploreTestBody(); }
     function renderStressTest(box) {
       const score = stressAnswers.reduce((s, v) => s + Math.max(0, v), 0); // 0..18
       const status = score <= 5 ? { t: 'Ít biểu hiện được ghi nhận trong câu trả lời', c: 'text-emerald-300', desc: 'Bạn ít chọn các mức thường xuyên trong bộ câu hỏi này. Tiếp tục để ý cảm nhận và sinh hoạt của mình.' }
@@ -8244,6 +9052,7 @@
             <div class="font-display text-3xl font-bold text-gold-200">${score} / 18 điểm</div>
             <div class="text-sm font-bold ${status.c}">${status.t}</div>
             <p class="text-xs sm:text-sm text-purple-100/90 leading-relaxed">${status.desc}</p>
+            <p>${renderExploreHistorySummary('stress')}</p>
             <p class="text-[11px] text-blush-200/70">Các ngưỡng hiển thị chỉ để tham khảo trong bộ câu hỏi này; điểm số không xác định tình trạng sức khỏe tâm thần.</p>
             <button type="button" onclick="resetStressTest()" class="mt-1 px-5 py-2 rounded-full bg-void/80 border border-gold-300/35 text-xs font-bold text-gold-200">Kiểm tra lại</button>
           </div>` : ''}
@@ -8374,6 +9183,20 @@
     function renderProfileView() {
       syncProfileToAllViews();
       const prof = loadProfile();
+      let streakData = null;
+      try { streakData = JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch (e) {}
+      const streakCount = Math.max(0, Number(streakData && streakData.count) || 0);
+      const savedBadgeIds = new Set(Array.isArray(streakData && streakData.badges) ? streakData.badges : []);
+      const profileBadges = DAILY_STREAK_BADGES.filter(badge => savedBadgeIds.has(badge.id) || streakCount >= badge.days);
+      if ($('profile-badges-count')) $('profile-badges-count').textContent = `${profileBadges.length} / ${DAILY_STREAK_BADGES.length} huy hiệu đã mở khóa`;
+      if ($('profile-badges-list')) {
+        $('profile-badges-list').innerHTML = profileBadges.length
+          ? profileBadges.map(badge => `<div class="flex min-w-0 items-center gap-2 rounded-xl border border-gold-300/20 bg-gold-300/[0.06] p-2.5">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gold-300/15 text-gold-200"><i class="fa-solid ${badge.icon}" aria-hidden="true"></i></span>
+              <span class="min-w-0"><strong class="block truncate text-[10px] text-gold-100">${badge.title}</strong><span class="text-[9px] text-blush-200/55">${badge.days} ngày</span></span>
+            </div>`).join('')
+          : '<p class="col-span-2 rounded-xl border border-dashed border-white/10 px-3 py-4 text-center text-[10px] text-blush-200/55">Huy hiệu đầu tiên sẽ xuất hiện khi bạn giữ nhịp 3 ngày.</p>';
+      }
       if ($('profile-summary-box')) {
         $('profile-summary-box').innerHTML = prof.name || prof.zodiac
           ? `<div class="flex items-center justify-between gap-2 mb-1.5">
@@ -8411,11 +9234,105 @@
     }
 
     function loadHistory() { try { return JSON.parse(localStorage.getItem(HKEY) || '[]'); } catch (e) { return []; } }
-    function storeHistory(arr) { try { localStorage.setItem(HKEY, JSON.stringify(arr)); } catch (e) {} }
+    function storeHistory(arr) {
+      try {
+        localStorage.setItem(HKEY, JSON.stringify(arr));
+        return true;
+      }
+      catch (error) {
+        console.error('Lưu nhật ký thất bại:', error);
+        showToast('Không thể lưu nhật ký trên thiết bị này.', 'error');
+        return false;
+      }
+    }
     function saveHistory(r) {
       const h = loadHistory();
       h.unshift({ ts: Date.now(), kind: 'tarot', q: r.question, topic: r.topic, spread: r.spread, pct: r.pct, verdict: r.verdict.label, cards: state.selectedMainCards.map(i => i.card.vi + (i.isReversed ? ' (N)' : '')), summary: r.headline });
-      storeHistory(h.slice(0, 25)); updateHistoryBadge();
+      if (!storeHistory(h.slice(0, HISTORY_LIMIT))) return false;
+      updateHistoryBadge();
+      return true;
+    }
+    function saveFeatureHistory(kind, data) {
+      const entry = {
+        ts: Date.now(),
+        kind,
+        q: data.q,
+        topic: data.topic,
+        spread: data.spread,
+        verdict: data.verdict,
+        summary: data.summary,
+        cards: data.cards || [],
+        detail: data.detail || ''
+      };
+      const history = loadHistory();
+      history.unshift(entry);
+      if (!storeHistory(history.slice(0, HISTORY_LIMIT))) return null;
+      updateHistoryBadge();
+      return entry;
+    }
+    function renderFeatureHistoryPanel(kind) {
+      const entries = loadHistory().filter(entry => entry.kind === kind).slice(0, 2);
+      if (!entries.length) return '';
+      return `<div class="mt-3 rounded-xl border border-white/10 bg-void/45 p-3 space-y-2"><div class="text-[11px] font-bold text-gold-200"><i class="fa-solid fa-clock-rotate-left mr-1"></i>${entries.length > 1 ? 'So sánh với lần gần nhất' : 'Kết quả đã lưu'}</div>${entries.map((entry, index) => {
+        const fields = [
+          entry.verdict ? `Kết quả: ${entry.verdict}` : '',
+          entry.cards && entry.cards.length ? `Lá / chỉ số: ${entry.cards.join(' · ')}` : '',
+          entry.detail ? `Chi tiết: ${entry.detail}` : '',
+          entry.summary ? `Tóm tắt: ${entry.summary}` : ''
+        ].filter(Boolean);
+        return `<div class="text-[11px] leading-relaxed break-words ${index ? 'border-t border-white/10 pt-2 text-blush-200/75' : 'text-purple-100/90'}"><strong>${index ? 'Lần trước' : 'Lần này'} · ${new Date(entry.ts).toLocaleDateString('vi-VN')}:</strong><div class="mt-1 whitespace-pre-line">${fields.map(field => esc(field)).join('<br>')}</div></div>`;
+      }).join('')}</div>`;
+    }
+    function featureHistoryActions(kind, expectedValue) {
+      const latest = loadHistory().find(item => item.kind === kind);
+      if (!latest || (expectedValue && latest.q !== expectedValue && latest.summary !== expectedValue && !(latest.cards || []).includes(expectedValue))) return '';
+      return `<div class="feature-history-actions feature-history-actions-${kind} mt-3 space-y-1.5"><button type="button" onclick="shareFeatureResult('${kind}')" class="inline-flex items-center gap-1.5 rounded-full border border-gold-300/30 bg-gold-300/10 px-3 py-1.5 text-[11px] font-bold text-gold-200 hover:bg-gold-300/20"><i class="fa-solid fa-share-nodes"></i>Chia sẻ kết quả</button>${renderFeatureHistoryPanel(kind)}</div>`;
+    }
+    async function shareFeatureResult(kind) {
+      const entry = loadHistory().find(item => item.kind === kind);
+      if (!entry) {
+        showToast('Chưa có kết quả để chia sẻ.', 'error');
+        return;
+      }
+      const shareTitle = kind === 'birth' ? 'Bản đồ Thần Số Học' : entry.spread || entry.topic || entry.q;
+      const sharedQuestion = kind === 'birth' ? 'Bản đồ Thần Số Học' : entry.q;
+      const text = [
+        `Mystic Cat · ${shareTitle}`,
+        sharedQuestion,
+        entry.verdict,
+        entry.summary,
+        entry.cards && entry.cards.length ? `Kết quả: ${entry.cards.join(' · ')}` : '',
+        entry.detail
+      ].filter(Boolean).join('\n');
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: shareTitle, text });
+          return;
+        } catch (error) {
+          if (error && error.name === 'AbortError') return;
+          showToast('Không thể chia sẻ kết quả lúc này.', 'error');
+          return;
+        }
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const field = document.createElement('textarea');
+          field.value = text;
+          field.style.position = 'fixed';
+          field.style.opacity = '0';
+          document.body.appendChild(field);
+          field.select();
+          const copied = document.execCommand('copy');
+          document.body.removeChild(field);
+          if (!copied) throw new Error('Clipboard copy was rejected.');
+        }
+        showToast('Đã sao chép kết quả để bạn chia sẻ!');
+      } catch (error) {
+        console.error('Chia sẻ kết quả thất bại:', error);
+        showToast('Không thể sao chép kết quả. Hãy thử lại.', 'error');
+      }
     }
     function updateHistoryBadge() {
       const n = loadHistory().length, b = $('history-count');
@@ -8423,19 +9340,27 @@
     }
     function deleteHistoryItem(idx) {
       const h = loadHistory(); h.splice(idx, 1);
-      storeHistory(h); updateHistoryBadge(); renderFullHistoryView();
+      if (!storeHistory(h)) return;
+      updateHistoryBadge(); renderFullHistoryView();
       showToast('Đã xóa mục khỏi nhật ký.');
     }
     function confirmClearHistory() {
       if (!loadHistory().length) return;
       if (confirm('Bạn có chắc chắn muốn xóa toàn bộ nhật ký tiên tri không?')) {
-        storeHistory([]); updateHistoryBadge(); renderFullHistoryView();
+        if (!storeHistory([])) return;
+        updateHistoryBadge(); renderFullHistoryView();
         showToast('Đã xóa toàn bộ nhật ký.');
       }
     }
     function confirmClearAllData() {
       if (confirm('Xóa toàn bộ hồ sơ cá nhân và lịch sử đã lưu trên thiết bị?')) {
-        [HKEY, PKEY, SKEY, DKEY, EKEY].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+        try {
+          [HKEY, PKEY, SKEY, DKEY, DAILY_RECENT_KEY, DEVICE_KEY, MINI_RITUAL_KEY, WEEKLY_CHALLENGE_KEY, EKEY].forEach(k => localStorage.removeItem(k));
+        } catch (error) {
+          console.error('Xóa dữ liệu thất bại:', error);
+          showToast('Không thể xóa toàn bộ dữ liệu trên thiết bị này.', 'error');
+          return;
+        }
         updateHistoryBadge(); renderHomeView(); renderProfileView(); renderFullHistoryView();
         showToast('Đã xóa toàn bộ dữ liệu cá nhân!');
       }
@@ -8450,8 +9375,11 @@
               <button type="button" onclick="deleteHistoryItem(${idx})" class="text-rose-300 hover:text-rose-200" aria-label="Xóa mục"><i class="fa-solid fa-trash-can"></i></button>
             </div>
             <div class="text-sm font-bold text-gold-200">${esc(x.q || 'Trải bài Tarot')}</div>
-            <div class="text-xs text-purple-100/85">${esc(x.verdict || '')}${x.pct ? ` (${x.pct}/100)` : ''}</div>
+            <div class="text-xs text-purple-100/85">${esc(x.verdict || '')}${x.kind === 'tarot' && Number.isFinite(x.pct) ? ` · Chỉ số biểu tượng ${x.pct}/100` : ''}</div>
             ${x.cards && x.cards.length ? `<div class="text-[11px] text-blush-200/75">${x.cards.map(esc).join(' · ')}</div>` : ''}
+            ${x.summary ? `<div class="text-xs leading-relaxed text-blush-100/80">${esc(x.summary)}</div>` : ''}
+            ${x.reflectionNote ? `<div class="mt-2 rounded-xl border border-pink-300/15 bg-pink-300/[0.04] p-3"><p class="mb-1 text-[10px] font-bold uppercase tracking-wider text-pink-200/80">Ghi chú của bạn</p><p class="whitespace-pre-wrap break-words text-xs leading-relaxed text-blush-100/85">${esc(x.reflectionNote)}</p></div>` : ''}
+            ${x.reflectionAction ? `<div class="mt-2 rounded-xl border border-gold-300/15 bg-gold-300/[0.04] p-3"><p class="mb-1 text-[10px] font-bold uppercase tracking-wider text-gold-200/80">Bước nhỏ đã chọn</p><p class="text-xs leading-relaxed text-blush-100/85">${esc(x.reflectionAction)}</p></div>` : ''}
           </div>`).join('')
           : '<p class="text-xs text-blush-200/70 text-center py-6">Chưa có lịch sử trải bài nào.</p>';
       }
@@ -8866,6 +9794,16 @@
             </button>
           </div>
         </div>`;
+      const savedQue = saveFeatureHistory('que', {
+        q: `Quẻ ${q.num} · ${q.name}`,
+        topic: 'Lắc Quẻ',
+        spread: 'Quẻ xin xăm',
+        verdict: q.rank,
+        summary: q.summary,
+        cards: [q.hanzi, q.gua],
+        detail: `Nên: ${q.advice}\nTránh: ${q.avoid}`
+      });
+      if (savedQue) box.firstElementChild?.insertAdjacentHTML('beforeend', featureHistoryActions('que', savedQue.q));
       box.classList.add('hidden');
     }
 
