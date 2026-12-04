@@ -15,7 +15,6 @@
   <script src="./js/art.js"></script>
   <script src="./js/oracle.js"></script>
   <script src="./js/numerology.js"></script>
-  <script src="./js/palmistry.js?v=4"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -30,9 +29,9 @@
             sans: ['Be Vietnam Pro', 'Nunito', 'Roboto', 'system-ui', 'sans-serif']
           },
           colors: {
-            void: '#160D27', abyss: '#291642', mystic: '#633A91',
-            gold: { 200: '#F8F0E8', 300: '#E7C477', 400: '#E7C477', 500: '#d4ae5e', 600: '#b38d41' },
-            blush: { 200: '#DFA5D2', 300: '#DFA5D2', 400: '#c77eb7' }
+            void: '#13111c', abyss: '#1e1a2d', mystic: '#48346c',
+            gold: { 200: '#F2EDE4', 300: '#DEC07C', 400: '#DEC07C', 500: '#c7a45e', 600: '#a68544' },
+            blush: { 200: '#C9BDD8', 300: '#C9BDD8', 400: '#b39ec9' }
           }
         }
       }
@@ -41,30 +40,32 @@
   <style>
     html { scroll-behavior: smooth; }
     body {
-      background: linear-gradient(180deg, #160D27 0%, #291642 52%, #160D27 100%);
-      color: #F8F0E8;
+      background: linear-gradient(180deg, #13111c 0%, #1b1729 55%, #13111c 100%);
+      color: #F2EDE4;
       font-family: 'Be Vietnam Pro', 'Roboto', system-ui, sans-serif;
+      line-height: 1.65;
       overflow-x: hidden;
       overscroll-behavior-y: contain;
       -webkit-tap-highlight-color: transparent;
       -webkit-font-smoothing: antialiased;
       padding-bottom: calc(4.8rem + env(safe-area-inset-bottom));
     }
-    .home-tile { background: rgba(41, 22, 66, 0.78); border: 1px solid rgba(231, 196, 119, 0.25); border-radius: 1.15rem; padding: .9rem .6rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .45rem; transition: transform .18s, border-color .18s; }
+    .home-tile { background: rgba(34, 29, 50, 0.88); border: 1px solid rgba(222, 192, 124, 0.22); border-radius: 1.15rem; padding: .9rem .6rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .45rem; transition: transform .18s, border-color .18s; }
     .home-tile:active { transform: scale(0.97); }
-    .home-tile:hover { border-color: #E7C477; }
-    .mnav-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: .55rem .25rem; font-size: 11px; font-weight: 700; color: rgba(223,165,210,.62); transition: color .2s; }
-    .mnav-btn.active { color: #E7C477; }
+    .home-tile:hover { border-color: #DEC07C; }
+    .mnav-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: .55rem .25rem; font-size: 11px; font-weight: 700; color: rgba(201,189,216,.68); transition: color .2s; }
+    .mnav-btn.active { color: #DEC07C; }
+    .numerology-switch-bubble { bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
     header { padding-top: env(safe-area-inset-top); }
     button, .pool-tile, .card-face { user-select: none; -webkit-user-select: none; }
     .reading-prose, input, textarea { user-select: text; -webkit-user-select: text; }
-    #starfield { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.75; }
+    #starfield { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.45; }
     .aurora {
       position: fixed; inset: 0; z-index: 0; pointer-events: none;
       background:
-        radial-gradient(ellipse 60% 45% at 12% 8%, rgba(167, 139, 250, 0.20), transparent 70%),
-        radial-gradient(ellipse 50% 40% at 88% 15%, rgba(244, 114, 182, 0.14), transparent 70%),
-        radial-gradient(ellipse 70% 45% at 50% 100%, rgba(251, 191, 36, 0.10), transparent 70%);
+        radial-gradient(ellipse 60% 45% at 12% 8%, rgba(139, 120, 210, 0.09), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 88% 15%, rgba(196, 140, 185, 0.06), transparent 70%),
+        radial-gradient(ellipse 70% 45% at 50% 100%, rgba(222, 192, 124, 0.05), transparent 70%);
     }
 
     /* ---------- Minimalist Fantasy Header & Stepper ---------- */
@@ -79,18 +80,18 @@
     /* ---------- Panels & Controls (Refined) ---------- */
     /* ---------- Expert Mystic Depth & Polish ---------- */
     .glass-panel {
-      background: linear-gradient(165deg, rgba(44, 24, 72, 0.88) 0%, rgba(22, 13, 39, 0.94) 100%);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(231, 196, 119, 0.24);
-      box-shadow: 0 20px 50px rgba(8, 4, 18, 0.6), inset 0 1px 0 rgba(248, 240, 232, 0.08);
+      background: linear-gradient(165deg, rgba(31, 26, 46, 0.94) 0%, rgba(20, 17, 31, 0.97) 100%);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(222, 192, 124, 0.2);
+      box-shadow: 0 16px 40px rgba(8, 6, 16, 0.55), inset 0 1px 0 rgba(242, 237, 228, 0.06);
     }
-    .sub-panel { background: rgba(22, 13, 39, 0.72); border: 1px solid rgba(223, 165, 210, 0.16); border-radius: 1.1rem; box-shadow: inset 0 1px 0 rgba(255,255,255,0.04); }
+    .sub-panel { background: rgba(21, 18, 32, 0.86); border: 1px solid rgba(201, 189, 216, 0.14); border-radius: 1.1rem; box-shadow: inset 0 1px 0 rgba(255,255,255,0.03); }
     .home-tile {
-      background: linear-gradient(155deg, rgba(54, 28, 86, 0.85) 0%, rgba(28, 15, 48, 0.92) 100%);
-      border: 1px solid rgba(231, 196, 119, 0.28);
+      background: linear-gradient(155deg, rgba(38, 32, 56, 0.92) 0%, rgba(23, 19, 36, 0.96) 100%);
+      border: 1px solid rgba(222, 192, 124, 0.22);
       border-radius: 1.2rem; padding: .95rem .6rem;
       display: flex; flex-direction: column; align-items: center; text-align: center; gap: .5rem;
-      box-shadow: 0 8px 20px rgba(10, 5, 20, 0.35), inset 0 1px 0 rgba(248, 240, 232, 0.08);
+      box-shadow: 0 8px 20px rgba(10, 6, 18, 0.35), inset 0 1px 0 rgba(242, 237, 228, 0.06);
       transition: transform .22s cubic-bezier(.22,1,.36,1), border-color .22s, box-shadow .22s;
     }
     .home-tile:hover { transform: translateY(-2px); border-color: #E7C477; box-shadow: 0 12px 26px rgba(99, 58, 145, 0.35); }
@@ -225,9 +226,22 @@
       box-shadow: 0 14px 30px rgba(231,196,119,.45); z-index: 20;
     }
 
-    .pool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; }
-    @media (min-width: 640px) { .pool-grid { grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; } }
-    .pool-tile { aspect-ratio: 2 / 3.1; border-radius: .75rem; position: relative; transition: transform .2s, box-shadow .2s, opacity .25s; animation: tileIn .38s ease both; display:flex; align-items:center; justify-content:center; }
+    .pool-grid {
+      display: flex; flex-direction: row; flex-wrap: nowrap; gap: 9px;
+      overflow-x: auto; overflow-y: hidden;
+      -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity;
+      scrollbar-width: none; -ms-overflow-style: none;
+      padding: 14px 10px;
+    }
+    .pool-grid::-webkit-scrollbar { display: none; }
+    .pool-tile {
+      flex: 0 0 54px; height: 84px; scroll-snap-align: start;
+      border-radius: .75rem; position: relative;
+      transition: transform .2s, box-shadow .2s, opacity .25s;
+      animation: tileIn .38s ease both;
+      display:flex; align-items:center; justify-content:center;
+    }
+    @media (min-width: 640px) { .pool-tile { flex: 0 0 62px; height: 96px; } }
     .pool-tile:active:not(:disabled), .mode-btn:active, .spread-btn:active, .topic-card:active { transform: scale(.95); }
     @keyframes tileIn { from { opacity: 0; transform: translateY(12px) scale(.9); } to { opacity: 1; transform: none; } }
     .pool-tile:hover:not(:disabled) { transform: translateY(-6px) scale(1.06); box-shadow: 0 10px 22px rgba(249,168,212,.35); z-index: 5; }
@@ -253,19 +267,6 @@
     @keyframes cardPickLift { 0% { transform: scale(1) translateY(0); } 45% { transform: scale(1.08) translateY(-12px) rotate(-3deg); } 100% { transform: scale(.86) translateY(0); } }
     .pool-tile.picked { animation: cardPickLift .42s cubic-bezier(.22,1,.36,1) both; }
     @media (prefers-reduced-motion: reduce) { .card-inner.is-flipped .card-front, .pool-tile.picked { animation: none; } }
-    .palm-status-card { display:flex; align-items:flex-start; gap:.8rem; padding:.9rem 1rem; border:1px solid rgba(255,255,255,.12); border-radius:1rem; background:rgba(18,15,36,.72); box-shadow:0 8px 24px rgba(0,0,0,.18); animation:fadeUp .28s ease both; }
-    .palm-status-icon { width:2.15rem; height:2.15rem; flex:none; display:grid; place-items:center; border-radius:.75rem; background:rgba(0,0,0,.2); }
-    .palm-status-body { min-width:0; }
-    .palm-status-title { font-size:.75rem; line-height:1.2rem; font-weight:700; }
-    .palm-status-detail { margin-top:.2rem; font-size:.7rem; line-height:1.5; opacity:.9; }
-    .palm-status-info { border-color:rgba(125,211,252,.25); background:rgba(14,116,144,.12); color:#e0f2fe; }
-    .palm-status-info .palm-status-icon { color:#bae6fd; }
-    .palm-status-warn { border-color:rgba(252,211,77,.38); background:rgba(161,98,7,.15); color:#fef3c7; }
-    .palm-status-warn .palm-status-icon { color:#fde68a; }
-    .palm-status-error { border-color:rgba(253,164,175,.38); background:rgba(159,18,57,.14); color:#ffe4e6; }
-    .palm-status-error .palm-status-icon { color:#fecdd3; }
-    .palm-status-good { border-color:rgba(110,231,183,.3); background:rgba(6,95,70,.13); color:#d1fae5; }
-    .palm-status-good .palm-status-icon { color:#a7f3d0; }
     .welcome-note { animation: welcomeNoteFloat 3.8s ease-in-out infinite; background:linear-gradient(120deg,rgba(231,196,119,.13),rgba(249,168,212,.12),rgba(196,181,253,.13)); background-size:200% 200%; }
     .welcome-note-icon { animation: welcomeNotePulse 2s ease-in-out infinite; }
     @keyframes welcomeNoteFloat { 0%,100% { transform:translateY(0); background-position:0% 50%; } 50% { transform:translateY(-3px); background-position:100% 50%; } }
@@ -289,11 +290,14 @@
     .tab-btn { padding: .6rem 1.1rem; border-radius: 9999px; font-size: .82rem; font-weight: 700; color: #d8cef0; border: 1px solid rgba(255,255,255,.12); background: rgba(18,15,36,.6); transition: all .2s; white-space: nowrap; }
     .tab-btn:hover { color: #fef0c7; border-color: rgba(249,168,212,.45); }
     .tab-btn.active { background: linear-gradient(135deg, rgba(244,114,182,.26), rgba(252,211,77,.22)); color: #fef0c7; border-color: #f9a8d4; box-shadow: 0 4px 14px rgba(244,114,182,.18); }
-    .reading-prose p { color: #efeaff; line-height: 1.85; margin-bottom: .85rem; font-size: .98rem; }
+    .reading-prose p { color: #efeaff; line-height: 1.85; margin-bottom: .85rem; font-size: .96rem; }
     .reading-prose strong { color: #fde68a; font-weight: 700; }
     .reading-prose em { color: #f9a8d4; font-style: italic; }
     .reading-prose ul { list-style: none; padding: 0; margin: 0 0 .95rem; }
-    .reading-prose li { position: relative; padding-left: 1.5rem; margin-bottom: .7rem; color: #eae3fc; line-height: 1.78; font-size: .95rem; }
+    .reading-prose li { position: relative; padding-left: 1.5rem; margin-bottom: .7rem; color: #eae3fc; line-height: 1.78; font-size: .94rem; }
+    /* Minimum 12.5px-14px readable text for all interpretations & descriptions */
+    :is(#ai-reading-content, #daily-meaning-box, #horoscope-content-box, #compat-result-box, #naming-selected-detail, #birthchart-result-box, #tea-reading-box, #zodiac-detail-box) .text-xs { font-size: 0.84rem; line-height: 1.65; }
+    :is(#ai-reading-content, #daily-meaning-box, #horoscope-content-box, #compat-result-box, #naming-selected-detail, #birthchart-result-box, #tea-reading-box, #zodiac-detail-box) :is(.text-\[10px\], .text-\[11px\]) { font-size: 0.78rem; line-height: 1.55; }
     .reading-prose li::before { content: "✦"; position: absolute; left: 0; color: #f9a8d4; font-size: .82rem; top: .12rem; }
     .gauge-track { height: .8rem; border-radius: 9999px; background: rgba(255,255,255,.1); overflow: hidden; }
     .gauge-fill { height: 100%; border-radius: inherit; transition: width 1.1s cubic-bezier(.22,1,.36,1); }
@@ -592,8 +596,8 @@
         </div>
 
         <div id="card-pool-container" class="hidden space-y-3">
-          <p id="pool-fan-caption" class="text-xs text-purple-200/80 text-center">Đủ 78 lá bài đã xào &amp; bày ra — chạm chọn lá thu hút bạn nhất.</p>
-          <div id="card-pool-grid" class="pool-grid max-h-[430px] overflow-y-auto p-3.5 sub-panel"></div>
+          <p id="pool-fan-caption" class="text-xs text-blush-200/90 text-center"><i class="fa-solid fa-arrows-left-right mr-1.5 text-gold-300"></i>Vuốt trái / phải để xem đủ 78 lá bài — chạm chọn lá thu hút bạn nhất.</p>
+          <div id="card-pool-grid" class="pool-grid sub-panel"></div>
         </div>
       </section>
 
@@ -724,7 +728,7 @@
           </div>
           <div id="tea-pool-container" class="hidden space-y-2.5">
             <p class="text-xs text-blush-200/75 text-center">Chạm vào các lá Bài Trà úp mặt để bốc chọn.</p>
-            <div id="tea-pool-grid" class="pool-grid max-h-[360px] overflow-y-auto p-3 sub-panel"></div>
+            <div id="tea-pool-grid" class="pool-grid sub-panel"></div>
           </div>
         </div>
 
@@ -815,7 +819,7 @@
       </section>
 
       <!-- G. ĐẶT TÊN THEO THẦN SỐ HỌC -->
-      <section id="view-naming" class="app-view hidden space-y-5 fade-up">
+      <section id="view-naming" class="app-view hidden space-y-5 fade-up pb-12">
         <div class="glass-panel rounded-3xl p-5 space-y-4">
           <div class="text-center space-y-1">
             <h3 class="font-display text-xl text-gold-200 font-bold">Đặt Tên &amp; Phân Tích Thần Số Học</h3>
@@ -844,7 +848,7 @@
       </section>
 
       <!-- H. GIẢI MÃ BẢN ĐỒ THẦN SỐ HỌC -->
-      <section id="view-birthchart" class="app-view hidden space-y-5 fade-up">
+      <section id="view-birthchart" class="app-view hidden space-y-5 fade-up pb-12">
         <div class="glass-panel rounded-3xl p-5 space-y-5">
           <div class="text-center space-y-2">
             <div id="birth-mandala-box"></div>
@@ -865,63 +869,8 @@
         </div>
       </section>
 
-      <!-- KHÁM PHÁ (Thư Viện Bách Khoa: Tarot, Bài Trà, Thần Số Học, Hoàng Đạo + AI Oracle) -->
-      <section id="view-explore" class="app-view hidden space-y-5 fade-up">
-        <div class="glass-panel rounded-3xl p-5 sm:p-7 space-y-5">
-          <div class="text-center space-y-2">
-            <div class="mx-auto w-12 h-12 rounded-2xl bg-gold-300/10 border border-gold-300/25 flex items-center justify-center text-gold-300 text-xl"><i class="fa-solid fa-hand"></i></div>
-            <h3 class="font-display text-2xl text-gold-200 font-bold">Xem chỉ tay</h3>
-            <p class="text-sm text-purple-100/75 max-w-lg mx-auto">Chụp hoặc chọn ảnh lòng bàn tay. Mô hình có sẵn tìm bàn tay; bộ dò ảnh thử nghiệm đánh dấu những đường nét tương phản ngay trên thiết bị.</p>
-          </div>
-          <div class="sub-panel rounded-2xl p-4 space-y-3">
-            <label class="block"><span class="text-xs font-semibold text-gold-200 block mb-1.5">Ảnh lòng bàn tay</span><input id="palm-image-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" capture="environment" onchange="PALM_READER.loadImage(this.files && this.files[0])" class="block w-full text-xs text-purple-100 file:mr-3 file:rounded-full file:border-0 file:bg-gold-300 file:px-4 file:py-2 file:text-xs file:font-bold file:text-void"></label>
-            <p class="text-[11px] text-purple-200/65 leading-relaxed">Ảnh rõ, đủ sáng, chụp thẳng từ trên xuống; mở rộng các ngón tay và để trọn lòng bàn tay trong khung. Chỉ chụp một bàn tay.</p>
-          </div>
-          <div id="palm-preview-wrap" class="hidden relative overflow-hidden rounded-2xl border border-gold-300/25 bg-void/80"><canvas id="palm-preview" class="block w-full h-auto"></canvas></div>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <button id="palm-analyze-btn" type="button" onclick="PALM_READER.analyze()" disabled class="w-full sm:flex-1 rounded-full bg-gold-300 px-5 py-3 text-sm font-bold text-void disabled:opacity-40 disabled:cursor-not-allowed"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Nhận diện &amp; luận giải</button>
-            <button id="palm-clear-btn" type="button" onclick="PALM_READER.chooseAnother()" class="hidden rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-purple-100 hover:border-gold-300/50 hover:text-gold-200 transition"><i class="fa-solid fa-image mr-2"></i>Chọn ảnh khác</button>
-          </div>
-          <div id="palm-status" role="status" aria-live="polite" class="hidden rounded-2xl border border-white/10 bg-void/65 p-3 text-xs leading-relaxed text-purple-100/85"></div>
-          <div id="palm-result" class="hidden space-y-4"></div>
-          <p class="text-[10px] text-center text-purple-200/55">Ảnh được xử lý trong trình duyệt, không tải lên máy chủ. Lần đầu cần Internet để tải MediaPipe; thư viện có thể gửi thống kê kỹ thuật sử dụng. Luận giải chỉ mang tính giải trí, không dự đoán chắc chắn tính cách, sức khỏe hay tương lai.</p>
-        </div>
-        <div class="hidden">
-        <div class="glass-panel rounded-3xl p-5 space-y-4">
-          <div>
-            <h3 class="font-display text-xl text-gold-200 font-bold">Thư Viện Khám Phá Huyền Học</h3>
-            <p class="text-xs text-blush-200/75">Tra cứu ý nghĩa 78 lá Tarot, 30 Bài Trà Đạo, các con số Thần Số Học và 12 Cung Hoàng Đạo</p>
-          </div>
-          <div class="flex flex-wrap gap-1.5" id="explore-cat-tabs">
-            <button type="button" onclick="setExploreTab('tarot')" data-etab="tarot" class="chip on">Tarot (78)</button>
-            <button type="button" onclick="setExploreTab('tea')" data-etab="tea" class="chip">Bài Trà (30)</button>
-            <button type="button" onclick="setExploreTab('numbers')" data-etab="numbers" class="chip">Thần Số Học</button>
-            <button type="button" onclick="setExploreTab('zodiac')" data-etab="zodiac" class="chip">Cung Hoàng Đạo</button>
-          </div>
-          <input type="text" id="explore-search" oninput="renderExploreEncyclopedia()" placeholder="Tìm kiếm lá bài, biểu tượng, con số hoặc cung hoàng đạo..." class="w-full rounded-full bg-void/85 border border-gold-300/25 px-4 py-2.5 text-sm text-gold-200 placeholder-blush-200/45 focus:border-gold-300 focus:outline-none">
-          <div id="explore-list" class="space-y-3 max-h-[28rem] overflow-y-auto pr-1"></div>
-        </div>
-
-        <details class="glass-panel rounded-3xl p-5 space-y-3">
-          <summary class="cursor-pointer flex items-center gap-3 list-none">
-            <div id="oracle-cat-avatar" class="shrink-0"></div>
-            <div class="flex-1">
-              <h4 class="font-display text-base text-gold-200 font-bold">Hỏi nhanh AI Oracle</h4>
-              <p class="text-xs text-blush-200/75">Chạm để mở khung hỏi đáp cùng Mystic Cat</p>
-            </div>
-            <i class="fa-solid fa-chevron-down text-gold-300 text-xs"></i>
-          </summary>
-          <div class="pt-3 border-t border-white/10 space-y-3">
-            <div id="oracle-chips" class="flex flex-wrap gap-1.5"></div>
-            <div id="oracle-chat-log" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
-            <form onsubmit="sendStandaloneOracle(event)" class="flex gap-2">
-              <input type="text" id="oracle-input" autocomplete="off" placeholder="Hỏi Mystic Cat về lá bài hoặc cung hoàng đạo..." class="flex-1 rounded-full bg-void/85 border border-gold-300/30 px-4 py-2 text-sm text-gold-200 focus:outline-none">
-              <button type="submit" class="px-4 py-2 rounded-full bg-gold-300 text-void font-bold text-sm shrink-0"><i class="fa-solid fa-paper-plane"></i></button>
-            </form>
-          </div>
-        </details>
-        </div>
-      </section>
+      <!-- Phát hiện -->
+      <section id="view-explore" class="app-view hidden space-y-5 fade-up"></section>
 
       <!-- LỊCH SỬ -->
       <section id="view-history" class="app-view hidden space-y-4 fade-up">
@@ -964,30 +913,32 @@
       </section>
     </main>
 
+    <div id="numerology-switch-wrap" class="hidden fixed inset-x-0 z-50 flex justify-center px-4 pointer-events-none numerology-switch-bubble">
+      <button type="button" id="numerology-switch-bubble" onclick="toggleNumerologyView()" class="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold-300 via-amber-200 to-pink-200 px-4 py-2 text-xs font-bold text-void shadow-[0_4px_18px_rgba(231,196,119,0.42)] hover:brightness-105 transition">
+        <i id="numerology-switch-icon" class="fa-solid fa-signature"></i>
+        <span id="numerology-switch-label">Đặt tên</span>
+      </button>
+    </div>
+
     <!-- 4-Tab Mobile Bottom Navigation -->
     <nav class="fixed bottom-0 inset-x-0 z-40 bg-void/95 backdrop-blur-md border-t border-gold-300/20 flex items-center px-2 pb-[env(safe-area-inset-bottom)]" aria-label="Điều hướng chính">
       <button type="button" onclick="switchView('home')" data-view="home" class="mnav-btn active">
         <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" stroke-linejoin="round"/></svg>
         <span>Trang chủ</span>
       </button>
-      <button type="button" onclick="switchView('history')" data-view="history" class="mnav-btn">
-        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2" stroke-linecap="round"/></svg>
-        <span>Lịch sử</span>
+      <button type="button" onclick="switchView('birthchart')" data-view="numerology" class="mnav-btn">
+        <i class="fa-solid fa-compass-drafting text-lg leading-5"></i>
+        <span>Thần số học</span>
       </button>
       <button type="button" onclick="switchView('explore')" data-view="explore" class="mnav-btn">
-        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11V5a1.5 1.5 0 0 1 3 0v5-6a1.5 1.5 0 0 1 3 0v6-4a1.5 1.5 0 0 1 3 0v6-2a1.5 1.5 0 0 1 3 0v5c0 5-2.5 8-7 8h-1c-2 0-3.5-.8-4.7-2.4L4 15a1.5 1.5 0 0 1 2.3-1.9L8 15z"/></svg>
-        <span>Chỉ tay</span>
+        <i class="fa-solid fa-heart text-lg leading-5"></i>
+        <span>Phát hiện</span>
       </button>
       <button type="button" onclick="switchView('profile')" data-view="profile" class="mnav-btn">
         <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6" stroke-linecap="round"/></svg>
         <span>Cá nhân</span>
       </button>
     </nav>
-
-    <footer class="border-t border-white/10 bg-void/90 py-5 px-4 text-center text-xs text-purple-200/60 space-y-1">
-      <p><strong class="text-gold-200">Huyền Học Các</strong> — Luận giải bởi <strong class="text-pink-300">Chu Tuấn Anh</strong> • Tarot 78 Lá • Bài Trà Đạo • Tử Vi Ngũ Hành</p>
-      <p>Xử lý cục bộ ngay trên trình duyệt, mang tính chiêm nghiệm & định hướng tích cực.</p>
-    </footer>
   </div>
 
   <!-- Card Detail Modal -->
@@ -1598,13 +1549,12 @@
     }
     function getQuestion() { return $('user-question').value.trim(); }
     function renderDeckShuffleHTML(backCls, phase) {
+      const catArt = window.MYSTIC_ART && MYSTIC_ART.getCatCardBackSVG ? MYSTIC_ART.getCatCardBackSVG(false) : '<img src="./assets/mystic-cat-mascot.svg" alt="Mystic Cat" class="w-14 h-14 object-contain" />';
       if (phase === 'dealing') {
         return `
           <div class="relative w-28 h-44">
             <div class="absolute -inset-6 rounded-full bg-gold-300/25 blur-2xl"></div>
-            <div class="absolute inset-0 rounded-2xl ${backCls} deck-thick opacity-90 flex flex-col items-center justify-center gap-1.5">
-              <img src="./assets/mystic-cat-mascot.svg" alt="Mystic Cat" class="w-12 h-12 object-contain" />
-            </div>
+            <div class="absolute inset-0 rounded-2xl ${backCls} deck-thick opacity-90 p-1 overflow-hidden">${catArt}</div>
             <div class="absolute inset-0 rounded-2xl ${backCls} dl-1"></div>
             <div class="absolute inset-0 rounded-2xl ${backCls} dl-2"></div>
             <div class="absolute inset-0 rounded-2xl ${backCls} dl-3"></div>
@@ -1616,10 +1566,7 @@
         return `
           <div class="relative w-28 h-44">
             <div class="absolute -inset-5 rounded-3xl bg-gold-300/20 blur-xl animate-pulse"></div>
-            <div class="absolute inset-0 rounded-2xl ${backCls} deck-thick flex flex-col items-center justify-center gap-2">
-              <img src="./assets/mystic-cat-mascot.svg" alt="Mystic Cat" class="w-14 h-14 object-contain" />
-              <span class="text-[10px] text-gold-300 font-bold tracking-widest">✦ ✧ ✦</span>
-            </div>
+            <div class="absolute inset-0 rounded-2xl ${backCls} deck-thick p-1 overflow-hidden">${catArt}</div>
           </div>`;
       }
       return `
@@ -1630,16 +1577,17 @@
           <div class="absolute inset-0 rounded-2xl ${backCls} rf-flick-l"></div>
           <div class="absolute inset-0 rounded-2xl ${backCls} rf-flick-r"></div>
           <div class="absolute inset-0 rounded-2xl ${backCls} rf-flick-l2"></div>
-          <div class="absolute inset-0 rounded-2xl ${backCls} rf-flick-r2 flex flex-col items-center justify-center gap-1.5 shadow-2xl">
-            <img src="./assets/mystic-cat-mascot.svg" alt="Mystic Cat" class="w-12 h-12 object-contain" />
-            <span class="text-[10px] text-gold-300 font-bold tracking-widest">✦ ✧ ✦</span>
-          </div>
+          <div class="absolute inset-0 rounded-2xl ${backCls} rf-flick-r2 p-1 overflow-hidden shadow-2xl">${catArt}</div>
         </div>`;
     }
     function renderFullDeckFanHTML(total, backCls, iconCls, clickHandlerName, idPrefix) {
+      const isTea = backCls.includes('tealeaf');
+      const miniBack = !isTea && window.MYSTIC_ART && MYSTIC_ART.getCatCardBackSVG
+        ? MYSTIC_ART.getCatCardBackSVG(true)
+        : `<i class="fa-solid ${iconCls} text-[11px]"></i>`;
       return Array.from({ length: total }, (_, i) => {
         const delay = Math.min(i * 11, 560);
-        return `<button type="button" id="${idPrefix}-${i}" onclick="${clickHandlerName}(${i})" aria-label="Chọn lá bài số ${i + 1}" style="animation-delay:${delay}ms" class="pool-tile ${backCls}"><i class="fa-solid ${iconCls} text-[11px]"></i></button>`;
+        return `<button type="button" id="${idPrefix}-${i}" onclick="${clickHandlerName}(${i})" aria-label="Chọn lá bài số ${i + 1}" style="animation-delay:${delay}ms" class="pool-tile ${backCls} p-0.5 overflow-hidden">${miniBack}</button>`;
       }).join('');
     }
     let tarotRitualTimers = [];
@@ -1709,7 +1657,7 @@
         $('auto-pick-btn').classList.remove('hidden');
         $('picking-phase-label').textContent = `Bước 3/3 • Đủ ${state.pool.length} lá đã bày ra`;
         $('picking-instruction').textContent = `Chạm chọn ${state.spreadCount} lá bài thu hút bạn nhất`;
-        if ($('pool-fan-caption')) $('pool-fan-caption').textContent = `Đủ ${state.pool.length} lá bài đã xào & bày ra — chạm vào lá thu hút bạn nhất.`;
+        if ($('pool-fan-caption')) $('pool-fan-caption').innerHTML = `<i class="fa-solid fa-arrows-left-right mr-1.5 text-gold-300"></i>Vuốt trái / phải qua đủ ${state.pool.length} lá bài — chạm chọn lá thu hút bạn nhất.`;
         renderFaceDownPool(); renderSlots();
       }, 2280));
     }
@@ -1794,15 +1742,19 @@
           </div>
           <div class="perspective-1000 w-full aspect-[2/3.35] cursor-pointer group mystic-card-glow rounded-2xl" role="button" tabindex="0" aria-label="Lật lá bài vị trí ${idx + 1}" onclick="toggleFlipMainCard(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFlipMainCard(${idx});}">
             <div id="main-card-inner-${idx}" class="card-inner ${item.flipped ? 'is-flipped' : ''}">
-              <div class="card-face card-back ${getDeckBackClass()} flex items-center justify-center p-3 text-center">
+              <div class="card-face card-back ${getDeckBackClass()} flex items-center justify-center p-1.5 text-center relative">
+                ${isTea ? `
                 <div class="w-full h-full border border-white/25 rounded-xl flex flex-col items-center justify-center gap-2 p-2 bg-black/20 relative overflow-hidden">
                   <span class="text-[10px] text-gold-200/70 tracking-widest">✦ ☽ ✦</span>
                   <div class="w-12 h-12 rounded-full bg-pink-400/20 border border-pink-300/50 flex items-center justify-center group-hover:scale-110 transition shadow-[0_0_14px_rgba(249,168,212,0.25)]">
-                    <i class="fa-solid ${isTea ? 'fa-mug-hot text-amber-300' : 'fa-cat text-gold-200'} text-lg"></i>
+                    <i class="fa-solid fa-mug-hot text-amber-300 text-lg"></i>
                   </div>
                   <span class="font-display text-[11px] text-gold-200 font-bold">Chạm để lật</span>
-                  <span class="text-[9px] text-pink-200/65">🐾 Huyền Học Các</span>
-                </div>
+                </div>` : `
+                <div class="w-full h-full relative rounded-xl overflow-hidden bg-black/20">
+                  ${window.MYSTIC_ART && MYSTIC_ART.getCatCardBackSVG ? MYSTIC_ART.getCatCardBackSVG(false) : ''}
+                  <span class="absolute bottom-2 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-void/85 border border-gold-300/45 font-display text-[10px] text-gold-200 font-bold whitespace-nowrap">Chạm để lật</span>
+                </div>`}
               </div>
               <div class="card-face card-front bg-void ${frontBorder} border-2 p-1.5 flex flex-col justify-between">
                 <div class="flex items-center justify-between px-1 pb-1 gap-1">
@@ -2686,7 +2638,7 @@
       naming: { title: 'Đặt Tên Thần Số Học', icon: 'fa-signature' },
       birthchart: { title: 'Giải Mã Bản Đồ Thần Số Học', icon: 'fa-compass' },
       history: { title: 'Lịch Sử', icon: 'fa-clock-rotate-left' },
-      explore: { title: 'Xem Chỉ Tay', icon: 'fa-hand' },
+      explore: { title: 'Phát hiện', icon: 'fa-heart' },
       profile: { title: 'Cá Nhân', icon: 'fa-user' }
     };
 
@@ -2696,7 +2648,7 @@
     function switchView(view) {
       activeView = view;
       document.querySelectorAll('.app-view').forEach(el => el.classList.toggle('hidden', el.id !== 'view-' + view));
-      const navTab = ['home', 'history', 'explore', 'profile'].includes(view) ? view : 'home';
+      const navTab = ['birthchart', 'naming'].includes(view) ? 'numerology' : (['home', 'history', 'explore', 'profile'].includes(view) ? view : 'home');
       document.querySelectorAll('.mnav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === navTab));
       const isHome = view === 'home';
       if ($('topbar-home')) $('topbar-home').classList.toggle('hidden', !isHome);
@@ -2708,6 +2660,7 @@
       const stepper = $('tarot-stepper');
       if (stepper) stepper.classList.toggle('hidden', view !== 'tarot');
       if ($('navbar-zodiac-bubble')) $('navbar-zodiac-bubble').classList.toggle('hidden', view !== 'zodiac');
+      updateNumerologySwitchBubble(view);
       if ($('subscreen-lib-btn')) $('subscreen-lib-btn').classList.toggle('hidden', view === 'zodiac');
       const backButton = $('subscreen-back-btn');
       if (backButton) backButton.classList.toggle('hidden', ['explore', 'history', 'profile'].includes(view));
@@ -2722,9 +2675,22 @@
       if (view === 'naming') renderNamingView();
       if (view === 'birthchart') renderBirthChartView();
       if (view === 'history') renderFullHistoryView();
-      if (view === 'explore') PALM_READER.init();
       if (view === 'profile') renderProfileView();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateNumerologySwitchBubble(view) {
+      const wrap = $('numerology-switch-wrap');
+      const label = $('numerology-switch-label');
+      const icon = $('numerology-switch-icon');
+      const isBirthChart = view === 'birthchart';
+      if (wrap) wrap.classList.toggle('hidden', !isBirthChart && view !== 'naming');
+      if (label) label.textContent = isBirthChart ? 'Đặt tên' : 'Bản đồ';
+      if (icon) icon.className = `fa-solid ${isBirthChart ? 'fa-signature' : 'fa-compass'}`;
+    }
+
+    function toggleNumerologyView() {
+      switchView(activeView === 'birthchart' ? 'naming' : 'birthchart');
     }
 
     function updateDailyStreak() {
@@ -2814,6 +2780,12 @@
       }, 2280));
     }
     function pickDailyFanCard(index) {
+      const chosen = (dailyPool && dailyPool[index]) || FULL_TAROT_DECK[index % FULL_TAROT_DECK.length];
+      if (chosen) {
+        const today = new Date().toISOString().slice(0, 10);
+        const updated = { date: today, cardId: chosen.id, isReversed: Math.random() < 0.28 };
+        try { localStorage.setItem(DKEY, JSON.stringify(updated)); } catch (e) {}
+      }
       dailyFlipped = true;
       dailyRitualPhase = 'revealed';
       renderDailyView();
@@ -2830,10 +2802,10 @@
             <div class="flex flex-col items-center gap-3">
               <div class="perspective-1000 w-44 aspect-[2/3.15] cursor-pointer deck-float-in" onclick="toggleDailyFlip()">
                 <div class="card-inner ${dailyFlipped ? 'is-flipped' : ''}">
-                  <div class="card-face card-back ${backCls} flex items-center justify-center p-3 text-center">
-                    <div class="w-full h-full border border-gold-300/40 rounded-xl flex flex-col items-center justify-center gap-2 bg-void/40">
-                      <img src="./assets/mystic-cat-mascot.svg" alt="Mystic Cat" class="w-14 h-14 object-contain" />
-                      <span class="font-display text-xs text-gold-200 font-bold">Chạm để lật lá hôm nay</span>
+                  <div class="card-face card-back ${backCls} flex items-center justify-center p-1.5 text-center relative">
+                    <div class="w-full h-full relative rounded-xl overflow-hidden bg-void/30">
+                      ${window.MYSTIC_ART && MYSTIC_ART.getCatCardBackSVG ? MYSTIC_ART.getCatCardBackSVG(false) : '<img src="./assets/mystic-cat-mascot.svg" alt="Mystic Cat" class="w-14 h-14 object-contain" />'}
+                      <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-void/85 border border-gold-300/45 font-display text-[11px] text-gold-200 font-bold whitespace-nowrap">Chạm để lật</span>
                     </div>
                   </div>
                   <div class="card-face card-front bg-void border-2 border-gold-300/70 p-2 flex flex-col">
@@ -2863,9 +2835,9 @@
           const fanHtml = renderFullDeckFanHTML(total, backCls, 'fa-cat text-gold-200/80', 'pickDailyFanCard', 'daily-pool-card');
           $('daily-card-stage').innerHTML = `
             <div class="w-full flex flex-col items-center gap-2.5">
-              <div class="text-xs text-gold-300 font-semibold">Đủ ${total} lá Tarot đã xào &amp; bày ra — Chạm chọn 1 lá hôm nay</div>
-              <div class="w-full pool-grid max-h-[420px] overflow-y-auto p-3.5 sub-panel">${fanHtml}</div>
-              <button type="button" onclick="startDailyRitual(true)" class="px-4 py-1.5 rounded-full bg-void/70 border border-gold-300/25 text-[11px] text-blush-200/85 hover:text-gold-200 transition"><i class="fa-solid fa-rotate mr-1"></i>Xào lại cả bộ</button>
+              <div class="text-xs text-gold-300 font-semibold text-center"><i class="fa-solid fa-arrows-left-right mr-1.5"></i>Vuốt trái / phải qua đủ ${total} lá Tarot — Chạm chọn 1 lá hôm nay</div>
+              <div class="w-full pool-grid sub-panel">${fanHtml}</div>
+              <button type="button" onclick="startDailyRitual(true)" class="px-4 py-1.5 rounded-full bg-void/70 border border-gold-300/25 text-xs text-blush-200/85 hover:text-gold-200 transition"><i class="fa-solid fa-rotate mr-1"></i>Xào lại cả bộ</button>
             </div>`;
         }
       }

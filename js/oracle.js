@@ -383,15 +383,37 @@
     const sign = signs.find(z => z.id === signId) || signs[0];
     const now = new Date();
     const y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+    const hr = now.getHours(), min = now.getMinutes();
+    const weekdays = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
+    const weekday = weekdays[now.getDay()];
+
+    const chiHours = [
+      { name: 'Giờ Tý (23h–1h)', el: 'Thủy' },
+      { name: 'Giờ Sửu (1h–3h)', el: 'Thổ' },
+      { name: 'Giờ Dần (3h–5h)', el: 'Mộc' },
+      { name: 'Giờ Mão (5h–7h)', el: 'Mộc' },
+      { name: 'Giờ Thìn (7h–9h)', el: 'Thổ' },
+      { name: 'Giờ Tỵ (9h–11h)', el: 'Hỏa' },
+      { name: 'Giờ Ngọ (11h–13h)', el: 'Hỏa' },
+      { name: 'Giờ Mùi (13h–15h)', el: 'Thổ' },
+      { name: 'Giờ Thân (15h–17h)', el: 'Kim' },
+      { name: 'Giờ Dậu (17h–19h)', el: 'Kim' },
+      { name: 'Giờ Tuất (19h–21h)', el: 'Thổ' },
+      { name: 'Giờ Hợi (21h–23h)', el: 'Thủy' }
+    ];
+    const chiIdx = Math.floor(((hr + 1) % 24) / 2);
+    const curChiHour = chiHours[chiIdx];
+    const timeOfDay = hr < 5 ? 'đêm khuya' : hr < 11 ? 'buổi sáng' : hr < 13 ? 'buổi trưa' : hr < 18 ? 'buổi chiều' : hr < 22 ? 'buổi tối' : 'đêm muộn';
+    const timeStr = `${String(hr).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
 
     const startOfYear = new Date(y, 0, 1);
     const weekNum = Math.ceil((((now - startOfYear) / 86400000) + startOfYear.getDay() + 1) / 7);
-    const timeKey = period === 'month' ? `${y}-${m}` : period === 'week' ? `${y}-W${weekNum}` : `${y}-${m}-${d}`;
+    const timeKey = period === 'month' ? `${y}-${m}` : period === 'week' ? `${y}-W${weekNum}` : `${y}-${m}-${d}-${chiIdx}`;
     const periodLabel = period === 'month'
       ? `Tháng ${String(m).padStart(2, '0')}/${y}`
       : period === 'week'
-        ? `Tuần ${weekNum} (${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')})`
-        : `Hôm nay (${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y})`;
+        ? `Tuần ${weekNum} (${weekday}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')})`
+        : `${weekday}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y} • ${timeStr} (${curChiHour.name})`;
 
     const seedStr = `${sign.id}|${timeKey}|${refreshNonce}`;
     let h = 2166136261;
@@ -404,9 +426,9 @@
 
     const openings = {
       today: [
-        `Hôm nay ${sign.name} có xu hướng thận trọng và quan sát kỹ hơn thường lệ. Nếu có lúc bạn hơi chần chừ trước kế hoạch đã ấp ủ vài ngày trước, đừng quá khắt khe với mình — chỉ cần tin vào trực giác và bước từng bước chắc chắn.`,
-        `Năng lượng từ ${sign.ruler} mang lại cho ${sign.name} một ngày khá sáng rõ về cảm nhận. Những điều tưởng như nhỏ nhặt hôm nay lại chứa manh mối giúp bạn tháo gỡ một băn khoăn kéo dài.`,
-        `Hôm nay là nhịp để ${sign.name} giữ sự điềm tĩnh giữa nhiều luồng thông tin. Khi bạn không chạy theo sự vội vã của người khác, vào cuối ngày rất dễ đón nhận một tin vui về tài chính hoặc công việc.`
+        `Vào ${timeOfDay} ${weekday} (${timeStr}, ${curChiHour.name} hành ${curChiHour.el}), ${sign.name} có xu hướng quan sát kỹ và cân nhắc thận trọng hơn. Nếu bạn còn chần chừ trước kế hoạch đã ấp ủ vài ngày trước, đừng quá lo — chỉ cần tin vào trực giác và bước từng bước chắc chắn.`,
+        `Tại thời điểm ${timeStr} hôm nay (${weekday} ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}), năng lượng từ ${sign.ruler} kết hợp cùng ${curChiHour.name} mang lại cho ${sign.name} sự sáng rõ về cảm nhận. Những chi tiết nhỏ trong ${timeOfDay} này có thể chứa manh mối giúp bạn tháo gỡ băn khoăn kéo dài.`,
+        `Hôm nay (${weekday}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}) lúc ${timeStr} (${curChiHour.name}), nhịp năng lượng khuyên ${sign.name} giữ sự điềm tĩnh giữa nhiều luồng thông tin. Khi không chạy theo sự vội vã bên ngoài, cuối ngày bạn rất dễ đón tin vui về tài chính hoặc công việc.`
       ],
       week: [
         `Tuần này mở ra một nhịp chuyển nhẹ nhàng nhưng rõ nét cho ${sign.name}. Nửa đầu tuần thích hợp để sắp xếp lại ưu tiên và hoàn tất việc còn dang dở; từ giữa tuần trở đi, các cuộc trò chuyện quan trọng sẽ trở nên suôn sẻ hơn.`,
