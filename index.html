@@ -430,12 +430,14 @@
     .summary-modal-card { width:min(100%,34rem); max-height:min(82dvh,44rem); overflow:auto; border:1px solid rgba(231,196,119,.42); border-radius:1.5rem; color:#f8f0e8; background:radial-gradient(ellipse at top right,rgba(135,83,160,.25),transparent 58%),linear-gradient(150deg,#211632,#130f21 72%); box-shadow:0 24px 90px rgba(0,0,0,.62),0 0 35px rgba(222,192,124,.12); animation:summaryCardIn .28s cubic-bezier(.2,.85,.25,1) both; }
     .summary-modal-point { display:flex; gap:.7rem; padding:.8rem .85rem; border:1px solid rgba(255,255,255,.08); border-radius:1rem; background:rgba(9,6,20,.36); font-size:.86rem; line-height:1.65; color:rgba(248,240,232,.92); }
     .date-picker-backdrop { position:fixed; inset:0; z-index:11000; display:flex; align-items:center; justify-content:center; padding:1rem; background:rgba(9,6,20,.76); backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px); }
-    .date-picker-card { width:min(100%,24rem); border:1px solid rgba(231,196,119,.4); border-radius:1.6rem; background:radial-gradient(ellipse at top right,rgba(135,83,160,.24),transparent 58%),linear-gradient(150deg,#211632,#130f21 72%); color:#f8f0e8; box-shadow:0 24px 80px rgba(0,0,0,.58); overflow:hidden; animation:summaryCardIn .25s cubic-bezier(.2,.85,.25,1) both; }
+    .date-picker-card { width:min(100%,26rem); max-height:min(88dvh,48rem); overflow-y:auto; overscroll-behavior:contain; border:1px solid rgba(231,196,119,.4); border-radius:1.6rem; background:radial-gradient(ellipse at top right,rgba(135,83,160,.24),transparent 58%),linear-gradient(150deg,#211632,#130f21 72%); color:#f8f0e8; box-shadow:0 24px 80px rgba(0,0,0,.58); animation:summaryCardIn .25s cubic-bezier(.2,.85,.25,1) both; }
     .date-picker-day { min-height:2.65rem; border-radius:.9rem; font-size:.85rem; font-weight:700; color:#eee4f5; transition:background .15s ease,transform .15s ease; }
     .date-picker-day:hover { background:rgba(231,196,119,.14); }
     .date-picker-day.selected { color:#21152f; background:linear-gradient(135deg,#fff0bd,#e7c477); box-shadow:0 3px 12px rgba(231,196,119,.25); }
     .date-picker-day.today:not(.selected) { border:1px solid rgba(231,196,119,.5); color:#f2d997; }
     .date-picker-select { appearance:none; border:1px solid rgba(231,196,119,.2); border-radius:.7rem; padding:.5rem .65rem; color:#f2e9dd; background:#211632; font-size:.85rem; font-weight:700; }
+    .date-picker-month-option,.date-picker-year-option { min-height:2.8rem; border-radius:.85rem; border:1px solid rgba(231,196,119,.12); color:#eee4f5; font-size:.85rem; font-weight:700; background:rgba(10,7,20,.35); }
+    .date-picker-month-option.selected,.date-picker-year-option.selected { color:#21152f; border-color:rgba(231,196,119,.75); background:linear-gradient(135deg,#fff0bd,#e7c477); }
     @media(max-width:600px) { .date-picker-backdrop { align-items:flex-end; padding:.5rem; } .date-picker-card { border-radius:1.6rem 1.6rem 1rem 1rem; padding-bottom:env(safe-area-inset-bottom); } }
     @keyframes summaryFadeIn { from {opacity:0} to {opacity:1} }
     @keyframes summaryCardIn { from {opacity:0;transform:translateY(14px) scale(.97)} to {opacity:1;transform:translateY(0) scale(1)} }
@@ -598,11 +600,13 @@
             <p class="text-xs sm:text-sm text-blush-200/75">Nhập thông tin ngày giờ sinh để mở bản đồ khám phá vận mệnh.</p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label class="sub-panel p-3 space-y-1.5 text-xs text-gold-200">Ngày sinh dương lịch<input id="tuvi-chart-date" type="date" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2.5 text-sm text-gold-100"></label>
-            <label class="sub-panel p-3 space-y-1.5 text-xs text-gold-200">Giờ sinh<input id="tuvi-chart-time" type="time" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2.5 text-sm text-gold-100"></label>
+            <label class="sub-panel p-3 space-y-1.5 text-xs text-gold-200">Ngày sinh dương lịch<input id="tuvi-chart-date" type="date" onchange="updateTuviSolarPreview()" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2.5 text-sm text-gold-100"></label>
+            <label class="sub-panel p-3 space-y-1.5 text-xs text-gold-200">Giờ sinh<input id="tuvi-chart-time" type="time" onchange="updateTuviSolarPreview()" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2.5 text-sm text-gold-100"></label>
             <label class="sub-panel p-3 space-y-1.5 text-xs text-gold-200">Giới tính khi sinh<select id="tuvi-chart-gender" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2.5 text-sm text-gold-100"><option value="female">Nữ</option><option value="male">Nam</option></select></label>
-            <label class="sub-panel p-3 space-y-1.5 text-xs text-gold-200">Nơi sinh (tùy chọn)<input id="tuvi-chart-place" type="text" maxlength="80" placeholder="Ví dụ: Hà Nội" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2.5 text-sm text-gold-100 placeholder-blush-200/40"></label>
+            <label class="sub-panel p-3 space-y-1.5 text-xs text-gold-200">Tỉnh/thành nơi sinh (Việt Nam)<select id="tuvi-chart-place" onchange="updateTuviSolarPreview()" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2.5 text-sm text-gold-100"></select></label>
           </div>
+          <div id="tuvi-solar-time-preview" class="rounded-xl border border-gold-300/15 bg-void/50 p-3 text-[11px] leading-relaxed text-blush-200/75">Chọn ngày, giờ và tỉnh/thành nơi sinh để xem giờ mặt trời quy đổi.</div>
+          <p class="text-[11px] leading-relaxed text-blush-200/65"><i class="fa-solid fa-circle-info text-gold-300 mr-1"></i>Dùng múi giờ lịch sử của nơi sinh tại Việt Nam và hiệu chỉnh giờ mặt trời theo kinh độ địa phương cùng phương trình thời gian. Tọa độ chọn là trung tâm hành chính tỉnh/thành; nếu nơi sinh xa trung tâm, giờ hiệu chỉnh có thể lệch vài phút.</p>
           <button type="button" onclick="renderTuviChart()" class="w-full rounded-2xl px-5 py-3.5 bg-gradient-to-r from-amber-300 via-gold-300 to-pink-300 text-void font-display font-bold shadow-[0_8px_24px_rgba(222,192,124,.25)]"><i class="fa-solid fa-sparkles mr-2"></i>Lập lá số</button>
           <div id="tuvi-chart-result" class="hidden space-y-4"></div>
         </div>
@@ -1147,6 +1151,8 @@
             </div>
           </div>
         </div>
+
+        <div id="profile-explore-insights"></div>
       </section>
 
       <!-- LẮC QUẺ XIN XĂM -->
@@ -1371,6 +1377,7 @@
     </div>
   </div>
 
+  <script src="./js/iztro.min.js"></script>
   <script>
     // =========================================================================
     // 0. HELPERS
@@ -4474,7 +4481,73 @@
       }
       return insights;
     }
+    const VIETNAM_BIRTH_PLACES = [
+      ['an-giang','An Giang (Rạch Giá)',10.0125,105.0809],['bac-ninh','Bắc Ninh (Bắc Giang)',21.2731,106.1946],['ca-mau','Cà Mau',9.1769,105.1524],['cao-bang','Cao Bằng',22.6657,106.2570],
+      ['can-tho','Cần Thơ',10.0452,105.7469],['dak-lak','Đắk Lắk (Buôn Ma Thuột)',12.6667,108.0382],['da-nang','Đà Nẵng',16.0544,108.2022],['dien-bien','Điện Biên (Điện Biên Phủ)',21.3860,103.0230],
+      ['dong-nai','Đồng Nai (Biên Hòa)',10.9574,106.8426],['dong-thap','Đồng Tháp (Mỹ Tho)',10.3600,106.3600],['gia-lai','Gia Lai (Quy Nhơn)',13.7820,109.2190],['ha-tinh','Hà Tĩnh',18.3428,105.9057],
+      ['ha-noi','Hà Nội',21.0285,105.8542],['hai-phong','Hải Phòng (Thủy Nguyên)',20.8620,106.6830],['hue','Huế',16.4637,107.5909],['hung-yen','Hưng Yên',20.6464,106.0511],
+      ['khanh-hoa','Khánh Hòa (Nha Trang)',12.2388,109.1967],['lai-chau','Lai Châu',22.3864,103.4703],['lam-dong','Lâm Đồng (Đà Lạt)',11.9404,108.4583],['lang-son','Lạng Sơn',21.8537,106.7610],
+      ['lao-cai','Lào Cai (Yên Bái)',21.7050,104.8750],['nghe-an','Nghệ An (Vinh)',18.6796,105.6813],['ninh-binh','Ninh Bình',20.2539,105.9750],['phu-tho','Phú Thọ (Việt Trì)',21.3227,105.4019],
+      ['quang-ngai','Quảng Ngãi',15.1200,108.8040],['quang-ninh','Quảng Ninh (Hạ Long)',20.9510,107.0800],['quang-tri','Quảng Trị (Đồng Hới)',17.4689,106.6223],['son-la','Sơn La',21.3256,103.9188],
+      ['tay-ninh','Tây Ninh',11.3100,106.1000],['thai-nguyen','Thái Nguyên',21.5944,105.8480],['thanh-hoa','Thanh Hóa',19.8067,105.7852],['tuyen-quang','Tuyên Quang',21.8236,105.2142],
+      ['vinh-long','Vĩnh Long',10.2537,105.9722],['ho-chi-minh','TP. Hồ Chí Minh',10.7769,106.7009]
+    ].map(([id,name,lat,lon]) => ({ id,name,lat,lon, timeZone:lat >= 17.5 ? 'Asia/Bangkok' : 'Asia/Ho_Chi_Minh' }));
+    function populateTuviBirthPlaces() {
+      const select = $('tuvi-chart-place');
+      if (!select || select.dataset.ready) return;
+      select.innerHTML = VIETNAM_BIRTH_PLACES.map(place => `<option value="${place.id}">${place.name}</option>`).join('');
+      select.value = 'ho-chi-minh';
+      select.dataset.ready = '1';
+    }
+    function getHistoricalVietnamOffset(dateText,clockText,timeZone) {
+      const [year,month,day]=dateText.split('-').map(Number), [hour,minute]=clockText.split(':').map(Number);
+      const wallTimeUtc=Date.UTC(year,month-1,day,hour,minute);
+      const formatter=new Intl.DateTimeFormat('en-GB',{timeZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+      let instant=wallTimeUtc, offset=0;
+      for(let i=0;i<4;i++){
+        const parts=Object.fromEntries(formatter.formatToParts(new Date(instant)).filter(part=>part.type!=='literal').map(part=>[part.type,Number(part.value)]));
+        const representedUtc=Date.UTC(parts.year,parts.month-1,parts.day,parts.hour,parts.minute);
+        offset=Math.round((representedUtc-Math.floor(instant/60000)*60000)/60000);
+        instant=wallTimeUtc-offset*60000;
+      }
+      return offset;
+    }    function getVietnamSolarTime(dateText, clockText, place) {
+      const [year,month,day] = dateText.split('-').map(Number);
+      const [hour,minute] = clockText.split(':').map(Number);
+      const dayOfYear = Math.floor((Date.UTC(year,month-1,day)-Date.UTC(year,0,0))/86400000);
+      const localMinutes = hour*60 + minute;
+      const utcOffsetMinutes = getHistoricalVietnamOffset(dateText,clockText,place.timeZone);
+      const gamma = 2*Math.PI/365*(dayOfYear-1+(localMinutes/60-12)/24);
+      const equationOfTime = 229.18*(0.000075+0.001868*Math.cos(gamma)-0.032077*Math.sin(gamma)-0.014615*Math.cos(2*gamma)-0.040849*Math.sin(2*gamma));
+      const longitudeCorrection = 4*(place.lon-15*utcOffsetMinutes/60); // Solar correction from the local civil-time meridian.
+      const correction = longitudeCorrection + equationOfTime;
+      const absoluteSolarMinutes = localMinutes + correction;
+      const dayShift = Math.floor(absoluteSolarMinutes/1440);
+      const minuteOfSolarDay = ((Math.round(absoluteSolarMinutes)%1440)+1440)%1440;
+      const solarDateObj = new Date(Date.UTC(year,month-1,day+dayShift));
+      const solarDate = `${solarDateObj.getUTCFullYear()}-${String(solarDateObj.getUTCMonth()+1).padStart(2,'0')}-${String(solarDateObj.getUTCDate()).padStart(2,'0')}`;
+      const solarHour = Math.floor(minuteOfSolarDay/60), solarMinute = minuteOfSolarDay%60;
+      const timeIndex = Math.floor((minuteOfSolarDay+60)/120); // 0=early Tý ... 11=Hợi, 12=late Tý.
+      return { solarDate, solarHour, solarMinute, timeIndex, correction, equationOfTime, longitudeCorrection, utcOffsetMinutes, minuteOfSolarDay };
+    }
+    function updateTuviSolarPreview() {
+      const preview = $('tuvi-solar-time-preview');
+      const date = $('tuvi-chart-date')?.value || '';
+      const time = $('tuvi-chart-time')?.value || '';
+      const place = VIETNAM_BIRTH_PLACES.find(item => item.id === $('tuvi-chart-place')?.value);
+      if (!preview) return;
+      if (!date || !time || !place) {
+        preview.innerHTML = 'Chọn ngày, giờ và tỉnh/thành nơi sinh để xem giờ mặt trời quy đổi.';
+        return;
+      }
+      const solar = getVietnamSolarTime(date,time,place);
+      const h = solar.solarHour;
+      const branch = h === 23 || h < 1 ? 'Tý' : ['','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'][Math.ceil(h/2)];
+      const signed = `${solar.correction >= 0 ? '+' : '−'}${Math.abs(solar.correction).toFixed(1)} phút`;
+      preview.innerHTML = `<strong class="text-gold-200">Giờ mặt trời biểu kiến: ${String(solar.solarHour).padStart(2,'0')}:${String(solar.solarMinute).padStart(2,'0')} (${branch}${solar.timeIndex === 12 ? ' · Tý muộn' : ''})</strong><br>Giờ đồng hồ ${esc(time)} · hiệu chỉnh ${signed} tại ${esc(place.name)}.`;
+    }
     function initTuviChartView() {
+      populateTuviBirthPlaces();
       const profile = loadProfile();
       const dateInput = $('tuvi-chart-date');
       if (dateInput && !dateInput.value && profile.birth) dateInput.value = profile.birth;
@@ -4484,31 +4557,85 @@
       const date = $('tuvi-chart-date')?.value || '';
       const time = $('tuvi-chart-time')?.value || '';
       const gender = $('tuvi-chart-gender')?.value || 'female';
-      const place = $('tuvi-chart-place')?.value.trim() || '';
+      const place = VIETNAM_BIRTH_PLACES.find(item => item.id === $('tuvi-chart-place')?.value) || VIETNAM_BIRTH_PLACES.find(item => item.id === 'ho-chi-minh');
       const out = $('tuvi-chart-result');
       if (!out) return;
+      if (out.dataset.chartUrl) { URL.revokeObjectURL(out.dataset.chartUrl); delete out.dataset.chartUrl; }
       if (!date) {
-        out.innerHTML = '<div class="sub-panel p-4 text-center text-xs text-blush-200/75">Hãy chọn ngày sinh để xem thông tin nền cho lá số.</div>';
+        out.innerHTML = '<div class="sub-panel p-4 text-center text-xs text-blush-200/75">Hãy nhập ngày và giờ sinh để an lá số 12 cung.</div>';
         out.classList.remove('hidden');
         return;
       }
-      const [year, month, day] = date.split('-').map(Number);
-      const canchi = canChiOf(year);
-      const hourLabel = time ? (() => { const h = Number(time.split(':')[0]); const branchIndex = Math.floor(((h + 1) % 24) / 2); return CHIS[branchIndex]; })() : 'Chưa rõ';
-      const dateLabel = `${String(day).padStart(2,'0')}/${String(month).padStart(2,'0')}/${year}`;
-      const genderLabel = gender === 'male' ? 'Nam' : 'Nữ';
-      out.innerHTML = `
-        <div class="sub-panel p-4 border border-gold-300/30 space-y-3 fade-up">
-          <div class="flex items-center justify-between gap-2"><h4 class="font-display text-lg font-bold text-gold-200">Thông tin lá số</h4><span class="px-2.5 py-1 rounded-full bg-gold-300/10 border border-gold-300/25 text-[11px] text-gold-200">${genderLabel}</span></div>
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <div class="rounded-xl bg-void/65 p-3"><div class="text-blush-200/65">Ngày sinh</div><strong class="text-gold-100">${dateLabel}</strong></div>
-            <div class="rounded-xl bg-void/65 p-3"><div class="text-blush-200/65">Giờ sinh</div><strong class="text-gold-100">${time || 'Chưa cung cấp'}${time ? ` · giờ ${hourLabel}` : ''}</strong></div>
-            <div class="rounded-xl bg-void/65 p-3"><div class="text-blush-200/65">Can Chi năm</div><strong class="text-gold-100">${esc(canchi.label)}</strong></div>
-            <div class="rounded-xl bg-void/65 p-3"><div class="text-blush-200/65">Nạp Âm</div><strong class="text-gold-100">${esc(canchi.napAm)} · ${esc(canchi.menh)}</strong></div>
-          </div>
-          ${place ? `<p class="text-xs text-blush-200/75"><i class="fa-solid fa-location-dot text-gold-300 mr-1"></i>Nơi sinh: ${esc(place)}</p>` : ''}
-          <div class="rounded-xl border border-pink-300/20 bg-mystic/30 p-3 text-xs text-purple-100/85 leading-relaxed"><strong class="text-pink-200">Bước tiếp theo:</strong> Trang Lá Số Tử Vi đã được tạo riêng. Hiện tại trang hiển thị thông tin năm sinh và giờ sinh; phần an sao, xác định âm lịch chính xác và luận giải 12 cung cần được bổ sung để tránh đưa ra lá số sai.</div>
-        </div>`;
+      if (!time) {
+        out.innerHTML = '<div class="sub-panel p-4 text-center text-xs text-blush-200/75">Cần có giờ sinh để an cung và an sao. Nếu chưa rõ giờ, hãy tra lại giấy tờ hoặc hỏi người thân trước khi lập lá số.</div>';
+        out.classList.remove('hidden');
+        return;
+      }
+      if (!window.iztro?.astro?.bySolar) {
+        out.innerHTML = '<div class="sub-panel p-4 text-center text-sm text-pink-100">Không tải được bộ tính lá số. Hãy tải lại trang và thử lại.</div>';
+        out.classList.remove('hidden');
+        return;
+      }
+      try {
+        const [year, month, day] = date.split('-').map(Number);
+        const [hour, minute] = time.split(':').map(Number);
+        const dateObj = new Date(year, month - 1, day);
+        if (dateObj.getFullYear() !== year || dateObj.getMonth() !== month - 1 || dateObj.getDate() !== day) throw new Error('Ngày sinh không hợp lệ.');
+        // Iztro nhận giờ Tý là index 0 (23:00–00:59), Sửu là 1, ... Hợi là 11.
+        const solarInfo = getVietnamSolarTime(date,time,place);
+        const timeIndex = solarInfo.timeIndex;
+        const genderLabel = gender === 'male' ? 'Nam' : 'Nữ';
+
+        const chart = window.iztro.astro.bySolar(solarInfo.solarDate, timeIndex, gender === 'male' ? '男' : '女', true, 'vi-VN');
+        const palaces = chart.palaces || [];
+        const palaceTopics = {
+          'Mệnh':'Khí chất, cách phản ứng và hướng phát triển bản thân.', 'Phụ Mẫu':'Nền tảng gia đình, sự nâng đỡ và cách tương tác với bề trên.',
+          'Phúc Đức':'Đời sống tinh thần, cảm nhận an yên và nền nếp gia tộc.', 'Điền Trạch':'Không gian sống, nhà cửa và cảm thức về sự ổn định.',
+          'Quan Lộc':'Cách theo đuổi công việc, trách nhiệm và con đường nghề nghiệp.', 'Nô Bộc':'Bạn bè, đồng nghiệp, cộng sự và mạng lưới hỗ trợ.',
+          'Thiên Di':'Trải nghiệm khi bước ra môi trường bên ngoài và thích nghi thay đổi.', 'Tật Ách':'Thói quen chăm sóc thân tâm; không dùng cung này để chẩn đoán bệnh.',
+          'Tài Bạch':'Thái độ với nguồn lực, thu chi và cách tạo giá trị.', 'Tử Nữ':'Sự sáng tạo, dự án nuôi dưỡng và mối quan hệ với thế hệ sau.',
+          'Phu Thê':'Cách xây dựng quan hệ gắn bó, đối thoại và đồng hành.', 'Huynh Đệ':'Anh chị em, người ngang hàng và cách chia sẻ nguồn lực.'
+        };
+        const starMeanings = {
+          'Tử Vi':'tổ chức, trách nhiệm và khả năng quy tụ', 'Thiên Cơ':'tư duy, tính toán và sự linh hoạt', 'Thái Dương':'chủ động, biểu đạt và khuynh hướng hướng ngoại',
+          'Vũ Khúc':'tính thực tế, kỷ luật và quản lý nguồn lực', 'Thiên Đồng':'sự thích nghi, hòa hợp và nhu cầu an ổn', 'Liêm Trinh':'nguyên tắc, ranh giới và sức hút cá nhân',
+          'Thiên Phủ':'tích lũy, gìn giữ và năng lực điều phối', 'Thái Âm':'chiều sâu cảm xúc, quan sát và sự chăm chút', 'Tham Lang':'ham học hỏi, giao tiếp và trải nghiệm đa dạng',
+          'Cự Môn':'ngôn ngữ, phản biện và nhu cầu làm rõ thông tin', 'Thiên Tướng':'hợp tác, hỗ trợ và tinh thần trách nhiệm', 'Thiên Lương':'cố vấn, chuẩn mực và sự chín chắn',
+          'Thất Sát':'quyết đoán, tự chủ và khả năng xử lý áp lực', 'Phá Quân':'đổi mới, tái cấu trúc và nhu cầu thử cách làm khác'
+        };
+        const mutagenMeanings = { 'Lộc':'cơ hội, nguồn lực và sự mở rộng', 'Quyền':'quyền chủ động, trách nhiệm và sức ảnh hưởng', 'Khoa':'học hỏi, danh tiếng và cách giải quyết ôn hòa', 'Kỵ':'điểm cần rà soát kỹ, tránh vội vàng hoặc cố chấp' };
+        const escapeXml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+        const branchPositions = { 'Tỵ':[0,0], 'Ngọ':[1,0], 'Mùi':[2,0], 'Thân':[3,0], 'Dậu':[3,1], 'Tuất':[3,2], 'Hợi':[3,3], 'Tý':[2,3], 'Sửu':[1,3], 'Dần':[0,3], 'Mão':[0,2], 'Thìn':[0,1] };
+        const byBranch = Object.fromEntries(palaces.map(p => [p.earthlyBranch, p]));
+        const cellW = 250, cellH = 250;
+        const svgCells = Object.entries(branchPositions).map(([branch, [col,row]]) => {
+          const p = byBranch[branch]; if (!p) return '';
+          const x = col * cellW, y = row * cellH;
+          const major = p.majorStars.map(s => `${s.name}${s.mutagen ? ` ${s.mutagen}` : ''}`).join(' · ') || 'Vô chính diệu';
+          const minor = p.minorStars.slice(0,4).map(s => s.name).join(' · ');
+          const badge = [p.isBodyPalace ? 'THÂN' : '', p.isOriginalPalace ? 'LAI NHÂN' : ''].filter(Boolean).join(' · ');
+          return `<g><rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" rx="8" fill="${p.name === 'Mệnh' ? '#342644' : '#191425'}" stroke="${p.name === 'Mệnh' ? '#e7c979' : '#594662'}" stroke-width="2"/><text x="${x+14}" y="${y+27}" fill="#f3d98d" font-size="20" font-weight="700">${escapeXml(p.name)}</text><text x="${x+236}" y="${y+27}" text-anchor="end" fill="#d6b9ef" font-size="15">${escapeXml(p.heavenlyStem)}${escapeXml(branch)}</text>${badge ? `<text x="${x+14}" y="${y+51}" fill="#f0a6c5" font-size="12">${escapeXml(badge)}</text>` : ''}<text x="${x+14}" y="${y+82}" fill="#fff0c4" font-size="15" font-weight="700">${escapeXml(major.slice(0,28))}</text><text x="${x+14}" y="${y+105}" fill="#c9b8d5" font-size="12">${escapeXml(minor.slice(0,32))}</text><line x1="${x+14}" y1="${y+119}" x2="${x+236}" y2="${y+119}" stroke="#44354c"/><text x="${x+14}" y="${y+143}" fill="#c9b8d5" font-size="13">${escapeXml(p.changsheng12 || '')} · ${escapeXml(p.boshi12 || '')}</text><text x="${x+14}" y="${y+168}" fill="#a999b6" font-size="12">Đại hạn ${escapeXml((p.decadal?.range || []).join('–'))}</text><text x="${x+14}" y="${y+193}" fill="#a999b6" font-size="12">Vòng ${escapeXml(p.earthlyBranch)}</text></g>`;
+        }).join('');
+        const dateText = `${String(day).padStart(2,'0')}/${String(month).padStart(2,'0')}/${year}`;
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-label="Lá số Tử Vi 12 cung"><rect width="1000" height="1000" rx="24" fill="#100d1b"/>${svgCells}<rect x="258" y="258" width="484" height="484" rx="18" fill="#21192d" stroke="#ad8a55" stroke-width="2"/><text x="500" y="325" text-anchor="middle" fill="#f3d98d" font-family="serif" font-size="32" font-weight="700">LÁ SỐ TỬ VI</text><text x="500" y="375" text-anchor="middle" fill="#f4e9d0" font-size="20">${escapeXml(genderLabel)} · ${escapeXml(dateText)} · ${escapeXml(time)}</text><text x="500" y="425" text-anchor="middle" fill="#d6b9ef" font-size="19">Âm lịch ${escapeXml(chart.lunarDate || '')}</text><text x="500" y="470" text-anchor="middle" fill="#f3d98d" font-size="21">${escapeXml(chart.chineseDate || '')}</text><text x="500" y="525" text-anchor="middle" fill="#f4e9d0" font-size="19">${escapeXml(chart.fiveElementsClass || '')}</text><text x="500" y="568" text-anchor="middle" fill="#d6b9ef" font-size="17">Mệnh ${escapeXml(chart.earthlyBranchOfSoulPalace || '')} · Mệnh chủ ${escapeXml(chart.soul || '')}</text><text x="500" y="605" text-anchor="middle" fill="#d6b9ef" font-size="17">Thân ${escapeXml(chart.earthlyBranchOfBodyPalace || '')} · Thân chủ ${escapeXml(chart.body || '')}</text><text x="500" y="670" text-anchor="middle" fill="#a999b6" font-size="14">Múi giờ Việt Nam · giờ mặt trời ${String(solarInfo.solarHour).padStart(2,'0')}:${String(solarInfo.solarMinute).padStart(2,'0')}</text></svg>`;
+        const svgUrl = URL.createObjectURL(new Blob([svg], {type:'image/svg+xml;charset=utf-8'}));
+        const starLines = palace => {
+          const groups = [
+            ['Chính tinh', palace.majorStars], ['Phụ tinh', palace.minorStars], ['Tạp diệu', palace.adjectiveStars]
+          ].filter(([,stars]) => stars?.length).map(([label,stars]) => `<p class="text-xs text-blush-100/85"><strong class="text-gold-200">${label}:</strong> ${stars.map(s => `${esc(s.name)}${s.brightness ? ` (${esc(s.brightness)})` : ''}${s.mutagen ? ` · Hóa ${esc(s.mutagen)}` : ''}`).join(', ')}</p>`);
+          return groups.join('') || '<p class="text-xs text-blush-200/70">Không có sao thuộc các nhóm đang hiển thị trong cung này.</p>';
+        };
+        const interpretation = palaces.map(p => {
+          const majorNotes = p.majorStars.map(s => `<li><strong class="text-gold-100">${esc(s.name)}${s.mutagen ? ` · Hóa ${esc(s.mutagen)}` : ''}</strong>: trong cách đọc truyền thống thường gắn với ${starMeanings[s.name] || 'một chủ đề riêng cần xét cùng toàn cục'}${s.brightness ? `; trạng thái ${esc(s.brightness)} là sắc thái bổ sung` : ''}${s.mutagen && mutagenMeanings[s.mutagen] ? `; Hóa ${esc(s.mutagen)} gợi thêm ${mutagenMeanings[s.mutagen]}` : ''}. Đây là gợi ý chủ đề để tự chiêm nghiệm, không phải dự đoán chắc chắn.</li>`).join('');
+          return `<article class="sub-panel p-4 space-y-2"><div class="flex items-center justify-between gap-2"><h5 class="font-display text-base font-bold text-gold-200">${esc(p.name)} <span class="text-xs font-normal text-blush-200/60">· ${esc(p.heavenlyStem)}${esc(p.earthlyBranch)}</span></h5><div class="flex gap-1.5">${p.isBodyPalace ? '<span class="px-2 py-1 rounded-full bg-pink-300/10 text-pink-200 text-[10px]">Thân</span>' : ''}${p.isOriginalPalace ? '<span class="px-2 py-1 rounded-full bg-purple-300/10 text-purple-200 text-[10px]">Lai nhân</span>' : ''}</div></div><p class="text-xs leading-relaxed text-blush-100/80">${palaceTopics[p.name] || 'Chủ đề đời sống được truyền thống Tử Vi gắn với cung này.'}</p>${majorNotes ? `<ul class="list-disc pl-4 space-y-1 text-xs leading-relaxed text-blush-100/75">${majorNotes}</ul>` : '<p class="text-xs leading-relaxed text-blush-200/75"><strong class="text-purple-200">Vô chính diệu:</strong> cung không có chính tinh tọa thủ; cần đối chiếu chính tinh ở cung xung chiếu và các cung tam hợp, không luận là tốt hay xấu chỉ từ trạng thái này.</p>'}${starLines(p)}<p class="text-[11px] text-blush-200/55">Vòng Tràng Sinh: ${esc(p.changsheng12 || '—')} · Bác Sĩ: ${esc(p.boshi12 || '—')} · Đại hạn: ${(p.decadal?.range || []).join('–') || '—'}</p></article>`;
+        }).join('');
+        const majorCount = palaces.filter(p => p.majorStars.length).length;
+        out.innerHTML = `<div class="space-y-4 fade-up"><div class="sub-panel p-4 border border-gold-300/30 space-y-3"><div class="flex items-center justify-between gap-3"><div><h4 class="font-display text-lg font-bold text-gold-200">Bản đồ lá số 12 cung</h4><p class="text-[11px] text-blush-200/65 mt-1">${esc(genderLabel)} · ${esc(dateText)} lúc ${esc(time)} · ${esc(place.name)}</p></div><a href="${svgUrl}" download="la-so-tu-vi-${year}.svg" class="shrink-0 rounded-xl px-3 py-2 bg-gold-300/15 border border-gold-300/30 text-gold-100 text-xs font-bold"><i class="fa-solid fa-download mr-1"></i>Tải ảnh</a></div><div class="overflow-x-auto rounded-2xl border border-gold-300/20 bg-[#100d1b]"><img src="${svgUrl}" alt="Bản đồ lá số Tử Vi 12 cung" class="block w-full min-w-[680px] h-auto"></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"><div class="rounded-xl bg-void/65 p-3"><span class="block text-blush-200/60">Âm lịch</span><strong class="text-gold-100">${esc(chart.lunarDate || '—')}</strong></div><div class="rounded-xl bg-void/65 p-3"><span class="block text-blush-200/60">Can Chi</span><strong class="text-gold-100">${esc(chart.chineseDate || '—')}</strong></div><div class="rounded-xl bg-void/65 p-3"><span class="block text-blush-200/60">Ngũ hành cục</span><strong class="text-gold-100">${esc(chart.fiveElementsClass || '—')}</strong></div><div class="rounded-xl bg-void/65 p-3"><span class="block text-blush-200/60">Mệnh chủ · Thân chủ</span><strong class="text-gold-100">${esc(chart.soul || '—')} · ${esc(chart.body || '—')}</strong></div></div></div><div class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3"><div><h4 class="font-display text-lg text-gold-200 font-bold">Luận giải theo từng cung</h4><p class="text-xs text-blush-200/65 mt-1">Đã an sao cho ${palaces.length} cung; ${majorCount} cung có chính tinh tọa thủ. Đây là cách diễn giải biểu tượng theo Tử Vi truyền thống, không phải kết luận chắc chắn về tương lai.</p></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">${interpretation}</div></div><p class="px-1 text-[11px] leading-relaxed text-blush-200/55">Độ khớp phụ thuộc giờ sinh và quy ước an sao. Hệ thống dùng ngày dương lịch đổi sang lịch âm và giờ địa phương UTC+7; đã hiệu chỉnh giờ mặt trời theo kinh độ và phương trình thời gian tại trung tâm tỉnh/thành đã chọn. Tử Vi là hệ thống chiêm nghiệm văn hóa, không thay thế tư vấn y tế, tài chính hoặc quyết định quan trọng.</p></div>`;
+        out.dataset.chartUrl = svgUrl;
+      } catch (error) {
+        console.error('Lập lá số Tử Vi thất bại:', error);
+        out.innerHTML = `<div class="sub-panel p-4 text-center text-sm text-pink-100">${esc(error.message || 'Không thể lập lá số với thông tin này.')}</div>`;
+      }
       out.classList.remove('hidden');
     }
 
@@ -5216,6 +5343,111 @@
         </div>`;
     }
 
+    const EKEY = 'mc_explore_stats_v1';
+    function loadExploreStats() { try { return JSON.parse(localStorage.getItem(EKEY) || '{}'); } catch (e) { return {}; } }
+    function saveExploreStat(id, data) {
+      if (!id || !data) return;
+      const stats = loadExploreStats();
+      stats[id] = { id, ...data, ts: Date.now() };
+      try { localStorage.setItem(EKEY, JSON.stringify(stats)); } catch (e) {}
+    }
+
+    function renderProfileExploreInsights() {
+      const box = $('profile-explore-insights');
+      if (!box) return;
+      const entries = Object.values(loadExploreStats()).filter(x => typeof x.score === 'number');
+      if (!entries.length) {
+        box.innerHTML = `
+          <div class="glass-panel rounded-3xl p-5 border border-gold-300/25 text-center space-y-3">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-amber-300/20 to-pink-400/20 border border-gold-300/35 flex items-center justify-center text-gold-300 text-xl">
+              <i class="fa-solid fa-chart-simple"></i>
+            </div>
+            <div class="space-y-1">
+              <h4 class="font-display text-lg font-bold text-gold-100">Chỉ Số Phát Hiện Bản Thân</h4>
+              <p class="text-xs text-blush-200/75 max-w-sm mx-auto leading-relaxed">Hoàn thành các bài test ở mục <strong>Phát hiện</strong> (IQ, EQ, MBTI, Stress, BMI...) để hệ thống tự động thống kê <strong>chỉ số tốt nhất</strong> và <strong>điểm cần cải thiện</strong> của bạn tại đây.</p>
+            </div>
+            <button type="button" onclick="switchView('explore')" class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-300 via-gold-300 to-rose-300 px-5 py-2.5 text-xs font-extrabold text-void shadow-md hover:brightness-105 transition">
+              <span>Khám phá bài test ngay</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>`;
+        return;
+      }
+
+      const sorted = [...entries].sort((a, b) => b.score - a.score);
+      const best = sorted[0];
+      const worst = sorted.length > 1 ? sorted[sorted.length - 1] : null;
+
+      box.innerHTML = `
+        <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-4 border border-gold-300/30 shadow-[0_14px_40px_rgba(0,0,0,0.4)]">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-[.2em] text-gold-300/80">Tổng Hợp Phát Hiện Bản Thân</p>
+              <h4 class="font-display text-lg sm:text-xl font-bold text-gold-100">Hồ Sơ Năng Lực Cá Nhân</h4>
+            </div>
+            <button type="button" onclick="switchView('explore')" class="inline-flex items-center gap-1.5 rounded-full border border-gold-300/35 bg-void/70 px-3 py-1.5 text-[11px] font-bold text-gold-200 hover:border-gold-300 transition">
+              <i class="fa-solid fa-plus text-[10px]"></i>
+              <span>Làm thêm (${entries.length})</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 ${worst ? 'sm:grid-cols-2' : ''} gap-3">
+            <div class="rounded-2xl p-4 border border-emerald-300/45 bg-gradient-to-br from-emerald-500/15 via-[#1a142d] to-gold-300/10 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-[10px] font-extrabold uppercase tracking-wider text-emerald-200">
+                  <i class="fa-solid fa-trophy text-amber-300"></i>Chỉ số tốt nhất
+                </span>
+                <span class="font-display text-2xl font-extrabold text-emerald-300">${best.score}%</span>
+              </div>
+              <div>
+                <div class="text-sm font-bold text-gold-100">${esc(best.title)}</div>
+                <div class="text-xs font-semibold text-emerald-200/90 mt-0.5">${esc(best.display || '')}</div>
+              </div>
+              <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-gold-300" style="width:${Math.min(100, Math.max(4, best.score))}%"></div>
+              </div>
+              ${best.tip ? `<p class="text-[11px] text-purple-100/85 leading-relaxed">${esc(best.tip)}</p>` : ''}
+            </div>
+
+            ${worst ? `
+            <div class="rounded-2xl p-4 border border-rose-300/40 bg-gradient-to-br from-rose-500/15 via-[#1a142d] to-amber-300/10 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-400/20 border border-rose-300/40 text-[10px] font-extrabold uppercase tracking-wider text-rose-200">
+                  <i class="fa-solid fa-bullseye text-rose-300"></i>Cần cải thiện nhất
+                </span>
+                <span class="font-display text-2xl font-extrabold text-rose-300">${worst.score}%</span>
+              </div>
+              <div>
+                <div class="text-sm font-bold text-gold-100">${esc(worst.title)}</div>
+                <div class="text-xs font-semibold text-rose-200/90 mt-0.5">${esc(worst.display || '')}</div>
+              </div>
+              <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-rose-400 to-amber-300" style="width:${Math.min(100, Math.max(4, worst.score))}%"></div>
+              </div>
+              ${worst.tip ? `<p class="text-[11px] text-purple-100/85 leading-relaxed">${esc(worst.tip)}</p>` : ''}
+            </div>` : `
+            <div class="rounded-2xl p-4 border border-white/10 bg-void/55 flex flex-col justify-center items-center text-center space-y-2">
+              <i class="fa-solid fa-layer-group text-gold-300/80 text-lg"></i>
+              <p class="text-xs text-blush-200/80">Làm thêm ít nhất <strong>1 bài test khác</strong> để so sánh điểm mạnh nhất và điểm cần cải thiện.</p>
+            </div>`}
+          </div>
+
+          <div class="space-y-2 pt-1">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-blush-200/70">Tất cả chỉ số đã lưu</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${sorted.map(item => `
+                <div class="rounded-xl bg-void/65 border border-white/10 px-3 py-2 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold text-gold-100 truncate">${esc(item.title)}</div>
+                    <div class="text-[10px] text-blush-200/70 truncate">${esc(item.display || '')}</div>
+                  </div>
+                  <span class="shrink-0 font-display text-sm font-extrabold ${item.score >= 75 ? 'text-emerald-300' : item.score >= 55 ? 'text-amber-300' : 'text-rose-300'}">${item.score}%</span>
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>`;
+    }
+
     function initExploreTests() {
       stopExploreTimer();
       activeExploreGroupId = null;
@@ -5342,6 +5574,10 @@
         ESTP:'Nhanh nhạy, thực tiễn và thích ứng tốt với tình huống.', ESFP:'Cởi mở, giàu năng lượng và thích tạo trải nghiệm vui vẻ.', ENFP:'Nhiệt tình, sáng tạo và nhìn thấy nhiều khả năng.', ENTP:'Tò mò, linh hoạt và thích thử thách các ý tưởng.',
         ESTJ:'Tổ chức tốt, thẳng thắn và hướng tới kết quả.', ESFJ:'Thân thiện, hợp tác và quan tâm sự hài hòa trong nhóm.', ENFJ:'Khích lệ người khác, giàu đồng cảm và có tinh thần dẫn dắt.', ENTJ:'Quyết đoán, có định hướng và thích biến mục tiêu thành kế hoạch.'
       };
+      if (mbtiSubmitted) {
+        const avgClarity = Math.round(results.reduce((s, r) => s + r.strength, 0) / results.length);
+        saveExploreStat('mbti', { title: 'Trắc Nghiệm MBTI', score: avgClarity, display: `${type} (${avgClarity}% rõ nét)`, tip: typeNotes[type] });
+      }
       box.innerHTML=`
         <div class="sub-panel p-4 space-y-2 border border-fuchsia-300/25"><div class="flex justify-between items-center gap-2"><h4 class="font-display text-base font-bold text-gold-200">Trắc nghiệm MBTI · 40 câu</h4><span class="text-xs font-bold text-fuchsia-200">${count}/40</span></div><p class="text-xs text-blush-200/80">Chọn phương án gần với xu hướng tự nhiên của bạn hơn, không chọn điều bạn nghĩ mình “nên” làm. Mỗi trục được hỏi qua 10 tình huống.</p></div>
         ${mbtiSubmitted?`<div class="sub-panel result-summary scroll-mt-24 p-4 space-y-3 border border-fuchsia-300/35 fade-up"><div class="text-center"><div class="text-xs text-fuchsia-200 font-bold uppercase">Kiểu xu hướng nổi trội trong bài này</div><div class="font-display text-5xl text-gold-200 font-bold mt-1">${type}</div><p class="text-sm text-purple-100 mt-1">${typeNotes[type]}</p></div><div class="space-y-3">${results.map(r=>`<div class="rounded-xl bg-void/60 p-3"><div class="flex justify-between gap-2 text-xs"><strong class="text-gold-100">${r.preferredName}</strong><span class="text-fuchsia-200">${r.strength}% · ${r.firstCount} / ${r.secondCount}</span></div><p class="text-xs text-blush-200/80 mt-1">${r.focus}</p><div class="h-2 rounded-full bg-white/10 overflow-hidden mt-2"><div class="h-full bg-gradient-to-r from-fuchsia-400 to-gold-300" style="width:${r.strength}%"></div></div></div>`).join('')}</div><div class="rounded-xl border border-gold-300/20 bg-void/50 p-3 space-y-2"><strong class="text-xs text-gold-300">Gợi ý ứng dụng</strong>${results.map(r=>`<p class="text-xs text-purple-100"><strong>${r.info.first}/${r.info.second}:</strong> ${r.info.tip}</p>`).join('')}</div><p class="text-[11px] text-blush-200/65">Đây là bài tự khám phá lấy cảm hứng từ MBTI, không phải công cụ MBTI® chính thức hay đánh giá tâm lý. Kết quả có thể thay đổi theo bối cảnh; các trục thể hiện mức nghiêng trong câu trả lời, không phải nhãn cố định.</p><button onclick="resetMBTITest()" class="w-full py-2 rounded-full bg-void/80 border border-gold-300/35 text-xs font-bold text-gold-200">Làm lại bài MBTI</button></div>`:''}
@@ -5361,6 +5597,10 @@
       }, 0));
       const maxPerDimension = kind === 'disc' ? test.questions.length : Math.max(...test.dimensions.map((_,di) => test.questions.filter(q => q[1] === di).length)) * 5;
       const ranked = counts.map((score, i) => ({ score, name: test.dimensions[i], pct: Math.round(score / maxPerDimension * 100) })).sort((a,b) => b.score-a.score);
+      if (submitted) {
+        const avgPct = Math.round(ranked.reduce((s, r) => s + r.pct, 0) / ranked.length);
+        saveExploreStat(kind, { title: test.title, score: kind === 'disc' ? ranked[0].pct : avgPct, display: `${ranked[0].name} (${ranked[0].pct}%)`, tip: `Nổi trội: ${ranked[0].name}. Có thể bồi dưỡng thêm: ${ranked[ranked.length - 1].name} (${ranked[ranked.length - 1].pct}%).` });
+      }
       box.innerHTML = `
         <div class="sub-panel p-4 space-y-2 border border-violet-300/25">
           <div class="flex items-center justify-between gap-2"><h4 class="font-display text-base font-bold text-gold-200">${test.title}</h4><span class="text-xs font-bold text-gold-300">${answered}/${test.questions.length}</span></div>
@@ -5408,6 +5648,9 @@
         : iqScore >= 60
           ? 'Bạn nắm khá tốt quy luật chính. Hãy xem lại phần giải thích bên dưới ở những câu sai để hoàn thiện kỹ năng.'
           : 'Đọc kỹ lời giải từng câu để hiểu quy luật số/logic, sau đó thử làm lại trong thời gian giới hạn.';
+      if (submitted) {
+        saveExploreStat(setKey, { title: meta.title, score: iqScore, display: `Đúng ${correctCount}/${items.length} (~${iqEst} IQ)`, tip: iqAdvice });
+      }
       box.innerHTML = `
         <div class="sub-panel p-4 space-y-1.5 border border-gold-300/20">
           <div class="flex items-center justify-between gap-2">
@@ -5461,6 +5704,8 @@
         : ratio < 0.50 ? { t: 'Lý tưởng & Khỏe mạnh', c: 'text-emerald-300', desc: 'Tỷ lệ eo/chiều cao nằm trong ngưỡng an toàn (< 0.50), ít nguy cơ mỡ nội tạng.' }
         : ratio < 0.60 ? { t: 'Cảnh báo tích mỡ vùng bụng', c: 'text-amber-300', desc: 'Nên kết hợp đi bộ nhanh và giảm tinh bột tinh chế để đưa tỷ lệ về dưới 0.50.' }
         : { t: 'Nguy cơ mỡ nội tạng cao', c: 'text-rose-300', desc: 'Tỷ lệ ≥ 0.60 cảnh báo nguy cơ chuyển hóa; nên điều chỉnh chế độ ăn và vận động đều đặn.' };
+      const whtrScore = ratio < 0.40 ? 72 : ratio < 0.50 ? 96 : ratio < 0.60 ? 68 : 48;
+      saveExploreStat('whtr', { title: 'Tỷ Lệ Eo / Chiều Cao (WHtR)', score: whtrScore, display: `WHtR ${ratio.toFixed(2)} · ${cat.t}`, tip: cat.desc });
       out.innerHTML = `
         <div class="sub-panel result-summary p-4 border border-teal-300/35 bg-mystic/30 space-y-2.5 fade-up">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -5563,6 +5808,8 @@
         advice = 'Nên xây dựng lộ trình ăn uống khoa học kết hợp vận động an toàn cho khớp, có thể tham khảo thêm chuyên gia dinh dưỡng.';
       }
       const barPct = Math.max(5, Math.min(95, Math.round(((bmi - 14) / 22) * 100)));
+      const bmiScore = bmi < 18.5 ? 68 : bmi < 23 ? 96 : bmi < 25 ? 78 : bmi < 30 ? 62 : 48;
+      saveExploreStat('bmi', { title: 'Chỉ Số Cơ Thể BMI', score: bmiScore, display: `BMI ${bmi} · ${status}`, tip: advice });
       out.innerHTML = `
         <div class="sub-panel p-4 space-y-3 border border-gold-300/35 fade-up">
           <div class="flex items-center justify-between">
@@ -5625,6 +5872,9 @@
       };
       const lowestPillar = [...pillars].sort((a,b) => a.pct-b.pct)[0];
       const highestPillar = rankedPillars[0];
+      if (eqSubmitted) {
+        saveExploreStat('eq', { title: 'Trí Tuệ Cảm Xúc EQ', score: eqPct, display: `${eqPct}% · Mạnh: ${highestPillar.name}`, tip: `Ưu tiên rèn ${lowestPillar.name} (${lowestPillar.pct}%): ${eqAdvice[lowestPillar.name]}` });
+      }
       box.innerHTML = `
         <div class="sub-panel p-4 space-y-1.5 border border-gold-300/20">
           <div class="flex items-center justify-between"><h4 class="font-display text-base font-bold text-gold-200">Test Trí Tuệ Cảm Xúc EQ (${EQ_QUESTIONS.length} câu)</h4><span class="text-xs font-bold text-gold-300">${eqAnswers.filter(a => a > 0).length}/${EQ_QUESTIONS.length}</span></div>
@@ -5667,6 +5917,10 @@
         : score <= 11 ? { t: 'Căng thẳng mức Nhẹ — Trung bình', c: 'text-amber-300', desc: 'Có dấu hiệu hơi quá tải nhẹ. Hãy bớt ôm việc và dành 15–20 phút buổi tối tách khỏi điện thoại.' }
         : { t: 'Đang Quá tải — Cần Nghỉ Ngơi', c: 'text-rose-300', desc: 'Tâm trí và cơ thể bạn đang phát tín hiệu cần được chăm sóc. Hãy ưu tiên ngủ đủ, hít thở sâu và chia sẻ bớt áp lực với người tin cậy.' };
       const labels = ['Không bao giờ', 'Thỉnh thoảng', 'Thường xuyên', 'Rất hay gặp'];
+      if (stressSubmitted) {
+        const balancePct = Math.round(((18 - score) / 18) * 100);
+        saveExploreStat('stress', { title: 'Cân Bằng Tâm Lý & Stress', score: balancePct, display: `${balancePct}% cân bằng (${score}/18 stress)`, tip: status.desc });
+      }
       box.innerHTML = `
         <div class="sub-panel p-4 space-y-1.5 border border-gold-300/20">
           <div class="flex items-center justify-between"><h4 class="font-display text-base font-bold text-gold-200">Kiểm Tra Căng Thẳng &amp; Cân Bằng (6 câu)</h4><span class="text-xs font-bold text-gold-300">${stressAnswers.filter(a => a !== -1).length}/6</span></div>
@@ -5797,6 +6051,7 @@
              <p class="text-[11px] text-blush-200/70 mt-1">Tự động áp dụng cho Tarot, Tử Vi, Tương Thích &amp; Thần Số Học.</p>`
           : '<div class="text-center py-1 text-blush-200/75">Chưa có hồ sơ. Nhập tên và ngày sinh ở trên để kích hoạt đồng bộ cá nhân hóa.</div>';
       }
+      renderProfileExploreInsights();
     }
 
     function initOracleView() {
@@ -5847,7 +6102,7 @@
     }
     function confirmClearAllData() {
       if (confirm('Xóa toàn bộ hồ sơ cá nhân và lịch sử đã lưu trên thiết bị?')) {
-        [HKEY, PKEY, SKEY, DKEY].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+        [HKEY, PKEY, SKEY, DKEY, EKEY].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
         updateHistoryBadge(); renderHomeView(); renderProfileView(); renderFullHistoryView();
         showToast('Đã xóa toàn bộ dữ liệu cá nhân!');
       }
@@ -6201,15 +6456,23 @@
     function pickerISODate(date) { return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`; }
     function openDatePicker(input) {
       activeDatePickerInput=input;
-      const current=parsePickerDate(input.value) || new Date();
+      const current=parsePickerDate(input.value) || getVietnamCalendarDate();
       datePickerSelection=new Date(current.getFullYear(),current.getMonth(),current.getDate());
+      datePickerMode='calendar';
       datePickerView=new Date(current.getFullYear(),current.getMonth(),1);
       renderDatePicker();
     }
     function moveDatePickerMonth(delta) { datePickerView=new Date(datePickerView.getFullYear(),datePickerView.getMonth()+delta,1); renderDatePicker(); }
-    function setDatePickerMonth(month) { datePickerView=new Date(datePickerView.getFullYear(),Number(month),1); renderDatePicker(); }
-    function setDatePickerYear(year) { datePickerView=new Date(Number(year),datePickerView.getMonth(),1); renderDatePicker(); }
+    function setDatePickerMonth(month) { datePickerView=new Date(datePickerView.getFullYear(),Number(month),1); datePickerMode='calendar'; renderDatePicker(); }
+    function setDatePickerYear(year) { datePickerView=new Date(Number(year),datePickerView.getMonth(),1); datePickerMode='calendar'; renderDatePicker(); }
     function selectPickerDay(day) { datePickerSelection=new Date(datePickerView.getFullYear(),datePickerView.getMonth(),day); renderDatePicker(); }
+    let datePickerMode = 'calendar';
+    function getVietnamCalendarDate() {
+      const parts = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+      const value = Object.fromEntries(parts.filter(part => part.type !== 'literal').map(part => [part.type,Number(part.value)]));
+      return new Date(value.year,value.month-1,value.day);
+    }
+    function setDatePickerMode(mode) { datePickerMode=mode; renderDatePicker(); }
     function renderDatePicker() {
       let modal=document.getElementById('custom-date-picker');
       if (!modal) {
@@ -6218,23 +6481,30 @@
         document.body.appendChild(modal);
       }
       const y=datePickerView.getFullYear(), m=datePickerView.getMonth();
-      const selected=datePickerSelection;
-      const startOffset=(new Date(y,m,1).getDay()+6)%7;
-      const daysInMonth=new Date(y,m+1,0).getDate();
-      const current=new Date();
-      const years=Array.from({length:131},(_,i)=>current.getFullYear()+5-i);
-      const cells=Array.from({length:startOffset},()=>'<span></span>');
-      for(let day=1;day<=daysInMonth;day++){
-        const isSelected=!!selected&&selected.getFullYear()===y&&selected.getMonth()===m&&selected.getDate()===day;
-        const isToday=current.getFullYear()===y&&current.getMonth()===m&&current.getDate()===day;
-        cells.push(`<button type="button" onclick="selectPickerDay(${day})" aria-pressed="${isSelected}" class="date-picker-day ${isSelected?'selected':''} ${isToday?'today':''}">${day}</button>`);
+      const selected=datePickerSelection, current=getVietnamCalendarDate();
+      let panel='';
+      if (datePickerMode==='month') {
+        panel=`<div class="grid grid-cols-3 gap-2">${VI_MONTHS.map((month,index)=>`<button type="button" onclick="setDatePickerMonth(${index})" class="date-picker-month-option ${index===m?'selected':''}">${month}</button>`).join('')}</div>`;
+      } else if (datePickerMode==='year') {
+        const years=Array.from({length:131},(_,index)=>current.getFullYear()-index);
+        panel=`<div id="date-picker-years" class="grid grid-cols-4 gap-2 max-h-[45dvh] overflow-y-auto overscroll-contain p-1">${years.map(year=>`<button type="button" data-picker-year="${year}" onclick="setDatePickerYear(${year})" class="date-picker-year-option ${year===y?'selected':''}">${year}</button>`).join('')}</div>`;
+      } else {
+        const startOffset=(new Date(y,m,1).getDay()+6)%7;
+        const daysInMonth=new Date(y,m+1,0).getDate();
+        const cells=Array.from({length:startOffset},()=>'<span></span>');
+        for(let day=1;day<=daysInMonth;day++){
+          const isSelected=!!selected&&selected.getFullYear()===y&&selected.getMonth()===m&&selected.getDate()===day;
+          const isToday=current.getFullYear()===y&&current.getMonth()===m&&current.getDate()===day;
+          cells.push(`<button type="button" onclick="selectPickerDay(${day})" aria-pressed="${isSelected}" class="date-picker-day ${isSelected?'selected':''} ${isToday?'today':''}">${day}</button>`);
+        }
+        panel=`<div class="grid grid-cols-7 gap-1 text-center"><span class="text-[10px] font-bold text-blush-200/55 py-1">T2</span><span class="text-[10px] font-bold text-blush-200/55 py-1">T3</span><span class="text-[10px] font-bold text-blush-200/55 py-1">T4</span><span class="text-[10px] font-bold text-blush-200/55 py-1">T5</span><span class="text-[10px] font-bold text-blush-200/55 py-1">T6</span><span class="text-[10px] font-bold text-blush-200/55 py-1">T7</span><span class="text-[10px] font-bold text-pink-200/75 py-1">CN</span>${cells.join('')}</div>`;
       }
-      modal.innerHTML=`<section class="date-picker-card" role="dialog" aria-modal="true" aria-labelledby="date-picker-title"><header class="p-5 pb-3 flex items-start justify-between gap-3"><div><div class="text-[10px] uppercase tracking-[.2em] text-gold-300">Lịch ngày sinh</div><h2 id="date-picker-title" class="font-display text-xl font-bold text-gold-100 mt-1">Chọn ngày sinh</h2><p class="text-xs text-blush-200/70 mt-1">Chạm vào ngày bạn muốn chọn</p></div><button type="button" onclick="closeDatePicker(false)" aria-label="Đóng lịch" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 text-blush-100"><i class="fa-solid fa-xmark"></i></button></header><div class="px-5 pb-5 space-y-4"><div class="flex items-center justify-between gap-2"><button type="button" onclick="moveDatePickerMonth(-1)" aria-label="Tháng trước" class="w-10 h-10 rounded-xl border border-gold-300/20 bg-void/60 text-gold-200"><i class="fa-solid fa-chevron-left"></i></button><div class="flex items-center gap-2"><select aria-label="Tháng" onchange="setDatePickerMonth(this.value)" class="date-picker-select">${VI_MONTHS.map((month,i)=>`<option value="${i}" ${i===m?'selected':''}>${month}</option>`).join('')}</select><select aria-label="Năm" onchange="setDatePickerYear(this.value)" class="date-picker-select">${years.map(year=>`<option value="${year}" ${year===y?'selected':''}>${year}</option>`).join('')}</select></div><button type="button" onclick="moveDatePickerMonth(1)" aria-label="Tháng sau" class="w-10 h-10 rounded-xl border border-gold-300/20 bg-void/60 text-gold-200"><i class="fa-solid fa-chevron-right"></i></button></div><div class="grid grid-cols-7 gap-1 text-center"><span class="text-[10px] font-bold text-blush-200/55 py-1">T2</span><span class="text-[10px] font-bold text-blush-200/55 py-1">T3</span><span class="text-[10px] font-bold text-blush-200/55 py-1">T4</span><span class="text-[10px] font-bold text-blush-200/55 py-1">T5</span><span class="text-[10px] font-bold text-blush-200/55 py-1">T6</span><span class="text-[10px] font-bold text-blush-200/55 py-1">T7</span><span class="text-[10px] font-bold text-pink-200/75 py-1">CN</span>${cells.join('')}</div><div class="flex items-center justify-between gap-2 pt-1"><button type="button" onclick="setPickerToday()" class="min-h-11 px-3 rounded-full border border-gold-300/25 text-xs font-bold text-gold-200"><i class="fa-regular fa-calendar-check mr-1"></i>Hôm nay</button><div class="flex gap-2"><button type="button" onclick="closeDatePicker(false)" class="min-h-11 px-4 rounded-full border border-white/15 text-xs font-bold text-blush-200">Hủy</button><button type="button" onclick="closeDatePicker(true)" class="min-h-11 px-5 rounded-full bg-gradient-to-r from-amber-200 via-gold-300 to-pink-200 text-xs font-extrabold text-void shadow-lg">Xác nhận</button></div></div></div></section>`;
+      modal.innerHTML=`<section class="date-picker-card" role="dialog" aria-modal="true" aria-labelledby="date-picker-title"><header class="p-5 pb-3 flex items-start justify-between gap-3"><div><div class="text-[10px] uppercase tracking-[.2em] text-gold-300">Lịch Việt Nam · UTC+7</div><h2 id="date-picker-title" class="font-display text-xl font-bold text-gold-100 mt-1">Chọn ngày sinh</h2><p class="text-xs text-blush-200/70 mt-1">Chọn ngày dương lịch theo giờ địa phương</p></div><button type="button" onclick="closeDatePicker(false)" aria-label="Đóng lịch" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 text-blush-100"><i class="fa-solid fa-xmark"></i></button></header><div class="px-5 pb-5 space-y-4"><div class="flex items-center justify-between gap-2"><button type="button" onclick="moveDatePickerMonth(-1)" aria-label="Tháng trước" class="w-10 h-10 shrink-0 rounded-xl border border-gold-300/20 bg-void/60 text-gold-200"><i class="fa-solid fa-chevron-left"></i></button><div class="flex items-center justify-center gap-2"><button type="button" onclick="setDatePickerMode('month')" class="min-h-10 px-3 rounded-xl border border-gold-300/25 bg-void/60 text-sm font-bold text-gold-100">${VI_MONTHS[m]}</button><button type="button" onclick="setDatePickerMode('year')" class="min-h-10 px-3 rounded-xl border border-gold-300/25 bg-void/60 text-sm font-bold text-gold-100">${y}</button></div><button type="button" onclick="moveDatePickerMonth(1)" aria-label="Tháng sau" class="w-10 h-10 shrink-0 rounded-xl border border-gold-300/20 bg-void/60 text-gold-200"><i class="fa-solid fa-chevron-right"></i></button></div>${panel}<div class="flex items-center justify-between gap-2 pt-1"><button type="button" onclick="setPickerToday()" class="min-h-11 px-3 rounded-full border border-gold-300/25 text-xs font-bold text-gold-200"><i class="fa-regular fa-calendar-check mr-1"></i>Hôm nay</button><div class="flex gap-2"><button type="button" onclick="closeDatePicker(false)" class="min-h-11 px-4 rounded-full border border-white/15 text-xs font-bold text-blush-200">Hủy</button><button type="button" onclick="closeDatePicker(true)" class="min-h-11 px-5 rounded-full bg-gradient-to-r from-amber-200 via-gold-300 to-pink-200 text-xs font-extrabold text-void shadow-lg">Xác nhận</button></div></div></div></section>`;
       modal.classList.remove('hidden'); modal.style.display='flex'; document.body.classList.add('overflow-hidden');
+      if (datePickerMode==='year') requestAnimationFrame(()=>modal.querySelector(`[data-picker-year="${y}"]`)?.scrollIntoView({block:'center'}));
       modal.querySelector('button[aria-label="Đóng lịch"]')?.focus();
     }
-    function setPickerToday() { const today=new Date(); datePickerSelection=new Date(today.getFullYear(),today.getMonth(),today.getDate()); datePickerView=new Date(today.getFullYear(),today.getMonth(),1); renderDatePicker(); }
-    function closeDatePicker(commit) {
+    function setPickerToday() { const today=getVietnamCalendarDate(); datePickerSelection=new Date(today.getFullYear(),today.getMonth(),today.getDate()); datePickerView=new Date(today.getFullYear(),today.getMonth(),1); datePickerMode='calendar'; renderDatePicker(); }    function closeDatePicker(commit) {
       const modal=document.getElementById('custom-date-picker');
       if (commit&&activeDatePickerInput&&datePickerSelection) {
         activeDatePickerInput.value=pickerISODate(datePickerSelection);
@@ -6347,7 +6617,7 @@
         document.body.appendChild(modal);
       }
       const points = getSummaryPoints(root);
-      modal.innerHTML = `<section class="summary-modal-card" role="dialog" aria-modal="true" aria-labelledby="key-summary-title"><header class="flex items-start justify-between gap-4 p-5 sm:p-6 border-b border-white/10"><div class="flex items-center gap-3"><span class="w-11 h-11 rounded-2xl bg-gold-300/15 border border-gold-300/30 text-gold-200 flex items-center justify-center text-lg"><i class="fa-solid fa-sparkles"></i></span><div><div class="text-[10px] uppercase tracking-[.2em] text-blush-200/65">${context}</div><h2 id="key-summary-title" class="font-display text-xl sm:text-2xl font-bold text-gold-100 mt-1">Tóm tắt ý chính</h2></div></div><button type="button" onclick="closeKeySummary()" aria-label="Đóng tóm tắt" class="w-11 h-11 shrink-0 rounded-full bg-white/5 border border-white/10 text-blush-100 hover:text-white hover:bg-white/10"><i class="fa-solid fa-xmark text-lg"></i></button></header><div class="p-5 sm:p-6 space-y-3"><p class="text-xs text-blush-200/75">Điểm nhấn trọng tâm được chắt lọc từ nội dung</p><ul class="space-y-2.5">${(points.length ? points : ['Chưa có đủ nội dung để tạo tóm tắt.']).map(point => `<li class="summary-modal-point"><i class="fa-solid fa-sparkle text-gold-300 mt-1 shrink-0"></i><span>${esc(point)}</span></li>`).join('')}</ul><div class="pt-1 flex justify-end"><button type="button" onclick="closeKeySummary()" class="min-h-11 px-5 rounded-full bg-gradient-to-r from-amber-200 via-gold-300 to-pink-200 text-void text-sm font-bold shadow-lg">Đã hiểu</button></div></div></section>`;
+      modal.innerHTML = `<section class="summary-modal-card" role="dialog" aria-modal="true" aria-labelledby="key-summary-title"><header class="flex items-start justify-between gap-4 p-5 sm:p-6 border-b border-white/10"><div class="flex items-center gap-3"><span class="w-11 h-11 rounded-2xl bg-gold-300/15 border border-gold-300/30 text-gold-200 flex items-center justify-center text-lg"><i class="fa-solid fa-gamepad"></i></span><div><div class="text-[10px] uppercase tracking-[.2em] text-blush-200/65">${context}</div><h2 id="key-summary-title" class="font-display text-xl sm:text-2xl font-bold text-gold-100 mt-1">Tóm tắt ý chính</h2></div></div><button type="button" onclick="closeKeySummary()" aria-label="Đóng tóm tắt" class="w-11 h-11 shrink-0 rounded-full bg-white/5 border border-white/10 text-blush-100 hover:text-white hover:bg-white/10"><i class="fa-solid fa-xmark text-lg"></i></button></header><div class="p-5 sm:p-6 space-y-3"><p class="text-xs text-blush-200/75">Điểm nhấn trọng tâm được chắt lọc từ nội dung</p><ul class="space-y-2.5">${(points.length ? points : ['Chưa có đủ nội dung để tạo tóm tắt.']).map(point => `<li class="summary-modal-point"><i class="fa-solid fa-sparkle text-gold-300 mt-1 shrink-0"></i><span>${esc(point)}</span></li>`).join('')}</ul><div class="pt-1 flex justify-end"><button type="button" onclick="closeKeySummary()" class="min-h-11 px-5 rounded-full bg-gradient-to-r from-amber-200 via-gold-300 to-pink-200 text-void text-sm font-bold shadow-lg">Đã hiểu</button></div></div></section>`;
       modal.classList.remove('hidden');
       modal.style.display = 'flex';
       document.body.classList.add('overflow-hidden');

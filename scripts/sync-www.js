@@ -16,7 +16,7 @@ const jsDest = path.join(wwwDir, 'js');
 if (fs.existsSync(jsSrc)) {
   fs.mkdirSync(jsDest, { recursive: true });
   for (const f of fs.readdirSync(jsSrc)) {
-    if (f.endsWith('.js')) fs.copyFileSync(path.join(jsSrc, f), path.join(jsDest, f));
+    if (f.endsWith('.js') || f.endsWith('.LICENSE')) fs.copyFileSync(path.join(jsSrc, f), path.join(jsDest, f));
   }
 }
 function copyDirRecursive(src, dest) {
