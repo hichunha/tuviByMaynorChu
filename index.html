@@ -62,26 +62,43 @@
       animation: que-fab-glow 2.8s ease-in-out infinite;
     }
     @keyframes que-fab-glow {
-      0%, 100% { box-shadow: 0 6px 24px rgba(231, 196, 119, 0.45), 0 0 0 0 rgba(231, 196, 119, 0.35); }
-      50% { box-shadow: 0 8px 30px rgba(244, 114, 182, 0.5), 0 0 0 8px rgba(231, 196, 119, 0); }
+      0%, 100% { filter: drop-shadow(0 6px 16px rgba(231, 196, 119, 0.45)); }
+      50% { filter: drop-shadow(0 8px 24px rgba(244, 114, 182, 0.65)); }
     }
     @keyframes que-cup-shake {
       0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-      12% { transform: translate3d(-7px, -4px, 0) rotate(-11deg); }
-      25% { transform: translate3d(7px, 3px, 0) rotate(11deg); }
-      38% { transform: translate3d(-8px, -2px, 0) rotate(-13deg); }
-      52% { transform: translate3d(8px, -5px, 0) rotate(12deg); }
-      66% { transform: translate3d(-6px, 2px, 0) rotate(-9deg); }
-      80% { transform: translate3d(5px, -3px, 0) rotate(8deg); }
-      92% { transform: translate3d(-2px, 1px, 0) rotate(-3deg); }
+      10% { transform: translate3d(-4px, -7px, 0) rotate(-9deg); }
+      22% { transform: translate3d(6px, -2px, 0) rotate(11deg); }
+      34% { transform: translate3d(-7px, -9px, 0) rotate(-13deg); }
+      46% { transform: translate3d(7px, -4px, 0) rotate(12deg); }
+      58% { transform: translate3d(-6px, -8px, 0) rotate(-11deg); }
+      70% { transform: translate3d(5px, -3px, 0) rotate(9deg); }
+      84% { transform: translate3d(-3px, -2px, 0) rotate(-5deg); }
+    }
+    @keyframes que-stick-rattle-a {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-7px) rotate(-4deg); }
+      65% { transform: translateY(3px) rotate(3deg); }
+    }
+    @keyframes que-stick-rattle-b {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      35% { transform: translateY(-9px) rotate(4deg); }
+      75% { transform: translateY(2px) rotate(-3deg); }
     }
     @keyframes que-stick-rise {
-      0% { transform: translateY(34px) scale(0.92); opacity: 0; }
-      55% { transform: translateY(-10px) scale(1.04); opacity: 1; }
-      100% { transform: translateY(-4px) scale(1); opacity: 1; }
+      0% { transform: translateY(42px) scale(0.88) rotate(-4deg); opacity: 0; }
+      60% { transform: translateY(-12px) scale(1.04) rotate(1.5deg); opacity: 1; }
+      100% { transform: translateY(-4px) scale(1) rotate(0deg); opacity: 1; }
     }
-    .que-shaking { animation: que-cup-shake 0.72s cubic-bezier(.36,.07,.19,.97) 2; }
-    .que-stick-rising { animation: que-stick-rise 0.65s ease-out forwards; }
+    @keyframes que-aura-pulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.45; }
+      50% { transform: scale(1.1); opacity: 0.85; }
+    }
+    .que-shaking { animation: que-cup-shake 0.78s cubic-bezier(.36,.07,.19,.97) 2; }
+    .que-shaking .que-inner-stick-a { animation: que-stick-rattle-a 0.24s ease-in-out infinite; transform-origin: 90px 74px; }
+    .que-shaking .que-inner-stick-b { animation: que-stick-rattle-b 0.21s ease-in-out infinite; transform-origin: 90px 74px; }
+    .que-shaking .que-aura { animation: que-aura-pulse 0.55s ease-in-out infinite; }
+    .que-stick-rising { animation: que-stick-rise 0.72s cubic-bezier(.22,1,.36,1) forwards; }
     header { padding-top: env(safe-area-inset-top); }
     button, .pool-tile, .card-face { user-select: none; -webkit-user-select: none; }
     .reading-prose, input, textarea { user-select: text; -webkit-user-select: text; }
@@ -344,11 +361,28 @@
     .el-bar { height: 7px; border-radius: 9999px; transition: width .9s ease; }
     .cat-float { animation: catFloat 3.6s ease-in-out infinite; }
     @keyframes catFloat { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(1.5deg); } }
-    #home-cat-mascot { position:relative; width:11.5rem; height:11.5rem; margin-inline:auto; align-items:center; justify-content:center; isolation:isolate; }
+    #home-cat-mascot { position:relative; width:12rem; height:12rem; margin-inline:auto; display:flex; align-items:center; justify-content:center; isolation:isolate; cursor:pointer; -webkit-tap-highlight-color:transparent; }
     #home-cat-mascot::before, #home-cat-mascot::after { content:""; position:absolute; border-radius:50%; pointer-events:none; }
     #home-cat-mascot::before { inset:.2rem; border:1px solid rgba(222,192,124,.42); box-shadow:0 0 28px rgba(132,94,190,.28), inset 0 0 24px rgba(132,94,190,.16); animation: homeAuraPulse 4.8s ease-in-out infinite; }
     #home-cat-mascot::after { inset:.75rem; border:1px dashed rgba(221,183,241,.48); animation: homeOrbit 32s linear infinite; }
-    .home-mystic-cat { position:relative; z-index:1; width:10.5rem; height:10.5rem; object-fit:contain; filter:drop-shadow(0 8px 18px rgba(8,4,22,.62)) drop-shadow(0 0 12px rgba(206,164,244,.28)); animation:catFloat 3.6s ease-in-out infinite; }
+    .home-mystic-cat { position:relative; z-index:1; width:10.75rem; height:10.75rem; object-fit:contain; filter:drop-shadow(0 8px 18px rgba(8,4,22,.62)) drop-shadow(0 0 14px rgba(206,164,244,.32)); animation:catFloat 3.6s ease-in-out infinite; transition:transform .25s ease; }
+    .cat-ear-l { transform-origin: 68px 66px; animation: catEarTwitchL 5.2s ease-in-out infinite; }
+    .cat-ear-r { transform-origin: 132px 66px; animation: catEarTwitchR 6.4s ease-in-out infinite; }
+    .cat-eyelid { transform-origin: center; transform-box: fill-box; animation: catBlink 4.4s ease-in-out infinite; }
+    .cat-tail { transform-origin: 132px 150px; animation: catTailSway 3.4s ease-in-out infinite; }
+    .cat-orbit-crystals { transform-origin: 100px 102px; animation: homeOrbit 18s linear infinite; }
+    .cat-orbit-crystals-rev { transform-origin: 100px 102px; animation: homeOrbitRev 24s linear infinite; }
+    .cat-react-bounce { animation: catTapBounce 0.55s cubic-bezier(.22,1.28,.36,1) !important; }
+    #home-cat-mascot.is-happy .cat-eyes-open { opacity: 0; }
+    #home-cat-mascot.is-happy .cat-eyes-happy { opacity: 1; }
+    .cat-eyes-happy { opacity: 0; transition: opacity .18s ease; }
+    .cat-eyes-open { transition: opacity .18s ease; }
+    @keyframes homeOrbitRev { to { transform:rotate(-360deg); } }
+    @keyframes catBlink { 0%, 44%, 49%, 93%, 100% { transform: scaleY(0); } 46.5%, 96% { transform: scaleY(1); } }
+    @keyframes catEarTwitchL { 0%, 76%, 84%, 100% { transform: rotate(0deg); } 79% { transform: rotate(-10deg); } 82% { transform: rotate(3deg); } }
+    @keyframes catEarTwitchR { 0%, 60%, 68%, 100% { transform: rotate(0deg); } 63% { transform: rotate(11deg); } 66% { transform: rotate(-3deg); } }
+    @keyframes catTailSway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(9deg); } }
+    @keyframes catTapBounce { 0% { transform: scale(1) translateY(0); } 30% { transform: scale(1.08, 0.94) translateY(3px); } 65% { transform: scale(0.96, 1.06) translateY(-8px); } 100% { transform: scale(1) translateY(0); } }
     .home-mascot-sparkle { position:absolute; z-index:2; color:#F2D997; pointer-events:none; text-shadow:0 0 12px rgba(242,217,151,.8); animation:homeSparkle 2.6s ease-in-out infinite; }
     .home-mascot-sparkle-a { top:1.25rem; left:1.1rem; font-size:1rem; }
     .home-mascot-sparkle-b { top:2rem; right:.8rem; color:#DAB9F4; font-size:.8rem; animation-delay:.8s; }
@@ -368,8 +402,8 @@
     @keyframes homeMoonDrift { 0%,100% { transform:translateY(2px) rotate(-8deg); } 50% { transform:translateY(-5px) rotate(8deg); } }
     @media (prefers-reduced-motion: reduce) { #home-cat-mascot::before, #home-cat-mascot::after, .home-mystic-cat, .home-mascot-sparkle, .home-mascot-moon, .naming-suggest-btn { animation:none; } }
     @keyframes bubbleGlowPulse {
-      0%, 100% { box-shadow: 0 0 12px rgba(231, 196, 119, 0.55), 0 0 0 0 rgba(244, 167, 195, 0.55); transform: scale(1); }
-      50% { box-shadow: 0 0 26px rgba(231, 196, 119, 0.9), 0 0 0 7px rgba(244, 167, 195, 0); transform: scale(1.06); }
+      0%, 100% { box-shadow: 0 4px 18px rgba(231, 196, 119, 0.45), 0 0 0 0 rgba(244, 167, 195, 0.45); }
+      50% { box-shadow: 0 6px 26px rgba(231, 196, 119, 0.78), 0 0 0 6px rgba(244, 167, 195, 0); }
     }
     .zodiac-bubble-pulse { animation: bubbleGlowPulse 1.8s ease-in-out infinite; }
     .card-svg-crisp { shape-rendering: geometricPrecision; }
@@ -457,15 +491,16 @@
 
       <!-- A. TRANG CHỦ -->
       <section id="view-home" class="app-view space-y-5 fade-up">
-        <div class="glass-panel rounded-3xl p-5 text-center space-y-3 border border-gold-300/25">
-          <div id="home-cat-mascot" class="flex justify-center" role="img" aria-label="Mèo tiên tri Mystic Cat"></div>
+        <div class="glass-panel rounded-3xl p-5 text-center space-y-3 border border-gold-300/25 relative">
+          <div id="home-cat-bubble" class="hidden mx-auto max-w-[260px] rounded-2xl bg-gradient-to-r from-[#2c1d45] to-[#211635] border border-gold-300/55 px-3.5 py-2 text-xs font-semibold text-gold-100 shadow-[0_8px_24px_rgba(0,0,0,0.45)] fade-up"></div>
+          <div id="home-cat-mascot" onclick="tapHomeCat()" class="flex justify-center" role="button" tabindex="0" aria-label="Chạm vào Mèo tiên tri Mystic Cat để tương tác" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tapHomeCat();}"></div>
           <div class="space-y-1">
             <div class="flex items-center justify-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full bg-gold-300/15 border border-gold-300/35 text-[11px] font-bold text-gold-300"><i class="fa-solid fa-fire mr-1"></i><span id="daily-streak-num">1</span> ngày</span>
               <span id="home-zodiac-pill" class="hidden px-2.5 py-0.5 rounded-full bg-mystic/60 border border-blush-200/35 text-[11px] font-bold text-blush-200"></span>
             </div>
             <h2 id="home-greeting" class="font-display text-xl font-bold text-gold-200 pt-1">Chào bạn!</h2>
-            <p class="text-xs sm:text-sm text-blush-200/85">Hôm nay là một ngày đầy những điều kỳ diệu.</p>
+            <p id="home-greeting-sub" class="text-xs sm:text-sm text-blush-200/85">Hôm nay là một ngày đầy những điều kỳ diệu.</p>
           </div>
         </div>
 
@@ -491,6 +526,10 @@
             <div data-tile-icon="compat" class="w-11 h-11 rounded-xl bg-void/70 border border-gold-300/25 flex items-center justify-center"></div>
             <span class="font-display text-xs font-bold text-gold-200 leading-tight">Độ Tương<br>Thích</span>
           </button>
+          <button type="button" onclick="switchView('tuvi-chart')" class="home-tile">
+            <div class="w-11 h-11 rounded-xl bg-void/70 border border-gold-300/25 flex items-center justify-center text-gold-300 text-xl"><i class="fa-solid fa-scroll"></i></div>
+            <span class="font-display text-xs font-bold text-gold-200 leading-tight">Lá Số<br>Tử Vi</span>
+          </button>
         </div>
 
         <!-- Recent Activity -->
@@ -500,6 +539,25 @@
             <button type="button" onclick="switchView('history')" class="text-xs text-blush-200 hover:text-gold-300 font-semibold">Xem tất cả</button>
           </div>
           <div id="home-recent-list" class="space-y-2 text-xs text-blush-200/80"></div>
+        </div>
+      </section>
+
+      <!-- Lá số Tử Vi -->
+      <section id="view-tuvi-chart" class="app-view hidden space-y-5 fade-up pb-12">
+        <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-5">
+          <div class="text-center space-y-2">
+            <div class="mx-auto w-14 h-14 rounded-2xl bg-gold-300/10 border border-gold-300/30 flex items-center justify-center text-2xl text-gold-300"><i class="fa-solid fa-scroll"></i></div>
+            <h3 class="font-display text-2xl text-gold-200 font-bold">Lá Số Tử Vi</h3>
+            <p class="text-xs sm:text-sm text-blush-200/75">Nhập thông tin ngày giờ sinh để mở bản đồ khám phá vận mệnh.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="sub-panel p-3 space-y-1.5 text-xs text-gold-200">Ngày sinh dương lịch<input id="tuvi-chart-date" type="date" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2.5 text-sm text-gold-100"></label>
+            <label class="sub-panel p-3 space-y-1.5 text-xs text-gold-200">Giờ sinh<input id="tuvi-chart-time" type="time" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2.5 text-sm text-gold-100"></label>
+            <label class="sub-panel p-3 space-y-1.5 text-xs text-gold-200">Giới tính khi sinh<select id="tuvi-chart-gender" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2.5 text-sm text-gold-100"><option value="female">Nữ</option><option value="male">Nam</option></select></label>
+            <label class="sub-panel p-3 space-y-1.5 text-xs text-gold-200">Nơi sinh (tùy chọn)<input id="tuvi-chart-place" type="text" maxlength="80" placeholder="Ví dụ: Hà Nội" class="w-full rounded-xl bg-void/85 border border-gold-300/25 px-3 py-2.5 text-sm text-gold-100 placeholder-blush-200/40"></label>
+          </div>
+          <button type="button" onclick="renderTuviChart()" class="w-full rounded-2xl px-5 py-3.5 bg-gradient-to-r from-amber-300 via-gold-300 to-pink-300 text-void font-display font-bold shadow-[0_8px_24px_rgba(222,192,124,.25)]"><i class="fa-solid fa-sparkles mr-2"></i>Lập lá số</button>
+          <div id="tuvi-chart-result" class="hidden space-y-4"></div>
         </div>
       </section>
 
@@ -843,11 +901,6 @@
           </div>
           <p class="text-[10px] text-center text-purple-200/55">Chiêm tinh học mang tính tham khảo và tự khám phá; ngày sinh ranh giới cung có thể khác đôi chút theo năm.</p>
         </div>
-
-        <!-- Floating Bottom-Right Bubble for Convenient One-Handed Tab Switch -->
-        <button type="button" id="floating-zodiac-bubble" onclick="toggleZodiacViewMode()" class="fixed right-4 z-40 zodiac-bubble-pulse px-4 py-2.5 rounded-full bg-gradient-to-r from-amber-300 via-gold-300 to-pink-300 border border-white/60 text-void text-xs font-extrabold shadow-[0_10px_28px_rgba(222,192,124,0.45)] hover:brightness-105 active:scale-95 transition flex items-center gap-2" style="bottom: calc(4.85rem + env(safe-area-inset-bottom))">
-          <i class="fa-solid fa-star-and-crescent"></i><span>Cung Hoàng Đạo</span>
-        </button>
       </section>
 
       <!-- F. ĐỘ TƯƠNG THÍCH (Cung Hoàng Đạo + Thần Số Học + Tên) -->
@@ -933,14 +986,17 @@
       <section id="view-explore" class="app-view hidden space-y-5 fade-up">
         <div class="glass-panel rounded-3xl p-4 sm:p-6 space-y-4">
           <div class="text-center space-y-1">
-            <h3 class="font-display text-2xl text-gold-200 font-bold">Phát Hiện Bản Thân</h3>
-            <p class="text-xs sm:text-sm text-blush-200/80">Đo lường trí tuệ, cảm xúc, thể chất &amp; mức độ cân bằng của bạn</p>
+            <h3 class="font-display text-2xl text-gold-200 font-bold">Phát hiện bản thân</h3>
+            <p class="text-xs sm:text-sm text-blush-200/80">Khám phá các chỉ số và thế mạnh của bạn</p>
           </div>
           <div id="explore-subtabs" class="flex flex-nowrap gap-2 overflow-x-auto no-scrollbar pb-1">
             <button type="button" onclick="setExploreTestTab('iq')" data-extab="iq" class="chip on shrink-0"><i class="fa-solid fa-brain mr-1.5 text-gold-300"></i>Test IQ</button>
             <button type="button" onclick="setExploreTestTab('bmi')" data-extab="bmi" class="chip shrink-0"><i class="fa-solid fa-weight-scale mr-1.5 text-emerald-300"></i>Chỉ số BMI (IBM)</button>
             <button type="button" onclick="setExploreTestTab('eq')" data-extab="eq" class="chip shrink-0"><i class="fa-solid fa-heart-circle-bolt mr-1.5 text-pink-300"></i>Test EQ</button>
             <button type="button" onclick="setExploreTestTab('stress')" data-extab="stress" class="chip shrink-0"><i class="fa-solid fa-spa mr-1.5 text-sky-300"></i>Cân bằng Stress</button>
+            <button type="button" onclick="setExploreTestTab('bigfive')" data-extab="bigfive" class="chip shrink-0"><i class="fa-solid fa-user-astronaut mr-1.5 text-violet-300"></i>Big Five</button>
+            <button type="button" onclick="setExploreTestTab('disc')" data-extab="disc" class="chip shrink-0"><i class="fa-solid fa-compass mr-1.5 text-orange-300"></i>DISC</button>
+            <button type="button" onclick="setExploreTestTab('aq')" data-extab="aq" class="chip shrink-0"><i class="fa-solid fa-mountain-sun mr-1.5 text-teal-300"></i>Chỉ số AQ</button>
           </div>
           <div id="explore-test-body" class="space-y-4"></div>
         </div>
@@ -960,141 +1016,204 @@
         </div>
       </section>
 
-      <!-- CÁ NHÂN -->
+      <!-- CÁ NHÂN / ĐĂNG NHẬP HỒ SƠ -->
       <section id="view-profile" class="app-view hidden space-y-5 fade-up">
-        <div class="glass-panel rounded-3xl p-5 space-y-4">
-          <div class="flex items-center gap-3 border-b border-white/10 pb-3">
-            <img src="./assets/mystic-cat-mascot.svg" alt="Mystic Cat" class="w-12 h-12 rounded-full bg-void border border-gold-300/35 object-contain" />
-            <div>
-              <h3 class="font-display text-lg text-gold-200 font-bold">Hồ sơ cá nhân</h3>
-              <p class="text-xs text-blush-200/75">Cá nhân hóa lời chào, Cung Hoàng Đạo &amp; Thần Số Học</p>
+        <div class="glass-panel rounded-3xl overflow-hidden border border-gold-300/30 shadow-[0_18px_50px_rgba(0,0,0,0.45)]">
+          <!-- Hero Header -->
+          <div class="relative px-5 pt-6 pb-5 bg-gradient-to-br from-[#2d1e48] via-[#1f1635] to-[#151024] border-b border-white/10 text-center">
+            <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_20%,rgba(231,196,119,0.18),transparent_65%)]"></div>
+            <div class="relative z-10 flex flex-col items-center">
+              <div class="relative">
+                <div class="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-gold-300/50 via-pink-300/30 to-purple-400/40 blur-sm"></div>
+                <img src="./assets/mystic-cat-mascot.svg" alt="Mystic Cat" class="relative w-16 h-16 rounded-full bg-void border-2 border-gold-300/60 object-contain shadow-lg" />
+                <span class="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-gradient-to-r from-amber-300 to-gold-300 text-void flex items-center justify-center text-[10px] shadow"><i class="fa-solid fa-sparkles"></i></span>
+              </div>
+              <p class="text-[10px] font-bold uppercase tracking-[.24em] text-gold-300/85 mt-3">Thẻ Bản Mệnh · Huyền Học Các</p>
+              <h3 id="profile-hero-name" class="font-display text-xl sm:text-2xl font-bold text-gold-100 mt-0.5">Đăng Nhập Hồ Sơ</h3>
+              <p class="text-xs text-blush-200/75 mt-1 max-w-xs">Lưu tên &amp; ngày sinh để đồng bộ trải nghiệm Tarot, Tử Vi, Tương Thích và Thần Số Học</p>
             </div>
           </div>
-          <div class="space-y-3">
-            <div>
-              <label class="text-xs font-bold text-blush-200/80 block mb-1">Tên hiển thị</label>
-              <input type="text" id="home-name-input" placeholder="Nhập tên của bạn..." class="w-full rounded-2xl bg-void/85 border border-gold-300/30 px-4 py-2.5 text-sm text-gold-200 focus:outline-none">
+
+          <!-- Form -->
+          <div class="p-5 sm:p-6 space-y-4">
+            <div class="space-y-1.5">
+              <label for="home-name-input" class="text-[11px] font-bold uppercase tracking-wider text-gold-200/85 flex items-center gap-1.5">
+                <i class="fa-solid fa-signature text-gold-300 text-xs"></i>
+                <span>Tên hiển thị của bạn</span>
+              </label>
+              <div class="relative">
+                <i class="fa-regular fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-gold-300/70 text-sm"></i>
+                <input type="text" id="home-name-input" placeholder="Ví dụ: Mây của Nắng..." class="w-full rounded-2xl bg-void/80 border border-gold-300/25 pl-10 pr-4 py-3 text-sm text-gold-100 placeholder-blush-200/40 focus:border-gold-300 focus:ring-2 focus:ring-gold-300/20 focus:outline-none transition">
+              </div>
             </div>
-            <div>
-              <label class="text-xs font-bold text-blush-200/80 block mb-1">Ngày sinh</label>
-              <input type="date" id="home-birth-input" class="w-full rounded-2xl bg-void/85 border border-gold-300/30 px-4 py-2.5 text-sm text-gold-200 focus:outline-none">
+
+            <div class="space-y-1.5">
+              <label for="home-birth-input" class="text-[11px] font-bold uppercase tracking-wider text-gold-200/85 flex items-center gap-1.5">
+                <i class="fa-solid fa-cake-candles text-pink-300 text-xs"></i>
+                <span>Ngày sinh dương lịch</span>
+              </label>
+              <div class="relative">
+                <i class="fa-regular fa-calendar absolute left-3.5 top-1/2 -translate-y-1/2 text-gold-300/70 text-sm"></i>
+                <input type="date" id="home-birth-input" class="w-full rounded-2xl bg-void/80 border border-gold-300/25 pl-10 pr-4 py-3 text-sm text-gold-100 focus:border-gold-300 focus:ring-2 focus:ring-gold-300/20 focus:outline-none transition">
+              </div>
             </div>
-            <button type="button" onclick="saveHomeProfile()" class="w-full py-3 rounded-full bg-gold-300 text-void font-bold text-sm">Lưu thông tin</button>
+
+            <button type="button" onclick="saveHomeProfile()" class="w-full py-3.5 rounded-full bg-gradient-to-r from-amber-300 via-gold-300 to-rose-300 text-void font-extrabold text-sm shadow-[0_8px_24px_rgba(231,196,119,0.38)] hover:brightness-105 active:scale-[0.98] transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-check-double"></i>
+              <span>Lưu &amp; Đồng Bộ Hồ Sơ</span>
+            </button>
+
+            <div id="profile-summary-box" class="rounded-2xl bg-void/65 border border-gold-300/20 p-4 text-xs text-gold-200/90 leading-relaxed"></div>
+
+            <div class="pt-1 flex justify-center">
+              <button type="button" onclick="confirmClearAllData()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-rose-400/35 text-rose-200/90 hover:bg-rose-500/10 text-xs font-semibold transition">
+                <i class="fa-solid fa-arrow-right-from-bracket text-[11px]"></i>
+                <span>Đăng xuất &amp; Xóa dữ liệu</span>
+              </button>
+            </div>
           </div>
-          <div id="profile-summary-box" class="sub-panel p-4 text-xs text-gold-200/90 leading-relaxed"></div>
-          <button type="button" onclick="confirmClearAllData()" class="w-full py-2.5 rounded-full border border-rose-400/45 text-rose-200 text-xs font-bold">Xóa toàn bộ dữ liệu cá nhân</button>
         </div>
       </section>
 
       <!-- LẮC QUẺ XIN XĂM -->
-      <section id="view-que" class="app-view hidden space-y-5 fade-up">
-        <div class="glass-panel rounded-3xl p-4 sm:p-6 space-y-4">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <p class="text-[11px] font-bold uppercase tracking-[.2em] text-gold-300/80">Gieo Quẻ Linh Ứng</p>
-              <h2 class="font-display text-xl sm:text-2xl font-bold text-gold-100 mt-0.5">Thành Tâm Lắc Quẻ</h2>
-              <p class="text-xs text-blush-200/75 mt-1">Tĩnh tâm nghĩ về điều bạn đang trăn trở, chọn chủ đề và chạm vào ống quẻ.</p>
-            </div>
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-300/20 to-rose-400/20 border border-gold-300/35 flex items-center justify-center text-gold-300 shrink-0">
-              <i class="fa-solid fa-scroll text-lg"></i>
-            </div>
+      <section id="view-que" class="app-view hidden space-y-4 fade-up">
+        <div id="que-stage" class="glass-panel rounded-3xl px-5 py-7 sm:py-8 flex flex-col items-center text-center space-y-4 relative overflow-hidden border border-gold-300/25">
+          <div class="inline-flex items-center gap-2 rounded-full border border-gold-300/25 bg-void/60 px-3.5 py-1 text-[11px] font-bold tracking-[.18em] text-gold-300/90 relative z-10">
+            <span>靈籤</span>
+            <span class="text-gold-300/40">·</span>
+            <span class="uppercase">Lắc Quẻ Linh Ứng</span>
           </div>
+          <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_40%,rgba(231,196,119,0.14),transparent_62%)]"></div>
 
-          <div class="space-y-2">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-blush-200/75">Chủ đề cầu quẻ</p>
-            <div id="que-topic-pills" class="flex flex-wrap gap-2"></div>
-          </div>
+          <button type="button" id="que-cup-btn" onclick="shakeQue()" aria-label="Chạm để lắc ống quẻ" class="relative z-10 group cursor-pointer focus:outline-none pt-2">
+            <div id="que-cup-visual" class="relative w-48 h-56 flex items-end justify-center transition-transform duration-300 group-hover:scale-[1.03]">
+              <!-- Vòng hào quang phía sau ống quẻ -->
+              <div class="que-aura absolute bottom-7 w-40 h-40 rounded-full bg-[radial-gradient(circle,rgba(231,196,119,0.22),rgba(244,114,182,0.08)_55%,transparent_72%)] blur-md pointer-events-none"></div>
 
-          <div>
-            <label for="que-wish-input" class="block text-[11px] font-bold uppercase tracking-wider text-blush-200/75 mb-1.5">Tâm nguyện (không bắt buộc)</label>
-            <input id="que-wish-input" type="text" maxlength="140" placeholder="Thành tâm nghĩ về điều bạn muốn hỏi..." class="w-full rounded-2xl bg-void/75 border border-gold-300/25 px-4 py-2.5 text-sm text-gold-100 placeholder-blush-200/45 focus:border-gold-300 focus:outline-none">
-          </div>
-        </div>
-
-        <div id="que-stage" class="glass-panel rounded-3xl p-5 sm:p-7 flex flex-col items-center text-center space-y-5 relative overflow-hidden">
-          <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_42%,rgba(231,196,119,0.14),transparent_65%)]"></div>
-
-          <button type="button" id="que-cup-btn" onclick="shakeQue()" aria-label="Chạm để lắc ống quẻ" class="relative z-10 group cursor-pointer focus:outline-none">
-            <div id="que-cup-visual" class="relative w-44 h-52 flex items-end justify-center transition-transform duration-200 group-hover:scale-[1.03]">
               <!-- Thẻ quẻ trồi lên khi lắc xong -->
-              <div id="que-rising-stick" class="hidden absolute -top-2 z-20 flex flex-col items-center">
-                <div class="w-9 h-28 rounded-t-xl rounded-b-md bg-gradient-to-b from-amber-200 via-gold-300 to-amber-500 border border-amber-100 shadow-[0_0_22px_rgba(231,196,119,0.75)] flex flex-col items-center justify-between py-2 px-1">
-                  <span class="w-2 h-2 rounded-full bg-rose-700/80"></span>
+              <div id="que-rising-stick" class="hidden absolute -top-3 z-20 flex flex-col items-center pointer-events-none">
+                <div class="w-10 h-32 rounded-t-xl rounded-b-md bg-gradient-to-b from-amber-100 via-gold-300 to-amber-500 border border-amber-50 shadow-[0_0_28px_rgba(231,196,119,0.85)] flex flex-col items-center justify-between py-2 px-1">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-700 ring-1 ring-rose-900/40"></span>
+                  <span id="que-rising-hanzi" class="text-[11px] font-bold text-rose-900 tracking-widest" style="writing-mode: vertical-rl;">靈籤</span>
                   <span id="que-rising-num" class="font-display text-xs font-extrabold text-void tracking-wider">01</span>
-                  <span class="text-[9px] font-bold text-void/80">QUẺ</span>
                 </div>
               </div>
 
-              <!-- SVG Ống Quẻ -->
-              <svg viewBox="0 0 180 200" class="w-44 h-48 drop-shadow-[0_14px_28px_rgba(0,0,0,0.55)]" aria-hidden="true">
+              <!-- SVG Ống Quẻ tinh xảo -->
+              <svg viewBox="0 0 200 220" class="w-48 h-52 drop-shadow-[0_18px_34px_rgba(0,0,0,0.6)] relative z-10" aria-hidden="true">
                 <defs>
                   <linearGradient id="queCupBody" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#5a2634"/>
-                    <stop offset="50%" stop-color="#3a1726"/>
-                    <stop offset="100%" stop-color="#220d18"/>
+                    <stop offset="0%" stop-color="#6b2433"/>
+                    <stop offset="48%" stop-color="#3c1322"/>
+                    <stop offset="100%" stop-color="#1d0913"/>
+                  </linearGradient>
+                  <linearGradient id="queCupShine" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+                    <stop offset="35%" stop-color="rgba(255,235,190,0.12)"/>
+                    <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
                   </linearGradient>
                   <linearGradient id="queGoldRim" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#b8893a"/>
-                    <stop offset="50%" stop-color="#f6de9d"/>
-                    <stop offset="100%" stop-color="#b8893a"/>
+                    <stop offset="0%" stop-color="#a87b32"/>
+                    <stop offset="50%" stop-color="#fae5a5"/>
+                    <stop offset="100%" stop-color="#a87b32"/>
                   </linearGradient>
                   <linearGradient id="queStickGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#f6df9d"/>
-                    <stop offset="100%" stop-color="#c49442"/>
+                    <stop offset="0%" stop-color="#fae6ad"/>
+                    <stop offset="100%" stop-color="#bc8b3b"/>
                   </linearGradient>
                 </defs>
-                <!-- Bó thẻ xăm bên trong ống -->
-                <g>
-                  <rect x="60" y="24" width="9" height="72" rx="3" fill="url(#queStickGrad)" transform="rotate(-13 64 60)"/>
-                  <rect x="72" y="18" width="9" height="76" rx="3" fill="url(#queStickGrad)" transform="rotate(-6 76 56)"/>
-                  <rect x="85" y="14" width="10" height="80" rx="3" fill="#fde9b4"/>
-                  <rect x="99" y="18" width="9" height="76" rx="3" fill="url(#queStickGrad)" transform="rotate(6 103 56)"/>
-                  <rect x="111" y="24" width="9" height="72" rx="3" fill="url(#queStickGrad)" transform="rotate(13 115 60)"/>
-                  <circle cx="89.5" cy="21" r="2.2" fill="#be123c"/>
-                  <circle cx="75" cy="24" r="2" fill="#be123c"/>
-                  <circle cx="104" cy="24" r="2" fill="#be123c"/>
+                <!-- Đổ bóng chân đế -->
+                <ellipse cx="100" cy="202" rx="44" ry="8" fill="rgba(0,0,0,0.45)"/>
+
+                <!-- Bó thẻ xăm bên trong ống (rung độc lập khi lắc) -->
+                <g class="que-inner-stick-a">
+                  <rect x="64" y="30" width="8" height="72" rx="3" fill="url(#queStickGrad)" transform="rotate(-15 68 66)"/>
+                  <rect x="78" y="20" width="8.5" height="78" rx="3" fill="url(#queStickGrad)" transform="rotate(-7 82 60)"/>
+                  <rect x="113" y="22" width="8.5" height="76" rx="3" fill="url(#queStickGrad)" transform="rotate(8 117 60)"/>
+                  <circle cx="79" cy="26" r="1.9" fill="#be123c"/>
+                  <circle cx="118" cy="27" r="1.9" fill="#be123c"/>
                 </g>
+                <g class="que-inner-stick-b">
+                  <rect x="91" y="16" width="9" height="82" rx="3" fill="#fff0c2" transform="rotate(-1 95 57)"/>
+                  <rect x="101" y="19" width="8.5" height="80" rx="3" fill="url(#queStickGrad)" transform="rotate(4 105 59)"/>
+                  <rect x="125" y="31" width="8" height="70" rx="3" fill="url(#queStickGrad)" transform="rotate(15 129 66)"/>
+                  <circle cx="95" cy="22" r="2.1" fill="#be123c"/>
+                  <circle cx="107" cy="25" r="1.9" fill="#be123c"/>
+                </g>
+
                 <!-- Miệng ống -->
-                <ellipse cx="90" cy="74" rx="42" ry="12" fill="#170b14" stroke="url(#queGoldRim)" stroke-width="3"/>
+                <ellipse cx="100" cy="82" rx="45" ry="13" fill="#14070e" stroke="url(#queGoldRim)" stroke-width="3.2"/>
                 <!-- Thân ống -->
-                <path d="M48 74 L56 172 C57 181 71 186 90 186 C109 186 123 181 124 172 L132 74 C122 83 107 86 90 86 C73 86 58 83 48 74 Z" fill="url(#queCupBody)" stroke="url(#queGoldRim)" stroke-width="2.2"/>
-                <!-- Viền trang trí giữa thân ống -->
-                <path d="M52 104 Q90 113 128 104" fill="none" stroke="url(#queGoldRim)" stroke-width="2" opacity="0.85"/>
-                <path d="M54 152 Q90 161 126 152" fill="none" stroke="url(#queGoldRim)" stroke-width="2" opacity="0.85"/>
-                <!-- Huy hiệu Bát Quái / Sao ở tâm ống -->
-                <circle cx="90" cy="129" r="16" fill="#21111e" stroke="url(#queGoldRim)" stroke-width="2"/>
-                <text x="90" y="135" text-anchor="middle" font-size="16" font-weight="bold" fill="#f6de9d">✦</text>
+                <path d="M55 82 L63 186 C64 196 79 201 100 201 C121 201 136 196 137 186 L145 82 C134 91 118 95 100 95 C82 95 66 91 55 82 Z" fill="url(#queCupBody)" stroke="url(#queGoldRim)" stroke-width="2.2"/>
+                <path d="M55 82 L63 186 C64 196 79 201 100 201 C121 201 136 196 137 186 L145 82 C134 91 118 95 100 95 C82 95 66 91 55 82 Z" fill="url(#queCupShine)"/>
+                <!-- Đai vàng trang trí -->
+                <path d="M58 110 Q100 120 142 110" fill="none" stroke="url(#queGoldRim)" stroke-width="2" opacity="0.85"/>
+                <path d="M61 168 Q100 178 139 168" fill="none" stroke="url(#queGoldRim)" stroke-width="2" opacity="0.85"/>
+                <!-- Ấn triện chữ Hán giữa thân ống -->
+                <rect x="81" y="122" width="38" height="38" rx="10" fill="#240b16" stroke="url(#queGoldRim)" stroke-width="1.8"/>
+                <text x="100" y="147" text-anchor="middle" font-size="18" font-weight="bold" fill="#fae5a5">籤</text>
               </svg>
             </div>
           </button>
 
-          <div class="relative z-10 space-y-2 max-w-sm">
-            <p id="que-status-text" class="text-sm font-semibold text-gold-200">Nhấn nút bên dưới hoặc chạm vào ống quẻ để bắt đầu lắc</p>
-            <p class="text-xs text-blush-200/70">Mỗi lần lắc sẽ rút ra một thẻ quẻ ngẫu nhiên ứng với tâm niệm hiện tại của bạn.</p>
-          </div>
+          <p id="que-status-text" class="relative z-10 text-xs sm:text-sm font-medium text-gold-200/90 max-w-xs">Chạm vào ống quẻ hoặc nhấn nút bên dưới để gieo quẻ</p>
 
-          <button type="button" id="que-shake-btn" onclick="shakeQue()" class="relative z-10 inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-amber-300 via-gold-300 to-rose-300 px-7 py-3 text-sm font-extrabold text-void shadow-[0_8px_28px_rgba(231,196,119,0.45)] hover:brightness-105 active:scale-95 transition">
+          <button type="button" id="que-shake-btn" onclick="shakeQue()" class="relative z-10 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-amber-300 via-gold-300 to-rose-300 px-8 py-3 text-sm font-extrabold text-void shadow-[0_8px_28px_rgba(231,196,119,0.42)] hover:brightness-105 active:scale-95 transition">
             <i class="fa-solid fa-wand-sparkles"></i>
-            <span>Lắc Quẻ Ngay</span>
+            <span>Lắc Quẻ</span>
           </button>
         </div>
 
-        <div id="que-result-card" class="hidden space-y-4"></div>
+        <div id="que-result-card" class="hidden"></div>
       </section>
     </main>
 
-    <button type="button" id="home-que-fab" onclick="switchView('que')" aria-label="Mở màn hình Lắc Quẻ" class="fixed z-50 home-que-fab inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-300 via-gold-300 to-rose-300 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-void border border-amber-100/80 hover:brightness-105 active:scale-95 transition">
-      <span class="flex h-6 w-6 items-center justify-center rounded-full bg-void/15 text-void">
-        <i class="fa-solid fa-scroll text-xs"></i>
+    <button type="button" id="home-que-fab" onclick="switchView('que')" aria-label="Mở màn hình Lắc Quẻ" class="fixed z-50 home-que-fab group flex flex-col items-center focus:outline-none active:scale-95 transition">
+      <span class="relative flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-b from-[#341628] via-[#220e1c] to-[#140914] border-2 border-gold-300/80 shadow-[0_10px_28px_rgba(231,196,119,0.45)] group-hover:scale-105 transition">
+        <svg viewBox="0 0 64 64" class="w-12 h-12 drop-shadow-[0_3px_8px_rgba(0,0,0,0.55)]" aria-hidden="true">
+          <defs>
+            <linearGradient id="fabCup" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8b2942"/>
+              <stop offset="55%" stop-color="#4e1629"/>
+              <stop offset="100%" stop-color="#270a16"/>
+            </linearGradient>
+            <linearGradient id="fabGold" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#b88738"/>
+              <stop offset="50%" stop-color="#fde8a6"/>
+              <stop offset="100%" stop-color="#b88738"/>
+            </linearGradient>
+          </defs>
+          <!-- Thẻ quẻ nhô lên từ hộp -->
+          <rect x="20" y="9" width="4" height="22" rx="1.5" fill="#f7df9d" transform="rotate(-14 22 20)"/>
+          <rect x="26" y="6" width="4.2" height="24" rx="1.5" fill="#fde9b4" transform="rotate(-5 28 18)"/>
+          <rect x="31" y="5" width="4.4" height="25" rx="1.5" fill="#fff2c8"/>
+          <rect x="36.5" y="7" width="4.2" height="23" rx="1.5" fill="#f7df9d" transform="rotate(7 38 18)"/>
+          <rect x="41.5" y="10" width="4" height="21" rx="1.5" fill="#e5be70" transform="rotate(15 43 20)"/>
+          <circle cx="27" cy="9" r="1.2" fill="#be123c"/>
+          <circle cx="33.2" cy="8" r="1.3" fill="#be123c"/>
+          <circle cx="39" cy="10" r="1.2" fill="#be123c"/>
+          <!-- Miệng hộp đựng quẻ -->
+          <ellipse cx="32" cy="26" rx="15" ry="4.5" fill="#180811" stroke="url(#fabGold)" stroke-width="1.8"/>
+          <!-- Thân hộp đựng quẻ -->
+          <path d="M17 26 L20 53 C20.5 56.5 25.5 58 32 58 C38.5 58 43.5 56.5 44 53 L47 26 C43 29.2 37.8 30.5 32 30.5 C26.2 30.5 21 29.2 17 26 Z" fill="url(#fabCup)" stroke="url(#fabGold)" stroke-width="1.6"/>
+          <path d="M18.5 36 Q32 39.5 45.5 36" fill="none" stroke="url(#fabGold)" stroke-width="1.2" opacity="0.85"/>
+          <rect x="26" y="39" width="12" height="12" rx="3" fill="#240a16" stroke="url(#fabGold)" stroke-width="1.2"/>
+          <text x="32" y="48" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#fde8a6">籤</text>
+        </svg>
       </span>
-      <span>Lắc Quẻ</span>
-      <span class="text-[11px] leading-none">✦</span>
+      <span class="-mt-2.5 relative z-10 rounded-full bg-gradient-to-r from-amber-300 via-gold-300 to-rose-300 px-3 py-0.5 text-[10px] font-extrabold text-void border border-amber-100/90 shadow-md tracking-wide">Lắc Quẻ</span>
     </button>
 
     <div id="numerology-switch-wrap" class="hidden fixed inset-x-0 z-50 flex justify-center px-4 pointer-events-none numerology-switch-bubble">
       <button type="button" id="numerology-switch-bubble" onclick="toggleNumerologyView()" class="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold-300 via-amber-200 to-pink-200 px-4 py-2 text-xs font-bold text-void shadow-[0_4px_18px_rgba(231,196,119,0.42)] hover:brightness-105 transition">
         <i id="numerology-switch-icon" class="fa-solid fa-signature"></i>
         <span id="numerology-switch-label">Đặt tên</span>
+      </button>
+    </div>
+
+    <div id="floating-zodiac-wrap" class="hidden fixed inset-x-0 z-50 flex justify-center px-4 pointer-events-none numerology-switch-bubble">
+      <button type="button" id="floating-zodiac-bubble" onclick="toggleZodiacViewMode()" class="pointer-events-auto zodiac-bubble-pulse inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-300 via-gold-300 to-pink-300 border border-white/60 px-5 py-2.5 text-xs font-extrabold text-void hover:brightness-105 active:scale-95 transition">
+        <i class="fa-solid fa-star-and-crescent"></i><span>Cung Hoàng Đạo</span>
       </button>
     </div>
 
@@ -2995,6 +3114,7 @@
       tarot: { title: 'Xem Tarot', icon: 'fa-wand-sparkles' },
       tea: { title: 'Bài Trà Đạo', icon: 'fa-mug-hot' },
       zodiac: { title: 'Tử Vi Hằng Ngày & Hoàng Đạo', icon: 'fa-star-and-crescent' },
+      'tuvi-chart': { title: 'Lá Số Tử Vi', icon: 'fa-scroll' },
       compat: { title: 'Độ Tương Thích', icon: 'fa-heart' },
       que: { title: 'Lắc Quẻ Xin Xăm', icon: 'fa-scroll' },
       naming: { title: 'Đặt Tên Thần Số Học', icon: 'fa-signature' },
@@ -3021,6 +3141,7 @@
       const stepper = $('tarot-stepper');
       if (stepper) stepper.classList.toggle('hidden', view !== 'tarot');
       if ($('home-que-fab')) $('home-que-fab').classList.toggle('hidden', view !== 'home');
+      if ($('floating-zodiac-wrap')) $('floating-zodiac-wrap').classList.toggle('hidden', view !== 'zodiac');
       updateNumerologySwitchBubble(view);
       const backButton = $('subscreen-back-btn');
       if (backButton) backButton.classList.toggle('hidden', ['explore', 'history', 'profile'].includes(view));
@@ -3032,6 +3153,7 @@
       }
       if (view === 'tea') initTeaView();
       if (view === 'zodiac') setZodiacViewMode('horoscope');
+      if (view === 'tuvi-chart') initTuviChartView();
       if (view === 'compat') renderCompatView();
       if (view === 'naming') renderNamingView();
       if (view === 'birthchart') renderBirthChartView();
@@ -3087,13 +3209,161 @@
       return item;
     }
 
+    const HOME_GREETING_QUOTES = [
+      'Hôm nay là một ngày đầy những điều kỳ diệu đang chờ bạn khám phá.',
+      'Vũ trụ vừa gửi một tín hiệu dịu dàng dành riêng cho hành trình hôm nay của bạn.',
+      'Mỗi lá bài mở ra là một tấm gương soi chiếu điều trái tim bạn đang tìm kiếm.',
+      'Ánh sao hôm nay nhắc bạn hãy tin vào trực giác và bước đi thật nhẹ nhàng.',
+      'Có những cơ duyên nhỏ bé hôm nay sẽ hóa thành niềm vui lớn bất ngờ.',
+      'Tĩnh tâm một nhịp, lắng nghe điều tốt đẹp đang gõ cửa cuộc sống của bạn.',
+      'Năng lượng hôm nay rất hợp để bắt đầu điều bạn đã ấp ủ bấy lâu.',
+      'Mọi câu trả lời bạn cần thực ra đã nằm sẵn trong sự bình yên của chính bạn.',
+      'Hôm nay hãy đối xử dịu dàng với bản thân — điều may mắn sẽ tự tìm đến.',
+      'Các vì sao đang sắp xếp một cuộc gặp gỡ hoặc tin vui đáng mong đợi cho bạn.'
+    ];
+
+    const HOME_CAT_MEOWS = [
+      'Argh, bạn nhớ tui à? Vậy tìm hiểu tui đi~ 🐾',
+      'Meow~! Chạm nhẹ thôi nha, lông tui đang tích điện sao trời đó ✨',
+      'Này này, xoa đầu tui một cái là hôm nay gặp hên cả ngày luôn á! 🌟',
+      'Tui vừa ngửi thấy mùi cơ hội mới bay ngang qua chỗ bạn nè 🔮',
+      'Đừng nhìn tui đắm đuối nữa, lắc quẻ hoặc rút một lá bài đi nào~ 🌙',
+      'Bí mật nè: tui thích nhất là những người hay quay lại thăm tui đó 💕',
+      'Meowww~ Đang buồn hay đang vui? Kể tui nghe qua từng lá bài đi! ✨',
+      'Chạm trúng mũi tui rồi! Vũ trụ chấm bạn hôm nay 10 điểm đáng yêu 🐾'
+    ];
+
+    let homeGreetingText = '';
+    let homeCatTimer = null;
+    let homeCatTapIdx = -1;
+
+    function getInteractiveHomeCatSVG() {
+      return `
+        <svg viewBox="0 0 200 200" class="home-mystic-cat" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="catAuraBg" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#a855f7" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#120d21" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="catFurGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f7ebd2"/>
+              <stop offset="100%" stop-color="#e3cba1"/>
+            </linearGradient>
+            <linearGradient id="catCloakGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#4c2c72"/>
+              <stop offset="100%" stop-color="#26153f"/>
+            </linearGradient>
+            <radialGradient id="catOrbGrad" cx="38%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#f5d0fe"/>
+              <stop offset="45%" stop-color="#a855f7"/>
+              <stop offset="100%" stop-color="#31105c"/>
+            </radialGradient>
+          </defs>
+          <circle cx="100" cy="102" r="82" fill="url(#catAuraBg)"/>
+
+          <!-- Sao tinh thể chuyển động quanh mèo -->
+          <g class="cat-orbit-crystals">
+            <polygon points="100,12 103,20 111,23 103,26 100,34 97,26 89,23 97,20" fill="#f6de9d"/>
+            <polygon points="178,102 182,108 178,114 174,108" fill="#c084fc" stroke="#f6de9d" stroke-width="0.9"/>
+            <circle cx="24" cy="100" r="3.2" fill="#f9a8d4"/>
+          </g>
+          <g class="cat-orbit-crystals-rev">
+            <polygon points="36,42 39,48 45,50 39,52 36,58 33,52 27,50 33,48" fill="#e9d5ff"/>
+            <polygon points="164,46 168,53 164,60 160,53" fill="#fde68a"/>
+            <circle cx="162" cy="156" r="2.8" fill="#f6de9d"/>
+          </g>
+
+          <!-- Đuôi mèo vẫy nhẹ -->
+          <path class="cat-tail" d="M126 150 C156 152 168 128 156 112 C148 102 138 112 144 122" fill="none" stroke="#e3cba1" stroke-width="10" stroke-linecap="round"/>
+
+          <!-- Áo choàng huyền học -->
+          <path d="M56 168 C58 124 76 114 100 114 C124 114 142 124 144 168 Z" fill="url(#catCloakGrad)" stroke="#dec07c" stroke-width="2"/>
+          <path d="M76 118 L100 134 L124 118" fill="none" stroke="#dec07c" stroke-width="2" stroke-linecap="round"/>
+
+          <!-- Tai trái & phải (vẫy độc lập) -->
+          <g class="cat-ear-l">
+            <path d="M58 84 L50 42 L84 64 Z" fill="url(#catFurGrad)" stroke="#1d132b" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M59 77 L55 50 L77 65 Z" fill="#f4a8c4" opacity="0.75"/>
+          </g>
+          <g class="cat-ear-r">
+            <path d="M142 84 L150 42 L116 64 Z" fill="url(#catFurGrad)" stroke="#1d132b" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M141 77 L145 50 L123 65 Z" fill="#f4a8c4" opacity="0.75"/>
+          </g>
+
+          <!-- Đầu mèo -->
+          <ellipse cx="100" cy="90" rx="42" ry="35" fill="url(#catFurGrad)" stroke="#1d132b" stroke-width="2.2"/>
+          <!-- Trăng khuyết trên trán -->
+          <path d="M97 64 A6.5 6.5 0 1 0 106 72 A5 5 0 1 1 97 64 Z" fill="#d8b56d"/>
+
+          <!-- Mắt mở & chớp -->
+          <g class="cat-eyes-open">
+            <ellipse cx="82" cy="89" rx="7.2" ry="8.2" fill="#1b102c"/>
+            <ellipse cx="118" cy="89" rx="7.2" ry="8.2" fill="#1b102c"/>
+            <circle cx="82" cy="89" r="5" fill="#fbbf24" opacity="0.28"/>
+            <circle cx="118" cy="89" r="5" fill="#fbbf24" opacity="0.28"/>
+            <circle cx="79.5" cy="86" r="2.6" fill="#ffffff"/>
+            <circle cx="115.5" cy="86" r="2.6" fill="#ffffff"/>
+            <circle cx="84.5" cy="92" r="1.2" fill="#fde68a"/>
+            <circle cx="120.5" cy="92" r="1.2" fill="#fde68a"/>
+            <!-- Mí mắt nhắm mở -->
+            <ellipse class="cat-eyelid" cx="82" cy="89" rx="8" ry="9" fill="#eedab7"/>
+            <ellipse class="cat-eyelid" cx="118" cy="89" rx="8" ry="9" fill="#eedab7"/>
+          </g>
+
+          <!-- Mắt cười híp khi chạm vào mèo -->
+          <g class="cat-eyes-happy">
+            <path d="M74 90 Q82 81 90 90" fill="none" stroke="#1d132b" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M110 90 Q118 81 126 90" fill="none" stroke="#1d132b" stroke-width="2.8" stroke-linecap="round"/>
+          </g>
+
+          <!-- Má hồng, mũi, miệng & râu -->
+          <ellipse cx="70" cy="98" rx="6" ry="3.2" fill="#f472b6" opacity="0.48"/>
+          <ellipse cx="130" cy="98" rx="6" ry="3.2" fill="#f472b6" opacity="0.48"/>
+          <polygon points="100,97 96.5,93 103.5,93" fill="#e11d48"/>
+          <path d="M93 101 Q96.5 105 100 100 Q103.5 105 107 101" fill="none" stroke="#1d132b" stroke-width="2" stroke-linecap="round"/>
+          <path d="M62 93 L46 90 M62 98 L45 100 M138 93 L154 90 M138 98 L155 100" stroke="#785e46" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+
+          <!-- Quả cầu pha lê -->
+          <circle cx="100" cy="152" r="17" fill="url(#catOrbGrad)" stroke="#dec07c" stroke-width="2"/>
+          <path d="M92 144 Q97 139 104 142" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+          <ellipse cx="100" cy="170" rx="14" ry="4" fill="#dec07c"/>
+        </svg>`;
+    }
+
+    function tapHomeCat() {
+      const box = $('home-cat-mascot');
+      const bubble = $('home-cat-bubble');
+      const svg = box && box.querySelector('.home-mystic-cat');
+      if (svg) {
+        svg.classList.remove('cat-react-bounce');
+        void svg.offsetWidth;
+        svg.classList.add('cat-react-bounce');
+      }
+      if (box) {
+        box.classList.add('is-happy');
+      }
+      homeCatTapIdx = (homeCatTapIdx + 1 + Math.floor(Math.random() * (HOME_CAT_MEOWS.length - 1))) % HOME_CAT_MEOWS.length;
+      if (bubble) {
+        bubble.textContent = HOME_CAT_MEOWS[homeCatTapIdx];
+        bubble.classList.remove('hidden');
+      }
+      if (navigator.vibrate) { try { navigator.vibrate(25); } catch (e) {} }
+      clearTimeout(homeCatTimer);
+      homeCatTimer = setTimeout(() => {
+        if (box) box.classList.remove('is-happy');
+        if (bubble) bubble.classList.add('hidden');
+      }, 4200);
+    }
+
     function renderHomeView() {
-      if ($('home-cat-mascot') && window.MYSTIC_ART) {
+      if ($('home-cat-mascot')) {
         $('home-cat-mascot').innerHTML = `
           <span class="home-mascot-sparkle home-mascot-sparkle-a" aria-hidden="true">✦</span>
           <span class="home-mascot-sparkle home-mascot-sparkle-b" aria-hidden="true">✧</span>
           <i class="home-mascot-moon fa-solid fa-moon" aria-hidden="true"></i>
-          ${MYSTIC_ART.getProphetCatSVG('home-mystic-cat')}`;
+          ${getInteractiveHomeCatSVG()}`;
+      }
+      if (window.MYSTIC_ART) {
         document.querySelectorAll('[data-tile-icon]').forEach(el => {
           el.innerHTML = MYSTIC_ART.getTileIcon(el.dataset.tileIcon);
         });
@@ -3102,6 +3372,18 @@
       const prof = loadProfile();
       if ($('home-greeting')) {
         $('home-greeting').textContent = prof.name ? `Chào ${prof.name}!` : 'Chào bạn!';
+      }
+      if (!homeGreetingText) {
+        let idx = Math.floor(Math.random() * HOME_GREETING_QUOTES.length);
+        try {
+          const last = Number(sessionStorage.getItem('mc_last_quote_idx'));
+          if (idx === last && HOME_GREETING_QUOTES.length > 1) idx = (idx + 1) % HOME_GREETING_QUOTES.length;
+          sessionStorage.setItem('mc_last_quote_idx', String(idx));
+        } catch (e) {}
+        homeGreetingText = HOME_GREETING_QUOTES[idx];
+      }
+      if ($('home-greeting-sub')) {
+        $('home-greeting-sub').textContent = homeGreetingText;
       }
       if ($('home-zodiac-pill')) {
         if (prof.zodiac) {
@@ -4028,6 +4310,44 @@
       }
       return insights;
     }
+    function initTuviChartView() {
+      const profile = loadProfile();
+      const dateInput = $('tuvi-chart-date');
+      if (dateInput && !dateInput.value && profile.birth) dateInput.value = profile.birth;
+      renderTuviChart();
+    }
+    function renderTuviChart() {
+      const date = $('tuvi-chart-date')?.value || '';
+      const time = $('tuvi-chart-time')?.value || '';
+      const gender = $('tuvi-chart-gender')?.value || 'female';
+      const place = $('tuvi-chart-place')?.value.trim() || '';
+      const out = $('tuvi-chart-result');
+      if (!out) return;
+      if (!date) {
+        out.innerHTML = '<div class="sub-panel p-4 text-center text-xs text-blush-200/75">Hãy chọn ngày sinh để xem thông tin nền cho lá số.</div>';
+        out.classList.remove('hidden');
+        return;
+      }
+      const [year, month, day] = date.split('-').map(Number);
+      const canchi = canChiOf(year);
+      const hourLabel = time ? (() => { const h = Number(time.split(':')[0]); const branchIndex = Math.floor(((h + 1) % 24) / 2); return CHIS[branchIndex]; })() : 'Chưa rõ';
+      const dateLabel = `${String(day).padStart(2,'0')}/${String(month).padStart(2,'0')}/${year}`;
+      const genderLabel = gender === 'male' ? 'Nam' : 'Nữ';
+      out.innerHTML = `
+        <div class="sub-panel p-4 border border-gold-300/30 space-y-3 fade-up">
+          <div class="flex items-center justify-between gap-2"><h4 class="font-display text-lg font-bold text-gold-200">Thông tin lá số</h4><span class="px-2.5 py-1 rounded-full bg-gold-300/10 border border-gold-300/25 text-[11px] text-gold-200">${genderLabel}</span></div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="rounded-xl bg-void/65 p-3"><div class="text-blush-200/65">Ngày sinh</div><strong class="text-gold-100">${dateLabel}</strong></div>
+            <div class="rounded-xl bg-void/65 p-3"><div class="text-blush-200/65">Giờ sinh</div><strong class="text-gold-100">${time || 'Chưa cung cấp'}${time ? ` · giờ ${hourLabel}` : ''}</strong></div>
+            <div class="rounded-xl bg-void/65 p-3"><div class="text-blush-200/65">Can Chi năm</div><strong class="text-gold-100">${esc(canchi.label)}</strong></div>
+            <div class="rounded-xl bg-void/65 p-3"><div class="text-blush-200/65">Nạp Âm</div><strong class="text-gold-100">${esc(canchi.napAm)} · ${esc(canchi.menh)}</strong></div>
+          </div>
+          ${place ? `<p class="text-xs text-blush-200/75"><i class="fa-solid fa-location-dot text-gold-300 mr-1"></i>Nơi sinh: ${esc(place)}</p>` : ''}
+          <div class="rounded-xl border border-pink-300/20 bg-mystic/30 p-3 text-xs text-purple-100/85 leading-relaxed"><strong class="text-pink-200">Bước tiếp theo:</strong> Trang Lá Số Tử Vi đã được tạo riêng. Hiện tại trang hiển thị thông tin năm sinh và giờ sinh; phần an sao, xác định âm lịch chính xác và luận giải 12 cung cần được bổ sung để tránh đưa ra lá số sai.</div>
+        </div>`;
+      out.classList.remove('hidden');
+    }
+
     function renderBirthChartView() {
       const prof = loadProfile();
       if ($('birthchart-input') && !$('birthchart-input').value && prof.birth) $('birthchart-input').value = prof.birth;
@@ -4178,8 +4498,24 @@
       { q: 'Tìm chữ cái tiếp theo: A, C, F, J, O, ?', opts: ['S', 'T', 'U', 'V'], ans: 2, exp: 'Khoảng cách vị trí bảng chữ cái tăng dần +2, +3, +4, +5, +6 → O(15) + 6 = U(21).' },
       { q: 'An cao hơn Bình. Chi thấp hơn Bình. Dũng cao hơn An. Ai thấp nhất?', opts: ['An', 'Bình', 'Chi', 'Dũng'], ans: 2, exp: 'Thứ tự từ cao đến thấp: Dũng > An > Bình > Chi → Chi thấp nhất.' },
       { q: 'Nếu 2 * 3 = 10; 4 * 5 = 18; 6 * 7 = 26 thì 8 * 9 = ?', opts: ['32', '34', '36', '72'], ans: 1, exp: 'Quy luật: a * b = (a + b) × 2 → (8 + 9) × 2 = 34.' },
-      { q: 'Lúc 3 giờ 00 đúng, góc nhỏ giữa kim giờ và kim phút là bao nhiêu độ?', opts: ['60°', '75°', '90°', '120°'], ans: 2, exp: 'Mỗi khoảng 1 giờ trên mặt đồng hồ bằng 360° / 12 = 30°. Lúc 3 giờ là 3 × 30° = 90°.' }
+      { q: 'Lúc 3 giờ 00 đúng, góc nhỏ giữa kim giờ và kim phút là bao nhiêu độ?', opts: ['60°', '75°', '90°', '120°'], ans: 2, exp: 'Mỗi khoảng 1 giờ trên mặt đồng hồ bằng 360° / 12 = 30°. Lúc 3 giờ là 3 × 30° = 90°.' },
+      { q: 'Một quyển sách và cây bút giá 110.000đ. Sách đắt hơn bút 100.000đ. Cây bút giá bao nhiêu?', opts: ['5.000đ', '10.000đ', '15.000đ', '20.000đ'], ans: 0, exp: 'Gọi giá bút là x, sách là x + 100.000. Tổng 2x + 100.000 = 110.000 nên x = 5.000đ.' },
+      { q: 'Nếu hôm nay là thứ Ba, 100 ngày nữa là thứ mấy?', opts: ['Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'], ans: 1, exp: '100 chia 7 dư 2; tiến thêm 2 ngày từ thứ Ba là thứ Năm.' },
+      { q: 'Tìm số còn thiếu: 4, 9, 19, 39, ?', opts: ['59', '69', '79', '89'], ans: 2, exp: 'Mỗi số nhân 2 rồi cộng 1: 39 × 2 + 1 = 79.' },
+      { q: 'Từ các chữ A, B, C có thể tạo bao nhiêu thứ tự khác nhau nếu dùng cả 3 chữ?', opts: ['3', '6', '9', '12'], ans: 1, exp: 'Có 3 × 2 × 1 = 6 hoán vị.' },
+      { q: 'Một chiếc xe đi 60 km trong 1 giờ 30 phút. Tốc độ trung bình là bao nhiêu?', opts: ['30 km/h', '40 km/h', '45 km/h', '60 km/h'], ans: 1, exp: '1 giờ 30 phút = 1,5 giờ; 60 / 1,5 = 40 km/h.' }
     ];
+    IQ_QUESTIONS.push(
+      { q: 'Tìm số tiếp theo: 5, 8, 14, 23, 35, ?', opts: ['47', '48', '50', '52'], ans: 2, exp: 'Hiệu lần lượt là +3, +6, +9, +12; tiếp theo +15 nên kết quả là 50.' },
+      { q: 'Tìm số tiếp theo: 81, 27, 9, 3, ?', opts: ['0', '1', '1.5', '2'], ans: 1, exp: 'Mỗi bước chia cho 3; 3 / 3 = 1.' },
+      { q: 'Một nửa của 2/3 của 90 là bao nhiêu?', opts: ['15', '30', '45', '60'], ans: 1, exp: '2/3 của 90 là 60; một nửa của 60 là 30.' },
+      { q: 'Từ nào gần nghĩa nhất với “khách quan”?', opts: ['Công bằng', 'Vội vàng', 'Cảm tính', 'Mơ hồ'], ans: 0, exp: 'Khách quan là xem xét sự việc dựa trên dữ kiện, hạn chế thiên vị; gần nhất là công bằng.' },
+      { q: 'Tất cả chim sẻ đều là chim. Không loài chim nào là động vật có vú. Kết luận nào chắc chắn đúng?', opts: ['Một số chim sẻ là thú', 'Chim sẻ không phải động vật có vú', 'Tất cả động vật có vú là chim', 'Không thể kết luận về chim sẻ'], ans: 1, exp: 'Chim sẻ thuộc nhóm chim, còn chim và động vật có vú không giao nhau theo giả thiết.' },
+      { q: 'Bản đồ tỉ lệ 1:100.000, khoảng cách 3 cm tương ứng ngoài thực tế bao xa?', opts: ['300 m', '1 km', '3 km', '30 km'], ans: 2, exp: '1 cm tương ứng 100.000 cm = 1 km; 3 cm tương ứng 3 km.' },
+      { q: 'Một hình vuông được quay 90 độ quanh tâm. Hình thu được có diện tích thế nào so với ban đầu?', opts: ['Bằng một nửa', 'Gấp đôi', 'Không đổi', 'Không thể xác định'], ans: 2, exp: 'Phép quay giữ nguyên kích thước và diện tích hình.' },
+      { q: 'Nếu hôm kia là Chủ nhật, ngày kia là thứ mấy?', opts: ['Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu'], ans: 2, exp: 'Hôm kia Chủ nhật → hôm qua thứ Hai → hôm nay thứ Ba → ngày mai thứ Tư → ngày kia thứ Năm.' },
+      { q: 'Dãy ký hiệu lặp lại: ▲ ● ■ ▲ ● ■ ... Ký hiệu thứ 8 là gì?', opts: ['▲', '●', '■', '◆'], ans: 1, exp: 'Chu kỳ gồm 3 ký hiệu; vị trí 8 tương ứng vị trí 2 trong chu kỳ là ●.' }
+    );
     let iqAnswers = new Array(IQ_QUESTIONS.length).fill(-1);
     let iqSubmitted = false;
 
@@ -4193,8 +4529,24 @@
       { pillar: 'Đồng cảm', q: 'Tôi tôn trọng góc nhìn khác biệt của người khác ngay cả khi không đồng ý hoàn toàn.' },
       { pillar: 'Kỹ năng xã hội', q: 'Tôi biết cách giải quyết bất đồng một cách ôn hòa để giữ mối quan hệ.' },
       { pillar: 'Kỹ năng xã hội', q: 'Tôi dễ dàng tạo bầu không khí thoải mái khi trò chuyện hoặc làm việc nhóm.' },
-      { pillar: 'Tự điều chỉnh', q: 'Tôi chủ động đặt ranh giới lành mạnh thay vì ôm hết áp lực vào mình.' }
+      { pillar: 'Tự điều chỉnh', q: 'Tôi chủ động đặt ranh giới lành mạnh thay vì ôm hết áp lực vào mình.' },
+      { pillar: 'Tự nhận thức', q: 'Tôi có thể gọi tên cảm xúc và nhu cầu của mình khi trao đổi với người khác.' },
+      { pillar: 'Tự điều chỉnh', q: 'Khi cảm xúc mạnh, tôi biết tạm dừng để chọn cách phản hồi phù hợp.' },
+      { pillar: 'Đồng cảm', q: 'Tôi nhận ra khi người khác cần được lắng nghe thay vì cần lời khuyên.' },
+      { pillar: 'Kỹ năng xã hội', q: 'Tôi có thể góp ý rõ ràng mà vẫn tôn trọng cảm nhận của người nghe.' },
+      { pillar: 'Kỹ năng xã hội', q: 'Tôi chủ động làm rõ hiểu lầm trước khi chúng ảnh hưởng đến mối quan hệ.' }
     ];
+    EQ_QUESTIONS.push(
+      { pillar: 'Tự nhận thức', q: 'Tôi nhận ra những tình huống thường khiến mình mất kiên nhẫn.' },
+      { pillar: 'Tự nhận thức', q: 'Tôi phân biệt được cảm xúc nhất thời với điều mình thực sự cần.' },
+      { pillar: 'Tự điều chỉnh', q: 'Tôi có thể điều chỉnh cách phản ứng khi nhận ra mình đang căng thẳng.' },
+      { pillar: 'Tự điều chỉnh', q: 'Tôi không để một lời nhận xét khó nghe quyết định toàn bộ tâm trạng trong ngày.' },
+      { pillar: 'Đồng cảm', q: 'Tôi cân nhắc hoàn cảnh của người khác trước khi đánh giá hành động của họ.' },
+      { pillar: 'Đồng cảm', q: 'Tôi chú ý đến cảm xúc của người ít lên tiếng trong một cuộc trò chuyện.' },
+      { pillar: 'Kỹ năng xã hội', q: 'Tôi diễn đạt nhu cầu của mình rõ ràng mà không quy kết người khác.' },
+      { pillar: 'Kỹ năng xã hội', q: 'Tôi biết xin lỗi và cùng tìm cách khắc phục khi lời nói của mình làm ai đó tổn thương.' },
+      { pillar: 'Tự điều chỉnh', q: 'Tôi có chiến lược lành mạnh để bình tâm trước một cuộc trò chuyện khó.' }
+    );
     let eqAnswers = new Array(EQ_QUESTIONS.length).fill(0);
     let eqSubmitted = false;
 
@@ -4208,6 +4560,40 @@
     ];
     let stressAnswers = new Array(STRESS_QUESTIONS.length).fill(-1);
     let stressSubmitted = false;
+
+    const PERSONALITY_TESTS = {
+      bigfive: {
+        title: 'Khám phá tính cách Big Five', note: '5 nhóm đặc điểm tính cách thường dùng trong nghiên cứu tâm lý học.',
+        dimensions: ['Cởi mở', 'Tận tâm', 'Hướng ngoại', 'Dễ chịu', 'Ổn định cảm xúc'],
+        questions: [
+          ['Tôi thích thử những ý tưởng và trải nghiệm mới.',0],['Tôi thường hoàn thành việc đã bắt đầu đúng hạn.',1],['Tôi thấy hào hứng khi gặp gỡ nhiều người.',2],['Tôi sẵn lòng giúp đỡ và hợp tác với người khác.',3],['Tôi giữ được bình tĩnh khi gặp áp lực.',4],
+          ['Tôi tò mò về nghệ thuật, văn hóa hoặc cách nghĩ khác biệt.',0],['Tôi sắp xếp công việc có kế hoạch rõ ràng.',1],['Tôi dễ bắt chuyện trong nhóm mới.',2],['Tôi cố gắng nhìn sự việc từ góc nhìn của người khác.',3],['Tôi ít bị cảm xúc tiêu cực cuốn đi.',4]
+        ]
+      },
+      disc: {
+        title: 'Khám phá phong cách DISC', note: 'DISC mô tả xu hướng hành vi trong giao tiếp và công việc; mỗi người có thể kết hợp nhiều phong cách.',
+        dimensions: ['D — Quyết đoán', 'I — Ảnh hưởng', 'S — Kiên định', 'C — Tuân chuẩn'],
+        questions: [
+          ['Khi bắt đầu dự án mới, tôi thường:',0,['Chọn mục tiêu và thúc đẩy tiến độ','Kết nối mọi người bằng sự hào hứng','Tạo nhịp làm việc ổn định','Làm rõ tiêu chí và dữ liệu']],
+          ['Khi nhóm gặp trở ngại, tôi thường:',0,['Đưa ra quyết định nhanh','Động viên nhóm cùng thử cách mới','Lắng nghe để mọi người phối hợp','Phân tích nguyên nhân trước khi sửa']],
+          ['Người khác thường nhận thấy tôi:',0,['Thẳng thắn, tập trung kết quả','Cởi mở, giàu năng lượng','Điềm đạm, đáng tin','Cẩn thận, chú ý chi tiết']],
+          ['Trong cuộc họp, tôi thích:',0,['Đi thẳng vào mục tiêu','Trao đổi ý tưởng tự do','Đảm bảo mọi người được tham gia','Có agenda và thông tin chuẩn bị']],
+          ['Khi có thay đổi bất ngờ, tôi thường:',0,['Nhanh chóng chọn hướng xử lý','Nhìn thấy cơ hội và truyền cảm hứng','Cần thời gian thích nghi cùng nhóm','Muốn hiểu rõ tác động và quy trình']],
+          ['Điều khiến tôi có động lực nhất là:',0,['Thử thách và quyền chủ động','Sự ghi nhận và tương tác','Môi trường hài hòa','Chất lượng và độ chính xác']],
+          ['Khi bất đồng, tôi thường:',0,['Nêu quan điểm trực diện','Thuyết phục bằng sự nhiệt tình','Tìm điểm chung để giữ hòa khí','Dựa trên nguyên tắc và bằng chứng']],
+          ['Tôi đánh giá cao nhất ở bản thân:',0,['Khả năng quyết đoán','Khả năng truyền đạt','Sự kiên nhẫn','Tính hệ thống']]
+        ]
+      },
+      aq: {
+        title: 'Tự đánh giá khả năng thích ứng (AQ)', note: 'Bộ câu hỏi phản tư về cách bạn ứng phó thử thách, không phải thang đo chẩn đoán chuẩn hóa.',
+        dimensions: ['Kiểm soát', 'Trách nhiệm', 'Phạm vi ảnh hưởng', 'Khả năng phục hồi'],
+        questions: [
+          ['Khi kế hoạch đổ vỡ, tôi tập trung vào điều mình vẫn có thể kiểm soát.',0],['Tôi chủ động tìm bước nhỏ tiếp theo thay vì chờ mọi việc tự ổn.',0],['Tôi nhìn nhận phần trách nhiệm của mình mà không tự trách quá mức.',1],['Sau một thất bại, tôi rút kinh nghiệm và thử lại theo cách khác.',1],['Một vấn đề khó không khiến tôi nghĩ rằng mọi mặt cuộc sống đều tệ.',2],['Tôi có thể giữ hy vọng rằng giai đoạn khó khăn sẽ qua.',2],['Tôi biết tìm sự hỗ trợ khi cần để vượt qua thử thách.',3],['Tôi thường hồi phục tinh thần sau biến cố trong khoảng thời gian phù hợp.',3],['Tôi chia mục tiêu lớn thành các việc có thể làm ngay.',0],['Tôi xem sai lầm là thông tin giúp điều chỉnh hướng đi.',1]
+        ]
+      }
+    };
+    const personalityAnswers = { bigfive: Array(10).fill(0), disc: Array(8).fill(-1), aq: Array(10).fill(0) };
+    const personalitySubmitted = { bigfive: false, disc: false, aq: false };
 
     function initExploreTests() {
       setExploreTestTab(activeExploreTestTab);
@@ -4223,8 +4609,41 @@
       if (activeExploreTestTab === 'iq') renderIQTest(box);
       else if (activeExploreTestTab === 'bmi') renderBMITest(box);
       else if (activeExploreTestTab === 'eq') renderEQTest(box);
-      else renderStressTest(box);
+      else if (activeExploreTestTab === 'stress') renderStressTest(box);
+      else renderPersonalityIndex(box, activeExploreTestTab);
     }
+    function scrollExploreResultIntoView() {
+      requestAnimationFrame(() => {
+        const result = $('explore-test-body')?.querySelector('.result-summary');
+        if (result) result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    function renderPersonalityIndex(box, kind) {
+      const test = PERSONALITY_TESTS[kind];
+      if (!test) return;
+      const answers = personalityAnswers[kind], submitted = personalitySubmitted[kind];
+      const answered = answers.filter(a => a > 0).length;
+      const counts = test.dimensions.map((_, di) => answers.reduce((sum, value, qi) => {
+        const q = test.questions[qi];
+        if (value <= 0) return sum;
+        return kind === 'disc' ? sum + (value === di + 1 ? 1 : 0) : sum + (q[1] === di ? value : 0);
+      }, 0));
+      const maxPerDimension = kind === 'disc' ? test.questions.length : 10;
+      const ranked = counts.map((score, i) => ({ score, name: test.dimensions[i], pct: Math.round(score / maxPerDimension * 100) })).sort((a,b) => b.score-a.score);
+      box.innerHTML = `
+        <div class="sub-panel p-4 space-y-2 border border-violet-300/25">
+          <div class="flex items-center justify-between gap-2"><h4 class="font-display text-base font-bold text-gold-200">${test.title}</h4><span class="text-xs font-bold text-gold-300">${answered}/${test.questions.length}</span></div>
+          <p class="text-xs text-blush-200/80">${test.note}</p>
+          <p class="text-[11px] text-blush-200/60">Chọn mức phù hợp: 1 = Không giống tôi, 5 = Rất giống tôi.</p>
+        </div>
+        ${submitted ? `<div class="sub-panel result-summary scroll-mt-24 p-4 space-y-3 border border-gold-300/35 fade-up"><div class="text-xs text-gold-300 font-bold uppercase">${kind === 'disc' ? 'Phong cách nổi trội' : 'Kết quả tham khảo'}</div><div class="text-lg font-display text-gold-100 font-bold">${esc(ranked[0].name)}${kind === 'disc' && ranked[1] ? ` · ${esc(ranked[1].name)}` : ''}</div><div class="space-y-2">${test.dimensions.map((name,i) => `<div><div class="flex justify-between text-xs mb-1"><span>${esc(name)}</span><span class="text-gold-300">${Math.round(counts[i]/maxPerDimension*100)}%</span></div><div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-gradient-to-r from-violet-400 to-gold-300" style="width:${Math.min(100,counts[i]/maxPerDimension*100)}%"></div></div></div>`).join('')}</div><p class="text-[11px] text-blush-200/65">Các bài test trong mục này nhằm tự khám phá, không thay thế công cụ đánh giá chuyên môn.</p><button onclick="resetPersonalityTest('${kind}')" class="w-full py-2 rounded-full bg-void/80 border border-gold-300/35 text-xs font-bold text-gold-200">Làm lại bài test</button></div>` : ''}
+        <div class="space-y-2.5">${test.questions.map((q,qi) => `<div class="sub-panel p-3.5 space-y-2 border border-white/10"><div class="text-xs sm:text-sm text-gold-200 font-semibold">${qi+1}. ${esc(q[0])}</div>${kind === 'disc' ? `<div class="grid grid-cols-1 gap-1.5">${q[2].map((option,oi) => `<button onclick="answerPersonalityTest('disc',${qi},${oi})" class="px-3 py-2 rounded-xl border text-left text-xs ${answers[qi]===oi?'border-gold-300 bg-mystic/70 text-gold-100':'border-white/10 bg-void/70 text-blush-200/80'}">${String.fromCharCode(65+oi)}. ${esc(option)}</button>`).join('')}</div>` : `<div class="grid grid-cols-5 gap-1.5">${[1,2,3,4,5].map(v=>`<button onclick="answerPersonalityTest('${kind}',${qi},${v})" class="py-2 rounded-xl border text-xs font-bold ${answers[qi]===v?'border-violet-300 bg-mystic/70 text-gold-100':'border-white/10 bg-void/70 text-blush-200/80'}">${v}</button>`).join('')}</div>`}</div>`).join('')}</div>
+        ${!submitted ? `<button onclick="submitPersonalityTest('${kind}')" class="w-full py-3 rounded-full bg-gold-300 text-void font-display font-bold text-sm">Xem kết quả ${kind.toUpperCase()}</button>` : ''}`;
+    }
+    function answerPersonalityTest(kind, qi, value) { if (personalitySubmitted[kind]) return; personalityAnswers[kind][qi] = value; renderPersonalityIndex($('explore-test-body'),kind); }
+    function submitPersonalityTest(kind) { const answers=personalityAnswers[kind]; if (answers.some(a=>a<=0)) { showToast('Hãy hoàn thành tất cả câu hỏi trước nhé!'); return; } personalitySubmitted[kind]=true; renderPersonalityIndex($('explore-test-body'),kind); scrollExploreResultIntoView(); }
+    function resetPersonalityTest(kind) { personalityAnswers[kind]=Array(kind==='disc'?8:10).fill(kind==='disc'?-1:0); personalitySubmitted[kind]=false; renderPersonalityIndex($('explore-test-body'),kind); }
 
     function selectIQOption(qIdx, optIdx) {
       if (iqSubmitted) return;
@@ -4232,9 +4651,10 @@
       renderIQTest($('explore-test-body'));
     }
     function submitIQTest() {
-      if (iqAnswers.some(a => a === -1)) { showToast('Hãy chọn đáp án cho đủ 10 câu hỏi IQ nhé!'); return; }
+      if (iqAnswers.some(a => a === -1)) { showToast(`Hãy chọn đáp án cho đủ ${IQ_QUESTIONS.length} câu hỏi IQ nhé!`); return; }
       iqSubmitted = true;
       renderIQTest($('explore-test-body'));
+      scrollExploreResultIntoView();
     }
     function resetIQTest() {
       iqAnswers = new Array(IQ_QUESTIONS.length).fill(-1);
@@ -4243,21 +4663,28 @@
     }
     function renderIQTest(box) {
       const correctCount = iqAnswers.reduce((s, a, i) => s + (a === IQ_QUESTIONS[i].ans ? 1 : 0), 0);
-      const iqScore = Math.round(75 + correctCount * 6.5);
-      const iqTier = iqScore >= 130 ? 'Xuất sắc (Rất thông minh)' : iqScore >= 115 ? 'Khá cao (Tư duy sắc bén)' : iqScore >= 95 ? 'Trung bình khá (Vững vàng)' : 'Cần rèn luyện thêm tư duy logic';
+      const iqScore = Math.round(correctCount / IQ_QUESTIONS.length * 100);
+      const iqTier = iqScore >= 80 ? 'Bạn làm tốt bộ câu hỏi này' : iqScore >= 55 ? 'Bạn làm đúng hơn một nửa bộ câu hỏi' : 'Bộ câu hỏi này còn nhiều dạng cần luyện';
+      const iqAdvice = iqScore >= 80
+        ? 'Bạn xử lý đúng phần lớn câu hỏi. Để thử thách hơn, hãy luyện đề suy luận mới có giới hạn thời gian và kiểm tra cách giải thay vì chỉ ghi nhớ đáp án.'
+        : iqScore >= 55
+          ? 'Bạn đã nắm được một phần quy luật. Xem lại lời giải ở các câu sai, ghi chú dạng câu khiến bạn phân vân rồi luyện thêm các dạng đó trước khi làm lại.'
+          : 'Hãy xem từng lời giải, tự làm lại câu sai khi chưa nhìn đáp án, rồi luyện từng nhóm quy luật số, suy luận và ngôn ngữ. Một lần làm chưa phản ánh năng lực cố định.';
       box.innerHTML = `
         <div class="sub-panel p-4 space-y-2 border border-gold-300/20">
           <div class="flex items-center justify-between gap-2">
-            <h4 class="font-display text-base font-bold text-gold-200">Trắc Nghiệm Tư Duy Logic (10 câu)</h4>
-            <span class="text-xs font-bold text-gold-300">${iqAnswers.filter(a => a !== -1).length}/10 câu</span>
+            <h4 class="font-display text-base font-bold text-gold-200">Trắc Nghiệm Tư Duy Logic (${IQ_QUESTIONS.length} câu)</h4>
+            <span class="text-xs font-bold text-gold-300">${iqAnswers.filter(a => a !== -1).length}/${IQ_QUESTIONS.length} câu</span>
           </div>
-          <p class="text-xs text-blush-200/80">Đo lường khả năng suy luận quy luật số, ngôn ngữ và không gian. Chọn đáp án đúng nhất cho từng câu:</p>
+          <p class="text-xs text-blush-200/80">24 câu suy luận số, ngôn ngữ, quy luật và logic. Kết quả là tỷ lệ đúng của bộ câu hỏi này, không quy đổi thành điểm IQ chuẩn hóa.</p>
         </div>
         ${iqSubmitted ? `
-          <div class="sub-panel p-4 border border-gold-300/45 bg-mystic/30 space-y-2 text-center fade-up">
-            <div class="text-xs font-bold text-gold-300 uppercase">Kết quả ước tính IQ của bạn</div>
-            <div class="font-display text-4xl font-bold text-gold-200">${iqScore}</div>
+          <div class="sub-panel result-summary p-4 border border-gold-300/45 bg-mystic/30 space-y-2 text-center fade-up scroll-mt-24">
+            <div class="text-xs font-bold text-gold-300 uppercase">Kết quả bộ suy luận</div>
+            <div class="font-display text-4xl font-bold text-gold-200">${iqScore}%</div>
             <div class="text-sm font-bold text-emerald-300">${iqTier} · Đúng ${correctCount}/${IQ_QUESTIONS.length} câu</div>
+            <p class="text-xs text-purple-100/90 leading-relaxed"><strong class="text-gold-300">Gợi ý theo kết quả:</strong> ${iqAdvice}</p>
+            <p class="text-[11px] text-blush-200/70">Bài tự luyện không được chuẩn hóa theo độ tuổi, thời gian làm hay mẫu dân số; vì vậy không thể kết luận chỉ số IQ cá nhân.</p>
             <button type="button" onclick="resetIQTest()" class="mt-2 px-5 py-2 rounded-full bg-void/80 border border-gold-300/40 text-xs font-bold text-gold-200">Làm lại bài test</button>
           </div>` : ''}
         <div class="space-y-3">
@@ -4356,32 +4783,43 @@
 
     function selectEQOption(qIdx, val) { eqAnswers[qIdx] = val; renderEQTest($('explore-test-body')); }
     function submitEQTest() {
-      if (eqAnswers.some(a => a === 0)) { showToast('Hãy đánh giá đủ 10 câu hỏi EQ nhé!'); return; }
-      eqSubmitted = true; renderEQTest($('explore-test-body'));
+      if (eqAnswers.some(a => a === 0)) { showToast(`Hãy đánh giá đủ ${EQ_QUESTIONS.length} câu hỏi EQ nhé!`); return; }
+      eqSubmitted = true; renderEQTest($('explore-test-body')); scrollExploreResultIntoView();
     }
     function resetEQTest() { eqAnswers = new Array(EQ_QUESTIONS.length).fill(0); eqSubmitted = false; renderEQTest($('explore-test-body')); }
     function renderEQTest(box) {
       const sum = eqAnswers.reduce((s, v) => s + v, 0);
-      const eqPct = Math.round((sum / 50) * 100);
-      const eqLevel = eqPct >= 82 ? 'EQ Rất Cao — Thấu cảm & làm chủ cảm xúc xuất sắc' : eqPct >= 66 ? 'EQ Khá Tốt — Giao tiếp tinh tế, cân bằng cảm xúc ổn' : 'EQ Trung Bình — Nên rèn thêm lắng nghe & điều tiết cảm xúc';
+      const eqPct = Math.round((sum / (EQ_QUESTIONS.length * 5)) * 100);
+      const eqLevel = eqPct >= 82 ? 'Tự đánh giá tích cực ở nhiều tình huống' : eqPct >= 66 ? 'Tự đánh giá khá cân bằng' : 'Có thể luyện thêm nhận diện và điều tiết cảm xúc';
       const pillars = ['Tự nhận thức', 'Tự điều chỉnh', 'Đồng cảm', 'Kỹ năng xã hội'].map(p => {
         const idxs = EQ_QUESTIONS.map((q, i) => q.pillar === p ? i : -1).filter(i => i >= 0);
         const avg = idxs.reduce((s, i) => s + eqAnswers[i], 0) / (idxs.length * 5);
         return { name: p, pct: Math.round(avg * 100) };
       });
+      const rankedPillars = [...pillars].sort((a,b) => b.pct-a.pct);
+      const eqAdvice = {
+        'Tự nhận thức': 'Thử gọi tên cảm xúc và nhu cầu cụ thể mỗi ngày; ghi lại tình huống nào thường kích hoạt cảm xúc mạnh.',
+        'Tự điều chỉnh': 'Khi căng thẳng, tạm dừng vài nhịp thở và chọn thời điểm bình tĩnh để phản hồi; duy trì một cách nghỉ ngơi phù hợp.',
+        'Đồng cảm': 'Lắng nghe hết ý, hỏi lại điều người kia đang cần và xác nhận cảm xúc trước khi đưa lời khuyên.',
+        'Kỹ năng xã hội': 'Tập nói rõ sự việc, cảm nhận và đề nghị của mình; khi bất đồng, cùng thống nhất bước xử lý tiếp theo.'
+      };
+      const lowestPillar = [...pillars].sort((a,b) => a.pct-b.pct)[0];
+      const highestPillar = rankedPillars[0];
       box.innerHTML = `
         <div class="sub-panel p-4 space-y-1.5 border border-gold-300/20">
-          <div class="flex items-center justify-between"><h4 class="font-display text-base font-bold text-gold-200">Test Trí Tuệ Cảm Xúc EQ (10 câu)</h4><span class="text-xs font-bold text-gold-300">${eqAnswers.filter(a => a > 0).length}/10</span></div>
-          <p class="text-xs text-blush-200/80">Chọn mức độ đúng với bạn từ 1 (Hiếm khi) đến 5 (Luôn luôn):</p>
+          <div class="flex items-center justify-between"><h4 class="font-display text-base font-bold text-gold-200">Test Trí Tuệ Cảm Xúc EQ (${EQ_QUESTIONS.length} câu)</h4><span class="text-xs font-bold text-gold-300">${eqAnswers.filter(a => a > 0).length}/${EQ_QUESTIONS.length}</span></div>
+          <p class="text-xs text-blush-200/80">Chọn mức độ đúng với bạn từ 1 (Hiếm khi) đến 5 (Luôn luôn). Bài tự đánh giá này không thay thế công cụ đo EQ chuyên môn.</p>
         </div>
         ${eqSubmitted ? `
-          <div class="sub-panel p-4 border border-pink-300/40 bg-mystic/30 space-y-3 fade-up">
+          <div class="sub-panel result-summary p-4 border border-pink-300/40 bg-mystic/30 space-y-3 fade-up scroll-mt-24">
             <div class="text-center space-y-1">
-              <div class="text-xs font-bold text-pink-300 uppercase">Chỉ số EQ của bạn</div>
-              <div class="font-display text-4xl font-bold text-gold-200">${eqPct}/100</div>
+              <div class="text-xs font-bold text-pink-300 uppercase">Điểm tự đánh giá EQ</div>
+              <div class="font-display text-4xl font-bold text-gold-200">${eqPct}%</div>
               <div class="text-xs font-bold text-emerald-300">${eqLevel}</div>
             </div>
             <div class="space-y-2">${pillars.map(p => `<div><div class="flex justify-between text-xs mb-1"><span class="text-purple-100">${p.name}</span><span class="text-gold-300 font-bold">${p.pct}%</span></div><div class="h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-gradient-to-r from-pink-400 to-gold-300" style="width:${p.pct}%"></div></div></div>`).join('')}</div>
+            <div class="rounded-xl bg-void/55 p-3 space-y-1.5 text-xs"><p class="text-purple-100"><strong class="text-emerald-300">Nhóm bạn tự chấm cao nhất:</strong> ${highestPillar.name} (${highestPillar.pct}%).</p><p class="text-purple-100"><strong class="text-gold-300">Nhóm có thể ưu tiên rèn:</strong> ${lowestPillar.name} (${lowestPillar.pct}%). ${eqAdvice[lowestPillar.name]}</p><p class="text-[11px] text-blush-200/70">Đây là so sánh giữa các câu trả lời của chính bạn; chênh lệch nhỏ không nhất thiết có ý nghĩa thực tế.</p></div>
+            <p class="text-[11px] text-blush-200/70">Điểm phản ánh câu trả lời tự báo cáo của bạn, không phải phép đo EQ chuẩn hóa hay chẩn đoán tâm lý.</p>
             <button type="button" onclick="resetEQTest()" class="w-full py-2 rounded-full bg-void/80 border border-gold-300/35 text-xs font-bold text-gold-200">Làm lại bài test EQ</button>
           </div>` : ''}
         <div class="space-y-2.5">
@@ -4400,7 +4838,7 @@
     function selectStressOption(qi, val) { stressAnswers[qi] = val; renderStressTest($('explore-test-body')); }
     function submitStressTest() {
       if (stressAnswers.some(a => a === -1)) { showToast('Hãy trả lời đủ 6 câu hỏi nhé!'); return; }
-      stressSubmitted = true; renderStressTest($('explore-test-body'));
+      stressSubmitted = true; renderStressTest($('explore-test-body')); scrollExploreResultIntoView();
     }
     function resetStressTest() { stressAnswers = new Array(STRESS_QUESTIONS.length).fill(-1); stressSubmitted = false; renderStressTest($('explore-test-body')); }
     function renderStressTest(box) {
@@ -4415,7 +4853,7 @@
           <p class="text-xs text-blush-200/80">Đánh giá nhanh trạng thái tinh thần của bạn trong 7 ngày gần nhất:</p>
         </div>
         ${stressSubmitted ? `
-          <div class="sub-panel p-4 border border-sky-300/35 bg-mystic/30 space-y-2 text-center fade-up">
+          <div class="sub-panel result-summary scroll-mt-24 p-4 border border-sky-300/35 bg-mystic/30 space-y-2 text-center fade-up">
             <div class="text-xs font-bold text-sky-300 uppercase">Mức độ căng thẳng</div>
             <div class="font-display text-3xl font-bold text-gold-200">${score} / 18 điểm</div>
             <div class="text-sm font-bold ${status.c}">${status.t}</div>
@@ -4528,10 +4966,18 @@
     function renderProfileView() {
       syncProfileToAllViews();
       const prof = loadProfile();
+      if ($('profile-hero-name')) {
+        $('profile-hero-name').textContent = prof.name ? `Xin chào, ${prof.name}` : 'Đăng Nhập Hồ Sơ';
+      }
       if ($('profile-summary-box')) {
         $('profile-summary-box').innerHTML = prof.name || prof.zodiac
-          ? `<strong>Hồ sơ đang đồng bộ:</strong> ${esc(prof.name || 'Khách')} ${prof.zodiac ? `• ${prof.zodiac.sym} ${esc(prof.zodiac.name)}` : ''} ${prof.birth ? `(${esc(prof.birth)})` : ''}`
-          : 'Chưa lưu thông tin cá nhân. Nhập tên và ngày sinh ở trên để đồng bộ Tarot, Hoàng Đạo, Tương Thích & Thần Số Học.';
+          ? `<div class="flex items-center justify-between gap-2 mb-1.5">
+               <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300"><i class="fa-solid fa-circle-check mr-1"></i>Đã đồng bộ</span>
+               ${prof.zodiac ? `<span class="px-2.5 py-0.5 rounded-full bg-gold-300/15 border border-gold-300/35 text-[11px] font-bold text-gold-200">${prof.zodiac.sym} ${esc(prof.zodiac.name)}</span>` : ''}
+             </div>
+             <p class="text-xs text-purple-100/90"><strong>${esc(prof.name || 'Khách')}</strong>${prof.birth ? ` · Sinh ngày <span class="text-gold-200 font-semibold">${esc(prof.birth)}</span>` : ''}</p>
+             <p class="text-[11px] text-blush-200/70 mt-1">Tự động áp dụng cho Tarot, Tử Vi, Tương Thích &amp; Thần Số Học.</p>`
+          : '<div class="text-center py-1 text-blush-200/75">Chưa có hồ sơ. Nhập tên và ngày sinh ở trên để kích hoạt đồng bộ cá nhân hóa.</div>';
       }
     }
 
@@ -4704,63 +5150,36 @@
     // =========================================================================
     // 11B. LẮC QUẺ XIN XĂM
     // =========================================================================
-    const QUE_TOPICS = [
-      { id: 'tongquan', label: 'Tổng quan', icon: 'fa-sparkles' },
-      { id: 'tinhduyen', label: 'Tình duyên', icon: 'fa-heart' },
-      { id: 'congdanh', label: 'Công danh & Tài lộc', icon: 'fa-coins' },
-      { id: 'suckhoe', label: 'Sức khỏe & Bình an', icon: 'fa-shield-heart' }
-    ];
-
     const QUE_DECK = [
-      { num: '01', name: 'Rồng Gặp Mây Lớn', rank: 'Thượng Thượng', tier: 'great', poem: ['Rồng ẩn đáy sông đã bấy lâu,', 'Gặp cơn mưa thuận vút lên cao.', 'Mây lành che chở đường danh toại,', 'Phú quý vinh hoa tự tìm vào.'], summary: 'Vận khí đang ở thời điểm bừng sáng, những nỗ lực bền bỉ bấy lâu sắp đơm hoa kết trái rực rỡ.', work: 'Có quý nhân nâng đỡ, dự án hoặc kế hoạch lớn dễ thông suốt, tài lộc tăng tiến rõ rệt.', love: 'Người độc thân dễ gặp nhân duyên tâm đầu ý hợp; người có đôi thêm gắn kết và thấu hiểu.', health: 'Tinh thần phấn chấn, sinh lực dồi dào, nên duy trì nhịp sinh hoạt điều độ.', advice: 'Hãy tự tin nắm bắt cơ hội ngay khi vừa xuất hiện, đừng chần chừ kẻo lỡ thời cơ vàng.', luckyNum: '01 · 09', luckyDir: 'Đông Nam', luckyHour: 'Giờ Thìn (07:00 - 09:00)' },
-      { num: '02', name: 'Hoa Mai Nở Trước Xuân', rank: 'Thượng Cát', tier: 'good', poem: ['Gió lạnh còn vương nụ đã tươi,', 'Một nhành mai sớm hé môi cười.', 'Tin vui theo gió bay về cửa,', 'Vạn sự hanh thông rạng nét người.'], summary: 'Tín hiệu khởi sắc đến sớm hơn dự kiến, mang theo tin vui bất ngờ về công việc hoặc gia đạo.', work: 'Ý tưởng mới được ghi nhận; việc hợp tác, ký kết hay chuyển đổi đều có chiều hướng thuận lợi.', love: 'Mối quan hệ ấm dần lên sau khoảng lặng, một lời hỏi thăm chân thành sẽ mở khóa cảm xúc.', health: 'Thể trạng ổn định, nên giữ ấm và ngủ đủ giấc để duy trì năng lượng.', advice: 'Chủ động gieo hạt lành và mở lòng đón nhận sự giúp đỡ từ những người xung quanh.', luckyNum: '02 · 08', luckyDir: 'Chính Đông', luckyHour: 'Giờ Mão (05:00 - 07:00)' },
-      { num: '03', name: 'Trăng Sáng Đêm Thu', rank: 'Thượng Cát', tier: 'good', poem: ['Mây mù tan hết trăng lại trong,', 'Soi rõ đường đi giữa cõi lòng.', 'Việc khó dần qua tâm tự tại,', 'Bình yên ở lại suốt thu đông.'], summary: 'Mọi hiểu lầm hay bế tắc trước đó đang dần được tháo gỡ, tâm trí sáng suốt để nhìn rõ hướng đi.', work: 'Phù hợp để rà soát kế hoạch, giải quyết tồn đọng và đưa ra quyết định tài chính tỉnh táo.', love: 'Sự chân thành và lắng nghe giúp đôi bên hóa giải khúc mắc, tìm lại cảm giác bình yên.', health: 'Tâm an thì thân khỏe; hãy dành 15 phút tĩnh lặng mỗi tối để thư giãn.', advice: 'Đừng vội phản ứng theo cảm xúc nhất thời, sự điềm tĩnh chính là thế mạnh lớn nhất lúc này.', luckyNum: '03 · 15', luckyDir: 'Chính Tây', luckyHour: 'Giờ Dậu (17:00 - 19:00)' },
-      { num: '04', name: 'Thuyền Xuôi Gió Thuận', rank: 'Thượng Thượng', tier: 'great', poem: ['Buồm căng gió thuận lướt trùng khơi,', 'Sóng lặng trời xanh thỏa chí đời.', 'Đi xa gặp bạn hiền tri kỷ,', 'Thuận buồm xuôi mái vạn dặm khơi.'], summary: 'Quẻ đại cát cho việc xuất hành, mở rộng kết nối, học hỏi hoặc bắt đầu hành trình mới.', work: 'Công việc trôi chảy, giao dịch buôn bán hay đi công tác xa đều dễ thu về kết quả tốt đẹp.', love: 'Chuyện tình cảm tiến triển tự nhiên, có cơ hội cùng nhau trải nghiệm kỷ niệm đáng nhớ.', health: 'Sức khỏe tốt, thích hợp vận động ngoài trời hoặc du lịch ngắn ngày.', advice: 'Mạnh dạn bước ra khỏi vùng an toàn, gió thuận đang nâng cánh cho bạn tiến xa.', luckyNum: '04 · 16', luckyDir: 'Chính Nam', luckyHour: 'Giờ Tỵ (09:00 - 11:00)' },
-      { num: '05', name: 'Tùng Bách Đón Gió', rank: 'Trung Bình', tier: 'mid', poem: ['Cây tùng đứng thẳng giữa sườn non,', 'Gió táp mưa sa gốc vẫn còn.', 'Chớ ngại đường xa nhiều dốc đá,', 'Bền lòng giữ chí ắt vuông tròn.'], summary: 'Giai đoạn đòi hỏi sự kiên định và bản lĩnh. Thành quả chưa đến ngay nhưng nền móng đang rất vững.', work: 'Áp lực công việc có thể tăng nhẹ, cần tập trung hoàn thành từng đầu việc thay vì ôm đồm.', love: 'Đừng để bận rộn làm nguội lạnh sự quan tâm; một cử chỉ nhỏ cũng đủ giữ ấm tình cảm.', health: 'Chú ý cổ vai gáy và thời gian nghỉ ngơi khi làm việc lâu.', advice: 'Kiên nhẫn giữ vững nguyên tắc của mình, qua cơn thử thách sẽ thấy rõ giá trị bản thân.', luckyNum: '05 · 17', luckyDir: 'Đông Bắc', luckyHour: 'Giờ Sửu (01:00 - 03:00)' },
-      { num: '06', name: 'Ngọc Ẩn Trong Đá', rank: 'Trung Bình', tier: 'mid', poem: ['Ngọc quý còn nằm giữa đá thô,', 'Chờ tay thợ khéo mới lộ đồ.', 'Chớ buồn người chưa hay tài đức,', 'Thời tới hào quang tự điểm tô.'], summary: 'Tiềm năng của bạn rất lớn nhưng cần thêm thời gian mài giũa và chứng minh bằng hành động thực tế.', work: 'Hãy trau dồi kỹ năng chuyên môn, tránh phô trương sớm; kết quả thực chất sẽ lên tiếng thay bạn.', love: 'Tình cảm cần sự chậm rãi tìm hiểu, đừng vội đánh giá người khác chỉ qua vẻ bề ngoài.', health: 'Duy trì thói quen uống đủ nước và ăn uống thanh đạm.', advice: 'Âm thầm tích lũy nội lực, khi đủ chín muồi cơ hội tỏa sáng sẽ tự tìm đến.', luckyNum: '06 · 18', luckyDir: 'Tây Bắc', luckyHour: 'Giờ Tuất (19:00 - 21:00)' },
-      { num: '07', name: 'Kim Kê Báo Sáng', rank: 'Thượng Cát', tier: 'good', poem: ['Gà vàng cất tiếng gọi bình minh,', 'Xua hết sương đêm rạng ánh xinh.', 'Việc cũ khép lại trang mới mở,', 'Tin lành gõ cửa đón an bình.'], summary: 'Khởi đầu mới đầy sinh khí, báo hiệu bước chuyển mình tích cực sau thời gian chờ đợi.', work: 'Thích hợp khởi động dự án mới, gửi hồ sơ, thuyết trình hoặc đề xuất ý tưởng mới.', love: 'Năng lượng tươi mới giúp tình cảm thêm rạng rỡ, dễ có cuộc hẹn hoặc tin vui bất ngờ.', health: 'Ngủ sớm dậy sớm sẽ giúp tinh thần minh mẫn cả ngày.', advice: 'Hãy dứt khoát khép lại chuyện cũ không còn phù hợp để đón luồng sinh khí mới.', luckyNum: '07 · 19', luckyDir: 'Chính Tây', luckyHour: 'Giờ Mão (05:00 - 07:00)' },
-      { num: '08', name: 'Cá Chép Vượt Vũ Môn', rank: 'Thượng Thượng', tier: 'great', poem: ['Sóng cả gầm vang chẳng nản lòng,', 'Cá chép vươn mình vượt cửa rồng.', 'Một bước hóa thân thành linh vật,', 'Công danh rạng rỡ thỏa chờ mong.'], summary: 'Quẻ báo hiệu bước ngoặt lớn về thi cử, thăng tiến hoặc vượt qua cột mốc quan trọng của cuộc đời.', work: 'Thi cử, phỏng vấn, xét duyệt hay cạnh tranh lành mạnh đều có cơ hội bứt phá ngoạn mục.', love: 'Mối quan hệ vượt qua thử thách để bước sang giai đoạn cam kết sâu sắc hơn.', health: 'Sức bền tốt, nhưng tránh thức khuya quá sức trước ngày quan trọng.', advice: 'Tập trung toàn lực cho mục tiêu trọng tâm, bạn đang ở rất gần vạch đích.', luckyNum: '08 · 24', luckyDir: 'Chính Bắc', luckyHour: 'Giờ Tý (23:00 - 01:00)' },
-      { num: '09', name: 'Suối Nguồn Tươi Mát', rank: 'Thượng Cát', tier: 'good', poem: ['Dòng suối trong veo chảy dịu dàng,', 'Tưới xanh đồng ruộng khắp thôn trang.', 'Lộc nhỏ gom dần thành kho lớn,', 'Lòng hiền ắt gặp chuyện hanh trang.'], summary: 'Tài lộc và may mắn đến đều đặn từ sự tử tế, uy tín và cách làm việc chỉn chu hằng ngày.', work: 'Thu nhập ổn định, có thêm khoản thưởng hoặc cơ hội phụ nhờ sự tin cậy của mọi người.', love: 'Tình yêu nhẹ nhàng, bền bỉ và đầy sự chăm sóc âm thầm.', health: 'Hệ tiêu hóa và tinh thần đều ổn định khi giữ nếp sống điều độ.', advice: 'Trân trọng những điều nhỏ bé đang có và tiếp tục giữ chữ tín trong mọi việc.', luckyNum: '09 · 12', luckyDir: 'Chính Bắc', luckyHour: 'Giờ Hợi (21:00 - 23:00)' },
-      { num: '10', name: 'Đèn Khuya Đợi Sáng', rank: 'Cẩn Trọng', tier: 'warn', poem: ['Đèn nhỏ đêm thâu chớ vội đi,', 'Đường còn sương phủ bước phân kỳ.', 'Giữ mình cẩn mật qua canh vắng,', 'Chờ nắng lên rồi hãy tính chi.'], summary: 'Chưa phải lúc hành động hấp tấp hay mạo hiểm lớn. Cần quan sát kỹ và bảo toàn nguồn lực.', work: 'Đọc kỹ giấy tờ, hợp đồng; tránh đầu tư theo số đông hoặc quyết định khi chưa đủ thông tin.', love: 'Dễ xảy ra hiểu lầm nhỏ do thiếu chia sẻ; hãy nói nhẹ nhàng và lắng nghe nhiều hơn.', health: 'Chú ý giấc ngủ và hạn chế căng thẳng quá mức.', advice: 'Chậm lại một nhịp để kiểm tra kỹ mọi chi tiết, lùi một bước sẽ tránh được rủi ro.', luckyNum: '10 · 22', luckyDir: 'Tây Nam', luckyHour: 'Giờ Mùi (13:00 - 15:00)' },
-      { num: '11', name: 'Bướm Lượn Vườn Xuân', rank: 'Thượng Cát', tier: 'good', poem: ['Vườn xuân trăm sắc nở đua hương,', 'Bướm lượn tung tăng khắp nẻo đường.', 'Duyên lành bất chợt nơi quen cũ,', 'Nụ cười giữ mãi nét yêu thương.'], summary: 'Vận đào hoa và nhân duyên xã giao nở rộ, dễ gặp người mang lại niềm vui và cảm hứng mới.', work: 'Mở rộng mối quan hệ, làm việc nhóm, truyền thông hay nghệ thuật đều rất thuận lợi.', love: 'Đào hoa vượng; người độc thân dễ có tín hiệu tình cảm rõ ràng, cặp đôi thêm lãng mạn.', health: 'Tinh thần vui vẻ giúp cơ thể nhẹ nhõm, tràn đầy sức sống.', advice: 'Mở lòng giao lưu nhiều hơn, nhưng vẫn giữ sự chân thành và chừng mực.', luckyNum: '11 · 20', luckyDir: 'Chính Nam', luckyHour: 'Giờ Ngọ (11:00 - 13:00)' },
-      { num: '12', name: 'Bàn Thạch An Nhiên', rank: 'Trung Bình', tier: 'mid', poem: ['Đá tảng nghìn năm vẫn đứng yên,', 'Mặc cho sóng vỗ chẳng ưu phiền.', 'Giữ tâm vững chãi không lay chuyển,', 'Sau trước rồi cũng được bình yên.'], summary: 'Cuộc sống ở trạng thái ổn định. Dù chưa có đột phá lớn nhưng lại rất an toàn và vững vàng.', work: 'Làm tốt công việc hiện tại, tránh thay đổi đột ngột khi chưa có phương án dự phòng.', love: 'Tình cảm bình lặng, đáng tin cậy; hãy chủ động tạo thêm chút bất ngờ ấm áp.', health: 'Sức khỏe ổn, nên tập giãn cơ hoặc đi bộ nhẹ mỗi ngày.', advice: 'Sự kiên trì và điềm đạm của bạn là chỗ dựa vững chắc cho cả bản thân lẫn gia đình.', luckyNum: '05 · 12', luckyDir: 'Trung Tâm / Tây Nam', luckyHour: 'Giờ Thìn (07:00 - 09:00)' },
-      { num: '13', name: 'Nhạn Bay Về Tổ', rank: 'Thượng Cát', tier: 'good', poem: ['Cánh nhạn phương xa tìm chốn về,', 'Gia đình sum họp trọn lời thề.', 'Người đi mang lộc về xây tổ,', 'Ấm áp tình thân mọi nẻo quê.'], summary: 'Quẻ tốt lành cho gia đạo, đoàn tụ, nhà cửa và tìm lại sự cân bằng trong cuộc sống.', work: 'Các việc liên quan đến gia đình, bất động sản hoặc hợp tác với người thân có tin vui.', love: 'Gia đình hòa thuận, người đi xa sớm có tin về, tình cảm hướng đến sự bền lâu.', health: 'Bữa cơm ấm cúng và sự nghỉ ngơi bên người thân giúp phục hồi năng lượng nhanh chóng.', advice: 'Dành thời gian hỏi thăm gia đình, sự ủng hộ từ người thân sẽ tiếp thêm sức mạnh cho bạn.', luckyNum: '13 · 21', luckyDir: 'Đông Nam', luckyHour: 'Giờ Tỵ (09:00 - 11:00)' },
-      { num: '14', name: 'Sương Tan Nắng Ấm', rank: 'Thượng Cát', tier: 'good', poem: ['Sương sớm phủ mờ chẳng được lâu,', 'Nắng lên sưởi ấm cả nương dâu.', 'Nỗi buồn hôm trước theo mây hết,', 'Trước mắt mở ra những nhịp cầu.'], summary: 'Những lo âu kéo dài bắt đầu tan biến, nhường chỗ cho sự nhẹ nhõm và cơ hội kết nối mới.', work: 'Khó khăn cũ được giải tỏa, có người chủ động đề nghị hỗ trợ hoặc mở ra hướng đi mới.', love: 'Mối quan hệ từng rạn nứt có cơ hội hàn gắn nếu cả hai cùng hạ cái tôi xuống.', health: 'Tinh thần cải thiện rõ rệt, nên đón nắng sớm nhẹ nhàng.', advice: 'Hãy buông bỏ gánh nặng quá khứ để bước tiếp với tâm thế nhẹ nhàng hơn.', luckyNum: '14 · 18', luckyDir: 'Chính Đông', luckyHour: 'Giờ Thìn (07:00 - 09:00)' },
-      { num: '15', name: 'Cung Tên Sẵn Sàng', rank: 'Trung Bình', tier: 'mid', poem: ['Tên đã lên dây chớ bắn bừa,', 'Nhắm kỹ hồng tâm lúc gió vừa.', 'Một phát trúng đích danh vang dội,', 'Chuẩn bị chu toàn chẳng sợ thua.'], summary: 'Bạn đang có sẵn năng lực và công cụ, điều quan trọng nhất lúc này là chọn đúng thời điểm.', work: 'Lập kế hoạch chi tiết, kiểm tra lại số liệu trước khi hành động sẽ giúp đạt hiệu suất cao.', love: 'Nếu muốn tỏ bày hay quyết định chuyện lớn, hãy chọn thời điểm cả hai đều thoải mái.', health: 'Chú ý cân bằng giữa làm việc và thư giãn để không bị quá tải.', advice: 'Chuẩn bị kỹ lưỡng thêm một bước nữa, thành công sẽ chắc chắn hơn nhiều.', luckyNum: '07 · 15', luckyDir: 'Chính Tây', luckyHour: 'Giờ Thân (15:00 - 17:00)' },
-      { num: '16', name: 'Sen Nở Giữa Hồ', rank: 'Thượng Thượng', tier: 'great', poem: ['Giữa chốn bùn lầy sen vẫn thơm,', 'Cánh hồng tinh khiết đón sương sớm.', 'Giữ lòng ngay thẳng trời không phụ,', 'Danh thơm tiếng tốt tự lan thơm.'], summary: 'Dù môi trường có nhiều xáo trộn, sự chính trực và tử tế sẽ giúp bạn tỏa sáng và được kính trọng.', work: 'Uy tín cá nhân tăng cao, dễ được giao trọng trách hoặc nhận lời mời hợp tác giá trị.', love: 'Tình cảm trong sáng, chân thành, không bị tác động bởi lời bàn tán bên ngoài.', health: 'Tâm trí thanh thản giúp giấc ngủ sâu và cơ thể khỏe khoắn.', advice: 'Tiếp tục sống ngay thẳng và giữ vững giá trị cốt lõi của bản thân.', luckyNum: '09 · 16', luckyDir: 'Chính Nam', luckyHour: 'Giờ Ngọ (11:00 - 13:00)' },
-      { num: '17', name: 'Gió Núi Mây Ngàn', rank: 'Cẩn Trọng', tier: 'warn', poem: ['Mây trôi vội vã gió ngàn bay,', 'Chuyện thế gian nhiều lúc đổi thay.', 'Chớ nên vội tin lời đường mật,', 'Giữ chặt tay chèo qua khúc này.'], summary: 'Cần tỉnh táo trước những lời hứa hẹn quá đẹp hoặc sự thay đổi đột ngột từ bên ngoài.', work: 'Kiểm chứng thông tin kỹ càng, giữ bảo mật kế hoạch quan trọng và quản lý chi tiêu chặt chẽ.', love: 'Tránh nghe lời đồn đoán bên ngoài làm ảnh hưởng niềm tin giữa hai người.', health: 'Hạn chế đồ uống kích thích buổi tối, giữ đầu óc thư thái.', advice: 'Tin vào trực giác tỉnh táo và số liệu thực tế hơn là cảm tính nhất thời.', luckyNum: '04 · 17', luckyDir: 'Tây Bắc', luckyHour: 'Giờ Dậu (17:00 - 19:00)' },
-      { num: '18', name: 'Lúa Chín Cúi Đầu', rank: 'Thượng Cát', tier: 'good', poem: ['Bông lúa nặng hạt biết cúi đầu,', 'Khiêm nhường giữ đức được bền lâu.', 'Mùa gặt đang chờ ngoài đồng rộng,', 'Thu hoạch đủ đầy chẳng lo âu.'], summary: 'Thành quả sắp đến từ sự khiêm tốn, chăm chỉ và thái độ biết lắng nghe của bạn.', work: 'Dễ nhận được thành quả tài chính hoặc sự công nhận xứng đáng cho công sức đã bỏ ra.', love: 'Sự nhường nhịn đúng lúc giúp tình yêu thêm sâu sắc và bền chặt.', health: 'Thể trạng tốt, chú ý ăn uống đủ chất sau giai đoạn làm việc chăm chỉ.', advice: 'Càng đạt kết quả tốt càng nên giữ thái độ khiêm nhường, phúc lộc sẽ càng bền.', luckyNum: '06 · 18', luckyDir: 'Đông Nam', luckyHour: 'Giờ Mùi (13:00 - 15:00)' },
-      { num: '19', name: 'Chuông Chùa Vang Vọng', rank: 'Trung Bình', tier: 'mid', poem: ['Tiếng chuông thanh tịnh giữa chiều tà,', 'Nhắc người dừng bước ngắm trăng ngà.', 'Bớt một phần tham thêm phần tĩnh,', 'Phúc tự trong tâm nảy nở ra.'], summary: 'Quẻ nhắc bạn nên chậm lại, sắp xếp lại ưu tiên trong cuộc sống thay vì chạy theo quá nhiều thứ.', work: 'Nên tập trung vào chất lượng hơn số lượng, dọn dẹp lại không gian làm việc để khơi thông ý tưởng.', love: 'Bình tĩnh nhìn nhận mong muốn thật sự của trái tim trước khi đưa ra quyết định.', health: 'Rất tốt cho thiền định, yoga hoặc đi bộ thư giãn cuối ngày.', advice: 'Lắng nghe tiếng nói bên trong mình, câu trả lời bạn tìm vốn đã ở sẵn trong tâm.', luckyNum: '11 · 19', luckyDir: 'Đông Bắc', luckyHour: 'Giờ Hợi (21:00 - 23:00)' },
-      { num: '20', name: 'Phượng Hoàng Tái Sinh', rank: 'Thượng Thượng', tier: 'great', poem: ['Qua cơn lửa thử cánh thêm son,', 'Phượng múa trời cao rạng nước non.', 'Bỏ lại sau lưng điều dang dở,', 'Hào quang rực rỡ tuổi thanh xuân.'], summary: 'Bước chuyển hóa mạnh mẽ sau giai đoạn khó khăn, mang lại sức bật mới và vị thế mới.', work: 'Phù hợp tái cấu trúc công việc, đổi mới phương pháp hoặc bứt phá sau thất bại cũ.', love: 'Một chương mới tươi sáng mở ra, giúp bạn yêu thương trưởng thành và sâu sắc hơn.', health: 'Phục hồi nhanh chóng cả thể chất lẫn tinh thần.', advice: 'Đừng sợ sự thay đổi lớn, chính nó đang đưa bạn tới phiên bản rực rỡ hơn.', luckyNum: '01 · 20', luckyDir: 'Chính Nam', luckyHour: 'Giờ Tỵ (09:00 - 11:00)' },
-      { num: '21', name: 'Cầu Vồng Sau Mưa', rank: 'Thượng Cát', tier: 'good', poem: ['Cơn mưa vừa dứt nắng hửng lên,', 'Bảy sắc cầu vồng vắt dịu êm.', 'Khó khăn vừa qua điều lành tới,', 'An vui gõ cửa mỗi ngày thêm.'], summary: 'Giai đoạn u ám nhất đã lùi lại phía sau, phía trước là chuỗi ngày nhẹ nhàng và nhiều hy vọng.', work: 'Các vướng mắc tài chính hoặc tiến độ bắt đầu được tháo gỡ thuận lợi.', love: 'Sau giận hờn là sự thấu hiểu sâu hơn; người độc thân có cơ hội gặp người hợp duyên.', health: 'Tinh thần lạc quan giúp sức đề kháng cải thiện.', advice: 'Hãy mỉm cười bước tiếp và tin rằng điều tốt đẹp đang ở rất gần.', luckyNum: '03 · 21', luckyDir: 'Chính Đông', luckyHour: 'Giờ Thân (15:00 - 17:00)' },
-      { num: '22', name: 'Nước Chảy Đá Mòn', rank: 'Trung Bình', tier: 'mid', poem: ['Giọt nước nhỏ rơi chẳng vội vàng,', 'Ngày qua tháng lại đá cũng tan.', 'Việc lớn chớ mong xong một sớm,', 'Kiên trì từng bước ắt vinh quang.'], summary: 'Thành công đến từ sự bền bỉ tích lũy từng ngày chứ không phải phép màu chớp nhoáng.', work: 'Tiếp tục duy trì kỷ luật, chia nhỏ mục tiêu lớn thành từng bước dễ thực hiện.', love: 'Tình cảm cần thời gian vun đắp, đừng nóng vội đòi hỏi kết quả ngay lập tức.', health: 'Duy trì thói quen tập luyện đều đặn 20 phút mỗi ngày sẽ thấy hiệu quả rõ rệt.', advice: 'Kiên trì thêm chút nữa, bạn đang đi đúng hướng dù tiến độ có vẻ chậm.', luckyNum: '02 · 22', luckyDir: 'Chính Bắc', luckyHour: 'Giờ Sửu (01:00 - 03:00)' },
-      { num: '23', name: 'Cát Tường Như Ý', rank: 'Thượng Thượng', tier: 'great', poem: ['Sao lành chiếu mệnh sáng trời đêm,', 'Trong nhà hòa thuận phúc càng thêm.', 'Cầu tài đắc lộc cầu duyên hợp,', 'Vạn sự bình an giấc ngủ êm.'], summary: 'Quẻ cát tường toàn diện, mọi phương diện từ công việc, tài lộc đến tình cảm đều hài hòa.', work: 'Thuận lợi ký kết, mở rộng kinh doanh, nhận tin vui về thu nhập hoặc sự trợ giúp đúng lúc.', love: 'Hòa hợp, ấm áp, dễ có tin vui về gia đạo hoặc bước tiến mới trong tình cảm.', health: 'Cơ thể khỏe mạnh, tinh thần an vui.', advice: 'Hãy chia sẻ niềm vui và làm thêm việc thiện nhỏ để nhân đôi phúc khí.', luckyNum: '08 · 23', luckyDir: 'Đông Nam', luckyHour: 'Giờ Mão (05:00 - 07:00)' },
-      { num: '24', name: 'Thu Liễm Dưỡng Thần', rank: 'Cẩn Trọng', tier: 'warn', poem: ['Lá thu khẽ rụng báo sang mùa,', 'Gom góp tinh anh tránh gió lùa.', 'Tạm gác tranh đua ngoài phố thị,', 'Dưỡng tâm an tĩnh đợi ngày mưa.'], summary: 'Thời điểm cần nghỉ ngơi, thu mình lại để nạp năng lượng và tránh vướng vào thị phi không đáng.', work: 'Tránh tranh luận gay gắt nơi làm việc, giữ hòa khí và hoàn thành tốt phần việc của mình.', love: 'Cho nhau chút không gian riêng để suy ngẫm, đừng ép đối phương phải trả lời ngay.', health: 'Ưu tiên giấc ngủ, hạn chế làm việc quá khuya và chăm sóc tinh thần.', advice: 'Nghỉ ngơi đúng lúc cũng là một cách tiến lên khôn ngoan.', luckyNum: '04 · 24', luckyDir: 'Tây Nam', luckyHour: 'Giờ Tuất (19:00 - 21:00)' }
+      { num: '01', hanzi: '龍遇祥雲', hanziRank: '上上籤', gua: '乾為天 · Thuần Càn (Kim)', name: 'Rồng Gặp Mây Lớn', rank: 'Thượng Thượng', tier: 'great', poem: ['Rồng ẩn đáy sông đã bấy lâu,', 'Gặp cơn mưa thuận vút lên cao.', 'Mây lành che chở đường danh toại,', 'Phú quý vinh hoa tự tìm vào.'], summary: 'Vận khí đang ở thời điểm bừng sáng, những nỗ lực bền bỉ bấy lâu sắp đơm hoa kết trái rực rỡ.', work: 'Có quý nhân nâng đỡ, dự án hoặc kế hoạch lớn dễ thông suốt, tài lộc tăng tiến rõ rệt.', love: 'Người độc thân dễ gặp nhân duyên tâm đầu ý hợp; người có đôi thêm gắn kết và thấu hiểu.', health: 'Tinh thần phấn chấn, sinh lực dồi dào, nên duy trì nhịp sinh hoạt điều độ.', advice: 'Tự tin nắm bắt cơ hội ngay khi vừa xuất hiện.', avoid: 'Tránh chần chừ do dự hoặc kiêu ngạo khi thuận lợi.', luckyNum: '01 · 09', luckyDir: 'Đông Nam', luckyHour: 'Giờ Thìn (07:00 - 09:00)' },
+      { num: '02', hanzi: '寒梅報春', hanziRank: '上吉籤', gua: '地雷復 · Địa Lôi Phục (Mộc)', name: 'Hoa Mai Nở Trước Xuân', rank: 'Thượng Cát', tier: 'good', poem: ['Gió lạnh còn vương nụ đã tươi,', 'Một nhành mai sớm hé môi cười.', 'Tin vui theo gió bay về cửa,', 'Vạn sự hanh thông rạng nét người.'], summary: 'Tín hiệu khởi sắc đến sớm hơn dự kiến, mang theo tin vui bất ngờ về công việc hoặc gia đạo.', work: 'Ý tưởng mới được ghi nhận; việc hợp tác, ký kết hay chuyển đổi đều có chiều hướng thuận lợi.', love: 'Mối quan hệ ấm dần lên sau khoảng lặng, một lời hỏi thăm chân thành sẽ mở khóa cảm xúc.', health: 'Thể trạng ổn định, nên giữ ấm và ngủ đủ giấc để duy trì năng lượng.', advice: 'Chủ động gieo hạt lành và mở lòng đón nhận sự giúp đỡ.', avoid: 'Tránh bi quan vì những chuyện nhỏ nhặt chưa thành.', luckyNum: '02 · 08', luckyDir: 'Chính Đông', luckyHour: 'Giờ Mão (05:00 - 07:00)' },
+      { num: '03', hanzi: '秋月朗照', hanziRank: '上吉籤', gua: '風水渙 · Phong Thủy Hoán (Thủy)', name: 'Trăng Sáng Đêm Thu', rank: 'Thượng Cát', tier: 'good', poem: ['Mây mù tan hết trăng lại trong,', 'Soi rõ đường đi giữa cõi lòng.', 'Việc khó dần qua tâm tự tại,', 'Bình yên ở lại suốt thu đông.'], summary: 'Mọi hiểu lầm hay bế tắc trước đó đang dần được tháo gỡ, tâm trí sáng suốt để nhìn rõ hướng đi.', work: 'Phù hợp để rà soát kế hoạch, giải quyết tồn đọng và đưa ra quyết định tài chính tỉnh táo.', love: 'Sự chân thành và lắng nghe giúp đôi bên hóa giải khúc mắc, tìm lại cảm giác bình yên.', health: 'Tâm an thì thân khỏe; hãy dành 15 phút tĩnh lặng mỗi tối để thư giãn.', advice: 'Giữ sự điềm tĩnh và nhìn nhận vấn đề từ góc độ khách quan.', avoid: 'Tránh phản ứng nóng vội theo cảm xúc nhất thời.', luckyNum: '03 · 15', luckyDir: 'Chính Tây', luckyHour: 'Giờ Dậu (17:00 - 19:00)' },
+      { num: '04', hanzi: '順風揚帆', hanziRank: '上上籤', gua: '風天小畜 · Phong Thiên Tiểu Súc (Mộc)', name: 'Thuyền Xuôi Gió Thuận', rank: 'Thượng Thượng', tier: 'great', poem: ['Buồm căng gió thuận lướt trùng khơi,', 'Sóng lặng trời xanh thỏa chí đời.', 'Đi xa gặp bạn hiền tri kỷ,', 'Thuận buồm xuôi mái vạn dặm khơi.'], summary: 'Quẻ đại cát cho việc xuất hành, mở rộng kết nối, học hỏi hoặc bắt đầu hành trình mới.', work: 'Công việc trôi chảy, giao dịch buôn bán hay đi công tác xa đều dễ thu về kết quả tốt đẹp.', love: 'Chuyện tình cảm tiến triển tự nhiên, có cơ hội cùng nhau trải nghiệm kỷ niệm đáng nhớ.', health: 'Sức khỏe tốt, thích hợp vận động ngoài trời hoặc du lịch ngắn ngày.', advice: 'Mạnh dạn bước ra khỏi vùng an toàn để đón gió thuận.', avoid: 'Tránh tự giới hạn bản thân bởi nỗi sợ cũ.', luckyNum: '04 · 16', luckyDir: 'Chính Nam', luckyHour: 'Giờ Tỵ (09:00 - 11:00)' },
+      { num: '05', hanzi: '青松傲風', hanziRank: '中平籤', gua: '艮為山 · Thuần Cấn (Thổ)', name: 'Tùng Bách Đón Gió', rank: 'Trung Bình', tier: 'mid', poem: ['Cây tùng đứng thẳng giữa sườn non,', 'Gió táp mưa sa gốc vẫn còn.', 'Chớ ngại đường xa nhiều dốc đá,', 'Bền lòng giữ chí ắt vuông tròn.'], summary: 'Giai đoạn đòi hỏi sự kiên định và bản lĩnh. Thành quả chưa đến ngay nhưng nền móng đang rất vững.', work: 'Áp lực công việc có thể tăng nhẹ, cần tập trung hoàn thành từng đầu việc thay vì ôm đồm.', love: 'Đừng để bận rộn làm nguội lạnh sự quan tâm; một cử chỉ nhỏ cũng đủ giữ ấm tình cảm.', health: 'Chú ý cổ vai gáy và thời gian nghỉ ngơi khi làm việc lâu.', advice: 'Kiên nhẫn giữ vững nguyên tắc và hoàn thiện từng bước.', avoid: 'Tránh bỏ cuộc giữa chừng hoặc thay đổi mục tiêu liên tục.', luckyNum: '05 · 17', luckyDir: 'Đông Bắc', luckyHour: 'Giờ Sửu (01:00 - 03:00)' },
+      { num: '06', hanzi: '玉蘊山中', hanziRank: '中平籤', gua: '地山謙 · Địa Sơn Khiêm (Thổ)', name: 'Ngọc Ẩn Trong Đá', rank: 'Trung Bình', tier: 'mid', poem: ['Ngọc quý còn nằm giữa đá thô,', 'Chờ tay thợ khéo mới lộ đồ.', 'Chớ buồn người chưa hay tài đức,', 'Thời tới hào quang tự điểm tô.'], summary: 'Tiềm năng của bạn rất lớn nhưng cần thêm thời gian mài giũa và chứng minh bằng hành động thực tế.', work: 'Hãy trau dồi kỹ năng chuyên môn, tránh phô trương sớm; kết quả thực chất sẽ lên tiếng thay bạn.', love: 'Tình cảm cần sự chậm rãi tìm hiểu, đừng vội đánh giá người khác chỉ qua vẻ bề ngoài.', health: 'Duy trì thói quen uống đủ nước và ăn uống thanh đạm.', advice: 'Âm thầm tích lũy nội lực và rèn giũa chuyên môn.', avoid: 'Tránh khoe khoang sớm hoặc nôn nóng đòi công nhận.', luckyNum: '06 · 18', luckyDir: 'Tây Bắc', luckyHour: 'Giờ Tuất (19:00 - 21:00)' },
+      { num: '07', hanzi: '金雞報曉', hanziRank: '上吉籤', gua: '火地晉 · Hỏa Địa Tấn (Hỏa)', name: 'Kim Kê Báo Sáng', rank: 'Thượng Cát', tier: 'good', poem: ['Gà vàng cất tiếng gọi bình minh,', 'Xua hết sương đêm rạng ánh xinh.', 'Việc cũ khép lại trang mới mở,', 'Tin lành gõ cửa đón an bình.'], summary: 'Khởi đầu mới đầy sinh khí, báo hiệu bước chuyển mình tích cực sau thời gian chờ đợi.', work: 'Thích hợp khởi động dự án mới, gửi hồ sơ, thuyết trình hoặc đề xuất ý tưởng mới.', love: 'Năng lượng tươi mới giúp tình cảm thêm rạng rỡ, dễ có cuộc hẹn hoặc tin vui bất ngờ.', health: 'Ngủ sớm dậy sớm sẽ giúp tinh thần minh mẫn cả ngày.', advice: 'Dứt khoát khép lại chuyện cũ để đón luồng sinh khí mới.', avoid: 'Tránh trì hoãn việc cần làm ngay trong buổi sáng.', luckyNum: '07 · 19', luckyDir: 'Chính Tây', luckyHour: 'Giờ Mão (05:00 - 07:00)' },
+      { num: '08', hanzi: '魚躍龍門', hanziRank: '上上籤', gua: '澤天夬 · Trạch Thiên Quải (Kim)', name: 'Cá Chép Vượt Vũ Môn', rank: 'Thượng Thượng', tier: 'great', poem: ['Sóng cả gầm vang chẳng nản lòng,', 'Cá chép vươn mình vượt cửa rồng.', 'Một bước hóa thân thành linh vật,', 'Công danh rạng rỡ thỏa chờ mong.'], summary: 'Quẻ báo hiệu bước ngoặt lớn về thi cử, thăng tiến hoặc vượt qua cột mốc quan trọng của cuộc đời.', work: 'Thi cử, phỏng vấn, xét duyệt hay cạnh tranh lành mạnh đều có cơ hội bứt phá ngoạn mục.', love: 'Mối quan hệ vượt qua thử thách để bước sang giai đoạn cam kết sâu sắc hơn.', health: 'Sức bền tốt, nhưng tránh thức khuya quá sức trước ngày quan trọng.', advice: 'Tập trung toàn lực cho mục tiêu trọng tâm ngay lúc này.', avoid: 'Tránh phân tâm vào những chuyện ngoài lề.', luckyNum: '08 · 24', luckyDir: 'Chính Bắc', luckyHour: 'Giờ Tý (23:00 - 01:00)' },
+      { num: '09', hanzi: '清泉潤澤', hanziRank: '上吉籤', gua: '坎為水 · Thuần Khảm (Thủy)', name: 'Suối Nguồn Tươi Mát', rank: 'Thượng Cát', tier: 'good', poem: ['Dòng suối trong veo chảy dịu dàng,', 'Tưới xanh đồng ruộng khắp thôn trang.', 'Lộc nhỏ gom dần thành kho lớn,', 'Lòng hiền ắt gặp chuyện hanh trang.'], summary: 'Tài lộc và may mắn đến đều đặn từ sự tử tế, uy tín và cách làm việc chỉn chu hằng ngày.', work: 'Thu nhập ổn định, có thêm khoản thưởng hoặc cơ hội phụ nhờ sự tin cậy của mọi người.', love: 'Tình yêu nhẹ nhàng, bền bỉ và đầy sự chăm sóc âm thầm.', health: 'Hệ tiêu hóa và tinh thần đều ổn định khi giữ nếp sống điều độ.', advice: 'Trân trọng những điều nhỏ bé và giữ vững chữ tín.', avoid: 'Tránh tiêu xài cảm tính hoặc chạy theo lợi nhỏ trước mắt.', luckyNum: '09 · 12', luckyDir: 'Chính Bắc', luckyHour: 'Giờ Hợi (21:00 - 23:00)' },
+      { num: '10', hanzi: '孤燈待曉', hanziRank: '謹慎籤', gua: '水山蹇 · Thủy Sơn Kiển (Thủy)', name: 'Đèn Khuya Đợi Sáng', rank: 'Cẩn Trọng', tier: 'warn', poem: ['Đèn nhỏ đêm thâu chớ vội đi,', 'Đường còn sương phủ bước phân kỳ.', 'Giữ mình cẩn mật qua canh vắng,', 'Chờ nắng lên rồi hãy tính chi.'], summary: 'Chưa phải lúc hành động hấp tấp hay mạo hiểm lớn. Cần quan sát kỹ và bảo toàn nguồn lực.', work: 'Đọc kỹ giấy tờ, hợp đồng; tránh đầu tư theo số đông hoặc quyết định khi chưa đủ thông tin.', love: 'Dễ xảy ra hiểu lầm nhỏ do thiếu chia sẻ; hãy nói nhẹ nhàng và lắng nghe nhiều hơn.', health: 'Chú ý giấc ngủ và hạn chế căng thẳng quá mức.', advice: 'Chậm lại một nhịp để kiểm tra kỹ mọi chi tiết.', avoid: 'Tránh ký kết vội vàng hay đi xa vào lúc tâm trí bất an.', luckyNum: '10 · 22', luckyDir: 'Tây Nam', luckyHour: 'Giờ Mùi (13:00 - 15:00)' },
+      { num: '11', hanzi: '蝶舞春園', hanziRank: '上吉籤', gua: '澤山咸 · Trạch Sơn Hàm (Kim)', name: 'Bướm Lượn Vườn Xuân', rank: 'Thượng Cát', tier: 'good', poem: ['Vườn xuân trăm sắc nở đua hương,', 'Bướm lượn tung tăng khắp nẻo đường.', 'Duyên lành bất chợt nơi quen cũ,', 'Nụ cười giữ mãi nét yêu thương.'], summary: 'Vận đào hoa và nhân duyên xã giao nở rộ, dễ gặp người mang lại niềm vui và cảm hứng mới.', work: 'Mở rộng mối quan hệ, làm việc nhóm, truyền thông hay nghệ thuật đều rất thuận lợi.', love: 'Đào hoa vượng; người độc thân dễ có tín hiệu tình cảm rõ ràng, cặp đôi thêm lãng mạn.', health: 'Tinh thần vui vẻ giúp cơ thể nhẹ nhõm, tràn đầy sức sống.', advice: 'Mở lòng giao lưu và đón nhận thiện ý từ mọi người.', avoid: 'Tránh hời hợt hoặc hứa hẹn quá nhiều khi chưa chắc chắn.', luckyNum: '11 · 20', luckyDir: 'Chính Nam', luckyHour: 'Giờ Ngọ (11:00 - 13:00)' },
+      { num: '12', hanzi: '磐石安然', hanziRank: '中平籤', gua: '雷風恆 · Lôi Phong Hằng (Mộc)', name: 'Bàn Thạch An Nhiên', rank: 'Trung Bình', tier: 'mid', poem: ['Đá tảng nghìn năm vẫn đứng yên,', 'Mặc cho sóng vỗ chẳng ưu phiền.', 'Giữ tâm vững chãi không lay chuyển,', 'Sau trước rồi cũng được bình yên.'], summary: 'Cuộc sống ở trạng thái ổn định. Dù chưa có đột phá lớn nhưng lại rất an toàn và vững vàng.', work: 'Làm tốt công việc hiện tại, tránh thay đổi đột ngột khi chưa có phương án dự phòng.', love: 'Tình cảm bình lặng, đáng tin cậy; hãy chủ động tạo thêm chút bất ngờ ấm áp.', health: 'Sức khỏe ổn, nên tập giãn cơ hoặc đi bộ nhẹ mỗi ngày.', advice: 'Giữ nhịp độ ổn định và củng cố nền tảng hiện có.', avoid: 'Tránh đứng núi này trông núi nọ.', luckyNum: '05 · 12', luckyDir: 'Tây Nam', luckyHour: 'Giờ Thìn (07:00 - 09:00)' },
+      { num: '13', hanzi: '鴻雁歸巢', hanziRank: '上吉籤', gua: '風火家人 · Phong Hỏa Gia Nhân (Mộc)', name: 'Nhạn Bay Về Tổ', rank: 'Thượng Cát', tier: 'good', poem: ['Cánh nhạn phương xa tìm chốn về,', 'Gia đình sum họp trọn lời thề.', 'Người đi mang lộc về xây tổ,', 'Ấm áp tình thân mọi nẻo quê.'], summary: 'Quẻ tốt lành cho gia đạo, đoàn tụ, nhà cửa và tìm lại sự cân bằng trong cuộc sống.', work: 'Các việc liên quan đến gia đình, bất động sản hoặc hợp tác với người thân có tin vui.', love: 'Gia đình hòa thuận, người đi xa sớm có tin về, tình cảm hướng đến sự bền lâu.', health: 'Bữa cơm ấm cúng và sự nghỉ ngơi bên người thân giúp phục hồi năng lượng nhanh chóng.', advice: 'Dành thời gian quan tâm gia đình và người thân cận.', avoid: 'Tránh mang áp lực công việc trút lên người trong nhà.', luckyNum: '13 · 21', luckyDir: 'Đông Nam', luckyHour: 'Giờ Tỵ (09:00 - 11:00)' },
+      { num: '14', hanzi: '霧散陽升', hanziRank: '上吉籤', gua: '雷水解 · Lôi Thủy Giải (Mộc)', name: 'Sương Tan Nắng Ấm', rank: 'Thượng Cát', tier: 'good', poem: ['Sương sớm phủ mờ chẳng được lâu,', 'Nắng lên sưởi ấm cả nương dâu.', 'Nỗi buồn hôm trước theo mây hết,', 'Trước mắt mở ra những nhịp cầu.'], summary: 'Những lo âu kéo dài bắt đầu tan biến, nhường chỗ cho sự nhẹ nhõm và cơ hội kết nối mới.', work: 'Khó khăn cũ được giải tỏa, có người chủ động đề nghị hỗ trợ hoặc mở ra hướng đi mới.', love: 'Mối quan hệ từng rạn nứt có cơ hội hàn gắn nếu cả hai cùng hạ cái tôi xuống.', health: 'Tinh thần cải thiện rõ rệt, nên đón nắng sớm nhẹ nhàng.', advice: 'Buông bỏ gánh nặng quá khứ để bước tiếp nhẹ nhàng hơn.', avoid: 'Tránh nhắc lại lỗi cũ khi chuyện đã qua.', luckyNum: '14 · 18', luckyDir: 'Chính Đông', luckyHour: 'Giờ Thìn (07:00 - 09:00)' },
+      { num: '15', hanzi: '挽弓待發', hanziRank: '中平籤', gua: '水天需 · Thủy Thiên Nhu (Thổ)', name: 'Cung Tên Sẵn Sàng', rank: 'Trung Bình', tier: 'mid', poem: ['Tên đã lên dây chớ bắn bừa,', 'Nhắm kỹ hồng tâm lúc gió vừa.', 'Một phát trúng đích danh vang dội,', 'Chuẩn bị chu toàn chẳng sợ thua.'], summary: 'Bạn đang có sẵn năng lực và công cụ, điều quan trọng nhất lúc này là chọn đúng thời điểm.', work: 'Lập kế hoạch chi tiết, kiểm tra lại số liệu trước khi hành động sẽ giúp đạt hiệu suất cao.', love: 'Nếu muốn tỏ bày hay quyết định chuyện lớn, hãy chọn thời điểm cả hai đều thoải mái.', health: 'Chú ý cân bằng giữa làm việc và thư giãn để không bị quá tải.', advice: 'Chuẩn bị kỹ lưỡng thêm một bước trước khi ra quyết định.', avoid: 'Tránh hành động vội vàng khi chưa đủ dữ kiện.', luckyNum: '07 · 15', luckyDir: 'Chính Tây', luckyHour: 'Giờ Thân (15:00 - 17:00)' },
+      { num: '16', hanzi: '碧蓮映日', hanziRank: '上上籤', gua: '火天大有 · Hỏa Thiên Đại Hữu (Hỏa)', name: 'Sen Nở Giữa Hồ', rank: 'Thượng Thượng', tier: 'great', poem: ['Giữa chốn bùn lầy sen vẫn thơm,', 'Cánh hồng tinh khiết đón sương sớm.', 'Giữ lòng ngay thẳng trời không phụ,', 'Danh thơm tiếng tốt tự lan thơm.'], summary: 'Dù môi trường có nhiều xáo trộn, sự chính trực và tử tế sẽ giúp bạn tỏa sáng và được kính trọng.', work: 'Uy tín cá nhân tăng cao, dễ được giao trọng trách hoặc nhận lời mời hợp tác giá trị.', love: 'Tình cảm trong sáng, chân thành, không bị tác động bởi lời bàn tán bên ngoài.', health: 'Tâm trí thanh thản giúp giấc ngủ sâu và cơ thể khỏe khoắn.', advice: 'Tiếp tục sống ngay thẳng và giữ vững giá trị cốt lõi.', avoid: 'Tránh bị cuốn vào chuyện thị phi hoặc lợi ích thiếu minh bạch.', luckyNum: '09 · 16', luckyDir: 'Chính Nam', luckyHour: 'Giờ Ngọ (11:00 - 13:00)' },
+      { num: '17', hanzi: '山風雲湧', hanziRank: '謹慎籤', gua: '天風姤 · Thiên Phong Cấu (Kim)', name: 'Gió Núi Mây Ngàn', rank: 'Cẩn Trọng', tier: 'warn', poem: ['Mây trôi vội vã gió ngàn bay,', 'Chuyện thế gian nhiều lúc đổi thay.', 'Chớ nên vội tin lời đường mật,', 'Giữ chặt tay chèo qua khúc này.'], summary: 'Cần tỉnh táo trước những lời hứa hẹn quá đẹp hoặc sự thay đổi đột ngột từ bên ngoài.', work: 'Kiểm chứng thông tin kỹ càng, giữ bảo mật kế hoạch quan trọng và quản lý chi tiêu chặt chẽ.', love: 'Tránh nghe lời đồn đoán bên ngoài làm ảnh hưởng niềm tin giữa hai người.', health: 'Hạn chế đồ uống kích thích buổi tối, giữ đầu óc thư thái.', advice: 'Tin vào trực giác tỉnh táo và số liệu thực tế.', avoid: 'Tránh nhẹ dạ cả tin vào lời hứa chưa có cơ sở.', luckyNum: '04 · 17', luckyDir: 'Tây Bắc', luckyHour: 'Giờ Dậu (17:00 - 19:00)' },
+      { num: '18', hanzi: '嘉禾垂穗', hanziRank: '上吉籤', gua: '山天大畜 · Sơn Thiên Đại Súc (Thổ)', name: 'Lúa Chín Cúi Đầu', rank: 'Thượng Cát', tier: 'good', poem: ['Bông lúa nặng hạt biết cúi đầu,', 'Khiêm nhường giữ đức được bền lâu.', 'Mùa gặt đang chờ ngoài đồng rộng,', 'Thu hoạch đủ đầy chẳng lo âu.'], summary: 'Thành quả sắp đến từ sự khiêm tốn, chăm chỉ và thái độ biết lắng nghe của bạn.', work: 'Dễ nhận được thành quả tài chính hoặc sự công nhận xứng đáng cho công sức đã bỏ ra.', love: 'Sự nhường nhịn đúng lúc giúp tình yêu thêm sâu sắc và bền chặt.', health: 'Thể trạng tốt, chú ý ăn uống đủ chất sau giai đoạn làm việc chăm chỉ.', advice: 'Giữ thái độ khiêm nhường và biết ơn những người đồng hành.', avoid: 'Tránh tự mãn hoặc xem nhẹ góp ý chân thành.', luckyNum: '06 · 18', luckyDir: 'Đông Nam', luckyHour: 'Giờ Mùi (13:00 - 15:00)' },
+      { num: '19', hanzi: '古寺鐘聲', hanziRank: '中平籤', gua: '風地觀 · Phong Địa Quan (Mộc)', name: 'Chuông Chùa Vang Vọng', rank: 'Trung Bình', tier: 'mid', poem: ['Tiếng chuông thanh tịnh giữa chiều tà,', 'Nhắc người dừng bước ngắm trăng ngà.', 'Bớt một phần tham thêm phần tĩnh,', 'Phúc tự trong tâm nảy nở ra.'], summary: 'Quẻ nhắc bạn nên chậm lại, sắp xếp lại ưu tiên trong cuộc sống thay vì chạy theo quá nhiều thứ.', work: 'Nên tập trung vào chất lượng hơn số lượng, dọn dẹp lại không gian làm việc để khơi thông ý tưởng.', love: 'Bình tĩnh nhìn nhận mong muốn thật sự của trái tim trước khi đưa ra quyết định.', health: 'Rất tốt cho thiền định, yoga hoặc đi bộ thư giãn cuối ngày.', advice: 'Lắng nghe tiếng nói bên trong mình để tìm lại sự cân bằng.', avoid: 'Tránh ôm đồm quá nhiều việc cùng một lúc.', luckyNum: '11 · 19', luckyDir: 'Đông Bắc', luckyHour: 'Giờ Hợi (21:00 - 23:00)' },
+      { num: '20', hanzi: '鳳凰涅槃', hanziRank: '上上籤', gua: '澤火革 · Trạch Hỏa Cách (Kim)', name: 'Phượng Hoàng Tái Sinh', rank: 'Thượng Thượng', tier: 'great', poem: ['Qua cơn lửa thử cánh thêm son,', 'Phượng múa trời cao rạng nước non.', 'Bỏ lại sau lưng điều dang dở,', 'Hào quang rực rỡ tuổi thanh xuân.'], summary: 'Bước chuyển hóa mạnh mẽ sau giai đoạn khó khăn, mang lại sức bật mới và vị thế mới.', work: 'Phù hợp tái cấu trúc công việc, đổi mới phương pháp hoặc bứt phá sau thất bại cũ.', love: 'Một chương mới tươi sáng mở ra, giúp bạn yêu thương trưởng thành và sâu sắc hơn.', health: 'Phục hồi nhanh chóng cả thể chất lẫn tinh thần.', advice: 'Mạnh dạn đổi mới tư duy để bước sang trang mới.', avoid: 'Tránh bám víu vào lối mòn không còn phù hợp.', luckyNum: '01 · 20', luckyDir: 'Chính Nam', luckyHour: 'Giờ Tỵ (09:00 - 11:00)' },
+      { num: '21', hanzi: '雨過虹現', hanziRank: '上吉籤', gua: '澤雷隨 · Trạch Lôi Tùy (Kim)', name: 'Cầu Vồng Sau Mưa', rank: 'Thượng Cát', tier: 'good', poem: ['Cơn mưa vừa dứt nắng hửng lên,', 'Bảy sắc cầu vồng vắt dịu êm.', 'Khó khăn vừa qua điều lành tới,', 'An vui gõ cửa mỗi ngày thêm.'], summary: 'Giai đoạn u ám nhất đã lùi lại phía sau, phía trước là chuỗi ngày nhẹ nhàng và nhiều hy vọng.', work: 'Các vướng mắc tài chính hoặc tiến độ bắt đầu được tháo gỡ thuận lợi.', love: 'Sau giận hờn là sự thấu hiểu sâu hơn; người độc thân có cơ hội gặp người hợp duyên.', health: 'Tinh thần lạc quan giúp sức đề kháng cải thiện.', advice: 'Giữ tâm thế lạc quan và sẵn sàng đón cơ hội mới.', avoid: 'Tránh tiếp tục lo âu về những chuyện đã qua.', luckyNum: '03 · 21', luckyDir: 'Chính Đông', luckyHour: 'Giờ Thân (15:00 - 17:00)' },
+      { num: '22', hanzi: '滴水穿石', hanziRank: '中平籤', gua: '地風升 · Địa Phong Thăng (Thổ)', name: 'Nước Chảy Đá Mòn', rank: 'Trung Bình', tier: 'mid', poem: ['Giọt nước nhỏ rơi chẳng vội vàng,', 'Ngày qua tháng lại đá cũng tan.', 'Việc lớn chớ mong xong một sớm,', 'Kiên trì từng bước ắt vinh quang.'], summary: 'Thành công đến từ sự bền bỉ tích lũy từng ngày chứ không phải phép màu chớp nhoáng.', work: 'Tiếp tục duy trì kỷ luật, chia nhỏ mục tiêu lớn thành từng bước dễ thực hiện.', love: 'Tình cảm cần thời gian vun đắp, đừng nóng vội đòi hỏi kết quả ngay lập tức.', health: 'Duy trì thói quen tập luyện đều đặn 20 phút mỗi ngày sẽ thấy hiệu quả rõ rệt.', advice: 'Kiên trì từng bước nhỏ mỗi ngày, bạn đang đi đúng hướng.', avoid: 'Tránh nóng vội muốn thấy kết quả tức thì.', luckyNum: '02 · 22', luckyDir: 'Chính Bắc', luckyHour: 'Giờ Sửu (01:00 - 03:00)' },
+      { num: '23', hanzi: '吉祥如意', hanziRank: '上上籤', gua: '地天泰 · Địa Thiên Thái (Thổ)', name: 'Cát Tường Như Ý', rank: 'Thượng Thượng', tier: 'great', poem: ['Sao lành chiếu mệnh sáng trời đêm,', 'Trong nhà hòa thuận phúc càng thêm.', 'Cầu tài đắc lộc cầu duyên hợp,', 'Vạn sự bình an giấc ngủ êm.'], summary: 'Quẻ cát tường toàn diện, mọi phương diện từ công việc, tài lộc đến tình cảm đều hài hòa.', work: 'Thuận lợi ký kết, mở rộng kinh doanh, nhận tin vui về thu nhập hoặc sự trợ giúp đúng lúc.', love: 'Hòa hợp, ấm áp, dễ có tin vui về gia đạo hoặc bước tiến mới trong tình cảm.', health: 'Cơ thể khỏe mạnh, tinh thần an vui.', advice: 'Chia sẻ niềm vui và làm thêm việc thiện nhỏ để nhân đôi phúc khí.', avoid: 'Tránh phung phí vận may vào những chuyện vô bổ.', luckyNum: '08 · 23', luckyDir: 'Đông Nam', luckyHour: 'Giờ Mão (05:00 - 07:00)' },
+      { num: '24', hanzi: '靜心養神', hanziRank: '謹慎籤', gua: '天地否 · Thiên Địa Bĩ (Kim)', name: 'Thu Liễm Dưỡng Thần', rank: 'Cẩn Trọng', tier: 'warn', poem: ['Lá thu khẽ rụng báo sang mùa,', 'Gom góp tinh anh tránh gió lùa.', 'Tạm gác tranh đua ngoài phố thị,', 'Dưỡng tâm an tĩnh đợi ngày mưa.'], summary: 'Thời điểm cần nghỉ ngơi, thu mình lại để nạp năng lượng và tránh vướng vào thị phi không đáng.', work: 'Tránh tranh luận gay gắt nơi làm việc, giữ hòa khí và hoàn thành tốt phần việc của mình.', love: 'Cho nhau chút không gian riêng để suy ngẫm, đừng ép đối phương phải trả lời ngay.', health: 'Ưu tiên giấc ngủ, hạn chế làm việc quá khuya và chăm sóc tinh thần.', advice: 'Nghỉ ngơi đúng lúc và giữ tâm tĩnh để tích lũy lại năng lượng.', avoid: 'Tránh đối đầu trực diện hoặc quyết định lớn khi đang mệt mỏi.', luckyNum: '04 · 24', luckyDir: 'Tây Nam', luckyHour: 'Giờ Tuất (19:00 - 21:00)' }
     ];
 
-    let queState = { topic: 'tongquan', shaking: false, current: null };
+    let queState = { shaking: false, current: null };
 
-    function initQueView() {
-      renderQueTopicPills();
-    }
-
-    function setQueTopic(topicId) {
-      queState.topic = topicId;
-      renderQueTopicPills();
-      if (queState.current) renderQueResult(queState.current);
-    }
-
-    function renderQueTopicPills() {
-      const wrap = $('que-topic-pills');
-      if (!wrap) return;
-      wrap.innerHTML = QUE_TOPICS.map(t => {
-        const active = queState.topic === t.id;
-        return `<button type="button" onclick="setQueTopic('${t.id}')" class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold border transition ${active ? 'bg-gradient-to-r from-amber-300 to-gold-300 text-void border-amber-200 shadow-[0_3px_14px_rgba(231,196,119,0.35)]' : 'bg-void/65 text-blush-200/80 border-gold-300/25 hover:border-gold-300/50 hover:text-gold-200'}">
-          <i class="fa-solid ${t.icon} text-[11px]"></i>
-          <span>${t.label}</span>
-        </button>`;
-      }).join('');
-    }
+    function initQueView() {}
 
     function shakeQue() {
       if (queState.shaking) return;
@@ -4783,12 +5202,13 @@
         const picked = QUE_DECK[Math.floor(Math.random() * QUE_DECK.length)];
         queState.current = picked;
         if ($('que-rising-num')) $('que-rising-num').textContent = picked.num;
+        if ($('que-rising-hanzi')) $('que-rising-hanzi').textContent = picked.hanziRank;
         if (stick) {
           stick.classList.remove('hidden');
           void stick.offsetWidth;
           stick.classList.add('que-stick-rising');
         }
-        if (status) status.textContent = `Đã rút được Quẻ số ${picked.num} — ${picked.name}`;
+        if (status) status.textContent = `第${picked.num}籤 · ${picked.hanzi} — ${picked.name}`;
         renderQueResult(picked);
 
         setTimeout(() => {
@@ -4799,8 +5219,8 @@
             btn.innerHTML = '<i class="fa-solid fa-rotate-right"></i><span>Lắc Quẻ Khác</span>';
           }
           if ($('que-result-card')) $('que-result-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }, 380);
-      }, 1350);
+        }, 420);
+      }, 1500);
     }
 
     function renderQueResult(q) {
@@ -4813,81 +5233,67 @@
         warn: 'bg-rose-400/15 text-rose-200 border-rose-300/45'
       }[q.tier] || 'bg-gold-300/15 text-gold-200 border-gold-300/45';
 
-      const wish = ($('que-wish-input') && $('que-wish-input').value.trim()) || '';
-      const topicMeta = QUE_TOPICS.find(t => t.id === queState.topic) || QUE_TOPICS[0];
-      const highlightTopic = {
-        tongquan: { label: 'Tổng quan vận trình', text: q.summary },
-        congdanh: { label: 'Công danh & Tài lộc', text: q.work },
-        tinhduyen: { label: 'Tình duyên & Gia đạo', text: q.love },
-        suckhoe: { label: 'Sức khỏe & Bình an', text: q.health }
-      }[topicMeta.id];
-
       box.innerHTML = `
-        <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-5 border border-gold-300/35 fade-up">
-          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-4">
-            <div>
-              <p class="text-[11px] font-bold uppercase tracking-[.2em] text-gold-300/85">Quẻ Linh Số ${esc(q.num)}</p>
-              <h3 class="font-display text-2xl font-bold text-gold-100 mt-0.5">${esc(q.name)}</h3>
+        <div class="glass-panel relative overflow-hidden rounded-3xl p-5 sm:p-6 space-y-4 border border-gold-300/35 fade-up">
+          <span class="pointer-events-none select-none absolute -right-2 top-3 text-7xl font-bold text-gold-300/[0.06] leading-none" aria-hidden="true">${esc(q.hanzi)}</span>
+
+          <div class="relative flex items-start justify-between gap-3 border-b border-white/10 pb-3.5">
+            <div class="flex items-start gap-3">
+              <div class="shrink-0 w-11 h-11 rounded-xl bg-gradient-to-br from-rose-700/80 to-rose-950/90 border border-gold-300/50 flex flex-col items-center justify-center shadow-[0_4px_14px_rgba(190,18,60,0.35)]">
+                <span class="text-[9px] font-bold text-amber-200/85 leading-none">靈籤</span>
+                <span class="font-display text-sm font-extrabold text-amber-100 leading-tight mt-0.5">${esc(q.num)}</span>
+              </div>
+              <div>
+                <p class="text-xs font-bold tracking-[.22em] text-gold-300/90">${esc(q.hanzi)}</p>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-gold-100 leading-snug">${esc(q.name)}</h3>
+                <p class="text-[11px] text-blush-200/75 mt-0.5">${esc(q.gua)}</p>
+              </div>
             </div>
-            <span class="inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-extrabold ${tierStyle}">
-              <i class="fa-solid fa-star text-[10px]"></i>
-              <span>${esc(q.rank)}</span>
+            <span class="shrink-0 inline-flex flex-col items-end rounded-2xl border px-3 py-1 ${tierStyle}">
+              <span class="text-[11px] font-extrabold tracking-widest leading-tight">${esc(q.hanziRank)}</span>
+              <span class="text-[10px] font-bold opacity-85">${esc(q.rank)}</span>
             </span>
           </div>
 
-          ${wish ? `<div class="rounded-2xl bg-void/60 border border-white/10 px-4 py-2.5 text-xs text-blush-200/85"><span class="font-bold text-gold-200">Tâm nguyện của bạn:</span> "${esc(wish)}"</div>` : ''}
-
-          <div class="rounded-2xl bg-gradient-to-br from-[#2a1d3d]/90 to-[#191326]/95 border border-gold-300/25 p-4 text-center space-y-1">
-            <p class="text-[10px] font-bold uppercase tracking-[.2em] text-gold-300/75 mb-2">Thơ Quẻ</p>
-            ${q.poem.map(line => `<p class="font-display text-sm sm:text-base italic text-gold-100/95 leading-relaxed">${esc(line)}</p>`).join('')}
+          <div class="rounded-2xl bg-void/65 border border-gold-300/20 px-4 py-3.5 text-center space-y-0.5">
+            <p class="text-[10px] font-bold uppercase tracking-[.22em] text-gold-300/70 mb-1.5">靈籤詩 · Thơ Quẻ</p>
+            ${q.poem.map(line => `<p class="font-display text-sm italic text-gold-100/95 leading-relaxed">${esc(line)}</p>`).join('')}
           </div>
 
-          <div class="rounded-2xl bg-gold-300/10 border border-gold-300/30 p-4 space-y-1.5">
-            <p class="text-xs font-extrabold uppercase tracking-wider text-gold-200 flex items-center gap-1.5">
-              <i class="fa-solid ${topicMeta.icon}"></i>
-              <span>Trọng tâm: ${esc(highlightTopic.label)}</span>
-            </p>
-            <p class="text-sm text-gold-50/90 leading-relaxed">${esc(highlightTopic.text)}</p>
+          <div class="rounded-2xl bg-gold-300/10 border border-gold-300/25 px-4 py-3">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-gold-300 mb-1">總論 · Giải nghĩa tổng quan</p>
+            <p class="text-xs sm:text-sm text-gold-50/90 leading-relaxed">${esc(q.summary)}</p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="rounded-2xl bg-void/65 border border-white/10 p-3.5 space-y-1">
-              <p class="text-xs font-bold text-amber-200"><i class="fa-solid fa-coins mr-1.5"></i>Công việc &amp; Tài lộc</p>
-              <p class="text-xs text-blush-200/85 leading-relaxed">${esc(q.work)}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs leading-relaxed">
+            <div class="rounded-2xl bg-void/55 border border-white/10 px-3.5 py-3 space-y-1">
+              <p class="font-bold text-amber-200"><i class="fa-solid fa-coins mr-1.5"></i>Công danh &amp; Tài lộc</p>
+              <p class="text-blush-200/85">${esc(q.work)}</p>
             </div>
-            <div class="rounded-2xl bg-void/65 border border-white/10 p-3.5 space-y-1">
-              <p class="text-xs font-bold text-pink-200"><i class="fa-solid fa-heart mr-1.5"></i>Tình duyên &amp; Gia đạo</p>
-              <p class="text-xs text-blush-200/85 leading-relaxed">${esc(q.love)}</p>
+            <div class="rounded-2xl bg-void/55 border border-white/10 px-3.5 py-3 space-y-1">
+              <p class="font-bold text-pink-200"><i class="fa-solid fa-heart mr-1.5"></i>Tình duyên &amp; Gia đạo</p>
+              <p class="text-blush-200/85">${esc(q.love)}</p>
             </div>
-            <div class="rounded-2xl bg-void/65 border border-white/10 p-3.5 space-y-1">
-              <p class="text-xs font-bold text-emerald-200"><i class="fa-solid fa-shield-heart mr-1.5"></i>Sức khỏe &amp; Tinh thần</p>
-              <p class="text-xs text-blush-200/85 leading-relaxed">${esc(q.health)}</p>
+            <div class="rounded-2xl bg-void/55 border border-white/10 px-3.5 py-3 space-y-1">
+              <p class="font-bold text-emerald-200"><i class="fa-solid fa-shield-heart mr-1.5"></i>Sức khỏe &amp; Bình an</p>
+              <p class="text-blush-200/85">${esc(q.health)}</p>
             </div>
-            <div class="rounded-2xl bg-void/65 border border-white/10 p-3.5 space-y-1">
-              <p class="text-xs font-bold text-sky-200"><i class="fa-solid fa-compass mr-1.5"></i>Lời khuyên hành động</p>
-              <p class="text-xs text-blush-200/85 leading-relaxed">${esc(q.advice)}</p>
+            <div class="rounded-2xl bg-void/55 border border-white/10 px-3.5 py-3 space-y-1">
+              <p class="font-bold text-sky-200"><i class="fa-solid fa-compass mr-1.5"></i>Nên làm &amp; Nên tránh</p>
+              <p class="text-blush-200/85"><strong class="text-emerald-200">Nên:</strong> ${esc(q.advice)}</p>
+              <p class="text-blush-200/80"><strong class="text-rose-200">Tránh:</strong> ${esc(q.avoid)}</p>
             </div>
           </div>
 
-          <div class="grid grid-cols-3 gap-2 pt-1 text-center">
-            <div class="rounded-2xl bg-void/70 border border-white/10 p-2.5">
-              <p class="text-[10px] text-blush-200/65 uppercase font-bold">Số may mắn</p>
-              <p class="text-xs sm:text-sm font-extrabold text-gold-200 mt-0.5">${esc(q.luckyNum)}</p>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10 text-[11px] text-blush-200/75">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span><strong class="text-gold-200">Số may mắn:</strong> ${esc(q.luckyNum)}</span>
+              <span><strong class="text-gold-200">Hướng tốt:</strong> ${esc(q.luckyDir)}</span>
+              <span><strong class="text-gold-200">Giờ cát:</strong> ${esc(q.luckyHour)}</span>
             </div>
-            <div class="rounded-2xl bg-void/70 border border-white/10 p-2.5">
-              <p class="text-[10px] text-blush-200/65 uppercase font-bold">Hướng tốt</p>
-              <p class="text-xs sm:text-sm font-extrabold text-gold-200 mt-0.5">${esc(q.luckyDir)}</p>
-            </div>
-            <div class="rounded-2xl bg-void/70 border border-white/10 p-2.5">
-              <p class="text-[10px] text-blush-200/65 uppercase font-bold">Giờ cát</p>
-              <p class="text-[11px] sm:text-xs font-extrabold text-gold-200 mt-0.5">${esc(q.luckyHour)}</p>
-            </div>
-          </div>
-
-          <div class="flex justify-center pt-1">
-            <button type="button" onclick="resetQue()" class="inline-flex items-center gap-2 rounded-full border border-gold-300/40 bg-void/70 px-5 py-2 text-xs font-bold text-gold-200 hover:border-gold-300 hover:bg-gold-300/10 transition">
-              <i class="fa-solid fa-rotate-left"></i>
-              <span>Làm mới &amp; Lắc lại</span>
+            <button type="button" onclick="resetQue()" class="inline-flex items-center gap-1.5 rounded-full border border-gold-300/35 px-3 py-1 font-bold text-gold-200 hover:bg-gold-300/10 transition">
+              <i class="fa-solid fa-rotate-left text-[10px]"></i>
+              <span>Lắc lại</span>
             </button>
           </div>
         </div>`;
@@ -4901,8 +5307,8 @@
         $('que-rising-stick').classList.remove('que-stick-rising');
       }
       if ($('que-result-card')) $('que-result-card').classList.add('hidden');
-      if ($('que-status-text')) $('que-status-text').textContent = 'Nhấn nút bên dưới hoặc chạm vào ống quẻ để bắt đầu lắc';
-      if ($('que-shake-btn')) $('que-shake-btn').innerHTML = '<i class="fa-solid fa-wand-sparkles"></i><span>Lắc Quẻ Ngay</span>';
+      if ($('que-status-text')) $('que-status-text').textContent = 'Chạm vào ống quẻ hoặc nhấn nút bên dưới để gieo quẻ';
+      if ($('que-shake-btn')) $('que-shake-btn').innerHTML = '<i class="fa-solid fa-wand-sparkles"></i><span>Lắc Quẻ</span>';
       if ($('que-stage')) $('que-stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
