@@ -361,28 +361,52 @@
     .el-bar { height: 7px; border-radius: 9999px; transition: width .9s ease; }
     .cat-float { animation: catFloat 3.6s ease-in-out infinite; }
     @keyframes catFloat { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(1.5deg); } }
-    #home-cat-mascot { position:relative; width:12rem; height:12rem; margin-inline:auto; display:flex; align-items:center; justify-content:center; isolation:isolate; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+    #home-cat-mascot { position:relative; width:12.5rem; height:12.5rem; margin-inline:auto; display:flex; align-items:center; justify-content:center; isolation:isolate; cursor:pointer; -webkit-tap-highlight-color:transparent; }
     #home-cat-mascot::before, #home-cat-mascot::after { content:""; position:absolute; border-radius:50%; pointer-events:none; }
     #home-cat-mascot::before { inset:.2rem; border:1px solid rgba(222,192,124,.42); box-shadow:0 0 28px rgba(132,94,190,.28), inset 0 0 24px rgba(132,94,190,.16); animation: homeAuraPulse 4.8s ease-in-out infinite; }
     #home-cat-mascot::after { inset:.75rem; border:1px dashed rgba(221,183,241,.48); animation: homeOrbit 32s linear infinite; }
-    .home-mystic-cat { position:relative; z-index:1; width:10.75rem; height:10.75rem; object-fit:contain; filter:drop-shadow(0 8px 18px rgba(8,4,22,.62)) drop-shadow(0 0 14px rgba(206,164,244,.32)); animation:catFloat 3.6s ease-in-out infinite; transition:transform .25s ease; }
-    .cat-ear-l { transform-origin: 68px 66px; animation: catEarTwitchL 5.2s ease-in-out infinite; }
-    .cat-ear-r { transform-origin: 132px 66px; animation: catEarTwitchR 6.4s ease-in-out infinite; }
+    .home-mystic-cat { position:relative; z-index:1; width:11.25rem; height:11.25rem; object-fit:contain; filter:drop-shadow(0 8px 18px rgba(8,4,22,.62)) drop-shadow(0 0 14px rgba(206,164,244,.32)); animation:catFloat 3.6s ease-in-out infinite; transition:transform .25s ease; }
+    .cat-ear-l { transform-origin: 76px 86px; animation: catEarTwitchL 5.2s ease-in-out infinite; }
+    .cat-ear-r { transform-origin: 144px 86px; animation: catEarTwitchR 6.4s ease-in-out infinite; }
     .cat-eyelid { transform-origin: center; transform-box: fill-box; animation: catBlink 4.4s ease-in-out infinite; }
-    .cat-tail { transform-origin: 132px 150px; animation: catTailSway 3.4s ease-in-out infinite; }
-    .cat-orbit-crystals { transform-origin: 100px 102px; animation: homeOrbit 18s linear infinite; }
-    .cat-orbit-crystals-rev { transform-origin: 100px 102px; animation: homeOrbitRev 24s linear infinite; }
-    .cat-react-bounce { animation: catTapBounce 0.55s cubic-bezier(.22,1.28,.36,1) !important; }
-    #home-cat-mascot.is-happy .cat-eyes-open { opacity: 0; }
-    #home-cat-mascot.is-happy .cat-eyes-happy { opacity: 1; }
-    .cat-eyes-happy { opacity: 0; transition: opacity .18s ease; }
-    .cat-eyes-open { transition: opacity .18s ease; }
+    .cat-tail { transform-origin: 144px 168px; animation: catTailSway 3.4s ease-in-out infinite; }
+    .cat-hat-group { transform-origin: 110px 68px; transition: transform .3s ease; }
+    .cat-orbit-crystals { transform-origin: 110px 112px; animation: homeOrbit 18s linear infinite; }
+    .cat-orbit-crystals-rev { transform-origin: 110px 112px; animation: homeOrbitRev 24s linear infinite; }
+    .cat-react-bounce { animation: catTapBounce 0.6s cubic-bezier(.22,1.28,.36,1) !important; }
+    .cat-react-wiggle { animation: catTapWiggle 0.62s ease-in-out !important; }
+    .cat-eyes-open, .cat-eyes-happy, .cat-eyes-wink, .cat-eyes-star, .cat-mouth-chat { transition: opacity .18s ease; }
+    .cat-eyes-happy, .cat-eyes-wink, .cat-eyes-star, .cat-mouth-chat { opacity: 0; }
+    #home-cat-mascot.expr-happy .cat-eyes-open,
+    #home-cat-mascot.expr-wink .cat-eyes-open,
+    #home-cat-mascot.expr-star .cat-eyes-open,
+    #home-cat-mascot.expr-love .cat-eyes-open { opacity: 0; }
+    #home-cat-mascot.expr-happy .cat-eyes-happy,
+    #home-cat-mascot.expr-love .cat-eyes-happy { opacity: 1; }
+    #home-cat-mascot.expr-wink .cat-eyes-wink { opacity: 1; }
+    #home-cat-mascot.expr-star .cat-eyes-star { opacity: 1; }
+    #home-cat-mascot.expr-happy .cat-mouth-normal,
+    #home-cat-mascot.expr-wink .cat-mouth-normal,
+    #home-cat-mascot.expr-star .cat-mouth-normal { opacity: 0; }
+    #home-cat-mascot.expr-happy .cat-mouth-chat,
+    #home-cat-mascot.expr-wink .cat-mouth-chat,
+    #home-cat-mascot.expr-star .cat-mouth-chat { opacity: 1; }
+    #home-cat-mascot.expr-love .cat-cheek { opacity: 0.85 !important; }
+    .cat-bubble-pop { animation: catBubbleIn 0.38s cubic-bezier(.22,1.25,.36,1) forwards; }
+    .cat-word-in { display: inline-block; opacity: 0; animation: catWordReveal 0.42s cubic-bezier(.22,1,.36,1) forwards; }
+    .greeting-fade-in { animation: greetingReveal 0.75s cubic-bezier(.22,1,.36,1) forwards; }
+    .cat-particle { position: absolute; pointer-events: none; z-index: 20; font-size: 0.9rem; animation: catParticleFloat 1.15s ease-out forwards; }
     @keyframes homeOrbitRev { to { transform:rotate(-360deg); } }
     @keyframes catBlink { 0%, 44%, 49%, 93%, 100% { transform: scaleY(0); } 46.5%, 96% { transform: scaleY(1); } }
     @keyframes catEarTwitchL { 0%, 76%, 84%, 100% { transform: rotate(0deg); } 79% { transform: rotate(-10deg); } 82% { transform: rotate(3deg); } }
     @keyframes catEarTwitchR { 0%, 60%, 68%, 100% { transform: rotate(0deg); } 63% { transform: rotate(11deg); } 66% { transform: rotate(-3deg); } }
     @keyframes catTailSway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(9deg); } }
-    @keyframes catTapBounce { 0% { transform: scale(1) translateY(0); } 30% { transform: scale(1.08, 0.94) translateY(3px); } 65% { transform: scale(0.96, 1.06) translateY(-8px); } 100% { transform: scale(1) translateY(0); } }
+    @keyframes catTapBounce { 0% { transform: scale(1) translateY(0); } 30% { transform: scale(1.09, 0.93) translateY(3px); } 65% { transform: scale(0.95, 1.07) translateY(-9px); } 100% { transform: scale(1) translateY(0); } }
+    @keyframes catTapWiggle { 0%, 100% { transform: rotate(0deg) scale(1); } 25% { transform: rotate(-7deg) scale(1.05); } 55% { transform: rotate(7deg) scale(1.06); } 80% { transform: rotate(-3deg) scale(1.02); } }
+    @keyframes catBubbleIn { 0% { opacity: 0; transform: translateY(8px) scale(0.9); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes catWordReveal { 0% { opacity: 0; transform: translateY(6px); filter: blur(3px); } 100% { opacity: 1; transform: translateY(0); filter: blur(0); } }
+    @keyframes greetingReveal { 0% { opacity: 0; transform: translateY(8px); filter: blur(2px); } 100% { opacity: 1; transform: translateY(0); filter: blur(0); } }
+    @keyframes catParticleFloat { 0% { opacity: 0; transform: translate(0, 0) scale(0.5); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--tx, 0px), var(--ty, -46px)) scale(1.15); } }
     .home-mascot-sparkle { position:absolute; z-index:2; color:#F2D997; pointer-events:none; text-shadow:0 0 12px rgba(242,217,151,.8); animation:homeSparkle 2.6s ease-in-out infinite; }
     .home-mascot-sparkle-a { top:1.25rem; left:1.1rem; font-size:1rem; }
     .home-mascot-sparkle-b { top:2rem; right:.8rem; color:#DAB9F4; font-size:.8rem; animation-delay:.8s; }
@@ -396,6 +420,18 @@
     .compat-action-btn { background:linear-gradient(110deg,#F5D88C,#E7B9D9,#F5D88C,#E9C475); background-size:240% 240%; border:1px solid rgba(255,255,255,.55); box-shadow:0 8px 28px rgba(231,196,119,.3),inset 0 1px 0 rgba(255,255,255,.55); animation:compatButtonShimmer 4s ease-in-out infinite; }
     .compat-action-btn:hover { transform:translateY(-2px); box-shadow:0 12px 34px rgba(231,196,119,.42),inset 0 1px 0 rgba(255,255,255,.65); }
     @media(prefers-reduced-motion:reduce) { .compat-action-btn { animation:none; } }
+    .summary-trigger-row { display:flex; justify-content:flex-end; grid-column:1/-1; width:100%; margin:0 0 .65rem; position:relative; z-index:2; }
+    .summary-trigger { min-height:44px; padding:.65rem 1rem; border-radius:999px; display:inline-flex; align-items:center; gap:.55rem; color:#21152e; font-size:.78rem; font-weight:800; background:linear-gradient(110deg,#F4E2B4,#DEC07C 48%,#F0C4D9); border:1px solid rgba(255,255,255,.62); box-shadow:0 5px 18px rgba(222,192,124,.24),inset 0 1px 0 rgba(255,255,255,.7); transition:transform .18s ease,filter .18s ease,box-shadow .18s ease; }
+    .summary-trigger:hover { transform:translateY(-1px); filter:brightness(1.05); box-shadow:0 8px 22px rgba(222,192,124,.36); }
+    .summary-trigger:active { transform:scale(.97); }
+    .summary-trigger:focus-visible { outline:2px solid #fff5d9; outline-offset:3px; }
+    .summary-modal-backdrop { position:fixed; inset:0; z-index:10000; display:flex; align-items:center; justify-content:center; padding:1rem; background:rgba(9,6,20,.76); backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px); animation:summaryFadeIn .18s ease both; }
+    .summary-modal-backdrop.hidden { display:none; }
+    .summary-modal-card { width:min(100%,34rem); max-height:min(82dvh,44rem); overflow:auto; border:1px solid rgba(231,196,119,.42); border-radius:1.5rem; color:#f8f0e8; background:radial-gradient(ellipse at top right,rgba(135,83,160,.25),transparent 58%),linear-gradient(150deg,#211632,#130f21 72%); box-shadow:0 24px 90px rgba(0,0,0,.62),0 0 35px rgba(222,192,124,.12); animation:summaryCardIn .28s cubic-bezier(.2,.85,.25,1) both; }
+    .summary-modal-point { display:flex; gap:.7rem; padding:.8rem .85rem; border:1px solid rgba(255,255,255,.08); border-radius:1rem; background:rgba(9,6,20,.36); font-size:.86rem; line-height:1.65; color:rgba(248,240,232,.92); }
+    @keyframes summaryFadeIn { from {opacity:0} to {opacity:1} }
+    @keyframes summaryCardIn { from {opacity:0;transform:translateY(14px) scale(.97)} to {opacity:1;transform:translateY(0) scale(1)} }
+    @media(prefers-reduced-motion:reduce) { .summary-modal-backdrop,.summary-modal-card { animation:none; } }
     @keyframes homeAuraPulse { 0%,100% { opacity:.7; transform:scale(.98); } 50% { opacity:1; transform:scale(1.025); } }
     @keyframes homeOrbit { to { transform:rotate(360deg); } }
     @keyframes homeSparkle { 0%,100% { opacity:.35; transform:scale(.72) rotate(-12deg); } 50% { opacity:1; transform:scale(1.18) rotate(12deg); } }
@@ -492,7 +528,10 @@
       <!-- A. TRANG CHỦ -->
       <section id="view-home" class="app-view space-y-5 fade-up">
         <div class="glass-panel rounded-3xl p-5 text-center space-y-3 border border-gold-300/25 relative">
-          <div id="home-cat-bubble" class="hidden mx-auto max-w-[260px] rounded-2xl bg-gradient-to-r from-[#2c1d45] to-[#211635] border border-gold-300/55 px-3.5 py-2 text-xs font-semibold text-gold-100 shadow-[0_8px_24px_rgba(0,0,0,0.45)] fade-up"></div>
+          <div id="home-cat-bubble" class="hidden relative mx-auto max-w-[280px] rounded-2xl bg-gradient-to-br from-[#301e4d]/95 via-[#23163b]/95 to-[#181029]/95 border border-gold-300/60 px-4 py-2.5 text-xs sm:text-[13px] font-semibold text-gold-100 shadow-[0_10px_28px_rgba(0,0,0,0.5)]">
+            <span id="home-cat-bubble-text"></span>
+            <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rotate-45 bg-[#201436] border-r border-b border-gold-300/60"></span>
+          </div>
           <div id="home-cat-mascot" onclick="tapHomeCat()" class="flex justify-center" role="button" tabindex="0" aria-label="Chạm vào Mèo tiên tri Mystic Cat để tương tác" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tapHomeCat();}"></div>
           <div class="space-y-1">
             <div class="flex items-center justify-center gap-2">
@@ -500,7 +539,7 @@
               <span id="home-zodiac-pill" class="hidden px-2.5 py-0.5 rounded-full bg-mystic/60 border border-blush-200/35 text-[11px] font-bold text-blush-200"></span>
             </div>
             <h2 id="home-greeting" class="font-display text-xl font-bold text-gold-200 pt-1">Chào bạn!</h2>
-            <p id="home-greeting-sub" class="text-xs sm:text-sm text-blush-200/85">Hôm nay là một ngày đầy những điều kỳ diệu.</p>
+            <p id="home-greeting-sub" class="text-xs sm:text-sm text-blush-200/90 greeting-fade-in">Hôm nay là một ngày đầy những điều kỳ diệu.</p>
           </div>
         </div>
 
@@ -972,11 +1011,46 @@
             <button type="button" onclick="setNumSystem('chaldean')" id="bc-sys-chald" class="chip">Chaldean</button>
           </div>
           <div class="space-y-3">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <input type="date" id="birthchart-input" onchange="renderBirthChartView()" class="w-full rounded-full bg-void/85 border border-gold-300/35 px-4 py-3 text-sm text-gold-200 focus:border-gold-300 focus:outline-none">
-              <input type="text" id="birthchart-name-input" oninput="renderBirthChartView()" maxlength="80" placeholder="Họ tên đầy đủ (để tính Định Mệnh, Linh Hồn, Nhân Cách)" class="w-full rounded-full bg-void/85 border border-gold-300/25 px-4 py-3 text-sm text-gold-200 placeholder-purple-200/45 focus:border-gold-300 focus:outline-none">
+            <div class="space-y-2.5">
+              <div>
+                <label for="birthchart-name-input" class="block text-[11px] font-bold uppercase tracking-wider text-gold-300/85 mb-1.5"><i class="fa-regular fa-user mr-1.5"></i>Họ tên đầy đủ</label>
+                <input type="text" id="birthchart-name-input" oninput="onBirthchartFieldChange()" maxlength="80" placeholder="Ví dụ: Nguyễn Minh Anh" class="w-full rounded-2xl bg-void/85 border border-gold-300/30 px-4 py-3 text-sm text-gold-100 placeholder-purple-200/45 focus:border-gold-300 focus:ring-2 focus:ring-gold-300/20 focus:outline-none transition">
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-gold-300/85 mb-1.5"><i class="fa-regular fa-calendar mr-1.5"></i>Ngày tháng năm sinh</label>
+                <input type="hidden" id="birthchart-input" value="">
+                <div id="birthchart-date-box" class="grid grid-cols-3 gap-2 rounded-2xl bg-void/85 border border-gold-300/30 p-2 focus-within:border-gold-300 focus-within:ring-2 focus-within:ring-gold-300/20 transition">
+                  <div class="flex flex-col">
+                    <span class="text-[10px] font-bold uppercase text-blush-200/65 px-2 pt-0.5">Ngày</span>
+                    <select id="bc-day" onchange="syncBirthchartDate()" aria-label="Ngày sinh" class="bg-transparent text-sm font-bold text-gold-100 px-2 py-1.5 focus:outline-none cursor-pointer">
+                      <option value="" class="bg-[#1b142b]">--</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col border-x border-white/10">
+                    <span class="text-[10px] font-bold uppercase text-blush-200/65 px-2 pt-0.5">Tháng</span>
+                    <select id="bc-month" onchange="syncBirthchartDate()" aria-label="Tháng sinh" class="bg-transparent text-sm font-bold text-gold-100 px-2 py-1.5 focus:outline-none cursor-pointer">
+                      <option value="" class="bg-[#1b142b]">--</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col">
+                    <span class="text-[10px] font-bold uppercase text-blush-200/65 px-2 pt-0.5">Năm</span>
+                    <input type="number" id="bc-year" min="1920" max="2026" inputmode="numeric" oninput="syncBirthchartDate()" placeholder="2002" aria-label="Năm sinh" class="bg-transparent text-sm font-bold text-gold-100 px-2 py-1.5 w-full focus:outline-none placeholder-purple-200/35">
+                  </div>
+                </div>
+              </div>
             </div>
-            <p class="text-[11px] text-blush-200/65 text-center"><i class="fa-solid fa-shield-halved mr-1 text-gold-300"></i>Thông tin được lưu cục bộ trên máy và đồng bộ cho các tiện ích.</p>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button type="button" onclick="submitBirthChart()" class="flex-1 py-3 rounded-full bg-gradient-to-r from-amber-300 via-gold-300 to-rose-300 text-void font-extrabold text-sm shadow-[0_6px_22px_rgba(231,196,119,0.35)] hover:brightness-105 active:scale-[0.98] transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-compass"></i>
+                <span>Giải Mã Thần Số Học</span>
+              </button>
+              <button type="button" id="bc-fill-profile-btn" onclick="fillBirthChartFromProfile()" class="hidden px-4 py-3 rounded-full bg-void/80 border border-gold-300/35 text-xs font-bold text-gold-200 hover:border-gold-300 transition">
+                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Dùng hồ sơ
+              </button>
+            </div>
+            <p class="text-[11px] text-blush-200/65 text-center"><i class="fa-solid fa-shield-halved mr-1 text-gold-300"></i>Nhập đầy đủ họ tên và ngày sinh để mở bản đồ thần số học chi tiết.</p>
           </div>
           <div id="birthchart-result-box"></div>
         </div>
@@ -989,16 +1063,8 @@
             <h3 class="font-display text-2xl text-gold-200 font-bold">Phát hiện bản thân</h3>
             <p class="text-xs sm:text-sm text-blush-200/80">Khám phá các chỉ số và thế mạnh của bạn</p>
           </div>
-          <div id="explore-subtabs" class="flex flex-nowrap gap-2 overflow-x-auto no-scrollbar pb-1">
-            <button type="button" onclick="setExploreTestTab('iq')" data-extab="iq" class="chip on shrink-0"><i class="fa-solid fa-brain mr-1.5 text-gold-300"></i>Test IQ</button>
-            <button type="button" onclick="setExploreTestTab('bmi')" data-extab="bmi" class="chip shrink-0"><i class="fa-solid fa-weight-scale mr-1.5 text-emerald-300"></i>Chỉ số BMI (IBM)</button>
-            <button type="button" onclick="setExploreTestTab('eq')" data-extab="eq" class="chip shrink-0"><i class="fa-solid fa-heart-circle-bolt mr-1.5 text-pink-300"></i>Test EQ</button>
-            <button type="button" onclick="setExploreTestTab('stress')" data-extab="stress" class="chip shrink-0"><i class="fa-solid fa-spa mr-1.5 text-sky-300"></i>Cân bằng Stress</button>
-            <button type="button" onclick="setExploreTestTab('bigfive')" data-extab="bigfive" class="chip shrink-0"><i class="fa-solid fa-user-astronaut mr-1.5 text-violet-300"></i>Big Five</button>
-            <button type="button" onclick="setExploreTestTab('disc')" data-extab="disc" class="chip shrink-0"><i class="fa-solid fa-compass mr-1.5 text-orange-300"></i>DISC</button>
-            <button type="button" onclick="setExploreTestTab('aq')" data-extab="aq" class="chip shrink-0"><i class="fa-solid fa-mountain-sun mr-1.5 text-teal-300"></i>Chỉ số AQ</button>
-          </div>
-          <div id="explore-test-body" class="space-y-4"></div>
+          <div id="explore-test-menu" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <div id="explore-test-body" class="hidden space-y-4"></div>
         </div>
       </section>
 
@@ -3161,6 +3227,7 @@
       if (view === 'explore') initExploreTests();
       if (view === 'profile') renderProfileView();
       updateReadingUnlock();
+      if (typeof refreshSummaryControls === 'function') refreshSummaryControls();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -3239,120 +3306,195 @@
 
     function getInteractiveHomeCatSVG() {
       return `
-        <svg viewBox="0 0 200 200" class="home-mystic-cat" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg viewBox="0 0 220 220" class="home-mystic-cat" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
-            <radialGradient id="catAuraBg" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#a855f7" stop-opacity="0.28"/>
+            <radialGradient id="catAuraBg" cx="50%" cy="52%" r="50%">
+              <stop offset="0%" stop-color="#a855f7" stop-opacity="0.32"/>
               <stop offset="100%" stop-color="#120d21" stop-opacity="0"/>
             </radialGradient>
             <linearGradient id="catFurGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#f7ebd2"/>
-              <stop offset="100%" stop-color="#e3cba1"/>
+              <stop offset="0%" stop-color="#fbf0d9"/>
+              <stop offset="100%" stop-color="#e4cba0"/>
             </linearGradient>
             <linearGradient id="catCloakGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#4c2c72"/>
-              <stop offset="100%" stop-color="#26153f"/>
+              <stop offset="0%" stop-color="#5c358c"/>
+              <stop offset="55%" stop-color="#381d5c"/>
+              <stop offset="100%" stop-color="#1e0e38"/>
             </linearGradient>
-            <radialGradient id="catOrbGrad" cx="38%" cy="35%" r="65%">
-              <stop offset="0%" stop-color="#f5d0fe"/>
-              <stop offset="45%" stop-color="#a855f7"/>
-              <stop offset="100%" stop-color="#31105c"/>
+            <linearGradient id="catHatGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#482775"/>
+              <stop offset="65%" stop-color="#2a144a"/>
+              <stop offset="100%" stop-color="#170a2c"/>
+            </linearGradient>
+            <linearGradient id="catGoldGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#b88738"/>
+              <stop offset="50%" stop-color="#fde8a6"/>
+              <stop offset="100%" stop-color="#c69542"/>
+            </linearGradient>
+            <radialGradient id="catOrbGrad" cx="36%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#fae8ff"/>
+              <stop offset="40%" stop-color="#c084fc"/>
+              <stop offset="78%" stop-color="#6b21a8"/>
+              <stop offset="100%" stop-color="#2e1065"/>
             </radialGradient>
           </defs>
-          <circle cx="100" cy="102" r="82" fill="url(#catAuraBg)"/>
+          <circle cx="110" cy="112" r="88" fill="url(#catAuraBg)"/>
 
           <!-- Sao tinh thể chuyển động quanh mèo -->
           <g class="cat-orbit-crystals">
-            <polygon points="100,12 103,20 111,23 103,26 100,34 97,26 89,23 97,20" fill="#f6de9d"/>
-            <polygon points="178,102 182,108 178,114 174,108" fill="#c084fc" stroke="#f6de9d" stroke-width="0.9"/>
-            <circle cx="24" cy="100" r="3.2" fill="#f9a8d4"/>
+            <polygon points="110,12 113,20 121,23 113,26 110,34 107,26 99,23 107,20" fill="#fde68a"/>
+            <polygon points="196,112 201,119 196,126 191,119" fill="#c084fc" stroke="#fde68a" stroke-width="1"/>
+            <circle cx="24" cy="108" r="3.4" fill="#f9a8d4"/>
           </g>
           <g class="cat-orbit-crystals-rev">
-            <polygon points="36,42 39,48 45,50 39,52 36,58 33,52 27,50 33,48" fill="#e9d5ff"/>
-            <polygon points="164,46 168,53 164,60 160,53" fill="#fde68a"/>
-            <circle cx="162" cy="156" r="2.8" fill="#f6de9d"/>
+            <polygon points="36,46 39,52 45,54 39,56 36,62 33,56 27,54 33,52" fill="#e9d5ff"/>
+            <polygon points="180,50 184,57 180,64 176,57" fill="#fde68a"/>
+            <circle cx="178" cy="172" r="3" fill="#f6de9d"/>
           </g>
 
-          <!-- Đuôi mèo vẫy nhẹ -->
-          <path class="cat-tail" d="M126 150 C156 152 168 128 156 112 C148 102 138 112 144 122" fill="none" stroke="#e3cba1" stroke-width="10" stroke-linecap="round"/>
+          <!-- Đuôi mèo mềm mại -->
+          <path class="cat-tail" d="M140 166 C172 168 186 140 172 122 C164 112 152 120 158 131" fill="none" stroke="#e4cba0" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="158" cy="129" r="5" fill="#fbf0d9"/>
 
-          <!-- Áo choàng huyền học -->
-          <path d="M56 168 C58 124 76 114 100 114 C124 114 142 124 144 168 Z" fill="url(#catCloakGrad)" stroke="#dec07c" stroke-width="2"/>
-          <path d="M76 118 L100 134 L124 118" fill="none" stroke="#dec07c" stroke-width="2" stroke-linecap="round"/>
+          <!-- Áo choàng tiên tri nhiều lớp -->
+          <path d="M56 186 C60 134 80 124 110 124 C140 124 160 134 164 186 Z" fill="url(#catCloakGrad)" stroke="url(#catGoldGrad)" stroke-width="2.2"/>
+          <!-- Họa tiết sao trên áo choàng -->
+          <circle cx="76" cy="162" r="1.8" fill="#fde68a" opacity="0.8"/>
+          <circle cx="144" cy="160" r="1.8" fill="#fde68a" opacity="0.8"/>
+          <polygon points="82,148 83.5,152 87.5,153.5 83.5,155 82,159 80.5,155 76.5,153.5 80.5,152" fill="#fde68a" opacity="0.85"/>
+          <polygon points="138,148 139.5,152 143.5,153.5 139.5,155 138,159 136.5,155 132.5,153.5 136.5,152" fill="#fde68a" opacity="0.85"/>
+          <!-- Cổ áo vàng & trâm cài đá quý -->
+          <path d="M77 127 L96 142 L110 132 L124 142 L143 127" fill="#321854" stroke="url(#catGoldGrad)" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="110" cy="137" r="5.5" fill="#be123c" stroke="url(#catGoldGrad)" stroke-width="1.6"/>
+          <circle cx="108.5" cy="135.5" r="1.6" fill="#fecdd3"/>
 
-          <!-- Tai trái & phải (vẫy độc lập) -->
+          <!-- Tai trái & phải -->
           <g class="cat-ear-l">
-            <path d="M58 84 L50 42 L84 64 Z" fill="url(#catFurGrad)" stroke="#1d132b" stroke-width="2.2" stroke-linejoin="round"/>
-            <path d="M59 77 L55 50 L77 65 Z" fill="#f4a8c4" opacity="0.75"/>
+            <path d="M68 94 L58 52 L92 74 Z" fill="url(#catFurGrad)" stroke="#1d132b" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M69 87 L64 60 L85 75 Z" fill="#f4a8c4" opacity="0.8"/>
           </g>
           <g class="cat-ear-r">
-            <path d="M142 84 L150 42 L116 64 Z" fill="url(#catFurGrad)" stroke="#1d132b" stroke-width="2.2" stroke-linejoin="round"/>
-            <path d="M141 77 L145 50 L123 65 Z" fill="#f4a8c4" opacity="0.75"/>
+            <path d="M152 94 L162 52 L128 74 Z" fill="url(#catFurGrad)" stroke="#1d132b" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M151 87 L156 60 L135 75 Z" fill="#f4a8c4" opacity="0.8"/>
           </g>
 
           <!-- Đầu mèo -->
-          <ellipse cx="100" cy="90" rx="42" ry="35" fill="url(#catFurGrad)" stroke="#1d132b" stroke-width="2.2"/>
-          <!-- Trăng khuyết trên trán -->
-          <path d="M97 64 A6.5 6.5 0 1 0 106 72 A5 5 0 1 1 97 64 Z" fill="#d8b56d"/>
+          <ellipse cx="110" cy="100" rx="43" ry="35" fill="url(#catFurGrad)" stroke="#1d132b" stroke-width="2.2"/>
+          <!-- Mũ phù thủy tiên tri -->
+          <g class="cat-hat-group">
+            <ellipse cx="110" cy="68" rx="50" ry="11" fill="url(#catHatGrad)" stroke="url(#catGoldGrad)" stroke-width="2"/>
+            <path d="M76 66 C82 38 96 20 124 14 C118 28 124 38 142 66 Z" fill="url(#catHatGrad)" stroke="url(#catGoldGrad)" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M79 62 Q110 69 141 62" fill="none" stroke="#be123c" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M80 61 Q110 68 140 61" fill="none" stroke="url(#catGoldGrad)" stroke-width="1.4" stroke-linecap="round"/>
+            <!-- Trăng & sao trên mũ -->
+            <path d="M107 43 A6 6 0 1 0 115 51 A4.5 4.5 0 1 1 107 43 Z" fill="#fde68a"/>
+            <polygon points="124,14 126,19 131,21 126,23 124,28 122,23 117,21 122,19" fill="#fde68a"/>
+          </g>
 
           <!-- Mắt mở & chớp -->
           <g class="cat-eyes-open">
-            <ellipse cx="82" cy="89" rx="7.2" ry="8.2" fill="#1b102c"/>
-            <ellipse cx="118" cy="89" rx="7.2" ry="8.2" fill="#1b102c"/>
-            <circle cx="82" cy="89" r="5" fill="#fbbf24" opacity="0.28"/>
-            <circle cx="118" cy="89" r="5" fill="#fbbf24" opacity="0.28"/>
-            <circle cx="79.5" cy="86" r="2.6" fill="#ffffff"/>
-            <circle cx="115.5" cy="86" r="2.6" fill="#ffffff"/>
-            <circle cx="84.5" cy="92" r="1.2" fill="#fde68a"/>
-            <circle cx="120.5" cy="92" r="1.2" fill="#fde68a"/>
-            <!-- Mí mắt nhắm mở -->
-            <ellipse class="cat-eyelid" cx="82" cy="89" rx="8" ry="9" fill="#eedab7"/>
-            <ellipse class="cat-eyelid" cx="118" cy="89" rx="8" ry="9" fill="#eedab7"/>
+            <ellipse cx="92" cy="99" rx="7.4" ry="8.4" fill="#1b102c"/>
+            <ellipse cx="128" cy="99" rx="7.4" ry="8.4" fill="#1b102c"/>
+            <circle cx="92" cy="99" r="5.2" fill="#fbbf24" opacity="0.3"/>
+            <circle cx="128" cy="99" r="5.2" fill="#fbbf24" opacity="0.3"/>
+            <circle cx="89.5" cy="96" r="2.7" fill="#ffffff"/>
+            <circle cx="125.5" cy="96" r="2.7" fill="#ffffff"/>
+            <circle cx="94.5" cy="102" r="1.2" fill="#fde68a"/>
+            <circle cx="130.5" cy="102" r="1.2" fill="#fde68a"/>
+            <ellipse class="cat-eyelid" cx="92" cy="99" rx="8.2" ry="9.2" fill="#f0dcb9"/>
+            <ellipse class="cat-eyelid" cx="128" cy="99" rx="8.2" ry="9.2" fill="#f0dcb9"/>
           </g>
 
-          <!-- Mắt cười híp khi chạm vào mèo -->
+          <!-- Biểu cảm 1: Mắt cười híp ^ ^ -->
           <g class="cat-eyes-happy">
-            <path d="M74 90 Q82 81 90 90" fill="none" stroke="#1d132b" stroke-width="2.8" stroke-linecap="round"/>
-            <path d="M110 90 Q118 81 126 90" fill="none" stroke="#1d132b" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M83 100 Q92 90 101 100" fill="none" stroke="#1d132b" stroke-width="3" stroke-linecap="round"/>
+            <path d="M119 100 Q128 90 137 100" fill="none" stroke="#1d132b" stroke-width="3" stroke-linecap="round"/>
+          </g>
+
+          <!-- Biểu cảm 2: Nháy mắt tinh nghịch -->
+          <g class="cat-eyes-wink">
+            <ellipse cx="92" cy="99" rx="7.4" ry="8.4" fill="#1b102c"/>
+            <circle cx="89.5" cy="96" r="2.7" fill="#ffffff"/>
+            <circle cx="94.5" cy="102" r="1.2" fill="#fde68a"/>
+            <path d="M120 96 L134 100 L120 104" fill="none" stroke="#1d132b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Biểu cảm 3: Mắt lấp lánh sao ★ ★ -->
+          <g class="cat-eyes-star">
+            <polygon points="92,90 94.5,96.5 101,99 94.5,101.5 92,108 89.5,101.5 83,99 89.5,96.5" fill="#f59e0b" stroke="#1d132b" stroke-width="1"/>
+            <polygon points="128,90 130.5,96.5 137,99 130.5,101.5 128,108 125.5,101.5 119,99 125.5,96.5" fill="#f59e0b" stroke="#1d132b" stroke-width="1"/>
           </g>
 
           <!-- Má hồng, mũi, miệng & râu -->
-          <ellipse cx="70" cy="98" rx="6" ry="3.2" fill="#f472b6" opacity="0.48"/>
-          <ellipse cx="130" cy="98" rx="6" ry="3.2" fill="#f472b6" opacity="0.48"/>
-          <polygon points="100,97 96.5,93 103.5,93" fill="#e11d48"/>
-          <path d="M93 101 Q96.5 105 100 100 Q103.5 105 107 101" fill="none" stroke="#1d132b" stroke-width="2" stroke-linecap="round"/>
-          <path d="M62 93 L46 90 M62 98 L45 100 M138 93 L154 90 M138 98 L155 100" stroke="#785e46" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+          <ellipse class="cat-cheek" cx="79" cy="108" rx="6.5" ry="3.4" fill="#f472b6" opacity="0.5"/>
+          <ellipse class="cat-cheek" cx="141" cy="108" rx="6.5" ry="3.4" fill="#f472b6" opacity="0.5"/>
+          <polygon points="110,107 106.5,103 113.5,103" fill="#e11d48"/>
+          <path class="cat-mouth-normal" d="M103 111 Q106.5 115 110 110 Q113.5 115 117 111" fill="none" stroke="#1d132b" stroke-width="2" stroke-linecap="round"/>
+          <path class="cat-mouth-chat" d="M104 111 Q110 119 116 111 Z" fill="#fb7185" stroke="#1d132b" stroke-width="1.6"/>
+          <path d="M71 103 L54 100 M71 108 L53 110 M149 103 L166 100 M149 108 L167 110" stroke="#785e46" stroke-width="1.5" stroke-linecap="round" opacity="0.72"/>
 
-          <!-- Quả cầu pha lê -->
-          <circle cx="100" cy="152" r="17" fill="url(#catOrbGrad)" stroke="#dec07c" stroke-width="2"/>
-          <path d="M92 144 Q97 139 104 142" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
-          <ellipse cx="100" cy="170" rx="14" ry="4" fill="#dec07c"/>
+          <!-- Tay mèo & Quả cầu pha lê -->
+          <circle cx="110" cy="166" r="18" fill="url(#catOrbGrad)" stroke="url(#catGoldGrad)" stroke-width="2.2"/>
+          <ellipse cx="110" cy="166" rx="14" ry="5" fill="none" stroke="#fde68a" stroke-width="1" opacity="0.45" transform="rotate(-18 110 166)"/>
+          <path d="M101 157 Q107 152 115 155" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+          <ellipse cx="110" cy="185" rx="15" ry="4.5" fill="url(#catGoldGrad)"/>
+          <ellipse cx="89" cy="166" rx="8" ry="6" fill="url(#catFurGrad)" stroke="#1d132b" stroke-width="1.8"/>
+          <ellipse cx="131" cy="166" rx="8" ry="6" fill="url(#catFurGrad)" stroke="#1d132b" stroke-width="1.8"/>
         </svg>`;
+    }
+
+    function spawnCatParticles(box, symbols) {
+      if (!box) return;
+      symbols.forEach((sym, i) => {
+        const el = document.createElement('span');
+        el.className = 'cat-particle';
+        el.textContent = sym;
+        const angle = (-65 + i * 32) * (Math.PI / 180);
+        const tx = Math.round(Math.sin(angle) * 44);
+        const ty = Math.round(-36 - Math.random() * 26);
+        el.style.left = `${46 + (i - 2) * 12}%`;
+        el.style.top = '28%';
+        el.style.color = sym === '♥' ? '#f9a8d4' : '#fde68a';
+        el.style.setProperty('--tx', `${tx}px`);
+        el.style.setProperty('--ty', `${ty}px`);
+        box.appendChild(el);
+        setTimeout(() => el.remove(), 1200);
+      });
     }
 
     function tapHomeCat() {
       const box = $('home-cat-mascot');
       const bubble = $('home-cat-bubble');
+      const bubbleText = $('home-cat-bubble-text');
       const svg = box && box.querySelector('.home-mystic-cat');
+      const exprs = ['expr-happy', 'expr-wink', 'expr-star', 'expr-love'];
+      const chosenExpr = exprs[Math.floor(Math.random() * exprs.length)];
+
       if (svg) {
-        svg.classList.remove('cat-react-bounce');
+        svg.classList.remove('cat-react-bounce', 'cat-react-wiggle');
         void svg.offsetWidth;
-        svg.classList.add('cat-react-bounce');
+        svg.classList.add(chosenExpr === 'expr-wink' ? 'cat-react-wiggle' : 'cat-react-bounce');
       }
       if (box) {
-        box.classList.add('is-happy');
+        box.classList.remove('expr-happy', 'expr-wink', 'expr-star', 'expr-love');
+        box.classList.add(chosenExpr);
       }
+      spawnCatParticles(box, chosenExpr === 'expr-love' ? ['♥', '✦', '♥', '✨', '♥'] : ['✦', '✨', '✧', '✦', '★']);
+
       homeCatTapIdx = (homeCatTapIdx + 1 + Math.floor(Math.random() * (HOME_CAT_MEOWS.length - 1))) % HOME_CAT_MEOWS.length;
-      if (bubble) {
-        bubble.textContent = HOME_CAT_MEOWS[homeCatTapIdx];
-        bubble.classList.remove('hidden');
+      if (bubble && bubbleText) {
+        const words = HOME_CAT_MEOWS[homeCatTapIdx].split(' ');
+        bubbleText.innerHTML = words.map((w, idx) => `<span class="cat-word-in" style="animation-delay:${idx * 45}ms">${esc(w)}</span>`).join(' ');
+        bubble.classList.remove('hidden', 'cat-bubble-pop');
+        void bubble.offsetWidth;
+        bubble.classList.add('cat-bubble-pop');
       }
       if (navigator.vibrate) { try { navigator.vibrate(25); } catch (e) {} }
       clearTimeout(homeCatTimer);
       homeCatTimer = setTimeout(() => {
-        if (box) box.classList.remove('is-happy');
+        if (box) box.classList.remove('expr-happy', 'expr-wink', 'expr-star', 'expr-love');
         if (bubble) bubble.classList.add('hidden');
-      }, 4200);
+      }, 4600);
     }
 
     function renderHomeView() {
@@ -4348,21 +4490,170 @@
       out.classList.remove('hidden');
     }
 
-    function renderBirthChartView() {
+    let birthchartSubmitted = false;
+
+    function initBirthchartDatePickers() {
+      const daySel = $('bc-day');
+      const monthSel = $('bc-month');
+      if (daySel && daySel.options.length <= 1) {
+        for (let d = 1; d <= 31; d++) {
+          const opt = document.createElement('option');
+          opt.value = String(d).padStart(2, '0');
+          opt.textContent = String(d).padStart(2, '0');
+          opt.className = 'bg-[#1b142b]';
+          daySel.appendChild(opt);
+        }
+      }
+      if (monthSel && monthSel.options.length <= 1) {
+        for (let m = 1; m <= 12; m++) {
+          const opt = document.createElement('option');
+          opt.value = String(m).padStart(2, '0');
+          opt.textContent = `Tháng ${m}`;
+          opt.className = 'bg-[#1b142b]';
+          monthSel.appendChild(opt);
+        }
+      }
+    }
+
+    function syncBirthchartDate() {
+      const d = $('bc-day') ? $('bc-day').value : '';
+      const m = $('bc-month') ? $('bc-month').value : '';
+      const yRaw = $('bc-year') ? $('bc-year').value.trim() : '';
+      const y = Number(yRaw);
+      if (d && m && yRaw.length === 4 && y >= 1920 && y <= 2026) {
+        const maxDay = new Date(y, Number(m), 0).getDate();
+        const safeDay = Math.min(Number(d), maxDay);
+        if (safeDay !== Number(d) && $('bc-day')) $('bc-day').value = String(safeDay).padStart(2, '0');
+        if ($('birthchart-input')) $('birthchart-input').value = `${y}-${m}-${String(safeDay).padStart(2, '0')}`;
+      } else if ($('birthchart-input')) {
+        $('birthchart-input').value = '';
+      }
+      if (birthchartSubmitted) renderBirthChartView();
+    }
+
+    function setBirthchartDateValue(dateStr) {
+      initBirthchartDatePickers();
+      if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return;
+      const [y, m, d] = dateStr.split('-');
+      if ($('bc-day')) $('bc-day').value = d;
+      if ($('bc-month')) $('bc-month').value = m;
+      if ($('bc-year')) $('bc-year').value = y;
+      if ($('birthchart-input')) $('birthchart-input').value = dateStr;
+    }
+
+    function onBirthchartFieldChange() {
+      if (birthchartSubmitted) renderBirthChartView();
+    }
+
+    function fillBirthChartFromProfile() {
       const prof = loadProfile();
-      if ($('birthchart-input') && !$('birthchart-input').value && prof.birth) $('birthchart-input').value = prof.birth;
-      if ($('birthchart-name-input') && !$('birthchart-name-input').value && prof.name) $('birthchart-name-input').value = prof.name;
+      if (prof.name && $('birthchart-name-input')) $('birthchart-name-input').value = prof.name;
+      if (prof.birth) setBirthchartDateValue(prof.birth);
+      birthchartSubmitted = true;
+      renderBirthChartView();
+    }
+
+    function submitBirthChart() {
+      const fullName = $('birthchart-name-input') ? $('birthchart-name-input').value.trim() : '';
+      const val = $('birthchart-input') ? $('birthchart-input').value : '';
+      if (!fullName) {
+        showToast('Vui lòng nhập họ tên đầy đủ!');
+        if ($('birthchart-name-input')) $('birthchart-name-input').focus();
+        return;
+      }
+      if (!val) {
+        showToast('Vui lòng chọn đầy đủ Ngày, Tháng và Năm sinh (4 chữ số)!');
+        if ($('bc-year') && !$('bc-year').value) $('bc-year').focus();
+        return;
+      }
+      birthchartSubmitted = true;
+      renderBirthChartView();
+      if ($('birthchart-result-box')) $('birthchart-result-box').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    const CHALLENGE_MEANINGS = {
+      0: 'Thử thách số 0 (Lựa chọn tự do): Bạn có khả năng chạm tới mọi bài học, dễ phân tâm nếu thiếu định hướng rõ ràng; cần rèn sự kỷ luật và tin vào trực giác.',
+      1: 'Thử thách số 1 (Tự lập & Bản lĩnh): Học cách đứng vững trên đôi chân mình, dám đưa ra quyết định mà không phụ thuộc hay quá cứng nhắc.',
+      2: 'Thử thách số 2 (Nhạy cảm & Hợp tác): Kiểm soát sự tự ti hoặc nhạy cảm quá mức, học cách lắng nghe và giữ hòa khí lành mạnh.',
+      3: 'Thử thách số 3 (Biểu đạt & Tập trung): Vượt qua nỗi sợ bị đánh giá, tránh phân tán năng lượng để diễn đạt ý tưởng rõ ràng và sáng tạo.',
+      4: 'Thử thách số 4 (Kỷ luật & Kiên trì): Học cách tổ chức công việc bài bản, tránh nóng vội hoặc trì hoãn trước nhiệm vụ dài hơi.',
+      5: 'Thử thách số 5 (Thích nghi & Tiết chế): Học cách đón nhận thay đổi một cách linh hoạt nhưng vẫn giữ điểm tựa ổn định, tránh bốc đồng.',
+      6: 'Thử thách số 6 (Trách nhiệm & Bao dung): Cân bằng giữa chăm lo cho gia đình/người khác và việc đặt ranh giới cho chính bản thân mình.',
+      7: 'Thử thách số 7 (Niềm tin & Chiều sâu): Mở lòng chia sẻ thay vì thu mình cô độc, kết hợp tư duy phân tích với niềm tin nội tâm.',
+      8: 'Thử thách số 8 (Quyền lực & Giá trị): Quản lý tài chính và tham vọng một cách cân bằng, tránh quá kiểm soát hoặc sợ thất bại vật chất.'
+    };
+
+    const PINNACLE_STAGE_NOTES = [
+      'Giai đoạn gieo mầm & định hình nền tảng cá nhân',
+      'Giai đoạn bứt phá sự nghiệp, khẳng định vai trò & trách nhiệm',
+      'Giai đoạn chuyển hóa sâu sắc, chín muồi tài năng & tầm nhìn',
+      'Giai đoạn thu hoạch trí tuệ, ổn định & truyền trao giá trị'
+    ];
+
+    function buildPinnaclesChartSVG(res) {
+      const baseLife = res.lifePath > 9 ? (res.lifePath === 11 ? 2 : res.lifePath === 22 ? 4 : 6) : res.lifePath;
+      const firstEnd = 36 - baseLife;
+      const ages = [`0–${firstEnd}t`, `${firstEnd + 1}–${firstEnd + 9}t`, `${firstEnd + 10}–${firstEnd + 18}t`, `${firstEnd + 19}t+`];
+      const xs = [48, 132, 224, 312];
+      const ys = [112, 82, 54, 70];
+      const pathD = `M ${xs[0]} ${ys[0]} C 82 96, 102 88, ${xs[1]} ${ys[1]} C 168 68, 192 56, ${xs[2]} ${ys[2]} C 258 52, 286 62, ${xs[3]} ${ys[3]}`;
+      const areaD = `${pathD} L ${xs[3]} 138 L ${xs[0]} 138 Z`;
+      const nodes = res.pinnacles.map((pNum, i) => {
+        const active = res.currentPinnacle === i;
+        const cNum = res.challenges[i];
+        return `
+          <line x1="${xs[i]}" y1="${ys[i]}" x2="${xs[i]}" y2="138" stroke="${active ? '#fde68a' : 'rgba(222,192,124,0.35)'}" stroke-width="1.2" stroke-dasharray="3 3"/>
+          ${active ? `<circle cx="${xs[i]}" cy="${ys[i]}" r="22" fill="rgba(231,196,119,0.2)"/>` : ''}
+          <circle cx="${xs[i]}" cy="${ys[i]}" r="${active ? 15 : 13}" fill="${active ? '#e7c477' : '#24183a'}" stroke="${active ? '#fffbeb' : '#d8b56d'}" stroke-width="${active ? 2.4 : 1.6}"/>
+          <text x="${xs[i]}" y="${ys[i] + 4.5}" text-anchor="middle" font-size="12.5" font-weight="800" fill="${active ? '#17131d' : '#fde68a'}">${pNum}</text>
+          <text x="${xs[i]}" y="${ys[i] - 20}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${active ? '#fde68a' : '#d8b4fe'}">Đỉnh ${i + 1}${active ? ' ★' : ''}</text>
+          <text x="${xs[i]}" y="153" text-anchor="middle" font-size="9.5" font-weight="700" fill="#f3e8ff">${ages[i]}</text>
+          <text x="${xs[i]}" y="167" text-anchor="middle" font-size="9" font-weight="600" fill="#fda4af">Thử thách ${cNum}</text>`;
+      }).join('');
+      return {
+        ages,
+        svg: `
+          <svg viewBox="0 0 360 178" class="w-full h-auto" role="img" aria-label="Đồ thị 4 đỉnh cao cuộc đời và 4 thử thách">
+            <defs>
+              <linearGradient id="pinAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e7c477" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#e7c477" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            <line x1="20" y1="138" x2="340" y2="138" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+            <path d="${areaD}" fill="url(#pinAreaGrad)"/>
+            <path d="${pathD}" fill="none" stroke="#e7c477" stroke-width="2.5" stroke-linecap="round"/>
+            ${nodes}
+          </svg>`
+      };
+    }
+
+    function renderBirthChartView() {
+      initBirthchartDatePickers();
+      const prof = loadProfile();
+      if ($('bc-fill-profile-btn')) {
+        $('bc-fill-profile-btn').classList.toggle('hidden', !(prof.name && prof.birth));
+      }
       const val = $('birthchart-input') ? $('birthchart-input').value : '';
       const fullName = $('birthchart-name-input') ? $('birthchart-name-input').value.trim() : '';
+      const box = $('birthchart-result-box');
+      if (!box) return;
+
+      if (!birthchartSubmitted || !fullName || !val) {
+        if ($('birth-mandala-box') && window.MYSTIC_ART) {
+          $('birth-mandala-box').innerHTML = MYSTIC_ART.getBirthMandalaSVG('?');
+        }
+        box.innerHTML = '<div class="sub-panel p-5 text-center text-xs text-blush-200/80 space-y-1.5"><i class="fa-solid fa-sparkles text-gold-300 text-base"></i><p>Hãy nhập <strong>Họ tên đầy đủ</strong> và chọn <strong>Ngày tháng năm sinh</strong>, sau đó nhấn <strong>Giải Mã Thần Số Học</strong> để xem bản đồ chi tiết.</p></div>';
+        return;
+      }
+
       const fullMap = MYSTIC_NUMEROLOGY.analyzeFullNumerologyMap(fullName, val, activeNumSystem);
       const res = fullMap ? fullMap.birth : null;
       if ($('birth-mandala-box') && window.MYSTIC_ART) {
         $('birth-mandala-box').innerHTML = MYSTIC_ART.getBirthMandalaSVG(res ? res.lifePath : '?');
       }
-      const box = $('birthchart-result-box');
-      if (!box) return;
       if (!fullMap || !res) {
-        box.innerHTML = '<div class="sub-panel p-4 text-center text-xs text-blush-200/75">Chọn ngày tháng năm sinh (và nhập họ tên nếu có) để lập bản đồ thần số học chi tiết.</div>';
+        box.innerHTML = '<div class="sub-panel p-4 text-center text-xs text-rose-200">Ngày sinh chưa hợp lệ, vui lòng kiểm tra lại Ngày / Tháng / Năm.</div>';
         return;
       }
       const nameInfo = fullMap.nameRes;
@@ -4459,12 +4750,37 @@
             <div class="space-y-2 text-xs text-purple-100/90 leading-relaxed">${synthesis.map((line, i) => `<p><strong class="text-pink-200">${['Đường dài', 'Nhịp hiện tại', 'Điểm cân bằng', 'Chỉ số tên'][i]}:</strong> ${esc(line)}</p>`).join('')}</div>
           </div>
 
-          <div class="sub-panel p-4 space-y-2">
-            <div class="text-xs font-bold text-gold-300">Bốn đỉnh cao &amp; bốn thử thách</div>
-            <p class="text-[11px] text-purple-200/65">Các con số theo trường phái Pythagoras, dùng như chủ đề để suy ngẫm cho từng chặng đời.</p>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              ${res.pinnacles.map((n, i) => `<div class="rounded-xl ${res.currentPinnacle === i ? 'bg-mystic/70 border border-gold-300/45' : 'bg-void/70 border border-white/5'} p-2.5 text-center"><div class="text-[10px] text-purple-200/70">Đỉnh ${i + 1}${res.currentPinnacle === i ? ' · hiện tại' : ''}</div><div class="font-display text-xl font-bold text-gold-200">${n}</div><div class="text-[10px] text-purple-100/75">Thử thách ${res.challenges[i]}</div></div>`).join('')}
+          <div class="sub-panel p-4 space-y-3 border border-gold-300/25">
+            <div>
+              <div class="text-xs font-bold text-gold-300"><i class="fa-solid fa-chart-line mr-1.5"></i>Đồ Thị 4 Đỉnh Cao Cuộc Đời &amp; 4 Thử Thách</div>
+              <p class="text-[11px] text-purple-200/65 mt-0.5">Biểu đồ hành trình 4 chặng đời theo trường phái Pythagoras kèm phân tích tương ứng.</p>
             </div>
+            ${(() => {
+              const pinChart = buildPinnaclesChartSVG(res);
+              return `
+                <div class="rounded-2xl bg-void/75 border border-gold-300/20 p-3">${pinChart.svg}</div>
+                <div class="space-y-2.5">
+                  ${res.pinnacles.map((pNum, i) => {
+                    const cNum = res.challenges[i];
+                    const active = res.currentPinnacle === i;
+                    const pInfo = meanings[pNum] || meanings[pNum === 11 ? 2 : pNum === 22 ? 4 : 1];
+                    const cText = CHALLENGE_MEANINGS[cNum] || CHALLENGE_MEANINGS[0];
+                    return `
+                      <div class="rounded-2xl p-3.5 border ${active ? 'bg-mystic/60 border-gold-300/50' : 'bg-void/65 border-white/10'} space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                          <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${active ? 'bg-gold-300 text-void' : 'bg-void border border-gold-300/35 text-gold-200'}">Đỉnh ${i + 1}: Số ${pNum}</span>
+                            <span class="text-[11px] font-bold text-blush-200/80">${pinChart.ages[i]}</span>
+                          </div>
+                          <span class="text-[11px] font-bold text-rose-200/90">Thử thách ${cNum}${active ? ' · Hiện tại' : ''}</span>
+                        </div>
+                        <p class="text-[11px] text-gold-300/85 font-semibold">${PINNACLE_STAGE_NOTES[i]}</p>
+                        <p class="text-xs text-purple-100/90 leading-relaxed"><strong class="text-gold-200">Đỉnh cao ${pNum} (${esc(pInfo ? pInfo.title.split('(')[0].trim() : '')}):</strong> ${esc(pInfo ? pInfo.desc : '')}</p>
+                        <p class="text-xs text-rose-100/85 leading-relaxed"><strong class="text-rose-200">Bài học thử thách:</strong> ${esc(cText)}</p>
+                      </div>`;
+                  }).join('')}
+                </div>`;
+            })()}
           </div>
 
           <div>
@@ -4487,7 +4803,7 @@
     }
 
     // --- PHÁT HIỆN: TEST IQ, BMI (IBM), EQ & STRESS ---
-    let activeExploreTestTab = 'iq';
+    let activeExploreTestTab = null;
     const IQ_QUESTIONS = [
       { q: 'Tìm số tiếp theo trong dãy: 2, 6, 12, 20, 30, ?', opts: ['38', '40', '42', '44'], ans: 2, exp: 'Khoảng cách tăng dần +4, +6, +8, +10, +12 → 30 + 12 = 42.' },
       { q: 'Tìm số tiếp theo trong dãy: 3, 9, 27, 81, ?', opts: ['162', '243', '216', '324'], ans: 1, exp: 'Mỗi số sau gấp 3 lần số trước → 81 × 3 = 243.' },
@@ -4590,19 +4906,146 @@
         questions: [
           ['Khi kế hoạch đổ vỡ, tôi tập trung vào điều mình vẫn có thể kiểm soát.',0],['Tôi chủ động tìm bước nhỏ tiếp theo thay vì chờ mọi việc tự ổn.',0],['Tôi nhìn nhận phần trách nhiệm của mình mà không tự trách quá mức.',1],['Sau một thất bại, tôi rút kinh nghiệm và thử lại theo cách khác.',1],['Một vấn đề khó không khiến tôi nghĩ rằng mọi mặt cuộc sống đều tệ.',2],['Tôi có thể giữ hy vọng rằng giai đoạn khó khăn sẽ qua.',2],['Tôi biết tìm sự hỗ trợ khi cần để vượt qua thử thách.',3],['Tôi thường hồi phục tinh thần sau biến cố trong khoảng thời gian phù hợp.',3],['Tôi chia mục tiêu lớn thành các việc có thể làm ngay.',0],['Tôi xem sai lầm là thông tin giúp điều chỉnh hướng đi.',1]
         ]
+      },
+      riasec: {
+        title: 'Khám phá sở thích nghề nghiệp RIASEC', note: 'Gợi mở nhóm hoạt động nghề nghiệp bạn yêu thích; đây là công cụ tự khám phá, không phải kết luận nghề phù hợp duy nhất.',
+        dimensions: ['R — Thực tế', 'I — Nghiên cứu', 'A — Nghệ thuật', 'S — Xã hội', 'E — Quản lý', 'C — Nghiệp vụ'],
+        questions: [
+          ['Tôi thích lắp ráp, sửa chữa hoặc làm việc với dụng cụ.',0],['Tôi thích tìm hiểu nguyên nhân và giải câu đố khó.',1],['Tôi thích viết, vẽ, thiết kế hoặc tạo ra sản phẩm mới.',2],
+          ['Tôi thích hướng dẫn, chăm sóc hoặc hỗ trợ người khác.',3],['Tôi thích thuyết phục, dẫn dắt nhóm hướng tới mục tiêu.',4],['Tôi thích sắp xếp dữ liệu, hồ sơ và quy trình rõ ràng.',5],
+          ['Tôi thích hoạt động thực hành ngoài trời hoặc với máy móc.',0],['Tôi thích phân tích thông tin trước khi đưa ra kết luận.',1],['Tôi thích thể hiện ý tưởng theo cách độc đáo của riêng mình.',2],
+          ['Tôi thấy có ý nghĩa khi giúp người khác học hỏi và tiến bộ.',3],['Tôi thích khởi xướng dự án và đưa ý tưởng thành hành động.',4],['Tôi chú ý độ chính xác khi làm việc với con số và chi tiết.',5]
+        ]
+      },
+      othersView: {
+        title: 'Ấn tượng bạn nghĩ mình tạo ra với người khác', note: 'Tự đánh giá cách bạn thường xuất hiện trong tương tác; muốn biết chính xác hơn, hãy hỏi người thân đáng tin cậy để họ phản hồi.',
+        dimensions: ['Ấm áp & dễ gần', 'Đáng tin cậy', 'Tự tin & chủ động', 'Cởi mở & biểu đạt'],
+        questions: [
+          ['Người mới quen thường dễ bắt chuyện với tôi.',0],['Tôi giữ lời hứa và phản hồi khi đã nhận việc.',1],['Trong nhóm, tôi sẵn sàng nêu ý kiến của mình.',2],['Tôi thể hiện sự hào hứng khi trò chuyện.',3],
+          ['Tôi thường tạo cảm giác được lắng nghe.',0],['Mọi người có thể tin tôi giữ kín chuyện riêng.',1],['Tôi chủ động nhận trách nhiệm khi cần quyết định.',2],['Tôi nói rõ suy nghĩ thay vì để người khác đoán.',3],
+          ['Tôi chú ý chào hỏi và quan tâm đến cảm xúc người đối diện.',0],['Tôi thường hoàn thành điều đã cam kết.',1],['Tôi có thể giữ bình tĩnh khi bảo vệ quan điểm.',2],['Tôi sẵn lòng chia sẻ ý tưởng và cảm nhận.',3],
+          ['Người khác thường tìm đến tôi khi muốn được lắng nghe.',0],['Tôi làm rõ kỳ vọng để người khác dễ phối hợp.',1],['Tôi dám đề xuất hướng đi khi nhóm còn do dự.',2],['Tôi dùng lời nói hoặc cử chỉ để giúp cuộc trò chuyện tự nhiên.',3]
+        ]
+      },
+      loveLanguage: {
+        title: 'Cách bạn thường trao và nhận sự quan tâm', note: 'Tham khảo 5 cách biểu đạt tình cảm phổ biến; mỗi người có thể coi trọng nhiều cách cùng lúc.',
+        dimensions: ['Lời khẳng định', 'Thời gian chất lượng', 'Quà tặng', 'Hành động quan tâm', 'Tiếp xúc thân mật'],
+        questions: [
+          ['Một lời ghi nhận chân thành khiến tôi cảm thấy được trân trọng.',0],['Tôi thích dành thời gian trò chuyện không bị xao nhãng.',1],['Tôi nâng niu món quà nhỏ gắn với kỷ niệm chung.',2],['Tôi cảm nhận tình yêu qua việc người kia chủ động giúp đỡ.',3],['Một cái ôm phù hợp giúp tôi thấy gần gũi hơn.',4],
+          ['Tôi nhớ lâu những lời động viên đúng lúc.',0],['Tôi thích cùng người thương làm một việc chỉ dành cho hai người.',1],['Tôi vui khi ai đó nhớ đến sở thích và chọn món quà hợp ý.',2],['Tôi thấy được quan tâm khi người kia chia sẻ việc cần làm.',3],['Nắm tay hoặc cử chỉ âu yếm làm tôi thấy kết nối.',4],
+          ['Tôi thường bày tỏ yêu thương bằng lời khen và cảm ơn.',0],['Tôi ưu tiên có mặt trọn vẹn trong những dịp quan trọng.',1],['Tôi thích lưu giữ vật kỷ niệm từ người mình quý.',2],['Tôi thể hiện tình cảm bằng những việc thiết thực.',3],['Tôi chủ động thể hiện sự gần gũi khi cả hai đều thoải mái.',4]
+        ]
+      },
+      communicationStyle: {
+        title: 'Phong cách giao tiếp', note: 'Khám phá xu hướng bạn thường dùng khi trao đổi; phong cách có thể đổi theo người và hoàn cảnh.',
+        dimensions: ['Trực tiếp', 'Lắng nghe', 'Biểu cảm', 'Phân tích'],
+        questions: [
+          ['Tôi đi thẳng vào vấn đề khi cần thống nhất công việc.',0],['Tôi thường hỏi thêm để hiểu ý người nói.',1],['Tôi dùng giọng điệu sinh động khi kể chuyện.',2],['Tôi muốn có dữ kiện rõ trước khi kết luận.',3],
+          ['Tôi nói rõ điều mình đồng ý và chưa đồng ý.',0],['Tôi để người khác nói hết ý trước khi phản hồi.',1],['Tôi thể hiện cảm xúc khá rõ qua lời nói và nét mặt.',2],['Tôi sắp xếp ý theo trình tự để người nghe dễ theo dõi.',3],
+          ['Khi có hiểu lầm, tôi chủ động nêu vấn đề để giải quyết.',0],['Tôi nhắc lại ý chính để kiểm tra mình hiểu đúng.',1],['Tôi dễ tạo không khí thân thiện trong cuộc trò chuyện.',2],['Tôi thích chuẩn bị trước các điểm cần trao đổi.',3],
+          ['Tôi đưa ra đề nghị cụ thể thay vì nói vòng vo.',0],['Tôi chú ý cả điều người khác chưa nói thành lời.',1],['Tôi thường dùng ví dụ hoặc câu chuyện để diễn đạt.',2],['Tôi cân nhắc ưu và nhược điểm trước khi chọn cách nói.',3]
+        ]
+      },
+      vark: {
+        title: 'Cách bạn tiếp nhận thông tin VARK', note: 'Gợi ý cách học bạn có thể ưa thích; không có một kiểu học cố định phù hợp cho mọi nội dung.',
+        dimensions: ['Hình ảnh', 'Nghe & thảo luận', 'Đọc & viết', 'Thực hành'],
+        questions: [
+          ['Khi học một quy trình mới, tôi thích xem sơ đồ.',0],['Tôi dễ nhớ bài hơn khi nghe người khác giải thích.',1],['Để hiểu chủ đề, tôi thường đọc và ghi chú.',2],['Tôi học tốt khi được tự làm thử.',3],['Bản đồ và biểu đồ giúp tôi nắm thông tin.',0],['Tôi thích trao đổi thành tiếng để làm rõ ý tưởng.',1],['Tôi thường đọc hướng dẫn từng bước.',2],['Tôi thích học qua thao tác và trải nghiệm.',3],['Khi tìm đường ở nơi lạ, tôi thích xem bản đồ.',0],['Một cuộc thảo luận giúp tôi hiểu sâu hơn.',1],['Viết tóm tắt giúp tôi nhớ nội dung.',2],['Tôi hiểu rõ hơn sau khi thực hành.',3]
+        ]
+      },
+      attachmentStyle: {
+        title: 'Xu hướng kết nối trong mối quan hệ', note: 'Bài tự phản tư về cảm giác gần gũi và an toàn; không phải đánh giá lâm sàng hay kết luận kiểu gắn bó cố định.',
+        dimensions: ['An tâm', 'Lo lắng về kết nối', 'Cần không gian riêng', 'Khó tin cậy'],
+        questions: [
+          ['Tôi có thể chia sẻ nhu cầu với người thân thiết.',0],['Khi người kia bận, tôi thường lo họ không còn quan tâm.',1],['Khi ai đó muốn gần gũi hơn, tôi thường muốn lùi lại.',2],['Tôi cần nhiều thời gian mới tin một người.',3],
+          ['Tôi có thể vừa gần gũi vừa giữ bản sắc riêng.',0],['Tôi thường cần được trấn an nhiều lần về tình cảm.',1],['Tôi không thoải mái khi phải dựa vào người khác.',2],['Tôi nghi ngờ động cơ khi ai đó quan tâm.',3],
+          ['Bất đồng không khiến tôi nghĩ mối quan hệ sẽ chấm dứt.',0],['Tin nhắn chậm phản hồi dễ làm tôi nghĩ đến điều xấu.',1],['Tôi thấy khó nói về cảm xúc dễ tổn thương.',2],['Tôi chờ người khác chứng minh lâu dài mới yên tâm.',3],
+          ['Tôi có thể tìm hỗ trợ mà không thấy mất tự chủ.',0],['Tâm trạng tôi dễ phụ thuộc vào sự chú ý của người kia.',1],['Tôi ưu tiên tự xử lý mọi việc dù đang cần giúp đỡ.',2],['Tôi khó tin người khác sẽ ở bên khi tôi cần.',3]
+        ]
       }
     };
-    const personalityAnswers = { bigfive: Array(10).fill(0), disc: Array(8).fill(-1), aq: Array(10).fill(0) };
-    const personalitySubmitted = { bigfive: false, disc: false, aq: false };
+    const personalityAnswers = { bigfive: Array(10).fill(0), disc: Array(8).fill(-1), aq: Array(10).fill(0), riasec: Array(12).fill(0), othersView:Array(16).fill(0), loveLanguage:Array(15).fill(0), communicationStyle:Array(16).fill(0), vark:Array(12).fill(0), attachmentStyle:Array(16).fill(0) };
+    const personalitySubmitted = { bigfive: false, disc: false, aq: false, riasec: false, othersView:false, loveLanguage:false, communicationStyle:false, vark:false, attachmentStyle:false };
+
+    const MBTI_QUESTIONS = [
+      ['Sau một ngày nhiều tương tác, tôi thường muốn:', 'Gặp gỡ hoặc trò chuyện thêm', 'Có thời gian yên tĩnh một mình', 'EI'],
+      ['Tôi thường nạp lại năng lượng bằng cách:', 'Ở cùng mọi người', 'Ở một mình hoặc với vài người thân', 'EI'],
+      ['Trong nhóm mới, tôi thường:', 'Chủ động bắt chuyện', 'Quan sát trước rồi mới tham gia', 'EI'],
+      ['Khi nghĩ thành tiếng, tôi thường:', 'Nói để phát triển ý tưởng', 'Suy nghĩ kỹ rồi mới nói', 'EI'],
+      ['Tôi thích môi trường có:', 'Nhiều trao đổi và hoạt động chung', 'Không gian tập trung, ít gián đoạn', 'EI'],
+      ['Khi học điều mới, tôi thích:', 'Thảo luận và trao đổi ngay', 'Tự nghiền ngẫm trước', 'EI'],
+      ['Trong dịp xã hội, tôi thường:', 'Gặp nhiều người khác nhau', 'Trò chuyện sâu với một vài người', 'EI'],
+      ['Tôi thường chia sẻ suy nghĩ:', 'Khi chúng đang hình thành', 'Sau khi đã sắp xếp trong đầu', 'EI'],
+      ['Khi làm việc nhóm, tôi thích:', 'Trao đổi thường xuyên', 'Có khoảng thời gian tự làm độc lập', 'EI'],
+      ['Người khác thường thấy tôi:', 'Dễ thể hiện và tương tác', 'Kín đáo và cần thời gian thân thiết', 'EI'],
+      ['Tôi chú ý nhiều hơn tới:', 'Sự kiện và chi tiết đang có', 'Mẫu hình và khả năng có thể xảy ra', 'SN'],
+      ['Khi học hướng dẫn, tôi thích:', 'Ví dụ cụ thể từng bước', 'Nguyên lý chung và ý tưởng lớn', 'SN'],
+      ['Tôi tin tưởng hơn vào:', 'Điều quan sát hoặc kiểm chứng được', 'Trực giác về ý nghĩa và liên hệ', 'SN'],
+      ['Khi kể lại sự việc, tôi thường:', 'Nêu diễn biến và chi tiết', 'Nêu thông điệp hoặc điều có thể suy ra', 'SN'],
+      ['Tôi thích công việc có:', 'Quy trình rõ và kết quả thực tế', 'Cơ hội thử cách làm mới', 'SN'],
+      ['Tôi dễ nhớ:', 'Con số, tên gọi và chi tiết cụ thể', 'Ấn tượng, ý nghĩa và liên tưởng', 'SN'],
+      ['Khi giải quyết vấn đề, tôi thường bắt đầu từ:', 'Thông tin đang có', 'Những hướng khả dĩ', 'SN'],
+      ['Tôi thấy thuyết phục hơn khi nghe:', 'Ví dụ thực tế đã xảy ra', 'Mô hình giải thích bức tranh lớn', 'SN'],
+      ['Tôi thường đánh giá cao:', 'Tính hữu ích trước mắt', 'Tiềm năng phát triển về sau', 'SN'],
+      ['Một mô tả gần với tôi hơn:', 'Thực tế và chú ý điều cụ thể', 'Tưởng tượng và thích liên kết ý tưởng', 'SN'],
+      ['Khi quyết định việc khó, tôi ưu tiên:', 'Tiêu chí nhất quán và lập luận', 'Giá trị cá nhân và tác động tới mọi người', 'TF'],
+      ['Khi góp ý, tôi thường cố gắng:', 'Rõ ràng, tập trung vào vấn đề', 'Khéo léo, lưu tâm cảm nhận', 'TF'],
+      ['Trong bất đồng, điều quan trọng hơn là:', 'Tìm lập luận hợp lý nhất', 'Hiểu điều mỗi người coi trọng', 'TF'],
+      ['Tôi trân trọng ở người khác:', 'Sự công bằng và nhất quán', 'Sự thấu cảm và quan tâm', 'TF'],
+      ['Khi đánh giá một phương án, tôi thường hỏi:', 'Có hợp lý và hiệu quả không?', 'Có phù hợp với con người liên quan không?', 'TF'],
+      ['Tôi muốn người khác xem mình là:', 'Công tâm và thẳng thắn', 'Ấm áp và thấu hiểu', 'TF'],
+      ['Khi ai đó chia sẻ khó khăn, phản ứng đầu tiên của tôi là:', 'Cùng phân tích cách giải quyết', 'Lắng nghe và công nhận cảm xúc', 'TF'],
+      ['Tôi thường bị thuyết phục bởi:', 'Lý lẽ nhất quán', 'Điều có ý nghĩa với những người liên quan', 'TF'],
+      ['Khi phải chọn giữa hiệu quả và hòa hợp, tôi thường:', 'Ưu tiên tiêu chí và hiệu quả', 'Tìm phương án ít làm tổn thương quan hệ', 'TF'],
+      ['Trong phản hồi, tôi coi trọng:', 'Tính chính xác và trực diện', 'Sự tôn trọng và khích lệ', 'TF'],
+      ['Tôi thích sắp xếp công việc:', 'Lên kế hoạch và chốt từng bước', 'Để lựa chọn mở khi có thông tin mới', 'JP'],
+      ['Khi có hạn chót, tôi thường:', 'Hoàn thành sớm để chủ động', 'Làm tốt nhất khi gần đến hạn', 'JP'],
+      ['Một chuyến đi hấp dẫn hơn khi:', 'Có lịch trình và đặt chỗ trước', 'Có khoảng trống để tùy hứng khám phá', 'JP'],
+      ['Tôi cảm thấy thoải mái khi:', 'Quyết định đã được đưa ra', 'Vẫn còn thời gian cân nhắc lựa chọn', 'JP'],
+      ['Không gian làm việc của tôi thường:', 'Có trật tự và vị trí rõ ràng', 'Linh hoạt theo việc đang làm', 'JP'],
+      ['Khi kế hoạch thay đổi, tôi thường:', 'Muốn cập nhật và lập lịch mới', 'Dễ thích nghi theo tình huống', 'JP'],
+      ['Tôi thích hoàn thành việc:', 'Theo danh sách và thứ tự ưu tiên', 'Theo cảm hứng và cơ hội phát sinh', 'JP'],
+      ['Kỳ nghỉ lý tưởng của tôi có:', 'Lịch trình cơ bản đã thống nhất', 'Ít kế hoạch cố định', 'JP'],
+      ['Tôi thường đưa ra quyết định:', 'Đúng thời điểm để bắt tay thực hiện', 'Sau khi xem thêm các lựa chọn', 'JP'],
+      ['Khi dự án gần kết thúc, tôi thường:', 'Muốn chốt và hoàn tất', 'Muốn tiếp tục điều chỉnh nếu còn ý tưởng', 'JP']
+    ];
+    let mbtiAnswers = Array(MBTI_QUESTIONS.length).fill(-1);
+    let mbtiSubmitted = false;
+
+    const EXPLORE_TESTS = [
+      { id:'iq', title:'Tư duy logic', subtitle:'24 câu · Quy luật và suy luận', icon:'fa-brain', color:'text-gold-300' },
+      { id:'eq', title:'Trí tuệ cảm xúc EQ', subtitle:'24 câu · Tự nhận thức và đồng cảm', icon:'fa-heart-circle-bolt', color:'text-pink-300' },
+      { id:'mbti', title:'Tính cách MBTI', subtitle:'40 câu · 4 cặp xu hướng, hồ sơ chi tiết', icon:'fa-shapes', color:'text-fuchsia-300' },
+      { id:'othersView', title:'Bạn trong mắt người khác', subtitle:'16 câu · Ấn tượng bạn nghĩ mình tạo ra', icon:'fa-eye', color:'text-indigo-300' },
+      { id:'loveLanguage', title:'Ngôn ngữ yêu thương', subtitle:'15 câu · Cách trao và nhận quan tâm', icon:'fa-heart', color:'text-rose-300' },
+      { id:'communicationStyle', title:'Phong cách giao tiếp', subtitle:'16 câu · Cách bạn kết nối với người khác', icon:'fa-comments', color:'text-blue-300' },
+      { id:'attachmentStyle', title:'Xu hướng kết nối', subtitle:'16 câu · Tự phản tư trong quan hệ', icon:'fa-link', color:'text-purple-300' },
+      { id:'vark', title:'Cách tiếp nhận thông tin', subtitle:'12 câu · Hình ảnh, nghe, đọc, thực hành', icon:'fa-lightbulb', color:'text-amber-300' },
+      { id:'bigfive', title:'Tính cách Big Five', subtitle:'10 câu · 5 nhóm đặc điểm', icon:'fa-user-astronaut', color:'text-violet-300' },
+      { id:'disc', title:'Phong cách DISC', subtitle:'8 câu · Xu hướng hành vi', icon:'fa-compass', color:'text-orange-300' },
+      { id:'riasec', title:'Sở thích nghề nghiệp RIASEC', subtitle:'12 câu · 6 nhóm sở thích', icon:'fa-briefcase', color:'text-cyan-300' },
+      { id:'aq', title:'Khả năng thích ứng AQ', subtitle:'10 câu · Ứng phó thử thách', icon:'fa-mountain-sun', color:'text-teal-300' },
+      { id:'stress', title:'Căng thẳng & cân bằng', subtitle:'6 câu · Tự đánh giá gần đây', icon:'fa-spa', color:'text-sky-300' },
+      { id:'bmi', title:'Chỉ số cơ thể BMI', subtitle:'Chiều cao · Cân nặng · BMR', icon:'fa-weight-scale', color:'text-emerald-300' }
+    ];
 
     function initExploreTests() {
-      setExploreTestTab(activeExploreTestTab);
+      activeExploreTestTab = null;
+      renderExploreTestMenu();
+    }
+    function renderExploreTestMenu() {
+      const menu = $('explore-test-menu'), body = $('explore-test-body');
+      if (!menu || !body) return;
+      menu.classList.remove('hidden'); body.classList.add('hidden');
+      menu.innerHTML = EXPLORE_TESTS.map(test => `<button type="button" onclick="setExploreTestTab('${test.id}')" class="sub-panel p-4 text-left flex items-center gap-3 border border-white/10 hover:border-gold-300/45 hover:bg-mystic/35 transition rounded-2xl"><span class="w-11 h-11 rounded-xl bg-void/80 border border-white/10 flex items-center justify-center text-xl ${test.color}"><i class="fa-solid ${test.icon}"></i></span><span class="min-w-0 flex-1"><strong class="block text-sm text-gold-100">${test.title}</strong><span class="block text-[11px] text-blush-200/65 mt-1">${test.subtitle}</span></span><i class="fa-solid fa-chevron-right text-xs text-gold-300"></i></button>`).join('');
     }
     function setExploreTestTab(tab) {
       activeExploreTestTab = tab;
-      document.querySelectorAll('#explore-subtabs [data-extab]').forEach(b => b.classList.toggle('on', b.dataset.extab === tab));
+      $('explore-test-menu')?.classList.add('hidden');
+      $('explore-test-body')?.classList.remove('hidden');
       renderExploreTestBody();
     }
+    function backToExploreTests() { activeExploreTestTab = null; renderExploreTestMenu(); }
     function renderExploreTestBody() {
       const box = $('explore-test-body');
       if (!box) return;
@@ -4610,7 +5053,10 @@
       else if (activeExploreTestTab === 'bmi') renderBMITest(box);
       else if (activeExploreTestTab === 'eq') renderEQTest(box);
       else if (activeExploreTestTab === 'stress') renderStressTest(box);
+      else if (activeExploreTestTab === 'mbti') renderMBTITest(box);
       else renderPersonalityIndex(box, activeExploreTestTab);
+      const title = EXPLORE_TESTS.find(test => test.id === activeExploreTestTab)?.title || 'Bài trắc nghiệm';
+      box.insertAdjacentHTML('afterbegin', `<button type="button" onclick="backToExploreTests()" class="inline-flex items-center gap-2 text-xs font-bold text-gold-200 hover:text-gold-100 px-3 py-2 rounded-full border border-gold-300/25 bg-void/50"><i class="fa-solid fa-arrow-left"></i>Danh sách bài test <span class="text-blush-200/60">· ${title}</span></button>`);
     }
     function scrollExploreResultIntoView() {
       requestAnimationFrame(() => {
@@ -4619,17 +5065,53 @@
       });
     }
 
+    const MBTI_AXIS_INFO = {
+      EI: { first:'E', second:'I', names:['Hướng ngoại (E)','Hướng nội (I)'], focus:['Bạn thường có xu hướng xử lý năng lượng qua tương tác, trao đổi và hành động bên ngoài.','Bạn thường có xu hướng xử lý năng lượng qua suy ngẫm, tập trung và không gian riêng.'], tip:'Chủ động cân bằng thời gian giao tiếp và thời gian hồi phục riêng theo mức năng lượng của mình.' },
+      SN: { first:'S', second:'N', names:['Giác quan (S)','Trực giác (N)'], focus:['Bạn thường chú ý dữ kiện, trải nghiệm trực tiếp và điều đang diễn ra.','Bạn thường chú ý mẫu hình, ý nghĩa và những khả năng trong tương lai.'], tip:'Kết hợp dữ kiện cụ thể với bức tranh lớn để kiểm tra giả định trước khi quyết định.' },
+      TF: { first:'T', second:'F', names:['Lý trí (T)','Cảm xúc/giá trị (F)'], focus:['Bạn thường cân nhắc tính nhất quán, nguyên tắc và hệ quả logic.','Bạn thường cân nhắc giá trị cá nhân, hoàn cảnh và tác động lên con người.'], tip:'Khi quyết định, hãy thử viết ra cả tiêu chí khách quan lẫn giá trị con người đang muốn bảo vệ.' },
+      JP: { first:'J', second:'P', names:['Nguyên tắc/kế hoạch (J)','Linh hoạt/khám phá (P)'], focus:['Bạn thường thích cấu trúc, kế hoạch và sớm chốt hướng thực hiện.','Bạn thường thích giữ lựa chọn mở và thích nghi khi có thông tin mới.'], tip:'Dùng kế hoạch đủ rõ để tiến lên nhưng chừa khoảng linh hoạt cho thay đổi hợp lý.' }
+    };
+    function answerMBTIQuestion(qi, choice) { if (mbtiSubmitted) return; mbtiAnswers[qi]=choice; renderExploreTestBody(); }
+    function submitMBTITest() {
+      if (mbtiAnswers.some(a=>a<0)) { showToast('Hãy trả lời đủ 40 câu MBTI nhé!'); return; }
+      mbtiSubmitted=true; renderExploreTestBody(); scrollExploreResultIntoView();
+    }
+    function resetMBTITest() { mbtiAnswers=Array(MBTI_QUESTIONS.length).fill(-1); mbtiSubmitted=false; renderExploreTestBody(); }
+    function renderMBTITest(box) {
+      const axes=['EI','SN','TF','JP'];
+      const results=axes.map(axis=>{
+        const items=MBTI_QUESTIONS.map((q,i)=>q[3]===axis?i:-1).filter(i=>i>=0);
+        const firstCount=items.filter(i=>mbtiAnswers[i]===0).length;
+        const secondCount=items.filter(i=>mbtiAnswers[i]===1).length;
+        const info=MBTI_AXIS_INFO[axis], firstChosen=firstCount>=secondCount;
+        return {axis,info,firstCount,secondCount,items,letter:firstChosen?info.first:info.second,preferredName:firstChosen?info.names[0]:info.names[1],focus:info.focus[firstChosen?0:1],strength:Math.round(Math.max(firstCount,secondCount)/items.length*100),balance:Math.round(Math.min(firstCount,secondCount)/items.length*100)};
+      });
+      const type=results.map(r=>r.letter).join('');
+      const count=mbtiAnswers.filter(a=>a>=0).length;
+      const typeNotes={
+        ISTJ:'Thực tế, có trách nhiệm và coi trọng cam kết.', ISFJ:'Chu đáo, đáng tin và thường để ý nhu cầu của người khác.', INFJ:'Sâu sắc, hướng tới ý nghĩa và quan tâm tác động lâu dài.', INTJ:'Độc lập, có tầm nhìn và thích xây dựng kế hoạch hiệu quả.',
+        ISTP:'Bình tĩnh, thực tế và thích tìm cách xử lý linh hoạt.', ISFP:'Tinh tế, chân thành và coi trọng trải nghiệm cá nhân.', INFP:'Giàu lý tưởng, đồng cảm và muốn hành động phù hợp giá trị.', INTP:'Ham tìm hiểu, phân tích và thích khám phá ý tưởng.',
+        ESTP:'Nhanh nhạy, thực tiễn và thích ứng tốt với tình huống.', ESFP:'Cởi mở, giàu năng lượng và thích tạo trải nghiệm vui vẻ.', ENFP:'Nhiệt tình, sáng tạo và nhìn thấy nhiều khả năng.', ENTP:'Tò mò, linh hoạt và thích thử thách các ý tưởng.',
+        ESTJ:'Tổ chức tốt, thẳng thắn và hướng tới kết quả.', ESFJ:'Thân thiện, hợp tác và quan tâm sự hài hòa trong nhóm.', ENFJ:'Khích lệ người khác, giàu đồng cảm và có tinh thần dẫn dắt.', ENTJ:'Quyết đoán, có định hướng và thích biến mục tiêu thành kế hoạch.'
+      };
+      box.innerHTML=`
+        <div class="sub-panel p-4 space-y-2 border border-fuchsia-300/25"><div class="flex justify-between items-center gap-2"><h4 class="font-display text-base font-bold text-gold-200">Trắc nghiệm MBTI · 40 câu</h4><span class="text-xs font-bold text-fuchsia-200">${count}/40</span></div><p class="text-xs text-blush-200/80">Chọn phương án gần với xu hướng tự nhiên của bạn hơn, không chọn điều bạn nghĩ mình “nên” làm. Mỗi trục được hỏi qua 10 tình huống.</p></div>
+        ${mbtiSubmitted?`<div class="sub-panel result-summary scroll-mt-24 p-4 space-y-3 border border-fuchsia-300/35 fade-up"><div class="text-center"><div class="text-xs text-fuchsia-200 font-bold uppercase">Kiểu xu hướng nổi trội trong bài này</div><div class="font-display text-5xl text-gold-200 font-bold mt-1">${type}</div><p class="text-sm text-purple-100 mt-1">${typeNotes[type]}</p></div><div class="space-y-3">${results.map(r=>`<div class="rounded-xl bg-void/60 p-3"><div class="flex justify-between gap-2 text-xs"><strong class="text-gold-100">${r.preferredName}</strong><span class="text-fuchsia-200">${r.strength}% · ${r.firstCount} / ${r.secondCount}</span></div><p class="text-xs text-blush-200/80 mt-1">${r.focus}</p><div class="h-2 rounded-full bg-white/10 overflow-hidden mt-2"><div class="h-full bg-gradient-to-r from-fuchsia-400 to-gold-300" style="width:${r.strength}%"></div></div></div>`).join('')}</div><div class="rounded-xl border border-gold-300/20 bg-void/50 p-3 space-y-2"><strong class="text-xs text-gold-300">Gợi ý ứng dụng</strong>${results.map(r=>`<p class="text-xs text-purple-100"><strong>${r.info.first}/${r.info.second}:</strong> ${r.info.tip}</p>`).join('')}</div><p class="text-[11px] text-blush-200/65">Đây là bài tự khám phá lấy cảm hứng từ MBTI, không phải công cụ MBTI® chính thức hay đánh giá tâm lý. Kết quả có thể thay đổi theo bối cảnh; các trục thể hiện mức nghiêng trong câu trả lời, không phải nhãn cố định.</p><button onclick="resetMBTITest()" class="w-full py-2 rounded-full bg-void/80 border border-gold-300/35 text-xs font-bold text-gold-200">Làm lại bài MBTI</button></div>`:''}
+        <div class="space-y-2.5">${MBTI_QUESTIONS.map((q,i)=>`<div class="sub-panel p-3.5 space-y-2 border border-white/10"><div class="text-xs sm:text-sm text-gold-100 font-semibold">${i+1}. ${q[0]}</div><div class="grid grid-cols-1 gap-1.5">${[q[1],q[2]].map((option,choice)=>`<button type="button" onclick="answerMBTIQuestion(${i},${choice})" class="p-3 rounded-xl border text-left text-xs ${mbtiAnswers[i]===choice?'border-fuchsia-300 bg-mystic/70 text-gold-100':'border-white/10 bg-void/70 text-blush-200/80'}">${choice===0?'A':'B'}. ${option}</button>`).join('')}</div></div>`).join('')}</div>
+        ${!mbtiSubmitted?`<button type="button" onclick="submitMBTITest()" class="w-full py-3 rounded-full bg-gold-300 text-void font-display font-bold text-sm">Xem hồ sơ MBTI</button>`:''}`;
+    }
+
     function renderPersonalityIndex(box, kind) {
       const test = PERSONALITY_TESTS[kind];
       if (!test) return;
       const answers = personalityAnswers[kind], submitted = personalitySubmitted[kind];
-      const answered = answers.filter(a => a > 0).length;
+      const answered = answers.filter(a => kind === 'disc' ? a >= 0 : a > 0).length;
       const counts = test.dimensions.map((_, di) => answers.reduce((sum, value, qi) => {
         const q = test.questions[qi];
-        if (value <= 0) return sum;
+        if (kind === 'disc' ? value < 0 : value <= 0) return sum;
         return kind === 'disc' ? sum + (value === di + 1 ? 1 : 0) : sum + (q[1] === di ? value : 0);
       }, 0));
-      const maxPerDimension = kind === 'disc' ? test.questions.length : 10;
+      const maxPerDimension = kind === 'disc' ? test.questions.length : Math.max(...test.dimensions.map((_,di) => test.questions.filter(q => q[1] === di).length)) * 5;
       const ranked = counts.map((score, i) => ({ score, name: test.dimensions[i], pct: Math.round(score / maxPerDimension * 100) })).sort((a,b) => b.score-a.score);
       box.innerHTML = `
         <div class="sub-panel p-4 space-y-2 border border-violet-300/25">
@@ -4641,25 +5123,25 @@
         <div class="space-y-2.5">${test.questions.map((q,qi) => `<div class="sub-panel p-3.5 space-y-2 border border-white/10"><div class="text-xs sm:text-sm text-gold-200 font-semibold">${qi+1}. ${esc(q[0])}</div>${kind === 'disc' ? `<div class="grid grid-cols-1 gap-1.5">${q[2].map((option,oi) => `<button onclick="answerPersonalityTest('disc',${qi},${oi})" class="px-3 py-2 rounded-xl border text-left text-xs ${answers[qi]===oi?'border-gold-300 bg-mystic/70 text-gold-100':'border-white/10 bg-void/70 text-blush-200/80'}">${String.fromCharCode(65+oi)}. ${esc(option)}</button>`).join('')}</div>` : `<div class="grid grid-cols-5 gap-1.5">${[1,2,3,4,5].map(v=>`<button onclick="answerPersonalityTest('${kind}',${qi},${v})" class="py-2 rounded-xl border text-xs font-bold ${answers[qi]===v?'border-violet-300 bg-mystic/70 text-gold-100':'border-white/10 bg-void/70 text-blush-200/80'}">${v}</button>`).join('')}</div>`}</div>`).join('')}</div>
         ${!submitted ? `<button onclick="submitPersonalityTest('${kind}')" class="w-full py-3 rounded-full bg-gold-300 text-void font-display font-bold text-sm">Xem kết quả ${kind.toUpperCase()}</button>` : ''}`;
     }
-    function answerPersonalityTest(kind, qi, value) { if (personalitySubmitted[kind]) return; personalityAnswers[kind][qi] = value; renderPersonalityIndex($('explore-test-body'),kind); }
-    function submitPersonalityTest(kind) { const answers=personalityAnswers[kind]; if (answers.some(a=>a<=0)) { showToast('Hãy hoàn thành tất cả câu hỏi trước nhé!'); return; } personalitySubmitted[kind]=true; renderPersonalityIndex($('explore-test-body'),kind); scrollExploreResultIntoView(); }
-    function resetPersonalityTest(kind) { personalityAnswers[kind]=Array(kind==='disc'?8:10).fill(kind==='disc'?-1:0); personalitySubmitted[kind]=false; renderPersonalityIndex($('explore-test-body'),kind); }
+    function answerPersonalityTest(kind, qi, value) { if (personalitySubmitted[kind]) return; personalityAnswers[kind][qi] = value; renderExploreTestBody(); }
+    function submitPersonalityTest(kind) { const answers=personalityAnswers[kind]; if (answers.some(a=>kind==='disc'?a<0:a<=0)) { showToast('Hãy hoàn thành tất cả câu hỏi trước nhé!'); return; } personalitySubmitted[kind]=true; renderExploreTestBody(); scrollExploreResultIntoView(); }
+    function resetPersonalityTest(kind) { personalityAnswers[kind]=Array(PERSONALITY_TESTS[kind].questions.length).fill(kind==='disc'?-1:0); personalitySubmitted[kind]=false; renderExploreTestBody(); }
 
     function selectIQOption(qIdx, optIdx) {
       if (iqSubmitted) return;
       iqAnswers[qIdx] = optIdx;
-      renderIQTest($('explore-test-body'));
+      renderExploreTestBody();
     }
     function submitIQTest() {
       if (iqAnswers.some(a => a === -1)) { showToast(`Hãy chọn đáp án cho đủ ${IQ_QUESTIONS.length} câu hỏi IQ nhé!`); return; }
       iqSubmitted = true;
-      renderIQTest($('explore-test-body'));
+      renderExploreTestBody();
       scrollExploreResultIntoView();
     }
     function resetIQTest() {
       iqAnswers = new Array(IQ_QUESTIONS.length).fill(-1);
       iqSubmitted = false;
-      renderIQTest($('explore-test-body'));
+      renderExploreTestBody();
     }
     function renderIQTest(box) {
       const correctCount = iqAnswers.reduce((s, a, i) => s + (a === IQ_QUESTIONS[i].ans ? 1 : 0), 0);
@@ -4781,12 +5263,12 @@
       calcBMIResult();
     }
 
-    function selectEQOption(qIdx, val) { eqAnswers[qIdx] = val; renderEQTest($('explore-test-body')); }
+    function selectEQOption(qIdx, val) { eqAnswers[qIdx] = val; renderExploreTestBody(); }
     function submitEQTest() {
       if (eqAnswers.some(a => a === 0)) { showToast(`Hãy đánh giá đủ ${EQ_QUESTIONS.length} câu hỏi EQ nhé!`); return; }
-      eqSubmitted = true; renderEQTest($('explore-test-body')); scrollExploreResultIntoView();
+      eqSubmitted = true; renderExploreTestBody(); scrollExploreResultIntoView();
     }
-    function resetEQTest() { eqAnswers = new Array(EQ_QUESTIONS.length).fill(0); eqSubmitted = false; renderEQTest($('explore-test-body')); }
+    function resetEQTest() { eqAnswers = new Array(EQ_QUESTIONS.length).fill(0); eqSubmitted = false; renderExploreTestBody(); }
     function renderEQTest(box) {
       const sum = eqAnswers.reduce((s, v) => s + v, 0);
       const eqPct = Math.round((sum / (EQ_QUESTIONS.length * 5)) * 100);
@@ -4835,12 +5317,12 @@
         ${!eqSubmitted ? `<button type="button" onclick="submitEQTest()" class="w-full py-3 rounded-full bg-gold-300 text-void font-display font-bold text-sm">Xem kết quả EQ</button>` : ''}`;
     }
 
-    function selectStressOption(qi, val) { stressAnswers[qi] = val; renderStressTest($('explore-test-body')); }
+    function selectStressOption(qi, val) { stressAnswers[qi] = val; renderExploreTestBody(); }
     function submitStressTest() {
       if (stressAnswers.some(a => a === -1)) { showToast('Hãy trả lời đủ 6 câu hỏi nhé!'); return; }
-      stressSubmitted = true; renderStressTest($('explore-test-body')); scrollExploreResultIntoView();
+      stressSubmitted = true; renderExploreTestBody(); scrollExploreResultIntoView();
     }
-    function resetStressTest() { stressAnswers = new Array(STRESS_QUESTIONS.length).fill(-1); stressSubmitted = false; renderStressTest($('explore-test-body')); }
+    function resetStressTest() { stressAnswers = new Array(STRESS_QUESTIONS.length).fill(-1); stressSubmitted = false; renderExploreTestBody(); }
     function renderStressTest(box) {
       const score = stressAnswers.reduce((s, v) => s + Math.max(0, v), 0); // 0..18
       const status = score <= 5 ? { t: 'Tâm trí Thư thái & Cân bằng', c: 'text-emerald-300', desc: 'Bạn đang kiểm soát nhịp sống rất tốt. Tiếp tục duy trì giấc ngủ đều và khoảng nghỉ nhỏ trong ngày.' }
@@ -4933,13 +5415,11 @@
         if ($('home-name-input')) $('home-name-input').value = prof.name;
         if ($('compat-n1')) $('compat-n1').value = prof.name;
         if ($('naming-input') && !$('naming-input').value) $('naming-input').value = prof.name;
-        if ($('birthchart-name-input') && !$('birthchart-name-input').value) $('birthchart-name-input').value = prof.name;
       }
       if (prof.birth) {
         if ($('home-birth-input')) $('home-birth-input').value = prof.birth;
         if ($('birthdate-input')) { $('birthdate-input').value = prof.birth; updateEasternProfile(); }
         if ($('zodiac-birth-input')) $('zodiac-birth-input').value = prof.birth;
-        if ($('birthchart-input')) $('birthchart-input').value = prof.birth;
         if ($('naming-birth-input')) $('naming-birth-input').value = prof.birth;
         if ($('compat-b1')) $('compat-b1').value = prof.birth;
       }
@@ -5375,6 +5855,116 @@
       }
     }
 
+    const SUMMARY_TARGETS = [
+      '#ai-reading-content', '#daily-meaning-box', '#horoscope-content-box', '#compat-result-box',
+      '#birthchart-result-box', '#tuvi-chart-result', '#naming-result-box', '#naming-suggestions', '#naming-selected-detail',
+      '#zodiac-detail-box', '#tea-reading-result', '#revealed-cards-grid', '#revealed-tea-grid',
+      '#explore-test-body .result-summary', '#que-result-card'
+    ];
+    const SUMMARY_CONTEXT = {
+      'ai-reading-content':['Thông điệp Tarot','fa-wand-magic-sparkles'], 'daily-meaning-box':['Tarot hằng ngày','fa-sun'],
+      'horoscope-content-box':['Tử vi hằng ngày','fa-star-and-crescent'], 'compat-result-box':['Độ tương thích','fa-heart'],
+      'birthchart-result-box':['Bản đồ Thần số học','fa-compass'], 'tuvi-chart-result':['Lá số Tử Vi','fa-scroll'],
+      'naming-result-box':['Đặt tên Thần số học','fa-signature'], 'naming-suggestions':['Gợi ý tên','fa-wand-magic-sparkles'],
+      'naming-selected-detail':['Phân tích tên','fa-signature'], 'zodiac-detail-box':['Cung Hoàng Đạo','fa-star-and-crescent'],
+      'tea-reading-result':['Bài Trà','fa-mug-hot'], 'revealed-cards-grid':['Trải bài Tarot','fa-clone'],
+      'revealed-tea-grid':['Trải bài Trà','fa-mug-saucer'], 'que-result-card':['Kết quả gieo quẻ','fa-scroll']
+    };
+    function getSummaryContext(root) {
+      if (root.id === 'explore-test-body') return ['Kết quả bài test','fa-chart-pie'];
+      return SUMMARY_CONTEXT[root.id] || ['Nội dung chính','fa-list-check'];
+    }
+    function refreshSummaryControls() {
+      SUMMARY_TARGETS.forEach(selector => document.querySelectorAll(selector).forEach(root => {
+        if (root.querySelector('[data-summary-ui]')) return;
+        const text = (root.innerText || '').replace(/\s+/g,' ').trim();
+        if (text.length < 140) return;
+        const [context, icon] = getSummaryContext(root);
+        const wrap = document.createElement('div');
+        wrap.dataset.summaryUi = 'true';
+        wrap.className = 'summary-trigger-row';
+        wrap.innerHTML = `<button type="button" onclick="openKeySummary(this)" aria-haspopup="dialog" aria-label="Tóm tắt ý chính: ${context}" class="summary-trigger"><i class="fa-solid ${icon} text-base"></i><span>Tóm tắt ý chính</span></button>`;
+        root.insertBefore(wrap, root.firstChild);
+      }));
+    }
+    function getSummaryPoints(root) {
+      const excluded = /^(làm lại|xem kết quả|giải thích:|lưu ý:|bài tự|các bài test|hãy chọn|chọn mức|bấm để|nhấn để)/i;
+      const disclaimer = /(không thay thế|không phải (là )?(bài|công cụ|phép đo)|mang tính tham khảo|không được chuẩn hóa)/i;
+      const points = [], seen = new Set();
+      const add = raw => {
+        let value = (raw || '').replace(/\s+/g,' ').trim();
+        if (value.length < 28 || excluded.test(value) || disclaimer.test(value)) return;
+        if (value.length > 155) {
+          const sentence = value.slice(0,155).split(/(?<=[.!?])\s+/u)[0].trim();
+          value = sentence.length >= 45 ? sentence : `${value.slice(0,150).replace(/\s+\S*$/,'').trim()}…`;
+        }
+        const key = value.toLocaleLowerCase('vi-VN');
+        if (!seen.has(key)) { seen.add(key); points.push(value); }
+      };
+      root.querySelectorAll('[data-summary-point]').forEach(node => {
+        if (!node.closest('[data-summary-ui],button,script,style,[aria-hidden="true"]')) add(node.innerText || node.textContent);
+      });
+
+      // Keep a score or headline result when the section has one.
+      const metric = root.querySelector('.text-4xl,.text-3xl');
+      if (metric && !metric.closest('[data-summary-ui]')) {
+        const context = metric.closest('.text-center') || metric.parentElement;
+        const lines = (context?.innerText || '').split(/\n+/).map(s => s.trim()).filter(Boolean).slice(0,3);
+        if (lines.length > 1) add(lines.join(' · '));
+      }
+
+      // Sample meaningful text across the whole section so the summary covers its beginning, middle, and end.
+      const paragraphs = [...root.querySelectorAll('p,li')]
+        .filter(node => !node.closest('[data-summary-ui],button,script,style,[aria-hidden="true"]'))
+        .map(node => (node.innerText || node.textContent || '').replace(/\s+/g,' ').trim())
+        .filter(value => value.length >= 38 && !excluded.test(value) && !disclaimer.test(value));
+      const remaining = Math.max(0, 4 - points.length);
+      for (let i=0; i<remaining && paragraphs.length; i++) {
+        const index = remaining === 1 ? Math.floor((paragraphs.length-1)/2) : Math.round(i*(paragraphs.length-1)/Math.max(1,remaining-1));
+        const sentence = paragraphs[index].split(/(?<=[.!?])\s+/u)[0];
+        add(sentence);
+      }
+      if (points.length < 4) {
+        [...root.querySelectorAll('h2,h3,h4,h5,.font-display')].forEach(node => {
+          if (points.length >= 4 || node.closest('[data-summary-ui],button')) return;
+          add(node.innerText || node.textContent);
+        });
+      }
+      let total = 0;
+      return points.filter(point => { if (total + point.length > 600) return false; total += point.length; return true; }).slice(0,4);
+    }
+    function openKeySummary(button) {
+      const root = button.closest('[data-summary-ui]')?.parentElement;
+      if (!root) return;
+      const [context] = getSummaryContext(root);
+      let modal = document.getElementById('key-summary-modal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'key-summary-modal';
+        modal.className = 'summary-modal-backdrop';
+        modal.setAttribute('role','presentation');
+        modal.addEventListener('click', event => { if (event.target === modal) closeKeySummary(); });
+        document.body.appendChild(modal);
+      }
+      const points = getSummaryPoints(root);
+      modal.innerHTML = `<section class="summary-modal-card" role="dialog" aria-modal="true" aria-labelledby="key-summary-title"><header class="flex items-start justify-between gap-4 p-5 sm:p-6 border-b border-white/10"><div class="flex items-center gap-3"><span class="w-11 h-11 rounded-2xl bg-gold-300/15 border border-gold-300/30 text-gold-200 flex items-center justify-center text-lg"><i class="fa-solid fa-sparkles"></i></span><div><div class="text-[10px] uppercase tracking-[.2em] text-blush-200/65">${context}</div><h2 id="key-summary-title" class="font-display text-xl sm:text-2xl font-bold text-gold-100 mt-1">Tóm tắt ý chính</h2></div></div><button type="button" onclick="closeKeySummary()" aria-label="Đóng tóm tắt" class="w-11 h-11 shrink-0 rounded-full bg-white/5 border border-white/10 text-blush-100 hover:text-white hover:bg-white/10"><i class="fa-solid fa-xmark text-lg"></i></button></header><div class="p-5 sm:p-6 space-y-3"><p class="text-xs text-blush-200/75">Tối đa 4 ý, lấy trực tiếp từ nội dung của phần này</p><ul class="space-y-2.5">${(points.length ? points : ['Chưa có đủ nội dung để tạo tóm tắt.']).map(point => `<li class="summary-modal-point"><i class="fa-solid fa-sparkle text-gold-300 mt-1 shrink-0"></i><span>${esc(point)}</span></li>`).join('')}</ul><div class="pt-1 flex justify-end"><button type="button" onclick="closeKeySummary()" class="min-h-11 px-5 rounded-full bg-gradient-to-r from-amber-200 via-gold-300 to-pink-200 text-void text-sm font-bold shadow-lg">Đã hiểu</button></div></div></section>`;
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+      document.body.classList.add('overflow-hidden');
+      modal.querySelector('button[aria-label="Đóng tóm tắt"]')?.focus();
+    }
+    function closeKeySummary() {
+      const modal = document.getElementById('key-summary-modal');
+      if (modal) { modal.classList.add('hidden'); modal.style.display = 'none'; }
+      document.body.classList.remove('overflow-hidden');
+    }
+    let summaryRefreshQueued = false;
+    const summaryObserver = new MutationObserver(() => {
+      if (summaryRefreshQueued) return;
+      summaryRefreshQueued = true;
+      requestAnimationFrame(() => { summaryRefreshQueued = false; refreshSummaryControls(); });
+    });
+
     let welcomeDismissed = false;
     function dismissWelcomeSplash() {
       if (welcomeDismissed) return;
@@ -5390,6 +5980,8 @@
       initStarfield(); renderTopicChips(); renderDeckGrid(); initSpreadButtons();
       setSystemMode('tarot'); updateHistoryBadge(); updateStepper(1);
       syncProfileToAllViews(); renderHomeView(); initTeaView(); renderZodiacView();
+      refreshSummaryControls(); summaryObserver.observe(document.body, { childList:true, subtree:true });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') closeKeySummary(); });
       switchView('home'); initNativeMobileApp();
       document.addEventListener('keydown', e => { if (e.key === 'Escape') ['card-detail-modal', 'library-modal', 'history-modal'].forEach(hideModal); });
     });
