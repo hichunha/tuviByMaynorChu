@@ -227,21 +227,21 @@
     }
 
     .pool-grid {
-      display: flex; flex-direction: row; flex-wrap: nowrap; gap: 9px;
+      display: flex; flex-direction: row; flex-wrap: nowrap; gap: 12px;
       overflow-x: auto; overflow-y: hidden;
       -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity;
       scrollbar-width: none; -ms-overflow-style: none;
-      padding: 14px 10px;
+      padding: 16px 12px;
     }
     .pool-grid::-webkit-scrollbar { display: none; }
     .pool-tile {
-      flex: 0 0 54px; height: 84px; scroll-snap-align: start;
-      border-radius: .75rem; position: relative;
+      flex: 0 0 84px; height: 132px; scroll-snap-align: start;
+      border-radius: .9rem; position: relative;
       transition: transform .2s, box-shadow .2s, opacity .25s;
       animation: tileIn .38s ease both;
       display:flex; align-items:center; justify-content:center;
     }
-    @media (min-width: 640px) { .pool-tile { flex: 0 0 62px; height: 96px; } }
+    @media (min-width: 640px) { .pool-tile { flex: 0 0 98px; height: 154px; } }
     .pool-tile:active:not(:disabled), .mode-btn:active, .spread-btn:active, .topic-card:active { transform: scale(.95); }
     @keyframes tileIn { from { opacity: 0; transform: translateY(12px) scale(.9); } to { opacity: 1; transform: none; } }
     .pool-tile:hover:not(:disabled) { transform: translateY(-6px) scale(1.06); box-shadow: 0 10px 22px rgba(249,168,212,.35); z-index: 5; }
@@ -367,9 +367,14 @@
               <p class="text-[11px] text-blush-200/80">Huyền Học Các</p>
             </div>
           </div>
-          <button type="button" onclick="switchView('profile')" class="w-9 h-9 rounded-full bg-abyss border border-gold-300/25 flex items-center justify-center text-gold-300 hover:border-gold-300 transition" aria-label="Cài đặt cá nhân">
-            <i class="fa-solid fa-gear"></i>
-          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openLibraryModal()" class="w-9 h-9 rounded-full bg-abyss border border-gold-300/25 flex items-center justify-center text-gold-300 hover:border-gold-300 transition" aria-label="Thư viện 78 lá Tarot">
+              <i class="fa-solid fa-book-open"></i>
+            </button>
+            <button type="button" onclick="switchView('profile')" class="w-9 h-9 rounded-full bg-abyss border border-gold-300/25 flex items-center justify-center text-gold-300 hover:border-gold-300 transition" aria-label="Cài đặt cá nhân">
+              <i class="fa-solid fa-gear"></i>
+            </button>
+          </div>
         </div>
         <!-- Sub-screen Top Bar -->
         <div id="topbar-sub" class="hidden flex items-center justify-between gap-2">
@@ -380,8 +385,8 @@
           <button type="button" id="navbar-zodiac-bubble" onclick="toggleZodiacViewMode()" class="hidden zodiac-bubble-pulse px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-300 via-gold-300 to-pink-300 border border-white/60 text-void text-xs font-extrabold hover:brightness-105 transition flex items-center gap-1.5 shrink-0">
             <i class="fa-solid fa-star-and-crescent"></i><span>Cung Hoàng Đạo</span>
           </button>
-          <button type="button" id="subscreen-lib-btn" onclick="openLibraryModal()" class="w-9 h-9 rounded-full bg-abyss/80 border border-white/10 flex items-center justify-center text-gold-300 hover:border-gold-300/50 transition shrink-0" aria-label="Thư viện">
-            <i id="subscreen-icon" class="fa-solid fa-star"></i>
+          <button type="button" id="subscreen-lib-btn" onclick="openLibraryModal()" class="w-9 h-9 rounded-full bg-abyss/80 border border-gold-300/25 flex items-center justify-center text-gold-300 hover:border-gold-300/60 transition shrink-0" aria-label="Thư viện 78 lá Tarot">
+            <i id="subscreen-icon" class="fa-solid fa-book-open"></i>
           </button>
         </div>
         <!-- Compact 4-Step Progress Bar (Tarot only) -->
@@ -946,15 +951,24 @@
   <!-- Library Modal -->
   <div id="library-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-3 sm:p-6" onclick="closeLibraryModal(event)">
     <div class="bg-abyss border border-white/15 rounded-3xl max-w-5xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
-      <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between gap-3 bg-mystic/60">
-        <div>
-          <h3 class="font-display text-lg sm:text-xl text-gold-200 font-bold">Thư viện 78 lá Tarot & 30 lá Bài Trà</h3>
-          <p class="text-xs text-purple-200/75">Tra cứu ý nghĩa xuôi/ngược, nguyên tố và tín hiệu trà đạo</p>
+      <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between gap-3 bg-[#1d172c]">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-void/80 border border-gold-300/35 flex items-center justify-center text-gold-300 shrink-0"><i class="fa-solid fa-book-open"></i></div>
+          <div>
+            <h3 class="font-display text-lg sm:text-xl text-gold-200 font-bold">Thư Viện 78 Lá Bài Tarot</h3>
+            <p class="text-xs text-blush-200/80">Chạm vào từng lá bài để xem chi tiết ý nghĩa xuôi, ngược &amp; nguyên tố</p>
+          </div>
         </div>
-        <button onclick="hideModal('library-modal')" class="text-purple-200 hover:text-pink-300 p-2" aria-label="Đóng"><i class="fa-solid fa-xmark text-xl"></i></button>
+        <button onclick="hideModal('library-modal')" class="w-9 h-9 rounded-full bg-void/70 border border-white/10 text-purple-200 hover:text-gold-200 flex items-center justify-center shrink-0" aria-label="Đóng"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
-      <div class="p-4 border-b border-white/10 flex flex-wrap gap-2 bg-void/60" id="lib-tabs"></div>
-      <div id="library-grid" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+      <div class="p-3.5 sm:p-4 border-b border-white/10 space-y-2.5 bg-void/75">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-blush-200/60"></i>
+          <input type="text" id="lib-search" oninput="renderLibraryList()" placeholder="Tìm kiếm theo tên lá bài hoặc từ khóa..." class="w-full rounded-full bg-abyss/80 border border-gold-300/25 pl-9 pr-4 py-2 text-xs sm:text-sm text-gold-200 placeholder-blush-200/50 focus:border-gold-300 focus:outline-none">
+        </div>
+        <div class="flex gap-1.5 overflow-x-auto pb-0.5" style="scrollbar-width:none" id="lib-tabs"></div>
+      </div>
+      <div id="library-grid" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
     </div>
   </div>
 
@@ -1576,12 +1590,12 @@
     }
     function renderFullDeckFanHTML(total, backCls, iconCls, clickHandlerName, idPrefix) {
       const isTea = backCls.includes('tealeaf');
-      const miniBack = !isTea && window.MYSTIC_ART && MYSTIC_ART.getCatCardBackSVG
-        ? MYSTIC_ART.getCatCardBackSVG(true)
-        : `<i class="fa-solid ${iconCls} text-[11px]"></i>`;
+      const cardBackArt = !isTea && window.MYSTIC_ART && MYSTIC_ART.getCatCardBackSVG
+        ? MYSTIC_ART.getCatCardBackSVG(false)
+        : `<i class="fa-solid ${iconCls} text-lg"></i>`;
       return Array.from({ length: total }, (_, i) => {
         const delay = Math.min(i * 11, 560);
-        return `<button type="button" id="${idPrefix}-${i}" onclick="${clickHandlerName}(${i})" aria-label="Chọn lá bài số ${i + 1}" style="animation-delay:${delay}ms" class="pool-tile ${backCls} p-0.5 overflow-hidden">${miniBack}</button>`;
+        return `<button type="button" id="${idPrefix}-${i}" onclick="${clickHandlerName}(${i})" aria-label="Chọn lá bài số ${i + 1}" style="animation-delay:${delay}ms" class="pool-tile ${backCls} p-1 overflow-hidden shadow-lg">${cardBackArt}</button>`;
       }).join('');
     }
     let tarotRitualTimers = [];
@@ -2660,7 +2674,6 @@
       if ($('topbar-sub')) $('topbar-sub').classList.toggle('hidden', isHome);
       if (!isHome && VIEW_META[view]) {
         if ($('subscreen-title')) $('subscreen-title').textContent = VIEW_META[view].title;
-        if ($('subscreen-icon')) $('subscreen-icon').className = `fa-solid ${VIEW_META[view].icon}`;
       }
       const stepper = $('tarot-stepper');
       if (stepper) stepper.classList.toggle('hidden', view !== 'tarot');
@@ -3907,31 +3920,52 @@
     function clearHistory() { confirmClearHistory(); }
 
     let activeLibraryFilter = 'all';
-    const LIB_TABS = [['all', 'Tất cả'], ['major', '22 Ẩn Chính'], ['wands', 'Gậy'], ['cups', 'Cốc'], ['swords', 'Kiếm'], ['pentacles', 'Tiền'], ['tealeaf', 'Bài Trà']];
+    const LIB_TABS = [['all', 'Tất cả (78)'], ['major', '22 Ẩn Chính'], ['wands', 'Bộ Gậy'], ['cups', 'Bộ Cốc'], ['swords', 'Bộ Kiếm'], ['pentacles', 'Bộ Tiền']];
     function renderLibTabs() {
-      $('lib-tabs').innerHTML = LIB_TABS.map(([k, l]) => `<button onclick="filterLibrary('${k}')" class="lib-tab px-3.5 py-1.5 rounded-full text-xs transition ${k === activeLibraryFilter ? 'bg-gradient-to-r from-pink-400 to-amber-300 text-void font-bold' : (k === 'tealeaf' ? 'bg-amber-900/50 text-amber-200' : 'bg-mystic text-purple-200') + ' font-semibold hover:bg-purple-800/60'}">${l}</button>`).join('') + `<input type="text" id="lib-search" oninput="renderLibraryList()" placeholder="Tìm tên lá bài..." class="ml-auto rounded-full bg-void border border-white/15 px-3.5 py-1.5 text-xs text-white focus:border-pink-300 focus:outline-none">`;
+      $('lib-tabs').innerHTML = LIB_TABS.map(([k, l]) => `<button type="button" onclick="filterLibrary('${k}')" class="chip shrink-0 ${k === activeLibraryFilter ? 'on' : ''}">${l}</button>`).join('');
     }
     function openLibraryModal() { renderLibTabs(); showModal('library-modal'); renderLibraryList(); }
     function closeLibraryModal(e) { if (e.target.id === 'library-modal') hideModal('library-modal'); }
-    function filterLibrary(cat) { const q = $('lib-search') ? $('lib-search').value : ''; activeLibraryFilter = cat; renderLibTabs(); $('lib-search').value = q; renderLibraryList(); }
+    function filterLibrary(cat) { activeLibraryFilter = cat; renderLibTabs(); renderLibraryList(); }
+    function openLibraryCardDetail(cardId) {
+      const c = FULL_TAROT_DECK.find(x => x.id === cardId);
+      if (!c) return;
+      $('modal-card-body').innerHTML = `
+        <div class="flex flex-col sm:flex-row items-center gap-4">
+          <div class="w-32 aspect-[2/3.15] shrink-0 rounded-2xl overflow-hidden border border-gold-300/50 shadow-xl">${generateCardSVG(c, false, state.deckStyle)}</div>
+          <div class="text-center sm:text-left space-y-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-void/80 border border-gold-300/30 text-[11px] font-bold text-gold-300">${esc(c.suitVi)}</span>
+            <h4 class="font-display text-xl font-bold text-gold-200">${esc(c.vi)}</h4>
+            <p class="text-xs font-serif italic text-blush-200">${esc(c.name)} • ${esc(c.elementFull)}</p>
+          </div>
+        </div>
+        <div class="space-y-3 pt-3 border-t border-white/10 text-sm">
+          <div class="sub-panel p-3.5 border border-emerald-300/25 space-y-1">
+            <div class="text-xs font-bold text-emerald-300"><i class="fa-solid fa-sun mr-1.5"></i>Ý nghĩa Chiều Xuôi</div>
+            <p class="text-xs sm:text-sm text-purple-100/95 leading-relaxed">${esc(c.up)}</p>
+          </div>
+          <div class="sub-panel p-3.5 border border-rose-300/25 space-y-1">
+            <div class="text-xs font-bold text-rose-300"><i class="fa-solid fa-moon mr-1.5"></i>Ý nghĩa Chiều Ngược</div>
+            <p class="text-xs sm:text-sm text-purple-100/95 leading-relaxed">${esc(c.rev)}</p>
+          </div>
+        </div>`;
+      showModal('card-detail-modal');
+    }
     function renderLibraryList() {
       const query = nd(($('lib-search') && $('lib-search').value) || '').trim();
-      let items;
-      if (activeLibraryFilter === 'tealeaf') items = TEA_LEAF_DECK.map(c => ({ ...c, isTea: true }));
-      else if (activeLibraryFilter === 'all') items = [...FULL_TAROT_DECK.map(c => ({ ...c, isTea: false })), ...TEA_LEAF_DECK.map(c => ({ ...c, isTea: true }))];
-      else items = FULL_TAROT_DECK.filter(c => c.category === activeLibraryFilter).map(c => ({ ...c, isTea: false }));
-      if (query) items = items.filter(c => nd(c.vi).includes(query) || nd(c.name).includes(query) || nd(c.up || c.meaning || '').includes(query));
+      let items = activeLibraryFilter === 'all'
+        ? FULL_TAROT_DECK
+        : FULL_TAROT_DECK.filter(c => c.category === activeLibraryFilter);
+      if (query) items = items.filter(c => nd(c.vi).includes(query) || nd(c.name).includes(query) || nd(c.up || '').includes(query));
       $('library-grid').innerHTML = items.map(c => `
-        <div class="p-3.5 rounded-2xl bg-mystic/85 border border-white/10 hover:border-pink-300/45 transition flex gap-3.5 items-start">
-          <div class="w-16 h-[84px] shrink-0 rounded-xl overflow-hidden shadow-md">${generateCardSVG(c, c.isTea, state.deckStyle)}</div>
-          <div class="min-w-0 flex-1 space-y-1">
-            <div class="flex items-center justify-between gap-2"><h4 class="font-display font-bold text-gold-200 text-sm truncate">${esc(c.vi)}</h4><span class="text-[10px] px-2 py-0.5 rounded-full bg-void/80 border border-white/10 text-purple-200 shrink-0">${esc(c.isTea ? c.time : c.suitVi)}</span></div>
-            <p class="text-[11px] font-serif italic text-purple-200/75">${esc(c.name)}</p>
-            ${c.isTea ? `<p class="text-xs text-purple-100/90 leading-relaxed pt-1">${esc(c.meaning)}</p>` : `
-              <p class="text-[11px] text-emerald-300/95 leading-snug pt-0.5"><strong>Xuôi:</strong> ${esc(c.up)}</p>
-              <p class="text-[11px] text-rose-300/95 leading-snug"><strong>Ngược:</strong> ${esc(c.rev)}</p>`}
+        <button type="button" onclick="openLibraryCardDetail('${c.id}')" class="sub-panel p-3 border border-gold-300/15 hover:border-gold-300/60 transition flex flex-col items-center text-center gap-2.5 group">
+          <div class="w-full max-w-[112px] aspect-[2/3.15] rounded-xl overflow-hidden border border-gold-300/30 bg-void shadow-md group-hover:scale-[1.03] transition">${generateCardSVG(c, false, state.deckStyle)}</div>
+          <div class="w-full min-w-0 space-y-0.5">
+            <h4 class="font-display font-bold text-gold-200 text-xs sm:text-sm truncate">${esc(c.vi)}</h4>
+            <p class="text-[11px] font-serif italic text-blush-200/75 truncate">${esc(c.name)}</p>
+            <span class="inline-block mt-0.5 text-[10px] px-2 py-0.5 rounded-full bg-void/80 border border-white/10 text-gold-300/90">${esc(c.suitVi)}</span>
           </div>
-        </div>`).join('') || '<p class="text-sm text-purple-200/75 col-span-full text-center py-8">Không tìm thấy lá bài phù hợp.</p>';
+        </button>`).join('') || '<p class="text-sm text-blush-200/75 col-span-full text-center py-8">Không tìm thấy lá bài phù hợp.</p>';
     }
     function resetAll() {
       cancelThinking();

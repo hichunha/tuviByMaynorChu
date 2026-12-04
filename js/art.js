@@ -359,101 +359,92 @@
   }
 
   function getCatCardBackSVG(compact = false) {
-    if (compact) {
-      return `
-        <svg viewBox="0 0 100 155" class="w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="cb_mini_glow" cx="50%" cy="48%" r="45%">
-              <stop offset="0%" stop-color="#DEC07C" stop-opacity="0.32"/>
-              <stop offset="100%" stop-color="#160D27" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <rect x="4" y="4" width="92" height="147" rx="9" fill="none" stroke="#DEC07C" stroke-opacity="0.7" stroke-width="1.4"/>
-          <rect x="9" y="9" width="82" height="137" rx="6" fill="none" stroke="#C9BDD8" stroke-opacity="0.35" stroke-width="0.9" stroke-dasharray="3 2"/>
-          <circle cx="50" cy="76" r="36" fill="url(#cb_mini_glow)"/>
-          <circle cx="50" cy="76" r="28" fill="none" stroke="#DEC07C" stroke-opacity="0.45" stroke-width="1"/>
-          <path d="M50 18 L52.5 24 L58.5 26.5 L52.5 29 L50 35 L47.5 29 L41.5 26.5 L47.5 24 Z" fill="#DEC07C" opacity="0.9"/>
-          <path d="M50 120 L52.5 126 L58.5 128.5 L52.5 131 L50 137 L47.5 131 L41.5 128.5 L47.5 126 Z" fill="#DEC07C" opacity="0.9"/>
-          <!-- Mini Mystic Cat -->
-          <path d="M35 66 L33 48 L44 57 Q50 55 56 57 L67 48 L65 66 Q70 76 64 87 Q58 95 50 96 Q42 95 36 87 Q30 76 35 66 Z" fill="#2A1B47" stroke="#DEC07C" stroke-width="1.5"/>
-          <path d="M44 50 Q50 43 56 50 Q50 48 44 50 Z" fill="#DEC07C"/>
-          <circle cx="50" cy="63" r="1.8" fill="#DEC07C"/>
-          <ellipse cx="43" cy="73" rx="3.2" ry="2.6" fill="#F6D365"/>
-          <ellipse cx="57" cy="73" rx="3.2" ry="2.6" fill="#F6D365"/>
-          <ellipse cx="43" cy="73" rx="1" ry="2.2" fill="#160D27"/>
-          <ellipse cx="57" cy="73" rx="1" ry="2.2" fill="#160D27"/>
-          <path d="M48 79 L52 79 L50 82 Z" fill="#E9A8D6"/>
-          <polygon points="50,95 53,101 50,107 47,101" fill="#A855F7" stroke="#DEC07C" stroke-width="1"/>
-        </svg>`;
-    }
     return `
       <svg viewBox="0 0 200 310" class="w-full h-full pointer-events-none card-svg-crisp" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="cb_aura" cx="50%" cy="48%" r="46%">
-            <stop offset="0%" stop-color="#DEC07C" stop-opacity="0.28"/>
-            <stop offset="55%" stop-color="#7E4CCB" stop-opacity="0.16"/>
+          <radialGradient id="cb_bg_glow" cx="50%" cy="46%" r="52%">
+            <stop offset="0%" stop-color="#6B3FA0" stop-opacity="0.45"/>
+            <stop offset="55%" stop-color="#291642" stop-opacity="0.25"/>
+            <stop offset="100%" stop-color="#13111c" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="cb_aura" cx="50%" cy="46%" r="42%">
+            <stop offset="0%" stop-color="#F6E2A5" stop-opacity="0.34"/>
+            <stop offset="55%" stop-color="#A855F7" stop-opacity="0.16"/>
             <stop offset="100%" stop-color="#13111c" stop-opacity="0"/>
           </radialGradient>
           <linearGradient id="cb_gold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#F6E2A5"/>
-            <stop offset="50%" stop-color="#DEC07C"/>
-            <stop offset="100%" stop-color="#B08942"/>
+            <stop offset="0%" stop-color="#FFF0B8"/>
+            <stop offset="48%" stop-color="#DEC07C"/>
+            <stop offset="100%" stop-color="#A8823A"/>
           </linearGradient>
           <linearGradient id="cb_fur" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#3C2663"/>
-            <stop offset="100%" stop-color="#1F1436"/>
+            <stop offset="0%" stop-color="#4A2F7A"/>
+            <stop offset="65%" stop-color="#2D1B4E"/>
+            <stop offset="100%" stop-color="#1D1135"/>
+          </linearGradient>
+          <linearGradient id="cb_gem" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#E9D5FF"/>
+            <stop offset="50%" stop-color="#A855F7"/>
+            <stop offset="100%" stop-color="#581C87"/>
           </linearGradient>
         </defs>
+        <rect x="0" y="0" width="200" height="310" rx="14" fill="url(#cb_bg_glow)"/>
         <!-- Outer Filigree Frame -->
-        <rect x="6" y="6" width="188" height="298" rx="14" fill="none" stroke="url(#cb_gold)" stroke-width="2" stroke-opacity="0.88"/>
-        <rect x="12" y="12" width="176" height="286" rx="10" fill="none" stroke="#DEC07C" stroke-width="1" stroke-opacity="0.45"/>
-        <rect x="16" y="16" width="168" height="278" rx="8" fill="none" stroke="#C9BDD8" stroke-width="0.7" stroke-dasharray="4 3" stroke-opacity="0.3"/>
-        <!-- Corner Crescents & Stars -->
-        <path d="M22 28 A8 8 0 1 1 32 20 A6 6 0 1 0 22 28 Z" fill="#DEC07C" opacity="0.85"/>
-        <path d="M178 28 A8 8 0 1 0 168 20 A6 6 0 1 1 178 28 Z" fill="#DEC07C" opacity="0.85"/>
-        <path d="M22 282 A8 8 0 1 0 32 290 A6 6 0 1 1 22 282 Z" fill="#DEC07C" opacity="0.85"/>
-        <path d="M178 282 A8 8 0 1 1 168 290 A6 6 0 1 0 178 282 Z" fill="#DEC07C" opacity="0.85"/>
-        <!-- Top & Bottom Celestial Ornaments -->
-        <path d="M100 22 L104 31 L113 35 L104 39 L100 48 L96 39 L87 35 L96 31 Z" fill="url(#cb_gold)"/>
-        <path d="M100 262 L104 271 L113 275 L104 279 L100 288 L96 279 L87 275 L96 271 Z" fill="url(#cb_gold)"/>
+        <rect x="6" y="6" width="188" height="298" rx="14" fill="none" stroke="url(#cb_gold)" stroke-width="2.2" stroke-opacity="0.92"/>
+        <rect x="12" y="12" width="176" height="286" rx="10" fill="none" stroke="#DEC07C" stroke-width="1" stroke-opacity="0.5"/>
+        <rect x="17" y="17" width="166" height="276" rx="8" fill="none" stroke="#C9BDD8" stroke-width="0.75" stroke-dasharray="4 3" stroke-opacity="0.35"/>
+        <!-- Corner Crescents -->
+        <path d="M22 30 A9 9 0 1 1 34 21 A6.5 6.5 0 1 0 22 30 Z" fill="url(#cb_gold)" opacity="0.9"/>
+        <path d="M178 30 A9 9 0 1 0 166 21 A6.5 6.5 0 1 1 178 30 Z" fill="url(#cb_gold)" opacity="0.9"/>
+        <path d="M22 280 A9 9 0 1 0 34 289 A6.5 6.5 0 1 1 22 280 Z" fill="url(#cb_gold)" opacity="0.9"/>
+        <path d="M178 280 A9 9 0 1 1 166 289 A6.5 6.5 0 1 0 178 280 Z" fill="url(#cb_gold)" opacity="0.9"/>
+        <!-- Top & Bottom Celestial Stars -->
+        <path d="M100 21 L104.5 31 L114.5 35.5 L104.5 40 L100 50 L95.5 40 L85.5 35.5 L95.5 31 Z" fill="url(#cb_gold)"/>
+        <path d="M100 260 L104.5 270 L114.5 274.5 L104.5 279 L100 289 L95.5 279 L85.5 274.5 L95.5 270 Z" fill="url(#cb_gold)"/>
         <!-- Sacred Mandala Halo -->
-        <circle cx="100" cy="150" r="76" fill="url(#cb_aura)"/>
-        <circle cx="100" cy="150" r="64" fill="none" stroke="url(#cb_gold)" stroke-width="1.2" stroke-opacity="0.55"/>
-        <circle cx="100" cy="150" r="56" fill="none" stroke="#C9BDD8" stroke-width="0.8" stroke-dasharray="3 4" stroke-opacity="0.45"/>
-        <polygon points="100,82 117,127 164,127 126,154 140,199 100,171 60,199 74,154 36,127 83,127" fill="none" stroke="#DEC07C" stroke-opacity="0.28" stroke-width="1"/>
-        <!-- Crown & Crescent Halo -->
-        <path d="M84 96 Q100 82 116 96 Q100 90 84 96 Z" fill="url(#cb_gold)"/>
-        <circle cx="100" cy="84" r="3" fill="#F6E2A5"/>
+        <circle cx="100" cy="146" r="78" fill="url(#cb_aura)"/>
+        <circle cx="100" cy="146" r="68" fill="none" stroke="url(#cb_gold)" stroke-width="1.3" stroke-opacity="0.6"/>
+        <circle cx="100" cy="146" r="59" fill="none" stroke="#C9BDD8" stroke-width="0.9" stroke-dasharray="3 4" stroke-opacity="0.48"/>
+        <polygon points="100,76 118,124 168,124 128,153 143,200 100,171 57,200 72,153 32,124 82,124" fill="none" stroke="#DEC07C" stroke-opacity="0.32" stroke-width="1.1"/>
+        <!-- Royal Crescent Crown -->
+        <path d="M80 94 Q100 77 120 94 Q100 86 80 94 Z" fill="url(#cb_gold)"/>
+        <path d="M100 72 L102.5 78.5 L109 81 L102.5 83.5 L100 90 L97.5 83.5 L91 81 L97.5 78.5 Z" fill="#FFF0B8"/>
         <!-- Cat Shoulders & Royal Cloak -->
-        <path d="M62 222 Q72 192 100 190 Q128 192 138 222 Q122 232 100 232 Q78 232 62 222 Z" fill="#2A1949" stroke="url(#cb_gold)" stroke-width="1.6"/>
-        <path d="M74 205 Q100 218 126 205" fill="none" stroke="#DEC07C" stroke-width="1.2" stroke-opacity="0.7"/>
-        <!-- Cat Head & Ears -->
-        <path d="M66 136 L60 94 L85 114 Q100 109 115 114 L140 94 L134 136 Q146 156 134 176 Q121 193 100 194 Q79 193 66 176 Q54 156 66 136 Z" fill="url(#cb_fur)" stroke="url(#cb_gold)" stroke-width="2"/>
+        <path d="M56 228 Q68 190 100 188 Q132 190 144 228 Q124 240 100 240 Q76 240 56 228 Z" fill="#23143F" stroke="url(#cb_gold)" stroke-width="1.8"/>
+        <path d="M68 206 Q100 223 132 206" fill="none" stroke="url(#cb_gold)" stroke-width="1.4" stroke-opacity="0.8"/>
+        <path d="M74 214 Q100 230 126 214" fill="none" stroke="#C9BDD8" stroke-width="0.8" stroke-dasharray="2 3" stroke-opacity="0.5"/>
+        <!-- Cat Head, Cheek Tufts & Ears -->
+        <path d="M64 134 L56 90 L84 112 Q100 106 116 112 L144 90 L136 134 Q151 150 144 166 Q140 175 133 178 Q121 194 100 195 Q79 194 67 178 Q60 175 56 166 Q49 150 64 134 Z" fill="url(#cb_fur)" stroke="url(#cb_gold)" stroke-width="2.2"/>
         <!-- Inner Ears -->
-        <polygon points="67,126 65,103 81,116" fill="#4C2E7A" stroke="#DEC07C" stroke-width="0.9" stroke-opacity="0.7"/>
-        <polygon points="133,126 135,103 119,116" fill="#4C2E7A" stroke="#DEC07C" stroke-width="0.9" stroke-opacity="0.7"/>
-        <!-- Third Eye Star -->
-        <path d="M100 121 L102.5 127 L108.5 129.5 L102.5 132 L100 138 L97.5 132 L91.5 129.5 L97.5 127 Z" fill="#F6E2A5"/>
+        <polygon points="65,124 62,100 81,115" fill="#5D3A96" stroke="#DEC07C" stroke-width="1" stroke-opacity="0.75"/>
+        <polygon points="135,124 138,100 119,115" fill="#5D3A96" stroke="#DEC07C" stroke-width="1" stroke-opacity="0.75"/>
+        <!-- Soft Forehead Markings & Third Eye -->
+        <path d="M100 119 L103 126 L110 129 L103 132 L100 139 L97 132 L90 129 L97 126 Z" fill="#FFF0B8"/>
+        <path d="M84 124 Q90 128 93 133 M116 124 Q110 128 107 133" fill="none" stroke="#DEC07C" stroke-width="1" stroke-opacity="0.55" stroke-linecap="round"/>
         <!-- Luminous Cat Eyes -->
-        <ellipse cx="83" cy="150" rx="8.5" ry="6.5" fill="#F6D365" stroke="#DEC07C" stroke-width="1"/>
-        <ellipse cx="117" cy="150" rx="8.5" ry="6.5" fill="#F6D365" stroke="#DEC07C" stroke-width="1"/>
-        <ellipse cx="83" cy="150" rx="2.4" ry="5.4" fill="#13111c"/>
-        <ellipse cx="117" cy="150" rx="2.4" ry="5.4" fill="#13111c"/>
-        <circle cx="80.5" cy="147.5" r="1.6" fill="#FFFFFF"/>
-        <circle cx="114.5" cy="147.5" r="1.6" fill="#FFFFFF"/>
-        <!-- Nose, Mouth & Whiskers -->
-        <polygon points="96,164 104,164 100,169" fill="#E9A8D6"/>
-        <path d="M100 169 Q95 175 90 172 M100 169 Q105 175 110 172" fill="none" stroke="#F2EDE4" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M72 158 L50 154 M71 164 L48 166 M73 170 L53 177" stroke="#DEC07C" stroke-opacity="0.75" stroke-width="1.1" stroke-linecap="round"/>
-        <path d="M128 158 L150 154 M129 164 L152 166 M127 170 L147 177" stroke="#DEC07C" stroke-opacity="0.75" stroke-width="1.1" stroke-linecap="round"/>
+        <ellipse cx="82" cy="149" rx="9.5" ry="7.2" fill="#FDE047" stroke="url(#cb_gold)" stroke-width="1.2"/>
+        <ellipse cx="118" cy="149" rx="9.5" ry="7.2" fill="#FDE047" stroke="url(#cb_gold)" stroke-width="1.2"/>
+        <ellipse cx="82" cy="149" rx="2.6" ry="5.8" fill="#13111c"/>
+        <ellipse cx="118" cy="149" rx="2.6" ry="5.8" fill="#13111c"/>
+        <circle cx="79.5" cy="146" r="1.9" fill="#FFFFFF"/>
+        <circle cx="115.5" cy="146" r="1.9" fill="#FFFFFF"/>
+        <circle cx="84.5" cy="152" r="0.9" fill="#FEF08A"/>
+        <circle cx="120.5" cy="152" r="0.9" fill="#FEF08A"/>
+        <!-- Nose, Smile & Whiskers -->
+        <polygon points="95.5,163 104.5,163 100,169" fill="#F4A7C3"/>
+        <path d="M100 169 Q94 176 89 172 M100 169 Q106 176 111 172" fill="none" stroke="#F2EDE4" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M70 157 L44 152 M69 164 L42 166 M71 171 L47 179" stroke="#DEC07C" stroke-opacity="0.82" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M130 157 L156 152 M131 164 L158 166 M129 171 L153 179" stroke="#DEC07C" stroke-opacity="0.82" stroke-width="1.2" stroke-linecap="round"/>
         <!-- Amethyst Collar Pendant -->
-        <polygon points="100,196 107,208 100,220 93,208" fill="#A855F7" stroke="#F6E2A5" stroke-width="1.4"/>
-        <circle cx="100" cy="208" r="2.2" fill="#F3E8FF"/>
+        <polygon points="100,196 109,210 100,224 91,210" fill="url(#cb_gem)" stroke="#FFF0B8" stroke-width="1.5"/>
+        <polygon points="100,201 104,210 100,219 96,210" fill="#F3E8FF" opacity="0.5"/>
         <!-- Starlight Sparkles -->
-        <circle cx="42" cy="70" r="1.6" fill="#F6E2A5" opacity="0.8"/>
-        <circle cx="158" cy="70" r="1.6" fill="#F6E2A5" opacity="0.8"/>
-        <circle cx="40" cy="232" r="1.6" fill="#F6E2A5" opacity="0.8"/>
-        <circle cx="160" cy="232" r="1.6" fill="#F6E2A5" opacity="0.8"/>
+        <circle cx="40" cy="68" r="1.8" fill="#FFF0B8" opacity="0.85"/>
+        <circle cx="160" cy="68" r="1.8" fill="#FFF0B8" opacity="0.85"/>
+        <circle cx="38" cy="236" r="1.8" fill="#FFF0B8" opacity="0.85"/>
+        <circle cx="162" cy="236" r="1.8" fill="#FFF0B8" opacity="0.85"/>
+        <circle cx="52" cy="112" r="1.2" fill="#E9D5FF" opacity="0.7"/>
+        <circle cx="148" cy="112" r="1.2" fill="#E9D5FF" opacity="0.7"/>
       </svg>`;
   }
 
