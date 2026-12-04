@@ -310,6 +310,11 @@
     .el-bar { height: 7px; border-radius: 9999px; transition: width .9s ease; }
     .cat-float { animation: catFloat 3.6s ease-in-out infinite; }
     @keyframes catFloat { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(1.5deg); } }
+    @keyframes bubbleGlowPulse {
+      0%, 100% { box-shadow: 0 0 8px rgba(222, 192, 124, 0.35), 0 0 0 0 rgba(222, 192, 124, 0.45); opacity: 0.88; transform: scale(1); }
+      50% { box-shadow: 0 0 20px rgba(222, 192, 124, 0.75), 0 0 0 5px rgba(222, 192, 124, 0); opacity: 1; transform: scale(1.04); }
+    }
+    .zodiac-bubble-pulse { animation: bubbleGlowPulse 2.1s ease-in-out infinite; }
     .card-svg-crisp { shape-rendering: geometricPrecision; }
     .card-img-crisp { image-rendering: -webkit-optimize-contrast; filter: contrast(1.08) saturate(1.06); transform: translateZ(0); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
     ::-webkit-scrollbar { width: 8px; height: 8px; } ::-webkit-scrollbar-thumb { background: rgba(249,168,212,.3); border-radius: 8px; } ::-webkit-scrollbar-track { background: transparent; }
@@ -372,7 +377,7 @@
             <i class="fa-solid fa-arrow-left"></i>
           </button>
           <h2 id="subscreen-title" class="font-display text-lg font-bold text-gold-200 truncate">Mystic Cat</h2>
-          <button type="button" id="navbar-zodiac-bubble" onclick="toggleZodiacViewMode()" class="hidden px-3 py-1.5 rounded-full bg-gradient-to-r from-gold-300 via-amber-200 to-pink-200 text-void text-[11px] font-bold shadow-[0_4px_16px_rgba(231,196,119,0.4)] hover:brightness-105 transition flex items-center gap-1.5 shrink-0">
+          <button type="button" id="navbar-zodiac-bubble" onclick="toggleZodiacViewMode()" class="hidden zodiac-bubble-pulse px-3 py-1.5 rounded-full bg-gradient-to-r from-gold-300 via-amber-200 to-pink-200 text-void text-[11px] font-bold hover:brightness-105 transition flex items-center gap-1.5 shrink-0">
             <i class="fa-solid fa-star-and-crescent"></i><span>Cung Hoàng Đạo</span>
           </button>
           <button type="button" id="subscreen-lib-btn" onclick="openLibraryModal()" class="w-9 h-9 rounded-full bg-abyss/80 border border-white/10 flex items-center justify-center text-gold-300 hover:border-gold-300/50 transition shrink-0" aria-label="Thư viện">

@@ -427,22 +427,65 @@
     const EL_MAP = { fire: 'Hỏa', earth: 'Thổ', air: 'Mộc', water: 'Thủy' };
     const signEl = EL_MAP[sign.elementKey] || 'Hỏa';
     const SINH = { Mộc: 'Hỏa', Hỏa: 'Thổ', Thổ: 'Kim', Kim: 'Thủy', Thủy: 'Mộc' };
+    const DAY_RULERS = [
+      { planet: 'Mặt Trời', theme: 'sự tỏa sáng, tự tin và khẳng định bản thân' },
+      { planet: 'Mặt Trăng', theme: 'trực giác, cảm xúc tinh tế và sự lắng nghe' },
+      { planet: 'Sao Hỏa', theme: 'hành động quyết đoán và tinh thần tiên phong' },
+      { planet: 'Sao Thủy', theme: 'giao tiếp, học hỏi và kết nối thông tin' },
+      { planet: 'Sao Mộc', theme: 'mở rộng tầm nhìn, cơ hội và sự lạc quan' },
+      { planet: 'Sao Kim', theme: 'sự hài hòa, tình cảm và gu thẩm mỹ' },
+      { planet: 'Sao Thổ', theme: 'kỷ luật, trách nhiệm và nền tảng bền vững' }
+    ];
+    const dayRuler = DAY_RULERS[now.getDay()];
+
     const hourSynergy = signEl === curChiHour.el
       ? `Hành ${curChiHour.el} của ${curChiHour.name} đồng điệu trực tiếp với bản chất ${sign.element} của bạn, giúp trực giác và sự tự tin tăng rõ rệt.`
       : (SINH[curChiHour.el] === signEl || SINH[signEl] === curChiHour.el)
         ? `Hành ${curChiHour.el} của ${curChiHour.name} tương sinh hài hòa với ${sign.element}, tạo thuận lợi cho việc trao đổi, ra quyết định và gỡ rối việc tồn đọng.`
         : `Hành ${curChiHour.el} của ${curChiHour.name} nhắc ${sign.name} giữ nhịp độ điềm tĩnh, tránh nóng vội khi xử lý những chi tiết nhạy cảm.`;
 
+    const pText = period === 'month' ? 'tháng này' : period === 'week' ? 'tuần này' : `${timeOfDay} hôm nay`;
+    const todayOverviews = [
+      `Vào ${timeOfDay} ${weekday} (${timeStr}, ${curChiHour.name}), năng lượng của ${dayRuler.planet} mang chủ đề ${dayRuler.theme} đến với ${sign.name}. ${hourSynergy} Đây là lúc thuận lợi để bạn rà soát lại ưu tiên và giải quyết gọn một việc quan trọng.`,
+      `Tại thời điểm ${timeStr} hôm nay (${weekday} ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}), sự kết hợp giữa ${sign.ruler} và ${curChiHour.name} giúp ${sign.name} nhìn rõ bản chất vấn đề hơn. ${hourSynergy} Đừng ngại tin vào cảm nhận đầu tiên của mình.`,
+      `Nhịp ${timeOfDay} ${weekday} (${curChiHour.name} hành ${curChiHour.el}) đặt trọng tâm vào ${dayRuler.theme}. Với bản tính ${sign.quality.toLowerCase()}, ${sign.name} sẽ đạt kết quả tốt nhất khi đi từng bước chắc chắn thay vì ôm đồm nhiều việc cùng lúc.`,
+      `Hôm nay ngày ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')} lúc ${timeStr}, ${dayRuler.planet} chiếu sáng góc nhìn thực tế của ${sign.name}. ${hourSynergy} Một cuộc trò chuyện ngắn hoặc thông tin bất ngờ trong ${timeOfDay} có thể mở ra hướng đi mới.`,
+      `Trong khung ${curChiHour.name} ngày ${weekday}, ${sign.name} dễ cảm nhận rõ sự chuyển dịch năng lượng quanh mình. ${hourSynergy} Hãy giữ tâm thế cởi mở nhưng vẫn bảo vệ ranh giới thời gian của riêng bạn.`
+    ];
+
     const overview = period === 'month'
       ? `Tháng ${String(m).padStart(2, '0')}/${y} là chu kỳ để ${sign.name} (${sign.element} • ${sign.quality}) phát huy thế mạnh cốt lõi dưới sự dẫn dắt của ${sign.ruler}. ${sign.traits} Nửa đầu tháng phù hợp để sắp xếp lại kế hoạch và củng cố nền tảng; từ giữa tháng trở đi, những nỗ lực đều đặn sẽ bắt đầu mang lại tín hiệu rõ ràng hơn.`
       : period === 'week'
-        ? `Tuần ${weekNum} (${weekday}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}) kích hoạt tính chất ${sign.quality.toLowerCase()} của ${sign.name}. Thay vì dàn trải nhiều đầu việc cùng lúc, bạn sẽ đạt hiệu quả cao nhất khi chốt 1–2 mục tiêu ưu tiên. ${hourSynergy}`
-        : `Vào ${timeOfDay} ${weekday} (${timeStr}, ${curChiHour.name}), năng lượng từ ${sign.ruler} đang soi chiếu rõ nét vào nhịp sống của ${sign.name}. ${hourSynergy} Nếu có việc từng khiến bạn chần chừ vài ngày qua, đây là lúc phù hợp để nhìn lại dữ kiện thực tế và bước tiếp một cách bình tĩnh.`;
+        ? `Tuần ${weekNum} (${weekday}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}) kích hoạt tính chất ${sign.quality.toLowerCase()} của ${sign.name} dưới ảnh hưởng của ${dayRuler.planet}. Thay vì dàn trải nhiều đầu việc cùng lúc, bạn sẽ đạt hiệu quả cao nhất khi chốt 1–2 mục tiêu ưu tiên. ${hourSynergy}`
+        : todayOverviews[h % todayOverviews.length];
 
-    const pText = period === 'month' ? 'tháng này' : period === 'week' ? 'tuần này' : `${timeOfDay} hôm nay`;
-    const love = `${sign.love} Trong ${pText}, sự chân thành và lắng nghe trọn vẹn sẽ giúp khoảng cách giữa hai người dịu lại nhanh chóng. Nếu đang độc thân, việc cởi mở xuất hiện ở một môi trường quen thuộc hoặc nhóm sở thích chung có thể mang lại cuộc trò chuyện rất đáng nhớ.`;
-    const career = `${sign.career} Điểm cần lưu ý trong ${pText} là tránh ôm đồm quá nhiều việc cùng lúc hoặc tự tạo áp lực phải hoàn hảo ngay lập tức. Khi bạn chia nhỏ đầu việc, kiểm tra kỹ chi tiết và trao đổi rõ ràng với đồng nghiệp/đối tác, tiến độ sẽ trôi chảy hơn nhiều.`;
-    const advice = sign.catTip || `Giữ nhịp thở chậm, tin vào sự chuẩn bị của mình và ưu tiên điều thật sự quan trọng trong ${pText}.`;
+    const loveVariants = [
+      `${sign.love} Trong ${pText} (${curChiHour.name}), sự chân thành và lắng nghe trọn vẹn sẽ giúp khoảng cách giữa hai người dịu lại nhanh chóng.`,
+      `Dưới ảnh hưởng của ${dayRuler.planet}, chuyện tình cảm ${pText} thiên về sự thấu hiểu nhẹ nhàng. Nếu còn độc thân, một cuộc gặp gỡ tự nhiên ở nơi quen thuộc có thể để lại ấn tượng rất tốt.`,
+      `Trong ${pText}, đừng giữ suy nghĩ trong lòng rồi chờ đối phương tự đoán. Một câu hỏi thăm ấm áp hoặc chia sẻ thẳng thắn đúng lúc sẽ giúp kết nối bền chặt hơn nhiều.`,
+      `Năng lượng ${curChiHour.el} của ${curChiHour.name} nhắc ${sign.name} giữ sự mềm mỏng khi trao đổi chuyện riêng tư. Khi bạn hạ bớt cái tôi, sự đồng cảm sẽ tự nhiên quay lại.`,
+      `${sign.love} Khoảng thời gian ${pText} rất hợp để cả hai cùng làm một việc nhỏ nhẹ nhàng hoặc lên kế hoạch chung cho những ngày sắp tới.`
+    ];
+
+    const careerVariants = [
+      `${sign.career} Trong ${pText}, việc chia nhỏ đầu việc và kiểm tra kỹ số liệu trước khi chốt sẽ giúp bạn tránh sai sót không đáng có.`,
+      `Nhịp ${dayRuler.planet} ngày ${weekday} hỗ trợ tốt cho ${sign.name} ở khâu trao đổi và thuyết phục. Nếu có ý tưởng mới, hãy trình bày ngắn gọn, rõ trọng tâm ngay trong khung giờ thuận lợi.`,
+      `Đừng tự tạo áp lực phải hoàn hảo mọi thứ ngay trong ${pText}. Tập trung hoàn thành dứt điểm từng hạng mục đang dang dở sẽ mang lại cảm giác nhẹ nhõm và tiến độ rõ rệt.`,
+      `Với phong cách ${sign.quality.toLowerCase()}, ${sign.name} có cơ hội ghi điểm nhờ sự chủ động và giữ chữ tín. Cuối ${period === 'month' ? 'tháng' : period === 'week' ? 'tuần' : 'ngày'} có tín hiệu tích cực về công việc hoặc tài chính.`,
+      `${sign.career} Nếu gặp quan điểm trái chiều trong ${pText}, hãy lắng nghe thêm góc nhìn của đồng nghiệp — bạn có thể tìm thấy giải pháp tối ưu hơn dự kiến.`
+    ];
+
+    const adviceVariants = [
+      `Ưu tiên hoàn thành 1 việc quan trọng nhất trong ${curChiHour.name} thay vì mở thêm nhiều việc phụ.`,
+      `Dành 5–10 phút nghỉ mắt, uống nước ấm và sắp xếp lại góc làm việc để tinh thần thông suốt hơn.`,
+      `${sign.catTip || 'Tin vào sự chuẩn bị của mình và giữ nhịp bước đều đặn.'}`,
+      `Trước khi trả lời một vấn đề nhạy cảm vào ${timeOfDay} hôm nay, hãy hít thở sâu và kiểm tra lại thông tin thực tế.`,
+      `Trân trọng một niềm vui nhỏ hôm nay — năng lượng tích cực sẽ tự động thu hút thêm những cơ hội tốt đẹp.`
+    ];
+
+    const love = loveVariants[(h >>> 4) % loveVariants.length];
+    const career = careerVariants[(h >>> 9) % careerVariants.length];
+    const advice = adviceVariants[(h >>> 13) % adviceVariants.length];
 
     const charmStars = 3 + (h % 3); // 3..5
     const moodStars = 2 + ((h >>> 3) % 4); // 2..5
