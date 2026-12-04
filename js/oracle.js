@@ -450,7 +450,7 @@
 
     const startOfYear = new Date(y, 0, 1);
     const weekNum = Math.ceil((((now - startOfYear) / 86400000) + startOfYear.getDay() + 1) / 7);
-    const timeKey = period === 'month' ? `${y}-${m}` : period === 'week' ? `${y}-W${weekNum}` : `${y}-${m}-${d}-${chiIdx}`;
+    const timeKey = period === 'month' ? `${y}-${m}` : period === 'week' ? `${y}-W${weekNum}` : `${y}-${m}-${d}`;
     const periodLabel = period === 'month'
       ? `Tháng ${String(m).padStart(2, '0')}/${y}`
       : period === 'week'

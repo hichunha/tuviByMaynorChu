@@ -324,14 +324,39 @@
   }
 
   function getCompatGaugeSVG(score, label) {
+    const level = score >= 80 ? 'high' : score >= 55 ? 'mid' : 'low';
+    const colors = level === 'high' ? ['#FFB5D8', '#FF4F9A', '#FFE9A8'] : level === 'mid' ? ['#E7B3DD', '#9B65C7', '#E7C477'] : ['#A58AAE', '#563D63', '#C99BB9'];
+    const crack = level === 'low' ? '<path class="compat-crack" d="M121 49L108 68l14 7-17 18 16 8-8 14m-5-22-12-4m24-3 12-8" fill="none" stroke="#FFE0E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' : '';
+    const stars = level === 'high' ? '<g class="compat-stars" fill="#FFF0B8"><path d="M55 48l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M184 65l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><circle cx="76" cy="93" r="2"/><circle cx="164" cy="42" r="2"/></g>' : '';
     return `
-      <svg viewBox="0 0 240 150" class="w-60 h-36 mx-auto select-none" xmlns="http://www.w3.org/2000/svg">
-        <defs><radialGradient id="cgGlow" cx="50%" cy="46%" r="50%"><stop offset="0%" stop-color="#DFA5D2" stop-opacity="0.4"/><stop offset="100%" stop-color="#160D27" stop-opacity="0"/></radialGradient></defs>
-        <circle cx="120" cy="70" r="68" fill="url(#cgGlow)"/>
-        <path d="M44 106 Q120 144 196 106 Q120 128 44 106 Z" fill="#E7C477" opacity="0.88"/>
-        <path d="M120 104 C84 78 86 38 120 54 C154 38 156 78 120 104 Z" fill="#633A91" stroke="#DFA5D2" stroke-width="2"/>
-        <text x="120" y="76" text-anchor="middle" font-size="22" font-weight="bold" fill="#F8F0E8">${score}%</text>
-        <text x="120" y="138" text-anchor="middle" font-size="12" font-weight="bold" fill="#E7C477">${esc(label)}</text>
+      <svg viewBox="0 0 240 190" class="w-60 h-48 mx-auto select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Độ tương hợp ${score}%: ${esc(label)}">
+        <defs>
+          <radialGradient id="cgGlow" cx="50%" cy="46%" r="55%"><stop offset="0%" stop-color="${colors[0]}" stop-opacity="${level === 'high' ? '.75' : level === 'mid' ? '.42' : '.2'}"/><stop offset="100%" stop-color="#160D27" stop-opacity="0"/></radialGradient>
+          <linearGradient id="compatHeartFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${colors[0]}"/><stop offset="1" stop-color="${colors[1]}"/></linearGradient>
+          <clipPath id="compatLeft"><rect x="0" y="0" width="120" height="140"/></clipPath><clipPath id="compatRight"><rect x="120" y="0" width="120" height="140"/></clipPath>
+          <filter id="compatGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <style>
+          @keyframes compatJoinL{from{transform:translateX(-42px);opacity:.35}to{transform:translateX(0);opacity:1}}
+          @keyframes compatJoinR{from{transform:translateX(42px);opacity:.35}to{transform:translateX(0);opacity:1}}
+          @keyframes compatPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+          @keyframes compatCrackIn{from{stroke-dasharray:100;stroke-dashoffset:100;opacity:0}to{stroke-dasharray:100;stroke-dashoffset:0;opacity:1}}
+          .compat-heart-left{clip-path:url(#compatLeft);animation:compatJoinL .85s cubic-bezier(.2,.8,.25,1) both}
+          .compat-heart-right{clip-path:url(#compatRight);animation:compatJoinR .85s cubic-bezier(.2,.8,.25,1) both}
+          .compat-heart{transform-box:fill-box;transform-origin:center;${level === 'high' ? 'animation:compatPulse 2s ease-in-out 1s infinite;' : ''}}
+          .compat-crack{animation:compatCrackIn .55s ease .85s both}
+          @media(prefers-reduced-motion:reduce){.compat-heart-left,.compat-heart-right,.compat-heart,.compat-crack{animation:none!important}}
+        </style>
+        <ellipse cx="120" cy="76" rx="78" ry="68" fill="url(#cgGlow)"/>
+        <path d="M44 124 Q120 158 196 124 Q120 143 44 124 Z" fill="${colors[2]}" opacity=".8"/>
+        <g class="compat-heart" ${level === 'high' ? 'filter="url(#compatGlow)"' : ''}>
+          <g class="compat-heart-left"><path d="M120 116C104 102 63 78 63 56c0-21 27-30 46-12l11 11 11-11c19-18 46-9 46 12 0 22-41 46-57 60z" fill="url(#compatHeartFill)" stroke="${colors[2]}" stroke-width="2.5" stroke-linejoin="round"/></g>
+          <g class="compat-heart-right"><path d="M120 116C104 102 63 78 63 56c0-21 27-30 46-12l11 11 11-11c19-18 46-9 46 12 0 22-41 46-57 60z" fill="url(#compatHeartFill)" stroke="${colors[2]}" stroke-width="2.5" stroke-linejoin="round"/></g>
+          ${crack}
+        </g>
+        ${stars}
+        <text x="120" y="88" text-anchor="middle" font-size="21" font-weight="bold" fill="#FFF8F0" stroke="#542747" stroke-width=".7" paint-order="stroke">${score}%</text>
+        <text x="120" y="181" text-anchor="middle" font-size="12" font-weight="bold" fill="${colors[2]}">${esc(label)}</text>
       </svg>`;
   }
 
