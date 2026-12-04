@@ -155,6 +155,70 @@
     { name: 'Iris', note: 'Tinh tế, cảm hứng' }
   ];
 
+  const PERSONALIZED_ENGLISH_NAMES = [
+    { name: 'Adrian', tone: 'masculine', styles: ['modern', 'classic'], vibe: 'Thanh lịch, tự tin' },
+    { name: 'Alex', tone: 'neutral', styles: ['modern', 'minimal'], vibe: 'Gọn gàng, linh hoạt' },
+    { name: 'Avery', tone: 'neutral', styles: ['modern', 'minimal'], vibe: 'Hiện đại, mềm mại' },
+    { name: 'Caleb', tone: 'masculine', styles: ['classic', 'nature'], vibe: 'Ấm áp, gần gũi' },
+    { name: 'Casey', tone: 'neutral', styles: ['modern', 'classic'], vibe: 'Thân thiện, năng động' },
+    { name: 'Clara', tone: 'feminine', styles: ['classic', 'minimal'], vibe: 'Thanh lịch, sáng rõ' },
+    { name: 'Cleo', tone: 'feminine', styles: ['modern', 'classic'], vibe: 'Cá tính, nổi bật' },
+    { name: 'Eleanor', tone: 'feminine', styles: ['classic'], vibe: 'Cổ điển, trang nhã' },
+    { name: 'Elena', tone: 'feminine', styles: ['classic', 'modern'], vibe: 'Dịu dàng, quốc tế' },
+    { name: 'Ellis', tone: 'neutral', styles: ['classic', 'minimal'], vibe: 'Điềm tĩnh, tinh gọn' },
+    { name: 'Elliot', tone: 'masculine', styles: ['classic', 'minimal'], vibe: 'Trí thức, nhẹ nhàng' },
+    { name: 'Eliza', tone: 'feminine', styles: ['classic', 'modern'], vibe: 'Tươi sáng, duyên dáng' },
+    { name: 'Ella', tone: 'feminine', styles: ['classic', 'minimal'], vibe: 'Ngắn gọn, thân thiện' },
+    { name: 'Felix', tone: 'masculine', styles: ['classic', 'modern'], vibe: 'Tươi vui, lanh lợi' },
+    { name: 'Henry', tone: 'masculine', styles: ['classic'], vibe: 'Chững chạc, gần gũi' },
+    { name: 'Iris', tone: 'feminine', styles: ['nature', 'minimal'], vibe: 'Tinh tế, giàu chất thơ' },
+    { name: 'Jamie', tone: 'neutral', styles: ['modern', 'minimal'], vibe: 'Thân thiện, dễ gọi' },
+    { name: 'Jack', tone: 'masculine', styles: ['classic', 'minimal'], vibe: 'Tự tin, thân thiện' },
+    { name: 'James', tone: 'masculine', styles: ['classic'], vibe: 'Chững chạc, vượt thời gian' },
+    { name: 'Jane', tone: 'feminine', styles: ['classic', 'minimal'], vibe: 'Cổ điển, gần gũi' },
+    { name: 'Jasper', tone: 'masculine', styles: ['classic', 'nature'], vibe: 'Ấm áp, có cá tính' },
+    { name: 'Johnny', tone: 'masculine', styles: ['classic', 'modern'], vibe: 'Thân thiện, quen thuộc' },
+    { name: 'John', tone: 'masculine', styles: ['classic', 'minimal'], vibe: 'Đơn giản, thân thuộc' },
+    { name: 'Jordan', tone: 'neutral', styles: ['modern'], vibe: 'Năng động, cân bằng' },
+    { name: 'Jude', tone: 'neutral', styles: ['modern', 'minimal'], vibe: 'Ngắn gọn, điềm tĩnh' },
+    { name: 'Julian', tone: 'masculine', styles: ['classic', 'modern'], vibe: 'Lịch thiệp, mềm mại' },
+    { name: 'Leah', tone: 'feminine', styles: ['classic', 'minimal'], vibe: 'Dịu dàng, sáng rõ' },
+    { name: 'Lee', tone: 'neutral', styles: ['modern', 'minimal'], vibe: 'Ngắn gọn, linh hoạt' },
+    { name: 'Lena', tone: 'feminine', styles: ['classic', 'modern', 'minimal'], vibe: 'Thanh lịch, thân thiện' },
+    { name: 'Leo', tone: 'masculine', styles: ['modern', 'minimal'], vibe: 'Ngắn gọn, mạnh mẽ' },
+    { name: 'Liam', tone: 'masculine', styles: ['modern', 'minimal'], vibe: 'Hiện đại, thân thiện' },
+    { name: 'Lily', tone: 'feminine', styles: ['classic', 'minimal', 'nature'], vibe: 'Tươi sáng, dịu dàng' },
+    { name: 'Logan', tone: 'masculine', styles: ['classic', 'modern'], vibe: 'Mạnh mẽ, gần gũi' },
+    { name: 'Luca', tone: 'masculine', styles: ['classic', 'modern'], vibe: 'Ấm áp, quốc tế' },
+    { name: 'Luna', tone: 'feminine', styles: ['nature', 'modern'], vibe: 'Dịu dàng, mơ mộng' },
+    { name: 'Lucas', tone: 'masculine', styles: ['classic', 'modern'], vibe: 'Sáng sủa, dễ gần' },
+    { name: 'Maya', tone: 'feminine', styles: ['modern', 'nature'], vibe: 'Tự nhiên, giàu năng lượng' },
+    { name: 'Mila', tone: 'feminine', styles: ['modern', 'minimal'], vibe: 'Ngắn gọn, mềm mại' },
+    { name: 'Miles', tone: 'masculine', styles: ['modern', 'minimal'], vibe: 'Điềm tĩnh, hiện đại' },
+    { name: 'Morgan', tone: 'neutral', styles: ['classic', 'modern'], vibe: 'Chững chạc, linh hoạt' },
+    { name: 'Nora', tone: 'feminine', styles: ['classic', 'minimal'], vibe: 'Tinh tế, gần gũi' },
+    { name: 'Noah', tone: 'masculine', styles: ['classic', 'nature'], vibe: 'Hiền hòa, giản dị' },
+    { name: 'Oliver', tone: 'masculine', styles: ['classic', 'nature'], vibe: 'Thân thiện, chỉn chu' },
+    { name: 'Owen', tone: 'masculine', styles: ['modern', 'nature'], vibe: 'Điềm đạm, tự nhiên' },
+    { name: 'Quinn', tone: 'neutral', styles: ['modern', 'minimal'], vibe: 'Gọn gàng, cá tính' },
+    { name: 'Remy', tone: 'neutral', styles: ['modern', 'minimal'], vibe: 'Tươi trẻ, phóng khoáng' },
+    { name: 'Riley', tone: 'neutral', styles: ['modern', 'nature'], vibe: 'Năng động, cởi mở' },
+    { name: 'Robin', tone: 'neutral', styles: ['classic', 'nature'], vibe: 'Ấm áp, thân thiện' },
+    { name: 'Rose', tone: 'feminine', styles: ['classic', 'nature'], vibe: 'Dịu dàng, vượt thời gian' },
+    { name: 'Rowan', tone: 'neutral', styles: ['classic', 'nature'], vibe: 'Trầm tĩnh, gần thiên nhiên' },
+    { name: 'Ruby', tone: 'feminine', styles: ['modern', 'nature'], vibe: 'Rạng rỡ, có sức sống' },
+    { name: 'Sage', tone: 'neutral', styles: ['minimal', 'nature'], vibe: 'Tối giản, an nhiên' },
+    { name: 'Silas', tone: 'masculine', styles: ['classic', 'nature'], vibe: 'Điềm tĩnh, sâu sắc' },
+    { name: 'Sky', tone: 'neutral', styles: ['minimal', 'nature'], vibe: 'Tự do, phóng khoáng' },
+    { name: 'Sofia', tone: 'feminine', styles: ['classic', 'modern'], vibe: 'Trang nhã, quốc tế' },
+    { name: 'Stella', tone: 'feminine', styles: ['classic', 'nature'], vibe: 'Nổi bật, thanh lịch' },
+    { name: 'Taylor', tone: 'neutral', styles: ['classic', 'modern'], vibe: 'Cởi mở, chuyên nghiệp' },
+    { name: 'Theo', tone: 'masculine', styles: ['classic', 'minimal'], vibe: 'Ngắn gọn, ấm áp' },
+    { name: 'Vera', tone: 'feminine', styles: ['classic', 'minimal'], vibe: 'Điềm đạm, tinh tế' },
+    { name: 'Violet', tone: 'feminine', styles: ['classic', 'nature'], vibe: 'Bay bổng, giàu chất thơ' },
+    { name: 'Wren', tone: 'neutral', styles: ['minimal', 'nature'], vibe: 'Ngắn gọn, độc đáo' }
+  ];
+
   function normalizeWords(str) {
     return String(str || '').toLowerCase()
       .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd')
@@ -299,79 +363,135 @@
     return { score: 48, desc: `Cặp số ${first} và ${second} có cách tiếp cận khác nhau theo hệ quy chiếu này; lắng nghe và thỏa thuận cụ thể sẽ giúp bù trừ.` };
   }
 
-  function generatePersonalizedEnglishNames(fullName, birthDate, system = 'pythagorean') {
+  function generatePersonalizedEnglishNames(fullName, birthDate, system = 'pythagorean', preferences = {}) {
+    preferences = preferences && typeof preferences === 'object' ? preferences : {};
     const birthChart = birthDate ? analyzeBirthChart(birthDate) : null;
     const nameInfo = fullName ? analyzeName(fullName, system) : null;
-    const words = normalizeWords(fullName);
-    const surnameRaw = words.length ? words[0] : '';
-    const surname = surnameRaw ? surnameRaw.charAt(0).toUpperCase() + surnameRaw.slice(1) : '';
-    const englishRoots = [
-      'Maynor', 'Liam', 'Ethan', 'Julian', 'Leo', 'Lucas', 'Noah', 'Oliver',
-      'Marcus', 'Victor', 'Adrian', 'Nathan', 'Dylan', 'Caleb', 'Owen', 'Felix',
-      'Clara', 'Luna', 'Aria', 'Sophia', 'Stella', 'Elena', 'Evelyn', 'Iris',
-      'Chloe', 'Maya', 'Nora', 'Hazel', 'Vera', 'Sienna', 'Theo', 'Mila'
-    ];
-
-    const candidates = [];
-    englishRoots.forEach(r => {
-      candidates.push({ name: r, isBlend: false });
-      if (surname && surname.length >= 2 && surname.toLowerCase() !== r.toLowerCase()) {
-        const blended = surname.length <= 5 ? `${r}${surname}` : `${r} ${surname}`;
-        if (blended.replace(/\s+/g, '').length <= 13) {
-          candidates.push({ name: blended, isBlend: true });
-        }
-      }
-    });
+    const tone = ['feminine', 'masculine', 'neutral'].includes(preferences.tone) ? preferences.tone : 'any';
+    const style = ['modern', 'classic', 'nature', 'minimal'].includes(preferences.style) ? preferences.style : 'any';
+    const nameParts = normalizeWords(fullName);
+    const givenNameInitial = nameParts.length ? nameParts[nameParts.length - 1][0] : '';
+    const surnameSource = Object.prototype.hasOwnProperty.call(preferences, 'surname')
+      ? String(preferences.surname || '')
+      : (nameParts[0] || '');
+    const surname = normalizeWords(surnameSource)
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' ');
+    const candidates = PERSONALIZED_ENGLISH_NAMES.filter(candidate =>
+      (tone === 'any' || candidate.tone === tone) &&
+      (style === 'any' || candidate.styles.includes(style))
+    );
 
     const missingSet = new Set(birthChart ? birthChart.missing : []);
     const lp = birthChart ? birthChart.lifePath : (nameInfo ? nameInfo.destiny : 1);
     const lpInfo = NUM_MEANINGS[lp] || NUM_MEANINGS[reduceNum(lp, false)] || NUM_MEANINGS[1];
+    const getMissingNumber = value => {
+      const reduced = reduceNum(value, false);
+      if (missingSet.has(value)) return value;
+      return missingSet.has(reduced) ? reduced : null;
+    };
+    const originalMetrics = nameInfo
+      ? [
+          { label: 'Định mệnh', value: nameInfo.destiny },
+          { label: 'Linh hồn', value: nameInfo.soul },
+          { label: 'Nhân cách', value: nameInfo.personality }
+        ].map(metric => ({ ...metric, missingNumber: getMissingNumber(metric.value) }))
+      : [];
+    const originalSupportCount = originalMetrics.filter(metric => metric.missingNumber !== null).length;
 
     const scored = candidates.map(c => {
-      const a = analyzeName(c.name, system);
-      if (!a) return null;
+      const fullEnglishName = surname ? `${c.name} ${surname}` : c.name;
+      const a = analyzeName(fullEnglishName, system);
       const compat = getNumerologyCompatibility(lp, a.destiny);
-      const cleanLen = c.name.replace(/\s+/g, '').length;
-      let score = compat.score;
-      if (missingSet.has(a.destiny)) score += 18;
-      if (missingSet.has(a.soul)) score += 8;
-      if (c.isBlend) score += 6;
-      if (!c.isBlend && cleanLen >= 4 && cleanLen <= 7) score += 10;
-      else if (c.isBlend && cleanLen >= 7 && cleanLen <= 11) score += 9;
-      else if (cleanLen > 12) score -= 10;
+      const compatibilityLevel = {
+        78: 'Cộng hưởng hai chiều',
+        66: 'Cùng một nhóm số',
+        62: 'Có nét bổ trợ',
+        48: 'Khác biệt, cần cân bằng'
+      }[compat.score] || 'Tham khảo';
+      const supportMetrics = [
+        { label: 'Định mệnh', value: a.destiny },
+        { label: 'Linh hồn', value: a.soul },
+        { label: 'Nhân cách', value: a.personality }
+      ].map(metric => ({ ...metric, missingNumber: getMissingNumber(metric.value) }));
+      const supportCount = supportMetrics.filter(metric => metric.missingNumber !== null).length;
+      const supportDelta = supportCount - originalSupportCount;
+      const sharesInitial = Boolean(givenNameInitial && c.name.toLowerCase().startsWith(givenNameInitial));
+      const score = compat.score
+        + (supportMetrics[0].missingNumber !== null ? 18 : 0)
+        + (supportMetrics[1].missingNumber !== null ? 8 : 0)
+        + (supportMetrics[2].missingNumber !== null ? 6 : 0)
+        + supportDelta * 6
+        + (sharesInitial ? 10 : 0)
+        + (c.name.length <= 5 ? 4 : 0);
 
       const formula = a.letters.map(l => `${l.ch}(${l.val})`).join('+') + ` = ${a.letters.reduce((s, l) => s + l.val, 0)} → ${a.destiny}`;
       const shortTitle = a.info.title.split('(')[0].trim();
       const soulShort = a.soulInfo.title.split('(')[0].trim();
       const persShort = a.persInfo.title.split('(')[0].trim();
-      const missingSoul = missingSet.has(a.soul);
-      const reason = missingSet.has(a.destiny)
-        ? `Bổ trợ trực tiếp số ${a.destiny} (${shortTitle}) đang thiếu trong ngày sinh${missingSoul ? ` và bồi đắp thêm Linh hồn ${a.soul}` : ''}, giúp cân bằng & nâng đỡ Số chủ đạo ${lp}.`
-        : `Mang tần số số ${a.destiny} (${shortTitle}) cộng hưởng tự nhiên với Số chủ đạo ${lp}, giúp phát huy điểm mạnh và mở rộng sức hút cá nhân.`;
+      const toneLabel = { feminine: 'Nữ tính', masculine: 'Nam tính', neutral: 'Trung tính' }[c.tone];
+      const styleLabels = { modern: 'Hiện đại', classic: 'Cổ điển', nature: 'Thiên nhiên', minimal: 'Tối giản' };
+      const supportExplanation = birthChart && nameInfo
+        ? supportDelta > 0
+          ? `Tên ghép khớp ${supportCount}/3 chỉ số với các số còn thiếu trong biểu đồ, nhiều hơn tên hiện tại (${originalSupportCount}/3).`
+          : supportDelta < 0
+            ? `Tên ghép khớp ${supportCount}/3 chỉ số với các số còn thiếu; tên hiện tại khớp ${originalSupportCount}/3, nên gợi ý này được xếp theo các điểm cộng hưởng khác.`
+            : `Tên ghép khớp ${supportCount}/3 chỉ số với các số còn thiếu, ngang với tên hiện tại.`
+        : 'Các con số dưới đây là một góc nhìn tham khảo theo ngày sinh.';
+      const priorityReasons = [
+        surname ? `Giữ họ "${surname}" và đặt theo thứ tự tên tiếng Anh.` : '',
+        sharesInitial ? `Tên gọi bắt đầu bằng chữ "${givenNameInitial.toUpperCase()}", giữ liên kết với tên hiện tại.` : '',
+        ...supportMetrics.filter(metric => metric.missingNumber !== null).map(metric =>
+          `${metric.label} ${metric.value}${metric.missingNumber !== metric.value ? ` (quy về ${metric.missingNumber})` : ''} chạm tới số ${metric.missingNumber} còn thiếu trong biểu đồ ngày sinh.`
+        ),
+        `Cặp Định mệnh ${a.destiny} và Số chủ đạo ${lp} được diễn giải ở mức "${compatibilityLevel.toLowerCase()}".`
+      ].filter(Boolean);
+      const reason = [
+        `${c.vibe}; phong cách ${c.styles.map(item => styleLabels[item].toLowerCase()).join(' · ')}.`,
+        surname ? `Giữ họ ${surname}.` : '',
+        sharesInitial ? `Giữ chữ cái đầu ${givenNameInitial.toUpperCase()}.` : '',
+        `${supportCount}/3 chỉ số tên trùng với các số còn thiếu.`
+      ].filter(Boolean).join(' ');
 
-      const synergyTip = missingSet.has(a.destiny)
-        ? `Giúp bù đắp năng lượng ${shortTitle.toLowerCase()} còn khuyết, để hành trình số ${lp} vững vàng và tròn đầy hơn.`
-        : `Khuếch đại khí chất ${shortTitle.toLowerCase()}, tạo nhịp chảy thuận lợi hơn cho người mang Số chủ đạo ${lp}.`;
-
-      const missingNote = missingSet.has(a.destiny)
-        ? `Tên "${c.name}" đóng vai trò như mảnh ghép còn thiếu cho biểu đồ ngày sinh của bạn bằng việc bổ sung tần số số ${a.destiny} (${shortTitle}). Khi kết hợp với nền tảng Số chủ đạo ${lp} (${lpInfo.title.split('(')[0].trim()}), cái tên này giúp bạn cân bằng nội lực, giảm cảm giác chênh vênh và dễ thu hút những cơ hội phù hợp hơn.`
-        : `Tên "${c.name}" mang tần số Định mệnh ${a.destiny} (${shortTitle}) đồng điệu với Số chủ đạo ${lp} (${lpInfo.title.split('(')[0].trim()}). Sự cộng hưởng này giúp bạn giữ được bản sắc riêng nhưng vẫn linh hoạt, tự tin và dễ tạo thiện cảm hơn trong giao tiếp hằng ngày.`;
-
-      const life = `${missingNote} ${a.info.desc} Nguồn năng lượng nổi bật mà tên mới kích hoạt là ${a.info.strength.toLowerCase()} Đồng thời, chỉ số Linh hồn ${a.soul} (${soulShort}) bên trong cái tên này nhắc bạn phát triển thêm sự điềm tĩnh và cân bằng để ${a.info.growth.toLowerCase()}`;
-      const love = `Trong tình cảm, tần số Định mệnh ${a.destiny} của "${c.name}" mang lại sắc thái: ${a.info.love} Khi đi cùng chỉ số Linh hồn ${a.soul} (${soulShort}), cái tên này giúp người mang Số chủ đạo ${lp} ${a.soul === 2 || a.soul === 6 || a.soul === 9 ? 'mở lòng tự nhiên hơn, biết lắng nghe và tạo cảm giác an toàn, ấm áp cho đối phương' : 'giữ được sức hút riêng, thể hiện tình cảm rõ ràng và truyền cảm hứng tích cực trong mối quan hệ'}.`;
-      const career = `Về công việc & sự nghiệp, tên "${c.name}" hỗ trợ mạnh ở phương diện: ${a.info.career} Bên cạnh đó, chỉ số Nhân cách ${a.personality} (${persShort}) giúp hình ảnh bên ngoài của bạn trở nên chuyên nghiệp và đáng tin hơn nhờ ${a.persInfo.strength.toLowerCase()} — rất có lợi khi xây dựng thương hiệu cá nhân hoặc hợp tác dài hạn.`;
+      const combinedAnalysis = `Ba lớp chỉ số trong tên ghép "${fullEnglishName}": Định mệnh ${a.destiny} (${shortTitle}) — ${a.info.desc} Linh hồn ${a.soul} (${soulShort}) — ${a.soulInfo.desc} Nhân cách ${a.personality} (${persShort}) — ${a.persInfo.desc} Khi đặt cạnh Số chủ đạo ${lp} (${lpInfo.title.split('(')[0].trim()}), ${compat.desc}`;
+      const life = `${combinedAnalysis} ${supportExplanation} Các số trong ngày sinh không thay đổi; tên chỉ thêm một lăng kính để suy ngẫm.`;
+      const love = `Có thể dùng sự kết hợp giữa Định mệnh ${a.destiny} (${shortTitle}) và Linh hồn ${a.soul} (${soulShort}) làm câu hỏi tự chiêm nghiệm về cách bạn thể hiện và tiếp nhận sự quan tâm. ${a.info.love} ${a.soulInfo.love}`;
+      const career = `Định mệnh ${a.destiny} gợi các chủ đề công việc như ${a.info.career.toLowerCase()} Nhân cách ${a.personality} (${persShort}) bổ sung góc nhìn về hình ảnh bên ngoài: ${a.persInfo.strength.toLowerCase()} Đây là gợi ý biểu tượng; hãy ưu tiên năng lực, sở thích và trải nghiệm thực tế.`;
 
       return {
-        name: c.name,
-        isBlend: c.isBlend,
+        name: fullEnglishName,
+        givenName: c.name,
+        surname,
+        tone: c.tone,
+        toneLabel,
+        styles: c.styles,
+        styleLabels: c.styles.map(item => styleLabels[item]),
+        vibe: c.vibe,
         destiny: a.destiny,
         soul: a.soul,
         personality: a.personality,
+        sharesInitial,
+        lifePath: lp,
+        lifePathTitle: lpInfo.title,
+        supportMetrics,
+        supportCount,
+        originalName: nameInfo ? nameInfo.rawName : '',
+        originalMetrics,
+        originalSupportCount,
+        supportDelta,
+        supportExplanation,
+        priorityReasons,
+        compatibilityScore: compat.score,
+        compatibilityLevel,
+        compatibilityDesc: compat.desc,
+        combinedAnalysis,
         title: a.info.title,
         desc: a.info.desc,
+        destinyInfo: a.info,
+        soulInfo: a.soulInfo,
+        personalityInfo: a.persInfo,
         formula,
         reason,
-        synergyTip,
         compatDesc: compat.desc,
         life,
         love,
@@ -380,15 +500,24 @@
       };
     }).filter(Boolean);
 
-    scored.sort((a, b) => b.score - a.score);
+    scored.sort((a, b) =>
+      Number(b.sharesInitial) - Number(a.sharesInitial) ||
+      b.supportCount - a.supportCount ||
+      b.score - a.score ||
+      a.name.localeCompare(b.name)
+    );
     const picked = [];
     const seenNum = new Set();
     for (const item of scored) {
       if (picked.length >= 6) break;
-      if (!seenNum.has(`${item.destiny}_${item.isBlend}`) || picked.length < 3) {
+      if (!seenNum.has(item.destiny)) {
         picked.push(item);
-        seenNum.add(`${item.destiny}_${item.isBlend}`);
+        seenNum.add(item.destiny);
       }
+    }
+    for (const item of scored) {
+      if (picked.length >= 6) break;
+      if (!picked.includes(item)) picked.push(item);
     }
     return { birthChart, nameInfo, suggestions: picked };
   }
