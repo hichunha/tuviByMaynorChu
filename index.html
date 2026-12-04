@@ -363,11 +363,11 @@
     @keyframes catFloat { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(1.5deg); } }
     #home-cat-mascot { position:relative; width:12.5rem; height:12.5rem; margin-inline:auto; display:flex; align-items:center; justify-content:center; isolation:isolate; cursor:pointer; -webkit-tap-highlight-color:transparent; }
     #home-cat-mascot::before, #home-cat-mascot::after { content:""; position:absolute; border-radius:50%; pointer-events:none; }
-    #home-cat-mascot::before { inset:.2rem; border:1px solid rgba(222,192,124,.42); box-shadow:0 0 28px rgba(132,94,190,.28), inset 0 0 24px rgba(132,94,190,.16); animation: homeAuraPulse 4.8s ease-in-out infinite; }
-    #home-cat-mascot::after { inset:.75rem; border:1px dashed rgba(221,183,241,.48); animation: homeOrbit 32s linear infinite; }
-    .home-mystic-cat { position:relative; z-index:1; width:11.75rem; height:11.75rem; object-fit:contain; filter:drop-shadow(0 8px 18px rgba(8,4,22,.62)) drop-shadow(0 0 14px rgba(206,164,244,.32)); animation:catFloat 3.6s ease-in-out infinite; transition:filter .25s ease; }
-    #home-cat-mascot:hover::before,#home-cat-mascot:focus-visible::before { border-color:rgba(242,217,151,.72); box-shadow:0 0 38px rgba(132,94,190,.42),inset 0 0 28px rgba(132,94,190,.24); }
-    #home-cat-mascot:hover .home-mystic-cat,#home-cat-mascot:focus-visible .home-mystic-cat { filter:drop-shadow(0 9px 20px rgba(8,4,22,.64)) drop-shadow(0 0 22px rgba(242,217,151,.6)); }
+    #home-cat-mascot::before { inset:.2rem; border:1px solid rgba(242,217,151,.48); background:radial-gradient(circle,rgba(184,132,236,.18),rgba(112,72,155,.08) 52%,transparent 72%); box-shadow:0 0 30px rgba(132,94,190,.32),0 0 58px rgba(192,132,252,.13),inset 0 0 30px rgba(242,217,151,.1); animation:homeAuraPulse 4.8s ease-in-out infinite; }
+    #home-cat-mascot::after { inset:.75rem; border:1px dashed rgba(221,183,241,.58); box-shadow:inset 0 0 24px rgba(192,132,252,.12); animation:homeOrbit 32s linear infinite; }
+    .home-mystic-cat { position:relative; z-index:1; width:11.75rem; height:11.75rem; object-fit:contain; filter:drop-shadow(0 8px 18px rgba(8,4,22,.62)) drop-shadow(0 0 18px rgba(206,164,244,.44)) drop-shadow(0 0 32px rgba(242,217,151,.12)); animation:catFloat 3.6s ease-in-out infinite; transition:filter .25s ease; }
+    #home-cat-mascot:hover::before,#home-cat-mascot:focus-visible::before { border-color:rgba(255,235,177,.9); box-shadow:0 0 42px rgba(132,94,190,.5),0 0 72px rgba(242,217,151,.2),inset 0 0 34px rgba(242,217,151,.2); }
+    #home-cat-mascot:hover .home-mystic-cat,#home-cat-mascot:focus-visible .home-mystic-cat { filter:drop-shadow(0 9px 20px rgba(8,4,22,.64)) drop-shadow(0 0 24px rgba(242,217,151,.72)) drop-shadow(0 0 42px rgba(192,132,252,.42)); }
     #home-cat-mascot:focus-visible { outline:2px solid #F2D997; outline-offset:5px; border-radius:50%; }
     #home-cat-mascot.cat-ritual-start .home-mystic-cat { animation:catTapBounce .6s cubic-bezier(.22,1.28,.36,1); }
     .cat-ear-l { transform-origin: 76px 86px; animation: catEarTwitchL 5.2s ease-in-out infinite; }
@@ -415,6 +415,34 @@
     .home-mascot-sparkle-a { top:1.25rem; left:1.1rem; font-size:1rem; }
     .home-mascot-sparkle-b { top:2rem; right:.8rem; color:#DAB9F4; font-size:.8rem; animation-delay:.8s; }
     .home-mascot-moon { position:absolute; z-index:2; right:1.35rem; bottom:1.15rem; color:#F2D997; font-size:1rem; filter:drop-shadow(0 0 8px rgba(242,217,151,.7)); animation:homeMoonDrift 3.2s ease-in-out infinite; }
+    .profile-cat-mascot { position:relative; isolation:isolate; display:grid; place-items:center; width:8rem; height:7.4rem; margin-bottom:.2rem; }
+    .profile-cat-mascot::before,.profile-cat-mascot::after { content:""; position:absolute; border-radius:50%; pointer-events:none; }
+    .profile-cat-mascot::before { inset:.3rem .15rem 0; border:1px dashed rgba(242,217,151,.48); box-shadow:0 0 24px rgba(192,132,252,.2),inset 0 0 18px rgba(192,132,252,.12); animation:profileCatOrbit 18s linear infinite; }
+    .profile-cat-mascot::after { inset:.9rem; z-index:-1; background:radial-gradient(circle,rgba(192,132,252,.22),rgba(242,217,151,.08) 54%,transparent 72%); filter:blur(4px); animation:homeAuraPulse 2.8s ease-in-out infinite; }
+    .profile-cat-mascot img { position:relative; z-index:1; width:7rem; height:7rem; object-fit:contain; filter:drop-shadow(0 7px 13px rgba(8,4,22,.55)) drop-shadow(0 0 15px rgba(242,217,151,.35)); animation:profileCatHop 2.2s cubic-bezier(.42,0,.58,1) infinite; transform-origin:50% 80%; }
+    .profile-cat-sparkle { position:absolute; z-index:2; color:#fff0b8; font-size:.95rem; text-shadow:0 0 12px rgba(255,239,177,.9),0 0 20px rgba(192,132,252,.6); animation:profileCatTwinkle 1.7s ease-in-out infinite; }
+    .profile-cat-sparkle-a { top:1rem; left:.35rem; }
+    .profile-cat-sparkle-b { top:1.2rem; right:.2rem; color:#e7c7ff; animation-delay:.55s; }
+    .profile-cat-heart { position:absolute; right:.55rem; bottom:.75rem; z-index:2; color:#f9a8d4; font-size:.9rem; filter:drop-shadow(0 0 8px rgba(249,168,212,.75)); animation:profileCatHeart 2s ease-in-out infinite; }
+    .profile-maker-note { position:relative; isolation:isolate; overflow:hidden; width:min(100%,26rem); margin-top:.85rem; padding:.95rem 1rem; border:1px solid rgba(242,217,151,.36); border-radius:1.2rem; background:radial-gradient(circle at 18% 0%,rgba(249,168,212,.16),transparent 42%),linear-gradient(130deg,rgba(48,31,72,.96),rgba(38,25,57,.96) 52%,rgba(53,34,72,.96)); box-shadow:0 10px 30px rgba(8,4,22,.28),0 0 24px rgba(249,168,212,.08),inset 0 1px 0 rgba(255,255,255,.1); }
+    .profile-maker-note::before { content:""; position:absolute; inset:0; z-index:0; pointer-events:none; background:linear-gradient(110deg,transparent 15%,rgba(255,255,255,.025) 38%,rgba(255,239,177,.12) 50%,rgba(255,255,255,.025) 62%,transparent 85%); background-size:220% 100%; animation:profileNoteShimmer 5.5s ease-in-out infinite; }
+    .profile-maker-note-content { position:relative; z-index:1; }
+    .profile-heart-bubble { position:absolute; bottom:-.8rem; z-index:0; display:grid; place-items:center; width:1.35rem; height:1.35rem; border:1px solid rgba(249,168,212,.32); border-radius:50%; color:rgba(255,194,225,.82); background:rgba(249,168,212,.08); box-shadow:inset 0 0 8px rgba(249,168,212,.1),0 0 10px rgba(249,168,212,.1); font-size:.58rem; pointer-events:none; animation:profileHeartBubble 4.2s ease-in infinite; }
+    .profile-heart-bubble-a { left:11%; animation-delay:0s; }
+    .profile-heart-bubble-b { left:78%; width:1.05rem; height:1.05rem; animation-delay:1.35s; }
+    .profile-heart-bubble-c { left:48%; width:.85rem; height:.85rem; animation-delay:2.7s; }
+    .profile-maker-note-title { display:flex; width:max-content; max-width:100%; align-items:center; justify-content:center; gap:.45rem; margin-inline:auto; padding:.32rem .72rem; border:1px solid rgba(242,217,151,.24); border-radius:9999px; color:#f2d997; background:rgba(255,255,255,.045); box-shadow:0 0 16px rgba(231,196,119,.08); font-size:.7rem; font-weight:800; letter-spacing:.04em; }
+    .profile-maker-note-copy { margin-top:.4rem; color:rgba(248,240,232,.88); font-size:.76rem; line-height:1.6; }
+    .profile-contact-link { display:inline-flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.35rem .5rem; margin-top:.65rem; padding:.42rem .75rem; border:1px solid rgba(242,217,151,.2); border-radius:9999px; color:#f4d989; background:rgba(12,8,24,.25); font-size:.72rem; font-weight:800; text-decoration:none; transition:color .18s ease,text-shadow .18s ease,border-color .18s ease,background .18s ease; }
+    .profile-contact-link:hover { border-color:rgba(242,217,151,.42); color:#fff0b8; background:rgba(231,196,119,.08); text-shadow:0 0 12px rgba(255,239,177,.6); }
+    .profile-contact-link:focus-visible { border-radius:.35rem; outline:2px solid #f2d997; outline-offset:3px; }
+    .profile-contact-email { color:#e8d8f8; font-weight:600; overflow-wrap:anywhere; }
+    @keyframes profileCatHop { 0%,100% { transform:translateY(2px) rotate(-2deg) scale(1); } 28% { transform:translateY(-2px) rotate(1deg) scale(1.015); } 52% { transform:translateY(-8px) rotate(3deg) scale(1.035, .98); } 74% { transform:translateY(-2px) rotate(-1deg) scale(.99, 1.02); } }
+    @keyframes profileCatOrbit { to { transform:rotate(360deg); } }
+    @keyframes profileCatTwinkle { 0%,100% { opacity:.35; transform:scale(.7) rotate(-12deg); } 50% { opacity:1; transform:scale(1.2) rotate(14deg); } }
+    @keyframes profileCatHeart { 0%,100% { opacity:.65; transform:translateY(2px) scale(.85) rotate(-8deg); } 50% { opacity:1; transform:translateY(-5px) scale(1.1) rotate(8deg); } }
+    @keyframes profileNoteShimmer { 0%,100% { background-position:120% 0; } 50% { background-position:-20% 0; } }
+    @keyframes profileHeartBubble { 0% { bottom:-.8rem; opacity:0; transform:translateX(0) scale(.55); } 18% { opacity:.72; } 72% { opacity:.48; } 100% { bottom:calc(100% - .4rem); opacity:0; transform:translateX(13px) scale(1.18) rotate(12deg); } }
     .naming-suggest-btn { background:linear-gradient(110deg,#F4E2B4 0%,#DEC07C 38%,#F0C4D9 72%,#F4E2B4 100%); background-size:220% 220%; box-shadow:0 5px 18px rgba(222,192,124,.3), inset 0 1px 0 rgba(255,255,255,.65); transition:transform .2s ease,filter .2s ease,box-shadow .2s ease; animation:namingSuggestShimmer 4.5s ease-in-out infinite; }
     .naming-suggest-btn:hover { transform:translateY(-1px); filter:brightness(1.06); box-shadow:0 8px 24px rgba(222,192,124,.42), inset 0 1px 0 rgba(255,255,255,.72); }
     .naming-suggest-btn:active { transform:scale(.97); }
@@ -457,12 +485,12 @@
     @keyframes homeOrbit { to { transform:rotate(360deg); } }
     @keyframes homeSparkle { 0%,100% { opacity:.35; transform:scale(.72) rotate(-12deg); } 50% { opacity:1; transform:scale(1.18) rotate(12deg); } }
     @keyframes homeMoonDrift { 0%,100% { transform:translateY(2px) rotate(-8deg); } 50% { transform:translateY(-5px) rotate(8deg); } }
-    .home-cat-ritual { position:fixed; inset:0; z-index:110; display:flex; align-items:center; justify-content:center; overflow:hidden; padding:1.5rem; color:#f8f0e8; text-align:center; background:radial-gradient(ellipse at 50% 42%,rgba(108,69,154,.5),transparent 40%),radial-gradient(ellipse at 50% 100%,rgba(198,149,66,.16),transparent 55%),#100b1b; opacity:1; transition:opacity .55s ease; }
+    .home-cat-ritual { position:fixed; inset:0; z-index:110; display:flex; align-items:center; justify-content:center; overflow:hidden; padding:1.5rem; color:#f8f0e8; text-align:center; background:radial-gradient(ellipse at 50% 42%,rgba(138,92,190,.54),transparent 38%),radial-gradient(ellipse at 12% 52%,rgba(92,54,143,.2),transparent 44%),radial-gradient(ellipse at 88% 52%,rgba(115,72,162,.2),transparent 44%),radial-gradient(ellipse at 50% 100%,rgba(198,149,66,.2),transparent 55%),#100b1b; opacity:1; transition:opacity .55s ease; }
     .home-cat-ritual.hidden { display:none !important; }
     .home-cat-ritual::before,.home-cat-ritual::after { content:""; position:absolute; width:min(90vw,34rem); aspect-ratio:1; border:1px solid rgba(242,217,151,.13); border-radius:50%; pointer-events:none; animation:ritualAura 3.2s ease-out infinite; }
     .home-cat-ritual::after { animation-delay:1.6s; }
     .home-cat-ritual.home-ritual-exit { opacity:0; pointer-events:none; }
-    .home-cat-ritual-content { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:.7rem; width:min(100%,28rem); animation:ritualContentIn .7s cubic-bezier(.22,1,.36,1) both; }
+    .home-cat-ritual-content { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; gap:.7rem; width:min(100%,28rem); animation:ritualContentIn .7s cubic-bezier(.22,1,.36,1) both; }
     .home-cat-ritual-orbit { position:relative; display:grid; place-items:center; width:min(70vw,18rem); aspect-ratio:1; margin-bottom:.4rem; }
     .home-cat-ritual-cat { position:relative; z-index:2; width:60%; height:60%; object-fit:contain; filter:drop-shadow(0 0 24px rgba(239,205,130,.62)); animation:ritualCatFloat 2.1s ease-in-out infinite; }
     .ritual-orbit-ring { position:absolute; inset:7%; border:1px solid rgba(242,217,151,.62); border-radius:50%; box-shadow:0 0 22px rgba(192,132,252,.22),inset 0 0 22px rgba(192,132,252,.14); }
@@ -472,6 +500,28 @@
     .ritual-sigil-a { top:5%; left:18%; font-size:1.5rem; }
     .ritual-sigil-b { top:20%; right:7%; color:#e4c4fa; font-size:1.6rem; animation-delay:.35s; }
     .ritual-sigil-c { bottom:7%; left:14%; font-size:1.2rem; animation-delay:.7s; }
+    .ritual-starlight { position:absolute; inset:0; z-index:1; overflow:hidden; pointer-events:none; }
+    .ritual-twinkle { position:absolute; color:#fff1b8; font-size:clamp(.8rem,2.4vw,1.35rem); text-shadow:0 0 8px rgba(255,239,177,.95),0 0 22px rgba(192,132,252,.75); animation:ritualTwinkle 1.8s ease-in-out infinite; }
+    .ritual-twinkle-a { top:14%; left:12%; }
+    .ritual-twinkle-b { top:24%; right:14%; color:#e9d5ff; animation-delay:.45s; }
+    .ritual-twinkle-c { top:67%; left:8%; animation-delay:.9s; }
+    .ritual-twinkle-d { top:76%; right:10%; color:#e9d5ff; animation-delay:.25s; }
+    .ritual-twinkle-e { top:42%; left:4%; font-size:.8rem; animation-delay:.7s; }
+    .ritual-twinkle-f { top:49%; right:5%; font-size:.8rem; animation-delay:1.1s; }
+    .ritual-card { position:absolute; top:50%; z-index:1; display:block; width:clamp(3.6rem,15vw,5.25rem); aspect-ratio:2 / 3; padding:.25rem; border:1px solid rgba(255,231,165,.88); border-radius:.72rem; background:linear-gradient(145deg,#39245b,#171126 50%,#563975); box-shadow:0 0 9px rgba(255,223,137,.52),0 0 25px rgba(182,125,236,.42),inset 0 0 14px rgba(255,231,165,.17); opacity:0; will-change:left,right,transform,opacity; }
+    .ritual-card::before { content:""; position:absolute; inset:-.3rem; z-index:-1; border-radius:.9rem; background:linear-gradient(135deg,rgba(255,239,177,.48),rgba(192,132,252,.16),rgba(255,239,177,.38)); filter:blur(8px); opacity:.85; }
+    .ritual-card-frame { display:flex; width:100%; height:100%; flex-direction:column; align-items:center; justify-content:space-between; border:1px solid rgba(242,217,151,.62); border-radius:.48rem; padding:.28rem .22rem; color:#f8e8ac; background:radial-gradient(circle at 50% 50%,rgba(183,125,232,.23),transparent 54%); }
+    .ritual-card-mark { align-self:flex-start; font-family:Georgia,serif; font-size:.52rem; line-height:1; text-shadow:0 0 8px rgba(255,231,165,.8); }
+    .ritual-card-symbol { color:#fff0b8; font-family:Georgia,serif; font-size:clamp(1.45rem,6vw,2.15rem); line-height:1; text-shadow:0 0 8px rgba(255,231,165,.86),0 0 20px rgba(192,132,252,.82); }
+    .ritual-card-caption { color:#e7c7ff; font-size:.45rem; letter-spacing:.14em; }
+    .ritual-card-left { left:50%; animation:ritualCardFromLeft 2.35s cubic-bezier(.18,.82,.22,1) var(--card-delay,0s) both; }
+    .ritual-card-right { left:50%; animation:ritualCardFromRight 2.35s cubic-bezier(.18,.82,.22,1) var(--card-delay,0s) both; }
+    .ritual-card-a { --card-y:-6rem; --card-angle:-19deg; --card-delay:0s; }
+    .ritual-card-b { --card-y:0rem; --card-angle:8deg; --card-delay:.11s; }
+    .ritual-card-c { --card-y:6rem; --card-angle:-7deg; --card-delay:.22s; }
+    .ritual-card-right.ritual-card-a { --card-angle:19deg; }
+    .ritual-card-right.ritual-card-b { --card-angle:-8deg; }
+    .ritual-card-right.ritual-card-c { --card-angle:7deg; }
     .home-cat-ritual-kicker { color:#f2d997; font-size:.68rem; font-weight:800; letter-spacing:.24em; }
     .home-cat-ritual-message { max-width:22rem; color:#fff2c8; font-family:'Playfair Display','Cormorant Garamond',serif; font-size:clamp(1.45rem,6vw,2rem); font-weight:700; line-height:1.3; text-shadow:0 2px 24px rgba(231,196,119,.35); }
     .home-cat-ritual-caption { color:rgba(226,213,241,.82); font-size:.85rem; }
@@ -479,7 +529,10 @@
     @keyframes ritualContentIn { from { opacity:0; transform:translateY(18px) scale(.96); } to { opacity:1; transform:none; } }
     @keyframes ritualCatFloat { 0%,100% { transform:translateY(2px) scale(.98); } 50% { transform:translateY(-8px) scale(1.035); } }
     @keyframes ritualSigil { 0%,100% { opacity:.55; transform:scale(.8) rotate(-10deg); } 50% { opacity:1; transform:scale(1.2) rotate(12deg); } }
-    @media (prefers-reduced-motion:reduce) { .home-cat-ritual,.home-cat-ritual::before,.home-cat-ritual::after,.home-cat-ritual-content,.home-cat-ritual-cat,.ritual-orbit-ring,.ritual-sigil { animation:none !important; transition:none !important; } }
+    @keyframes ritualTwinkle { 0%,100% { opacity:.2; transform:scale(.55) rotate(-18deg); } 50% { opacity:1; transform:scale(1.25) rotate(18deg); } }
+    @keyframes ritualCardFromLeft { 0% { left:50%; opacity:0; transform:translate(-50%,-50%) rotate(0deg) scale(.16); filter:brightness(2.2) blur(3px); } 14% { opacity:1; transform:translate(-50%,calc(-50% - 1rem)) rotate(-55deg) scale(.72); filter:brightness(1.7) blur(1px); } 46% { left:calc(50% - min(24vw,8rem)); opacity:1; transform:translate(-50%,calc(-50% + var(--card-y) - 2.4rem)) rotate(-210deg) scale(1.08); filter:brightness(1.35) blur(0); } 78% { left:calc(50% - min(42vw,14rem)); transform:translate(-50%,calc(-50% + var(--card-y) + .8rem)) rotate(-380deg) scale(1.04); } 100% { left:calc(50% - min(42vw,14rem)); opacity:1; transform:translate(-50%,calc(-50% + var(--card-y))) rotate(calc(var(--card-angle) - 360deg)) scale(1); filter:none; } }
+    @keyframes ritualCardFromRight { 0% { left:50%; opacity:0; transform:translate(-50%,-50%) rotate(0deg) scale(.16); filter:brightness(2.2) blur(3px); } 14% { opacity:1; transform:translate(-50%,calc(-50% - 1rem)) rotate(55deg) scale(.72); filter:brightness(1.7) blur(1px); } 46% { left:calc(50% + min(24vw,8rem)); opacity:1; transform:translate(-50%,calc(-50% + var(--card-y) - 2.4rem)) rotate(210deg) scale(1.08); filter:brightness(1.35) blur(0); } 78% { left:calc(50% + min(42vw,14rem)); transform:translate(-50%,calc(-50% + var(--card-y) + .8rem)) rotate(380deg) scale(1.04); } 100% { left:calc(50% + min(42vw,14rem)); opacity:1; transform:translate(-50%,calc(-50% + var(--card-y))) rotate(calc(var(--card-angle) + 360deg)) scale(1); filter:none; } }
+    @media (prefers-reduced-motion:reduce) { .home-cat-ritual,.home-cat-ritual::before,.home-cat-ritual::after,.home-cat-ritual-content,.home-cat-ritual-cat,.ritual-orbit-ring,.ritual-sigil,.ritual-twinkle,.ritual-card { animation:none !important; transition:none !important; } .ritual-card { opacity:1; position:absolute; transform:translate(-50%,calc(-50% + var(--card-y))) rotate(var(--card-angle)); } .ritual-card-left { left:calc(50% - min(42vw,14rem)); } .ritual-card-right { left:calc(50% + min(42vw,14rem)); } }
     @media (prefers-reduced-motion: reduce) { #home-cat-mascot::before, #home-cat-mascot::after, .home-mystic-cat, .home-mascot-sparkle, .home-mascot-moon, .naming-suggest-btn { animation:none; } }
     @keyframes bubbleGlowPulse {
       0%, 100% { box-shadow: 0 4px 18px rgba(231, 196, 119, 0.45), 0 0 0 0 rgba(244, 167, 195, 0.45); }
@@ -526,6 +579,22 @@
   </div>
 
   <div id="home-cat-ritual" class="home-cat-ritual hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Mèo tiên tri đang mở lối khám phá" tabindex="-1">
+    <div class="ritual-starlight" aria-hidden="true">
+      <span class="ritual-twinkle ritual-twinkle-a">✦</span>
+      <span class="ritual-twinkle ritual-twinkle-b">✧</span>
+      <span class="ritual-twinkle ritual-twinkle-c">✦</span>
+      <span class="ritual-twinkle ritual-twinkle-d">✧</span>
+      <span class="ritual-twinkle ritual-twinkle-e">✦</span>
+      <span class="ritual-twinkle ritual-twinkle-f">✧</span>
+    </div>
+    <div class="ritual-card-swarm" aria-hidden="true">
+      <span class="ritual-card ritual-card-left ritual-card-a"><span class="ritual-card-frame"><span class="ritual-card-mark">I</span><span class="ritual-card-symbol">☾</span><span class="ritual-card-caption">MYSTIC</span></span></span>
+      <span class="ritual-card ritual-card-left ritual-card-b"><span class="ritual-card-frame"><span class="ritual-card-mark">XVII</span><span class="ritual-card-symbol">✦</span><span class="ritual-card-caption">THE STAR</span></span></span>
+      <span class="ritual-card ritual-card-left ritual-card-c"><span class="ritual-card-frame"><span class="ritual-card-mark">III</span><span class="ritual-card-symbol">☼</span><span class="ritual-card-caption">THE SUN</span></span></span>
+      <span class="ritual-card ritual-card-right ritual-card-a"><span class="ritual-card-frame"><span class="ritual-card-mark">II</span><span class="ritual-card-symbol">✧</span><span class="ritual-card-caption">THE MOON</span></span></span>
+      <span class="ritual-card ritual-card-right ritual-card-b"><span class="ritual-card-frame"><span class="ritual-card-mark">X</span><span class="ritual-card-symbol">☽</span><span class="ritual-card-caption">WHEEL</span></span></span>
+      <span class="ritual-card ritual-card-right ritual-card-c"><span class="ritual-card-frame"><span class="ritual-card-mark">XIX</span><span class="ritual-card-symbol">✦</span><span class="ritual-card-caption">STARLIGHT</span></span></span>
+    </div>
     <div class="home-cat-ritual-content">
       <div class="home-cat-ritual-orbit" aria-hidden="true">
         <span class="ritual-sigil ritual-sigil-a">✦</span>
@@ -1151,14 +1220,23 @@
           <div class="relative px-5 pt-6 pb-5 bg-gradient-to-br from-[#2d1e48] via-[#1f1635] to-[#151024] border-b border-white/10 text-center">
             <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_20%,rgba(231,196,119,0.18),transparent_65%)]"></div>
             <div class="relative z-10 flex flex-col items-center">
-              <div class="relative">
-                <div class="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-gold-300/50 via-pink-300/30 to-purple-400/40 blur-sm"></div>
-                <img src="./assets/mystic-cat-mascot.svg" alt="Mystic Cat" class="relative w-16 h-16 rounded-full bg-void border-2 border-gold-300/60 object-contain shadow-lg" />
-                <span class="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-gradient-to-r from-amber-300 to-gold-300 text-void flex items-center justify-center text-[10px] shadow"><i class="fa-solid fa-sparkles"></i></span>
+              <div class="profile-cat-mascot" aria-hidden="true">
+                <span class="profile-cat-sparkle profile-cat-sparkle-a">✦</span>
+                <span class="profile-cat-sparkle profile-cat-sparkle-b">✧</span>
+                <img src="./assets/mystic-cat-mascot.svg" alt="" />
+                <i class="profile-cat-heart fa-solid fa-heart"></i>
               </div>
               <p class="text-[10px] font-bold uppercase tracking-[.24em] text-gold-300/85 mt-3">Thẻ Bản Mệnh · Huyền Học Các</p>
-              <h3 id="profile-hero-name" class="font-display text-xl sm:text-2xl font-bold text-gold-100 mt-0.5">Đăng Nhập Hồ Sơ</h3>
-              <p class="text-xs text-blush-200/75 mt-1 max-w-xs">Lưu tên &amp; ngày sinh để đồng bộ trải nghiệm Tarot, Tử Vi, Tương Thích và Thần Số Học</p>
+              <div class="profile-maker-note">
+                <span class="profile-heart-bubble profile-heart-bubble-a" aria-hidden="true">♥</span>
+                <span class="profile-heart-bubble profile-heart-bubble-b" aria-hidden="true">♥</span>
+                <span class="profile-heart-bubble profile-heart-bubble-c" aria-hidden="true">♥</span>
+                <div class="profile-maker-note-content">
+                  <div class="profile-maker-note-title"><i class="fa-solid fa-sparkles" aria-hidden="true"></i><span>Một lời nhắn từ Mây</span><i class="fa-solid fa-heart text-pink-300" aria-hidden="true"></i></div>
+                  <p class="profile-maker-note-copy">Đây là sản phẩm được phát triển bởi <strong class="text-gold-200">Mây của Nắng</strong>. Mong mọi người yêu thích và ủng hộ nhe!</p>
+                  <a class="profile-contact-link" href="mailto:chu30122002@gmail.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i><span>Contact with me</span><span class="profile-contact-email">chu30122002@gmail.com</span></a>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -6294,9 +6372,6 @@
     function renderProfileView() {
       syncProfileToAllViews();
       const prof = loadProfile();
-      if ($('profile-hero-name')) {
-        $('profile-hero-name').textContent = prof.name ? `Xin chào, ${prof.name}` : 'Đăng Nhập Hồ Sơ';
-      }
       if ($('profile-summary-box')) {
         $('profile-summary-box').innerHTML = prof.name || prof.zodiac
           ? `<div class="flex items-center justify-between gap-2 mb-1.5">
