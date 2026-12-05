@@ -1,0 +1,271 @@
+:root {
+  --mc-bg: #120f24;
+  --mc-bg-raised: #1a1529;
+  --mc-surface: rgba(31, 26, 46, .94);
+  --mc-surface-muted: rgba(21, 18, 32, .86);
+  --mc-gold: #dec07c;
+  --mc-cream: #f2ede4;
+  --mc-muted: #c9bdd8;
+  --mc-border: rgba(222, 192, 124, .2);
+  --mc-radius-card: 1.5rem;
+  --mc-radius-control: .95rem;
+  --mc-shadow-card: 0 16px 40px rgba(8, 6, 16, .38);
+}
+
+body.light-theme {
+  --mc-bg: #fcf8f3;
+  --mc-bg-raised: #f5eef8;
+  --mc-surface: rgba(255, 255, 255, .92);
+  --mc-surface-muted: rgba(248, 243, 253, .9);
+  --mc-gold: #9a6715;
+  --mc-cream: #2a193d;
+  --mc-muted: #4a3362;
+  --mc-border: rgba(154, 108, 42, .2);
+  --mc-shadow-card: 0 12px 34px rgba(82, 52, 115, .08);
+}
+
+.mc-card {
+  min-width: 0;
+  border: 1px solid var(--mc-border);
+  border-radius: var(--mc-radius-card);
+  background: var(--mc-surface);
+  box-shadow: var(--mc-shadow-card);
+}
+
+.mc-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  padding: .7rem 1.1rem;
+  font-size: .8rem;
+  font-weight: 800;
+  line-height: 1.2;
+  transition: transform .18s ease, filter .18s ease, border-color .18s ease, background .18s ease;
+}
+
+.mc-button:active { transform: scale(.98); }
+.mc-button:focus-visible { outline: 2px solid var(--mc-gold); outline-offset: 3px; }
+
+.mc-button-primary {
+  color: #21152f;
+  background: linear-gradient(110deg, #f2d58e, #dec07c 55%, #f3c7d9);
+  box-shadow: 0 8px 24px rgba(231, 196, 119, .2);
+}
+
+.mc-button-secondary {
+  border-color: var(--mc-border);
+  color: var(--mc-cream);
+  background: rgba(255, 255, 255, .035);
+}
+
+.mc-input, .mc-select {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid var(--mc-border);
+  border-radius: var(--mc-radius-control);
+  padding: .65rem .85rem;
+  color: var(--mc-cream);
+  background: var(--mc-bg-raised);
+}
+
+.mc-tabs {
+  display: flex;
+  min-width: 0;
+  gap: .45rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.mc-tabs::-webkit-scrollbar { display: none; }
+
+.mc-tab {
+  flex: 0 0 auto;
+  min-height: 2.5rem;
+  border: 1px solid var(--mc-border);
+  border-radius: 9999px;
+  padding: .55rem .85rem;
+  color: var(--mc-muted);
+  background: var(--mc-surface-muted);
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.mc-tab[aria-selected="true"] {
+  border-color: rgba(222, 192, 124, .6);
+  color: var(--mc-gold);
+  background: rgba(222, 192, 124, .12);
+}
+
+.mc-section-header { display:flex; align-items:flex-end; justify-content:space-between; gap:.75rem; }
+.mc-section-header h2, .mc-section-header h3 { margin:0; color:var(--mc-cream); font-weight:800; }
+.mc-section-header p { margin:.25rem 0 0; color:var(--mc-muted); font-size:.75rem; line-height:1.5; }
+.mc-empty-state, .mc-loading-state { border:1px dashed var(--mc-border); border-radius:var(--mc-radius-card); padding:1.25rem; color:var(--mc-muted); text-align:center; }
+.mc-tool-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
+.mc-tool-grid .home-tool-extra { display:none; }
+.mc-tool-grid.is-expanded .home-tool-extra { display:flex; }
+.mc-vietnamese-copy { font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif; letter-spacing:normal; }
+
+.app-bottom-nav {
+  background: rgba(19, 17, 28, .94);
+  box-shadow: 0 -8px 30px rgba(8, 6, 16, .18);
+}
+
+.mnav-btn { position:relative; }
+.mnav-btn.active > svg, .mnav-btn.active > i {
+  border-color: rgba(222, 192, 124, .5);
+  background: linear-gradient(145deg, rgba(222, 192, 124, .22), rgba(99, 58, 145, .25));
+  box-shadow: 0 0 18px rgba(222, 192, 124, .14), inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+
+@media (min-width: 640px) {
+  .mc-tool-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .mc-tool-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-button { transition:none; }
+}
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/be-vietnam-pro-vietnamese-400-normal.woff2") format("woff2");
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/be-vietnam-pro-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/be-vietnam-pro-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/be-vietnam-pro-vietnamese-500-normal.woff2") format("woff2");
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/be-vietnam-pro-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/be-vietnam-pro-vietnamese-600-normal.woff2") format("woff2");
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/be-vietnam-pro-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+  src: url("./fonts/be-vietnam-pro-vietnamese-700-normal.woff2") format("woff2");
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+  src: url("./fonts/be-vietnam-pro-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/cormorant-garamond-vietnamese-400-normal.woff2") format("woff2");
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("./fonts/cormorant-garamond-vietnamese-700-normal.woff2") format("woff2");
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("./fonts/cormorant-garamond-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/cormorant-garamond-vietnamese-400-italic.woff2") format("woff2");
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2");
+}
+

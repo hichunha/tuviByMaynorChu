@@ -3,7 +3,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['Playfair Display', 'Cormorant Garamond', 'Noto Serif', 'Georgia', 'serif'],
+        display: ['Cormorant Garamond', 'Noto Serif', 'Georgia', 'serif'],
         serif: ['Cormorant Garamond', 'Playfair Display', 'Noto Serif', 'Georgia', 'serif'],
         sans: ['Be Vietnam Pro', 'Nunito', 'Roboto', 'system-ui', 'sans-serif']
       },

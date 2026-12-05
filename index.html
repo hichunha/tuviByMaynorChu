@@ -11,11 +11,14 @@
   <link rel="apple-touch-icon" href="./assets/app-icon-512.png" />
   <title>Mystic Cat — Huyền Học Các</title>
   <link rel="stylesheet" href="./assets/tailwind.generated.css" />
+  <link rel="stylesheet" href="./assets/ui-system.css" />
   <link rel="stylesheet" href="./assets/vendor/fontawesome/css/all.min.css" />
+  <script src="./js/shared-storage.js"></script>
   <script src="./js/kb.js"></script>
   <script src="./js/art.js"></script>
   <script src="./js/oracle.js"></script>
   <script src="./js/numerology.js"></script>
+  <script src="./js/ui.js"></script>
   <style>
     html { scroll-behavior: smooth; width:100%; max-width:100%; }
     body {
@@ -43,6 +46,7 @@
     .home-tile:hover { border-color: #DEC07C; }
     .mnav-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: .55rem .25rem; font-size: 11px; font-weight: 700; color: rgba(201,189,216,.68); transition: color .2s; }
     .mnav-btn.active { color: #DEC07C; }
+    #view-home .home-tools-grid.is-expanded .home-tool-extra { display:flex; }
     .numerology-switch-bubble { bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
     .home-que-fab {
       bottom: calc(4.85rem + env(safe-area-inset-bottom));
@@ -199,9 +203,10 @@
 
     /* ---------- Minimalist Fantasy Header & Stepper ---------- */
     .step-item { display: flex; align-items: center; gap: .35rem; color: rgba(169,155,194,.6); transition: color .2s; font-size: .7rem; white-space: nowrap; }
-    #tarot-stepper { max-width: 100%; min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+    #tarot-stepper { max-width: 100%; min-width: 0; overflow-x: auto; overflow-y: hidden; justify-content: center; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; scroll-padding-inline: .75rem; overscroll-behavior-x: contain; }
     #tarot-stepper::-webkit-scrollbar { display: none; }
     #tarot-stepper .step-item { flex: 0 0 auto; }
+    @media (max-width: 639px) { #tarot-stepper { justify-content: flex-start; } }
     .step-dot { width: 1.35rem; height: 1.35rem; border-radius: 9999px; display: flex; align-items: center; justify-content: center; font-size: .66rem; font-weight: 700; border: 1px solid rgba(201,168,232,.25); background: rgba(23,19,29,.8); transition: all .2s; shrink: 0; }
     .step-item.active { color: #F4EFE6; font-weight: 700; }
     .step-item.active .step-dot { border-color: #D8B56D; background: rgba(216,181,109,.18); color: #D8B56D; }
@@ -212,12 +217,12 @@
     /* ---------- Panels & Controls (Refined) ---------- */
     /* ---------- Expert Mystic Depth & Polish ---------- */
     .glass-panel {
-      background: linear-gradient(165deg, rgba(31, 26, 46, 0.94) 0%, rgba(20, 17, 31, 0.97) 100%);
+      background: linear-gradient(165deg, var(--mc-surface) 0%, rgba(20, 17, 31, 0.97) 100%);
       backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(222, 192, 124, 0.2);
-      box-shadow: 0 16px 40px rgba(8, 6, 16, 0.55), inset 0 1px 0 rgba(242, 237, 228, 0.06);
+      border: 1px solid var(--mc-border);
+      box-shadow: var(--mc-shadow-card), inset 0 1px 0 rgba(242, 237, 228, 0.06);
     }
-    .sub-panel { background: rgba(21, 18, 32, 0.86); border: 1px solid rgba(201, 189, 216, 0.14); border-radius: 1.1rem; box-shadow: inset 0 1px 0 rgba(255,255,255,0.03); }
+    .sub-panel { background: var(--mc-surface-muted); border: 1px solid rgba(201, 189, 216, 0.14); border-radius: var(--mc-radius-control); box-shadow: inset 0 1px 0 rgba(255,255,255,0.03); }
     .home-tile {
       background: linear-gradient(155deg, rgba(38, 32, 56, 0.92) 0%, rgba(23, 19, 36, 0.96) 100%);
       border: 1px solid rgba(222, 192, 124, 0.22);
@@ -244,6 +249,8 @@
     .home-tile-icon[data-tile-icon="tarot"] { --tile-glow:rgba(192,132,255,.34); }
     .home-tile-icon[data-tile-icon="tea"] { --tile-glow:rgba(117,211,171,.3); }
     .home-tile-icon[data-tile-icon="zodiac"] { --tile-glow:rgba(128,157,255,.3); }
+    .home-tile-icon[data-tile-icon="birthchart"] { --tile-glow:rgba(192,132,255,.34); }
+    .home-tile-icon[data-tile-icon="naming"] { --tile-glow:rgba(244,145,192,.3); }
     .home-tile-icon[data-tile-icon="compat"] { --tile-glow:rgba(244,145,192,.3); }
     .home-tile-icon[data-tile-icon="tuvi-chart"] { --tile-glow:rgba(111,185,231,.3); }
     .home-tile:hover .home-tile-icon { transform:translateY(-2px) rotate(-2deg); border-color:rgba(255,232,174,.82); box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 20px rgba(0,0,0,.32),0 0 28px var(--tile-glow); }
@@ -287,6 +294,11 @@
     .deck-back-marseilles { background: linear-gradient(145deg, #4c1d2e 0%, #1e294d 100%); border: 2px solid #fbbf24; box-shadow: inset 0 0 14px rgba(251,191,36,.2); }
     .deck-back-wild { background: linear-gradient(145deg, #272730 0%, #141418 100%); border: 2px solid #d6d3d1; box-shadow: inset 0 0 14px rgba(255,255,255,.1); }
     .deck-back-shadowscapes { background: linear-gradient(145deg, #164e52 0%, #3b195c 100%); border: 2px solid #99f6e4; box-shadow: inset 0 0 14px rgba(153,246,228,.22); }
+    .deck-back-image {
+      background-color:#211734; background-image:url("./assets/card-back.jpg"); background-position:center;
+      background-size:100% 100%; background-repeat:no-repeat; border:2px solid #e8c66f;
+      box-shadow:inset 0 0 0 1px rgba(255,245,206,.22),0 4px 12px rgba(0,0,0,.24);
+    }
     .deck-back-tealeaf { background: radial-gradient(ellipse at 50% 18%,rgba(201,168,232,.18),transparent 42%),linear-gradient(145deg,#493522 0%,#25182f 52%,#10251e 100%); border: 2px solid #e8c66f; box-shadow: inset 0 0 0 3px rgba(242,216,157,.08),inset 0 0 18px rgba(117,211,171,.14),0 0 12px rgba(117,211,171,.12); }
     .tea-ceremony-panel { position:relative; isolation:isolate; overflow:hidden; background:radial-gradient(ellipse at 50% 3%,rgba(117,211,171,.12),transparent 38%),radial-gradient(ellipse at 100% 42%,rgba(192,132,255,.1),transparent 36%),linear-gradient(160deg,rgba(38,34,48,.98),rgba(20,17,31,.98)); border-color:rgba(220,192,124,.3); }
     .tea-ceremony-panel::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(circle at 12% 18%,rgba(255,240,184,.08) 0 1px,transparent 2px),radial-gradient(circle at 84% 25%,rgba(201,168,232,.12) 0 1px,transparent 2px),radial-gradient(circle at 78% 72%,rgba(117,211,171,.1) 0 1px,transparent 2px); }
@@ -409,35 +421,109 @@
     @keyframes teaSwirl { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(12deg) scale(1.06); } 100% { transform: rotate(0deg) scale(1); } }
 
     /* ---------- Tarot setup layout ---------- */
+    #setup-panel {
+      display:grid; gap:1rem; padding:clamp(1rem,3vw,2rem);
+      border-color:rgba(224,195,255,.16);
+      background:
+        radial-gradient(ellipse at 92% 0%,rgba(154,111,214,.12),transparent 36%),
+        linear-gradient(160deg,rgba(31,25,47,.97),rgba(17,14,29,.98));
+      box-shadow:0 24px 70px rgba(5,3,14,.36),inset 0 1px 0 rgba(255,255,255,.045);
+    }
+    #setup-panel > :not([hidden]) ~ :not([hidden]) { margin-top:0; }
     .tarot-setup-hero {
-      display:flex; align-items:center; gap:1rem; padding:1.15rem;
-      border:1px solid rgba(231,196,119,.24); border-radius:1.45rem;
-      background:radial-gradient(ellipse at 92% 10%,rgba(196,181,253,.12),transparent 42%),linear-gradient(135deg,rgba(49,35,74,.72),rgba(22,17,37,.62));
+      position:relative; isolation:isolate; overflow:hidden;
+      display:flex; align-items:center; gap:1rem; padding:1.2rem;
+      border:1px solid rgba(231,196,119,.3); border-radius:1.5rem;
+      background:
+        radial-gradient(circle at 91% 18%,rgba(231,196,119,.15),transparent 15%),
+        radial-gradient(ellipse at 86% 0%,rgba(196,181,253,.2),transparent 48%),
+        linear-gradient(135deg,rgba(58,41,82,.78),rgba(25,19,40,.8));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 30px rgba(8,5,17,.18);
+    }
+    .tarot-setup-hero::after {
+      position:absolute; z-index:-1; right:1.5rem; bottom:-2.8rem; width:8rem; height:8rem;
+      border:1px solid rgba(231,196,119,.15); border-radius:50%; content:"";
+      box-shadow:0 0 0 1rem rgba(231,196,119,.025),0 0 0 2rem rgba(196,181,253,.025);
+      pointer-events:none;
     }
     .tarot-setup-icon {
-      display:grid; place-items:center; width:3.25rem; height:3.25rem; flex:none;
-      border:1px solid rgba(231,196,119,.38); border-radius:1.1rem;
+      display:grid; place-items:center; width:3.5rem; height:3.5rem; flex:none;
+      border:1px solid rgba(231,196,119,.48); border-radius:1.2rem;
       color:#f4d68c; background:linear-gradient(145deg,rgba(231,196,119,.2),rgba(196,181,253,.12));
-      box-shadow:0 8px 24px rgba(0,0,0,.2),inset 0 0 18px rgba(231,196,119,.08);
+      box-shadow:0 8px 24px rgba(0,0,0,.24),inset 0 0 18px rgba(231,196,119,.1),0 0 24px rgba(231,196,119,.08);
     }
     .tarot-setup-step {
-      padding:1rem; border:1px solid rgba(255,255,255,.075); border-radius:1.35rem;
-      background:linear-gradient(145deg,rgba(35,28,51,.55),rgba(18,15,31,.38));
+      padding:1rem; border:1px solid rgba(201,168,232,.12); border-radius:1.35rem;
+      background:linear-gradient(145deg,rgba(44,34,62,.58),rgba(22,18,35,.48));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
     }
     .tarot-setup-step .field-label { margin-bottom:.35rem; }
     .tarot-system-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
-    .tarot-system-grid .mode-btn { min-height:5.25rem; padding:.75rem; }
+    #view-tarot .mode-btn {
+      min-height:5.25rem; border-color:rgba(201,168,232,.15);
+      background:linear-gradient(145deg,rgba(31,25,45,.92),rgba(20,16,31,.92));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+      transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;
+    }
+    #view-tarot .mode-btn:hover { transform:translateY(-2px); border-color:rgba(231,196,119,.5); }
+    #view-tarot .mode-btn.border-gold-300 {
+      border-color:rgba(231,196,119,.82);
+      background:linear-gradient(145deg,rgba(86,61,119,.82),rgba(39,29,55,.94));
+      box-shadow:0 8px 22px rgba(7,4,16,.22),0 0 0 1px rgba(231,196,119,.08),inset 0 1px 0 rgba(255,255,255,.08);
+    }
     .tarot-system-grid .mode-btn:nth-child(3) { grid-column:span 2; }
     .tarot-topic-list { display:flex; flex-wrap:wrap; gap:.55rem; }
+    #view-tarot .topic-card { min-height:2.55rem; border-color:rgba(201,168,232,.18); }
+    #view-tarot .topic-card.on { box-shadow:0 5px 16px rgba(231,196,119,.13),inset 0 1px 0 rgba(255,255,255,.08); }
     .tarot-spread-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
     .tarot-spread-grid .spread-btn { width:100%; min-height:6.25rem; }
+    #view-tarot .spread-btn { border-color:rgba(201,168,232,.15); }
+    #view-tarot .spread-btn.border-gold-300 {
+      background:linear-gradient(155deg,rgba(87,61,118,.8),rgba(33,25,48,.96));
+      box-shadow:0 8px 20px rgba(7,4,16,.2),inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    .tarot-setup-spread-guide {
+      border-color:rgba(231,196,119,.2)!important;
+      background:linear-gradient(145deg,rgba(27,22,40,.88),rgba(18,15,30,.82));
+    }
+    .tarot-setup-options { border-color:rgba(201,168,232,.15)!important; }
+    .tarot-setup-cta {
+      padding:1rem; border:1px solid rgba(231,196,119,.22); border-radius:1.4rem;
+      background:linear-gradient(120deg,rgba(231,196,119,.075),rgba(196,181,253,.07) 55%,rgba(244,145,192,.055));
+    }
+    #view-tarot :is(button,input,textarea,select,summary):focus-visible {
+      outline:2px solid rgba(255,226,151,.9); outline-offset:3px;
+    }
+    #view-tarot > #picking-stage,
+    #view-tarot #spread-board > .glass-panel,
+    #view-tarot > #ai-reading-section {
+      border-radius:1.7rem;
+      border-color:rgba(224,195,255,.18);
+      background:
+        radial-gradient(ellipse at 94% 0%,rgba(154,111,214,.1),transparent 38%),
+        linear-gradient(160deg,rgba(31,25,47,.97),rgba(17,14,29,.98));
+      box-shadow:0 22px 60px rgba(5,3,14,.3),inset 0 1px 0 rgba(255,255,255,.045);
+    }
     body.light-theme .tarot-setup-hero {
       border-color:rgba(137,91,157,.2);
       background:radial-gradient(ellipse at 92% 10%,rgba(196,181,253,.2),transparent 42%),linear-gradient(135deg,rgba(255,255,255,.9),rgba(249,241,250,.92));
     }
+    body.light-theme #setup-panel {
+      border-color:rgba(137,91,157,.18)!important;
+      background:radial-gradient(ellipse at 90% 0%,rgba(196,181,253,.18),transparent 38%),linear-gradient(160deg,rgba(255,255,255,.97),rgba(248,243,252,.98))!important;
+      box-shadow:0 18px 48px rgba(82,52,115,.1),inset 0 1px 0 rgba(255,255,255,.8)!important;
+    }
     body.light-theme .tarot-setup-step {
       border-color:rgba(120,87,139,.14);
       background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(248,241,249,.64));
+    }
+    body.light-theme .tarot-setup-spread-guide {
+      border-color:rgba(154,108,42,.2)!important;
+      background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(248,243,253,.9))!important;
+    }
+    body.light-theme .tarot-setup-cta {
+      border-color:rgba(154,108,42,.22);
+      background:linear-gradient(120deg,rgba(245,222,160,.22),rgba(230,216,250,.35) 55%,rgba(249,220,235,.28));
     }
     @media (min-width:640px) {
       .tarot-setup-hero { padding:1.4rem 1.55rem; }
@@ -447,6 +533,14 @@
       .tarot-spread-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
     }
     @media (min-width:1024px) { .tarot-spread-grid { grid-template-columns:repeat(5,minmax(0,1fr)); } }
+    @media (min-width:768px) {
+      #setup-panel { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.1rem; }
+      #setup-panel > .tarot-setup-hero,
+      #setup-panel > .tarot-setup-systems,
+      #setup-panel > .tarot-setup-spread,
+      #setup-panel > .tarot-setup-options,
+      #setup-panel > .tarot-setup-cta { grid-column:1/-1; }
+    }
 
     /* ---------- Tea deck shuffle ritual ---------- */
     .tea-shuffle-visual { overflow:hidden; }
@@ -718,6 +812,79 @@
     .el-bar { height: 7px; border-radius: 9999px; transition: width .9s ease; }
     .cat-float { animation: catFloat 3.6s ease-in-out infinite; }
     @keyframes catFloat { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(1.5deg); } }
+    .mini-cat-dance-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.5rem;
+      background: radial-gradient(circle at 50% 48%, rgba(111,74,158,.62), transparent 32%), rgba(10,7,20,.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .28s ease;
+    }
+    .mini-cat-dance-overlay.is-active { opacity: 1; pointer-events: auto; }
+    .mini-cat-dance-stage {
+      position: relative;
+      width: min(13rem, 52vw);
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,238,174,.18), rgba(192,132,252,.12) 48%, transparent 70%);
+      filter: drop-shadow(0 18px 28px rgba(0,0,0,.55));
+    }
+    .mini-cat-dance-stage::before,
+    .mini-cat-dance-stage::after {
+      content: "";
+      position: absolute;
+      inset: 8%;
+      border: 1px solid rgba(255,238,174,.55);
+      border-radius: 50%;
+      animation: miniCatOrbit 2.4s linear infinite;
+    }
+    .mini-cat-dance-stage::after { inset: 18%; border-style: dashed; animation-direction: reverse; animation-duration: 1.8s; }
+    .mini-cat-dancer {
+      position: relative;
+      z-index: 1;
+      width: 78%;
+      height: 78%;
+      object-fit: contain;
+      transform-origin: 50% 86%;
+      animation: miniCatDance .75s ease-in-out infinite;
+    }
+    .mini-cat-dance-spark {
+      position: absolute;
+      color: #fff0b8;
+      font-size: 1.25rem;
+      text-shadow: 0 0 12px rgba(255,240,184,.9);
+      animation: miniCatSpark 1.1s ease-in-out infinite;
+    }
+    .mini-cat-dance-spark.one { top: 12%; left: 8%; }
+    .mini-cat-dance-spark.two { right: 7%; bottom: 18%; animation-delay: -.55s; }
+    .mini-cat-dance-text { min-height: 2.2rem; text-align: center; }
+    .mini-cat-dance-count { display: inline-flex; width: 3.25rem; height: 3.25rem; align-items: center; justify-content: center; border: 1px solid rgba(231,196,119,.5); border-radius: 50%; background: rgba(18,15,36,.82); color: #f2d58e; font-size: 1.15rem; font-weight: 900; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+    @keyframes miniCatDance {
+      0%,100% { transform: translateY(0) rotate(-5deg) scaleX(1); }
+      25% { transform: translateY(-12px) rotate(7deg) scaleX(.96); }
+      50% { transform: translateY(2px) rotate(-3deg) scaleX(1.04); }
+      75% { transform: translateY(-9px) rotate(-8deg) scaleX(.97); }
+    }
+    @keyframes miniCatOrbit { to { transform: rotate(360deg); } }
+    @keyframes miniCatSpark { 0%,100% { opacity:.45; transform:scale(.75) rotate(0deg); } 50% { opacity:1; transform:scale(1.2) rotate(18deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .mini-cat-dancer { animation: miniCatDance .75s ease-in-out 1; }
+      .mini-cat-dance-stage::before,
+      .mini-cat-dance-stage::after,
+      .mini-cat-dance-spark { animation: none; }
+    }
     #home-cat-mascot { position:relative; width:12.5rem; height:12.5rem; margin-inline:auto; display:flex; align-items:center; justify-content:center; isolation:isolate; cursor:pointer; -webkit-tap-highlight-color:transparent; }
     #home-cat-mascot::before, #home-cat-mascot::after { content:""; position:absolute; border-radius:50%; pointer-events:none; }
     #home-cat-mascot::before { inset:.2rem; border:1px solid rgba(242,217,151,.48); background:radial-gradient(circle,rgba(184,132,236,.18),rgba(112,72,155,.08) 52%,transparent 72%); box-shadow:0 0 30px rgba(132,94,190,.32),0 0 58px rgba(192,132,252,.13),inset 0 0 30px rgba(242,217,151,.1); animation:homeAuraPulse 4.8s ease-in-out infinite; }
@@ -1310,6 +1477,31 @@
       border-color: #d97706 !important;
       box-shadow: 0 4px 14px rgba(180, 120, 32, 0.18) !important;
     }
+    body.light-theme #view-tarot .mode-btn {
+      background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(246,239,252,.96))!important;
+      border-color:rgba(132,103,158,.2)!important;
+      box-shadow:0 4px 14px rgba(82,52,115,.055),inset 0 1px 0 rgba(255,255,255,.9)!important;
+    }
+    body.light-theme #view-tarot .mode-btn.border-gold-300 {
+      background:linear-gradient(145deg,#fff8df,#f5eafa)!important;
+      border-color:rgba(180,120,32,.65)!important;
+      box-shadow:0 8px 20px rgba(180,120,32,.12),inset 0 1px 0 rgba(255,255,255,.9)!important;
+    }
+    body.light-theme #view-tarot .spread-btn.border-gold-300 {
+      background:linear-gradient(155deg,#fff8df,#f2e8fb)!important;
+      box-shadow:0 7px 17px rgba(82,52,115,.1)!important;
+    }
+    body.light-theme #view-tarot .tarot-setup-spread-guide {
+      border-color:rgba(154,108,42,.2)!important;
+      background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(248,243,253,.9))!important;
+    }
+    body.light-theme #view-tarot > #picking-stage,
+    body.light-theme #view-tarot #spread-board > .glass-panel,
+    body.light-theme #view-tarot > #ai-reading-section {
+      border-color:rgba(137,91,157,.18)!important;
+      background:radial-gradient(ellipse at 94% 0%,rgba(196,181,253,.16),transparent 38%),linear-gradient(160deg,rgba(255,255,255,.97),rgba(248,243,252,.98))!important;
+      box-shadow:0 18px 48px rgba(82,52,115,.1),inset 0 1px 0 rgba(255,255,255,.8)!important;
+    }
     body.light-theme .cute-gradient-text {
       background: linear-gradient(120deg, #9a6715 0%, #be185d 50%, #6d28d9 100%) !important;
       -webkit-background-clip: text !important;
@@ -1528,7 +1720,7 @@
     #subscreen-title { font-size:clamp(.875rem,1.25vw,1.125rem); }
     .profile-card-layout { min-width:0; }
     .profile-card-hero,.profile-card-form { min-width:0; }
-    #home-greeting { font-family:Roboto,system-ui,sans-serif; letter-spacing:normal; }
+    #home-greeting { font-family:"Be Vietnam Pro",Roboto,system-ui,sans-serif; letter-spacing:normal; }
     #explore-test-menu > button {
       display:grid;
       grid-template-columns:3rem minmax(0,1fr) .75rem;
@@ -1617,8 +1809,15 @@
       .mnav-btn > span { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
       .tarot-setup-hero { align-items:flex-start; }
       .tarot-setup-hero > :last-child { max-width:42%; }
-      .tarot-system-grid { grid-template-columns:minmax(0,1fr); }
+      .tarot-system-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.45rem; }
       .tarot-system-grid .mode-btn:nth-child(3) { grid-column:auto; }
+      .tarot-system-grid .mode-btn {
+        min-height:6rem; padding:.65rem .35rem; flex-direction:column; justify-content:center;
+        gap:.4rem; text-align:center;
+      }
+      .tarot-system-grid .mode-btn > div:first-child { width:2.5rem; height:2.5rem; }
+      .tarot-system-grid .mode-btn > div:last-child { width:100%; }
+      .tarot-system-grid .mode-btn p { display:none; }
       .tarot-spread-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
       .tarot-fan-row, .daily-fan-row { padding-left:.25rem; padding-right:.25rem; }
       .pool-tile { width:72px; height:116px; }
@@ -1661,7 +1860,7 @@
         <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-[0.18em] text-gold-200 mt-3 drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">WELCOME</h1>
       </div>
       <div class="relative z-10 text-center pb-7 px-6 space-y-2.5">
-        <p class="font-display text-lg sm:text-xl font-bold text-gold-200 leading-snug drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">Chào mừng bạn đến với thế giới Tarot huyền bí</p>
+        <p class="mc-vietnamese-copy text-lg sm:text-xl font-bold text-gold-200 leading-snug drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">Chào mừng bạn đến với thế giới Tarot huyền bí</p>
         <p class="text-xs sm:text-sm text-purple-100/95 leading-relaxed drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">Khám phá những thông điệp ẩn giấu qua từng lá bài</p>
         <p class="font-serif italic text-base text-pink-200 drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">Chúc bạn có những trải nghiệm thật thú vị!</p>
         <div class="welcome-note mx-auto max-w-sm rounded-2xl border border-gold-300/35 px-4 py-3 shadow-[0_8px_28px_rgba(15,8,30,.4)] backdrop-blur-sm">
@@ -1803,7 +2002,7 @@
 
       <!-- A. TRANG CHỦ -->
       <section id="view-home" class="app-view space-y-5 fade-up">
-        <div class="glass-panel home-hero-panel rounded-3xl p-5 text-center space-y-3 border border-gold-300/25 relative">
+        <div class="glass-panel mc-card home-hero-panel rounded-3xl p-5 text-center space-y-3 border border-gold-300/25 relative">
           <div id="home-cat-bubble" class="hidden relative mx-auto max-w-[280px] rounded-2xl bg-gradient-to-br from-[#301e4d]/95 via-[#23163b]/95 to-[#181029]/95 border border-gold-300/60 px-4 py-2.5 text-xs sm:text-[13px] font-semibold text-gold-100 shadow-[0_10px_28px_rgba(0,0,0,0.5)]">
             <span id="home-cat-bubble-text"></span>
             <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rotate-45 bg-[#201436] border-r border-b border-gold-300/60"></span>
@@ -1822,9 +2021,16 @@
             </div>
             <p id="home-greeting-sub" class="text-xs sm:text-sm text-blush-200/90 greeting-fade-in">Hôm nay là một ngày đầy những điều kỳ diệu.</p>
           </div>
+          <div class="pt-2">
+            <button type="button" onclick="switchView('tarot')" class="mc-button mc-button-primary w-full sm:w-auto">
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <span>Rút bài Tarot ngay</span>
+              <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i>
+            </button>
+          </div>
         </div>
 
-        <section id="home-daily-journey" class="home-daily-journey space-y-3 rounded-3xl p-4 sm:p-5" aria-labelledby="home-daily-title">
+        <section id="home-daily-journey" class="mc-card home-daily-journey space-y-3 rounded-3xl p-4 sm:p-5" aria-labelledby="home-daily-title">
           <div class="flex items-start gap-3">
             <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-gold-300/25 bg-gold-300/10 text-lg text-gold-300">
               <i class="fa-solid fa-feather-pointed" aria-hidden="true"></i>
@@ -1851,43 +2057,55 @@
           <div id="home-daily-rewards" class="rounded-2xl border border-white/[0.07] bg-black/10 px-3.5 py-3"></div>
         </section>
 
-        <div class="flex items-end justify-between gap-3">
+        <div class="mc-section-header">
           <div>
             <h3 class="font-display text-base font-bold text-gold-200">Khám phá thêm</h3>
-            <p class="text-[11px] text-blush-200/65">Chọn một chủ đề bạn đang quan tâm.</p>
+            <p>Chọn tiện ích phù hợp với điều bạn đang quan tâm.</p>
           </div>
         </div>
 
         <!-- Explore tools -->
-        <div class="grid grid-cols-3 gap-2.5" aria-label="Khám phá các tiện ích">
+        <div id="home-tool-list" class="mc-tool-grid home-tools-grid" aria-label="Khám phá các tiện ích">
           <button type="button" onclick="switchView('daily')" class="home-tile">
             <div data-tile-icon="daily" class="home-tile-icon" aria-hidden="true"></div>
-            <span class="font-display text-xs font-bold text-gold-200 leading-tight">Tarot<br>Hằng Ngày</span>
+            <span class="mc-vietnamese-copy text-xs font-bold text-gold-200 leading-tight">Tarot<br>Hằng Ngày</span>
           </button>
           <button type="button" onclick="switchView('tarot')" class="home-tile">
             <div data-tile-icon="tarot" class="home-tile-icon" aria-hidden="true"></div>
-            <span class="font-display text-xs font-bold text-gold-200 leading-tight">Xem<br>Tarot</span>
+            <span class="mc-vietnamese-copy text-xs font-bold text-gold-200 leading-tight">Xem<br>Tarot</span>
           </button>
           <button type="button" onclick="switchView('tea')" class="home-tile">
             <div data-tile-icon="tea" class="home-tile-icon" aria-hidden="true"></div>
-            <span class="font-display text-xs font-bold text-gold-200 leading-tight">Bài Trà<br>Đạo</span>
+            <span class="mc-vietnamese-copy text-xs font-bold text-gold-200 leading-tight">Bài Trà<br>Đạo</span>
           </button>
           <button type="button" onclick="switchView('zodiac')" class="home-tile">
             <div data-tile-icon="zodiac" class="home-tile-icon" aria-hidden="true"></div>
-            <span class="font-display text-xs font-bold text-gold-200 leading-tight">Tử Vi &amp;<br>Hoàng Đạo</span>
+            <span class="mc-vietnamese-copy text-xs font-bold text-gold-200 leading-tight">Tử Vi &amp;<br>Hoàng Đạo</span>
           </button>
-          <button type="button" onclick="switchView('compat')" class="home-tile">
+          <button type="button" onclick="switchView('birthchart')" class="home-tile">
+            <div data-tile-icon="birthchart" class="home-tile-icon" aria-hidden="true"></div>
+            <span class="mc-vietnamese-copy text-xs font-bold text-gold-200 leading-tight">Thần số<br>học</span>
+          </button>
+          <button type="button" onclick="switchView('naming')" class="home-tile">
+            <div data-tile-icon="naming" class="home-tile-icon" aria-hidden="true"></div>
+            <span class="mc-vietnamese-copy text-xs font-bold text-gold-200 leading-tight">Đặt tên<br>theo số học</span>
+          </button>
+          <button type="button" onclick="switchView('compat')" class="home-tile home-tool-extra">
             <div data-tile-icon="compat" class="home-tile-icon" aria-hidden="true"></div>
-            <span class="font-display text-xs font-bold text-gold-200 leading-tight">Độ Tương<br>Thích</span>
+            <span class="mc-vietnamese-copy text-xs font-bold text-gold-200 leading-tight">Độ Tương<br>Thích</span>
           </button>
-          <button type="button" onclick="switchView('tuvi-chart')" class="home-tile">
+          <button type="button" onclick="switchView('tuvi-chart')" class="home-tile home-tool-extra">
             <div data-tile-icon="tuvi-chart" class="home-tile-icon" aria-hidden="true"></div>
-            <span class="font-display text-xs font-bold text-gold-200 leading-tight">Lá Số<br>Tử Vi</span>
+            <span class="mc-vietnamese-copy text-xs font-bold text-gold-200 leading-tight">Lá Số<br>Tử Vi</span>
           </button>
         </div>
+        <button type="button" id="home-tools-toggle" onclick="window.MYSTIC_UI.toggleHomeTools()" class="mc-button mc-button-secondary min-h-10 w-full" aria-expanded="false" aria-controls="home-tool-list">
+          <span>Xem thêm 2 tiện ích</span>
+          <i class="fa-solid fa-chevron-down text-[10px]" aria-hidden="true"></i>
+        </button>
 
         <!-- Recent Activity -->
-        <div class="glass-panel rounded-2xl p-4 space-y-2.5">
+        <div class="glass-panel mc-card rounded-2xl p-4 space-y-2.5">
           <div>
             <span class="text-xs font-bold text-gold-300">Hoạt động gần đây</span>
           </div>
@@ -1967,7 +2185,7 @@
         </div>
 
         <!-- Part B: System Selection -->
-        <div class="tarot-setup-step space-y-2.5">
+        <div class="tarot-setup-step tarot-setup-systems space-y-2.5">
           <div class="field-label"><span class="section-num">1</span>Chọn hệ thống</div>
           <div class="tarot-system-grid">
             <button type="button" onclick="setSystemMode('tarot')" id="mode-tarot" class="mode-btn p-3.5 rounded-2xl border text-left transition flex items-center gap-3">
@@ -1986,7 +2204,7 @@
         </div>
 
         <!-- Part C: Topic Selection -->
-        <div class="tarot-setup-step space-y-2.5">
+        <div class="tarot-setup-step tarot-setup-topics space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <div class="field-label"><span class="section-num">2</span>Chọn chủ đề</div>
             <span class="text-[11px] text-blush-200/65">Chọn điều bạn muốn khám phá</span>
@@ -1995,7 +2213,7 @@
         </div>
 
         <!-- Part D: Question -->
-        <div class="tarot-setup-step space-y-2.5">
+        <div class="tarot-setup-step tarot-setup-question space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <div class="field-label"><span class="section-num">3</span>Câu hỏi của bạn</div>
             <button type="button" onclick="toggleSampleQuestions()" class="text-xs text-blush-200/80 hover:text-gold-300 font-semibold transition flex items-center gap-1.5">
@@ -2007,20 +2225,20 @@
         </div>
 
         <!-- Part E: Spread -->
-        <div class="tarot-setup-step space-y-2.5">
+        <div class="tarot-setup-step tarot-setup-spread space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="field-label"><span class="section-num">4</span>Kiểu trải bài</div>
             <span id="selected-spread-badge" class="px-2.5 py-0.5 rounded-full bg-gold-300/15 border border-gold-300/35 text-xs text-gold-300 font-bold"></span>
           </div>
           <div id="spread-grid" class="tarot-spread-grid pt-1" aria-label="Các kiểu trải bài"></div>
-          <div class="rounded-2xl bg-void/70 border border-gold-300/25 p-4 text-xs sm:text-sm text-gold-200/90 space-y-3.5">
+          <div class="tarot-setup-spread-guide rounded-2xl bg-void/70 border border-gold-300/25 p-4 text-xs sm:text-sm text-gold-200/90 space-y-3.5">
             <div class="flex items-start gap-2.5"><i class="fa-solid fa-compass text-gold-300 mt-1 shrink-0"></i><div id="spread-desc-text" class="leading-relaxed"></div></div>
             <div id="spread-visual-guide" class="pt-3 border-t border-white/10"></div>
           </div>
         </div>
 
         <!-- Part F: Single Collapsed Advanced Options (Deck + Birthdate) -->
-        <details class="sub-panel rounded-2xl p-3.5 border border-white/10">
+        <details class="tarot-setup-options sub-panel rounded-2xl p-3.5 border border-white/10">
           <summary class="cursor-pointer list-none select-none flex items-center justify-between gap-3 text-xs sm:text-sm font-semibold text-blush-200/90 hover:text-gold-200 transition">
             <span><i class="fa-solid fa-sliders mr-2 text-gold-300"></i>Tùy chọn bộ bài &amp; ngày sinh</span>
             <span id="deck-options-label" class="text-[11px] text-purple-200/65">Mặc định · Mở rộng</span>
@@ -2054,7 +2272,7 @@
         </details>
 
         <!-- CTA -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-white/10">
+        <div class="tarot-setup-cta flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <p id="setup-summary" class="text-xs sm:text-sm font-semibold text-gold-200/90"></p>
           <button type="button" onclick="startShuffleRitual()" class="w-full sm:w-auto px-7 py-3 rounded-full bg-gold-300 hover:brightness-105 text-void font-display font-bold text-sm transition flex items-center justify-center gap-2">
             <i class="fa-solid fa-sparkles"></i><span>Xào bài &amp; Khai mở</span>
@@ -2717,19 +2935,23 @@
       </button>
     </div>
 
-    <!-- 4-Tab Mobile Bottom Navigation -->
+    <!-- Primary navigation -->
     <nav class="app-bottom-nav fixed z-40 bg-void/95 backdrop-blur-md border-t border-gold-300/20 flex items-center px-2 pb-[env(safe-area-inset-bottom)]" aria-label="Điều hướng chính">
-      <button type="button" onclick="switchView('home')" data-view="home" class="mnav-btn active">
+      <button type="button" onclick="switchView('home')" data-view="home" class="mnav-btn active" aria-current="page">
         <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" stroke-linejoin="round"/></svg>
         <span>Trang chủ</span>
       </button>
-      <button type="button" onclick="switchView('birthchart')" data-view="numerology" class="mnav-btn">
-        <i class="fa-solid fa-compass-drafting text-lg leading-5"></i>
-        <span>Thần số học</span>
-      </button>
       <button type="button" onclick="switchView('explore')" data-view="explore" class="mnav-btn">
-        <i class="fa-solid fa-heart-pulse text-lg leading-5"></i>
-        <span>Phát hiện</span>
+        <i class="fa-solid fa-compass text-lg leading-5" aria-hidden="true"></i>
+        <span>Khám phá</span>
+      </button>
+      <button type="button" onclick="openLibraryModal()" data-view="library" class="mnav-btn">
+        <i class="fa-solid fa-book-open text-lg leading-5" aria-hidden="true"></i>
+        <span>Thư viện</span>
+      </button>
+      <button type="button" onclick="switchView('history')" data-view="history" class="mnav-btn">
+        <i class="fa-solid fa-clock-rotate-left text-lg leading-5" aria-hidden="true"></i>
+        <span>Nhật ký</span>
       </button>
       <button type="button" onclick="switchView('profile')" data-view="profile" class="mnav-btn">
         <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6" stroke-linecap="round"/></svg>
@@ -2836,8 +3058,18 @@
     const nd = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
     function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
     const pickBy = (arr, seed) => arr[seed % arr.length];
+    function getNavigationView(view) {
+      return ['home', 'explore', 'history', 'profile'].includes(view) ? view : 'explore';
+    }
+    function syncBottomNavigation(view = activeView) {
+      window.MYSTIC_UI.setActiveNavigation(getNavigationView(view));
+    }
     function showModal(id) { const m = $(id); m.classList.remove('hidden'); m.classList.add('flex'); }
-    function hideModal(id) { const m = $(id); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function hideModal(id) {
+      const m = $(id);
+      m.classList.add('hidden'); m.classList.remove('flex');
+      if (id === 'library-modal') syncBottomNavigation();
+    }
     function showToast(message, type = 'info') {
       const container = $('toast-container');
       const toast = document.createElement('div');
@@ -2855,7 +3087,15 @@
         el.querySelector('.step-dot').innerHTML = i < n ? '<i class="fa-solid fa-check"></i>' : i;
       }
       const activeStep = $('step-ind-' + n);
-      if (activeStep) requestAnimationFrame(() => activeStep.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }));
+      const stepper = $('tarot-stepper');
+      if (activeStep && stepper) requestAnimationFrame(() => {
+        if (stepper.clientWidth === 0 || stepper.scrollWidth <= stepper.clientWidth) return;
+        const stepRect = activeStep.getBoundingClientRect();
+        const stepperRect = stepper.getBoundingClientRect();
+        const maxScroll = stepper.scrollWidth - stepper.clientWidth;
+        const target = stepper.scrollLeft + stepRect.left - stepperRect.left - (stepper.clientWidth - stepRect.width) / 2;
+        stepper.scrollTo({ left: Math.max(0, Math.min(maxScroll, target)), behavior: 'smooth' });
+      });
     }
 
     // =========================================================================
@@ -3246,11 +3486,13 @@
       { key: 'Quyết định & Lựa chọn', label: 'Quyết định', icon: 'fa-code-branch', samples: ['Giữa hai hướng đi hiện tại, lựa chọn nào phù hợp với bản mệnh và tương lai của tôi hơn?', 'Tôi có nên đồng ý với đề nghị này không?', 'Nếu tôi chọn đi tiếp, điều gì sẽ xảy ra?'] }
     ];
     const DECKS = [
-      { key: 'rws', name: 'Rider-Waite Smith', sub: 'Cổ điển, biểu tượng dễ hiểu', icon: 'fa-sun', color: 'text-gold-200' },
-      { key: 'marseilles', name: 'Tarot of Marseilles', sub: 'Hoàng gia Pháp cổ, hình học', icon: 'fa-crown', color: 'text-pink-200' },
-      { key: 'wild', name: 'The Wild Unknown', sub: 'Thiên nhiên, tối giản tinh tế', icon: 'fa-feather-pointed', color: 'text-stone-200' },
-      { key: 'shadowscapes', name: 'Shadowscapes', sub: 'Huyền ảo, màu nước dịu dàng', icon: 'fa-dove', color: 'text-teal-200' }
+      { key: 'rws', name: 'Rider-Waite Smith', sub: 'Cổ điển, biểu tượng dễ hiểu', color: 'text-gold-200' },
+      { key: 'marseilles', name: 'Tarot of Marseilles', sub: 'Hoàng gia Pháp cổ, hình học', color: 'text-pink-200' },
+      { key: 'wild', name: 'The Wild Unknown', sub: 'Thiên nhiên, tối giản tinh tế', color: 'text-stone-200' },
+      { key: 'shadowscapes', name: 'Shadowscapes', sub: 'Huyền ảo, màu nước dịu dàng', color: 'text-teal-200' }
     ];
+    const CARD_BACK_IMAGE_URL = './assets/card-back.jpg';
+    let tarotCardBackWarmup = null;
 
     // =========================================================================
     // 4. STATE
@@ -3281,10 +3523,34 @@
       const topic = TOPICS.find(t => t.key === state.topic);
       $('user-question').value = topic.samples[i] || topic.samples[0];
     }
+    function warmTarotCardBackImage() {
+      if (!tarotCardBackWarmup) {
+        const image = new Image();
+        image.decoding = 'async';
+        if ('fetchPriority' in image) image.fetchPriority = 'low';
+        tarotCardBackWarmup = new Promise((resolve, reject) => {
+          image.onload = () => {
+            if (typeof image.decode !== 'function') {
+              resolve(true);
+              return;
+            }
+            image.decode().then(() => resolve(true), reject);
+          };
+          image.onerror = () => reject(new Error(CARD_BACK_IMAGE_URL));
+          image.src = CARD_BACK_IMAGE_URL;
+        }).catch(error => {
+          console.error('Không thể tải ảnh mặt sau Tarot:', error);
+          showToast('Không tải được ảnh mặt sau Tarot; sẽ dùng nền dự phòng.', 'error');
+          tarotCardBackWarmup = null;
+          return false;
+        });
+      }
+      return tarotCardBackWarmup;
+    }
     function renderDeckGrid() {
       $('deck-grid').innerHTML = DECKS.map(d => `
         <button type="button" onclick="setDeckStyle('${d.key}')" id="deck-${d.key}" class="deck-btn p-3.5 rounded-2xl border text-left transition flex items-center gap-3 ${d.key === state.deckStyle ? 'border-pink-300 bg-mystic shadow-[0_4px_16px_rgba(244,114,182,0.18)]' : 'border-white/10 bg-void/55 hover:border-pink-300/40'}">
-          <div class="w-8 h-12 rounded-lg deck-back-${d.key} shrink-0 flex items-center justify-center"><i class="fa-solid ${d.icon} ${d.color} text-xs"></i></div>
+          <div class="w-8 h-12 rounded-lg deck-back-image shrink-0"></div>
           <div class="min-w-0"><div class="text-xs font-bold ${d.color} truncate">${d.name}</div><p class="text-[11px] text-purple-200/70 mt-0.5 leading-snug">${d.sub}</p></div>
         </button>`).join('');
     }
@@ -3476,12 +3742,11 @@
     }
     function getQuestion() { return $('user-question').value.trim(); }
     function renderDeckShuffleHTML(backCls, phase) {
-      const catArt = window.MYSTIC_ART && MYSTIC_ART.getCatCardBackSVG ? MYSTIC_ART.getCatCardBackSVG(false) : '<img src="./assets/mystic-cat-mascot.svg" alt="Mystic Cat" class="w-14 h-14 object-contain" />';
       if (phase === 'dealing') {
         return `
           <div class="relative w-28 h-44">
             <div class="absolute -inset-6 rounded-full bg-gold-300/25 blur-2xl"></div>
-            <div class="absolute inset-0 rounded-2xl ${backCls} deck-thick opacity-90 p-1 overflow-hidden">${catArt}</div>
+            <div class="absolute inset-0 rounded-2xl ${backCls} deck-thick opacity-90 p-1 overflow-hidden"></div>
             <div class="absolute inset-0 rounded-2xl ${backCls} dl-1" style="--reduced-deal-x:-24px;--reduced-deal-y:-10px"></div>
             <div class="absolute inset-0 rounded-2xl ${backCls} dl-2" style="--reduced-deal-x:24px;--reduced-deal-y:-10px"></div>
             <div class="absolute inset-0 rounded-2xl ${backCls} dl-3" style="--reduced-deal-x:-20px;--reduced-deal-y:12px"></div>
@@ -3493,7 +3758,7 @@
         return `
           <div class="relative w-28 h-44">
             <div class="absolute -inset-5 rounded-3xl bg-gold-300/20 blur-xl animate-pulse"></div>
-            <div class="absolute inset-0 rounded-2xl ${backCls} deck-thick p-1 overflow-hidden">${catArt}</div>
+            <div class="absolute inset-0 rounded-2xl ${backCls} deck-thick p-1 overflow-hidden"></div>
           </div>`;
       }
       return `
@@ -3504,14 +3769,12 @@
           <div class="absolute inset-0 rounded-2xl ${backCls} rf-flick-l"></div>
           <div class="absolute inset-0 rounded-2xl ${backCls} rf-flick-r"></div>
           <div class="absolute inset-0 rounded-2xl ${backCls} rf-flick-l2"></div>
-          <div class="absolute inset-0 rounded-2xl ${backCls} rf-flick-r2 p-1 overflow-hidden shadow-2xl">${catArt}</div>
+          <div class="absolute inset-0 rounded-2xl ${backCls} rf-flick-r2 p-1 overflow-hidden shadow-2xl"></div>
         </div>`;
     }
     function renderFullDeckFanHTML(total, backCls, iconCls, clickHandlerName, idPrefix) {
       const isTea = backCls.includes('tealeaf');
-      const cardBackArt = !isTea && window.MYSTIC_ART && MYSTIC_ART.getCatCardBackSVG
-        ? MYSTIC_ART.getCatCardBackSVG(false)
-        : `<i class="fa-solid ${iconCls} text-lg"></i>`;
+      const cardBackArt = isTea ? `<i class="fa-solid ${iconCls} text-lg"></i>` : '';
       const dragEnabled = supportsCardDrag();
       return Array.from({ length: total }, (_, i) => {
         const delay = Math.min(i * 11, 560);
@@ -3627,7 +3890,7 @@
         renderFaceDownPool(); renderSlots();
       }, 2280));
     }
-    function getDeckBackClass() { return state.systemMode === 'tealeaf' ? 'deck-back-tealeaf' : `deck-back-${state.deckStyle}`; }
+    function getDeckBackClass() { return state.systemMode === 'tealeaf' ? 'deck-back-tealeaf' : 'deck-back-image'; }
     function renderFaceDownPool() {
       const back = getDeckBackClass();
       const icon = state.systemMode === 'tealeaf' ? 'fa-mug-hot text-amber-300/80' : 'fa-cat text-gold-200/80';
@@ -3725,8 +3988,7 @@
                   </div>
                   <span class="font-display text-[11px] text-gold-200 font-bold">Chạm để lật</span>
                 </div>` : `
-                <div class="w-full h-full relative rounded-xl overflow-hidden bg-black/20">
-                  ${window.MYSTIC_ART && MYSTIC_ART.getCatCardBackSVG ? MYSTIC_ART.getCatCardBackSVG(false) : ''}
+                <div class="w-full h-full relative rounded-xl overflow-hidden bg-transparent">
                   <span class="absolute bottom-2 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-void/85 border border-gold-300/45 font-display text-[10px] text-gold-200 font-bold whitespace-nowrap">Chạm để lật</span>
                 </div>`}
               </div>
@@ -4126,11 +4388,11 @@
     }
 
     function detectIntent(q) {
-      const s = ' ' + q.toLowerCase() + ' ';
-      if (/(khi nào|bao giờ|lúc nào|mấy tháng|bao lâu|thời điểm nào)/.test(s)) return 'timing';
-      if (/(có nên|liệu|được không|có thể|nên hay không|phải không|có .{0,25} không)/.test(s)) return 'yesno';
-      if (/(anh ấy|cô ấy|người ấy|đối phương|crush|người yêu|người đó|họ nghĩ|nghĩ gì về tôi|nghĩ gì về mình)/.test(s)) return 'other';
-      if (/(chọn|giữa|hay là|phương án|hướng đi|a hay b)/.test(s)) return 'choice';
+      const s = ' ' + nd(q) + ' ';
+      if (/(khi nao|bao gio|luc nao|may thang|bao lau|thoi diem nao)/.test(s)) return 'timing';
+      if (/(anh ay|co ay|nguoi ay|doi phuong|crush|nguoi yeu|nguoi do|ho nghi|nghi gi ve toi|nghi gi ve minh)/.test(s)) return 'other';
+      if (/(chon|giua|hay la|phuong an|huong di|a hay b)/.test(s)) return 'choice';
+      if (/(co nen|lieu|duoc khong|co the|nen hay khong|phai khong|co .{0,25} khong)/.test(s)) return 'yesno';
       return 'general';
     }
     function timeOf(item) {
@@ -4174,7 +4436,7 @@
       const intent = detectIntent(question);
       const trace = [];
 
-      const intentLabel = { timing: 'hỏi thời điểm', yesno: 'hỏi Có/Không', other: 'hỏi tâm ý người khác', choice: 'so sánh lựa chọn', general: 'luận tổng quát' }[intent];
+      const intentLabel = { timing: 'hỏi thời điểm', yesno: 'hỏi Có/Không', other: 'hỏi về người khác', choice: 'so sánh lựa chọn', general: 'luận tổng quát' }[intent];
       trace.push({ title: 'Đọc câu hỏi & nhận diện ngữ cảnh', result: `Chủ đề: ${topic}. Dạng câu hỏi: ${intentLabel}. Trải bài ${total} lá${state.systemMode === 'hybrid' ? ` + ${state.selectedTeaCards.length} lá Bài Trà` : ''}.` });
 
       const interps = items.map(it => interpretCard(it, topic, question, items));
@@ -4190,48 +4452,48 @@
       const majors = tarotItems.filter(i => i.card.category === 'major');
       const minors = tarotItems.filter(i => i.card.category !== 'major');
       const reversed = items.filter(i => i.isReversed);
-      const overview = [], patterns = [];
+      const signals = [], patterns = [];
 
       // Storyline synthesis
       if (total >= 2) {
         const chain = items.map((it, i) => `**${it.card.vi}${it.isReversed ? ' (ngược)' : ''}** (*${interps[i].core}*)`).join(' → ');
-        overview.push(`**Mạch truyện xuyên suốt:** Trải bài mở ra một hành trình chuyển biến rõ nét: ${chain}. Từ **${items[0].card.vi}** đến **${items[total - 1].card.vi}**, mọi thứ đang dần dịch chuyển theo từng bước bạn chọn.`);
+        signals.push(`**Mạch truyện xuyên suốt:** Trải bài mở ra một hành trình chuyển biến rõ nét: ${chain}. Từ **${items[0].card.vi}** đến **${items[total - 1].card.vi}**, mọi thứ đang dần dịch chuyển theo từng bước bạn chọn.`);
       } else {
-        overview.push(`**Thông điệp tập trung:** Năng lượng của trải bài hội tụ trọn vẹn vào **${items[0].card.vi}${items[0].isReversed ? ' (ngược)' : ''}** — như một tấm gương soi thẳng vào điều bạn đang trăn trở nhất lúc này.`);
+        signals.push(`**Thông điệp tập trung:** Năng lượng của trải bài hội tụ trọn vẹn vào **${items[0].card.vi}${items[0].isReversed ? ' (ngược)' : ''}** — như một tấm gương soi thẳng vào điều bạn đang trăn trở nhất lúc này.`);
       }
 
       if (tarotItems.length) {
-        overview.push(majors.length >= Math.ceil(tarotItems.length / 2)
+        signals.push(majors.length >= Math.ceil(tarotItems.length / 2)
           ? `**${majors.length}/${tarotItems.length} lá là Ẩn Chính**: câu hỏi này chạm vào một bước ngoặt quan trọng, nơi bạn đang học một bài học trưởng thành sâu sắc.`
           : majors.length === 0
             ? `Toàn bộ là **Ẩn Phụ**: cục diện hiện tại nằm trong tầm tay bạn — từng lựa chọn nhỏ hằng ngày sẽ quyết định hướng đi tiếp theo.`
             : `Có **${majors.length} lá Ẩn Chính** đan xen Ẩn Phụ: phần lớn bạn vẫn chủ động xoay chuyển được, nhưng có ${majors.length} điểm chạm mang tính bước ngoặt cần trân trọng.`);
         patterns.push(`${majors.length} Ẩn Chính / ${minors.length} Ẩn Phụ`);
-        if (reversed.length === 0) overview.push('Tất cả lá đều **xuôi**: dòng năng lượng đang chảy khá êm, ít lực cản ngầm.');
-        else if (reversed.length > total / 2) overview.push(`**${reversed.length}/${total} lá ngược**: bên trong bạn có thể đang có chút giằng co hoặc mệt mỏi — hãy cho phép mình tháo từng nút thắt nhẹ nhàng thay vì ép bản thân tăng tốc.`);
-        else overview.push(`**${total - reversed.length} lá xuôi, ${reversed.length} lá ngược**: giai đoạn chuyển giao vừa có cơ hội mở ra, vừa nhắc bạn giữ sự tỉnh táo ở vài điểm nhạy cảm.`);
+        if (reversed.length === 0) signals.push('Tất cả lá đều **xuôi**: dòng năng lượng đang chảy khá êm, ít lực cản ngầm.');
+        else if (reversed.length > total / 2) signals.push(`**${reversed.length}/${total} lá ngược**: bên trong bạn có thể đang có chút giằng co hoặc mệt mỏi — hãy cho phép mình tháo từng nút thắt nhẹ nhàng thay vì ép bản thân tăng tốc.`);
+        else signals.push(`**${total - reversed.length} lá xuôi, ${reversed.length} lá ngược**: giai đoạn chuyển giao vừa có cơ hội mở ra, vừa nhắc bạn giữ sự tỉnh táo ở vài điểm nhạy cảm.`);
         patterns.push(`${reversed.length} lá ngược`);
       }
 
       if (minors.length >= 2) {
         const counts = {}; minors.forEach(m => counts[m.card.category] = (counts[m.card.category] || 0) + 1);
         const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
-        if (top[1] >= Math.max(2, Math.ceil(minors.length / 2))) { overview.push(SUIT_ELEM_TEXT[top[0]]); patterns.push(`Trội Bộ ${top[0]}`); }
+        if (top[1] >= Math.max(2, Math.ceil(minors.length / 2))) { signals.push(SUIT_ELEM_TEXT[top[0]]); patterns.push(`Trội Bộ ${top[0]}`); }
         if (total >= 6 && minors.length >= 4) {
           const miss = ['wands', 'cups', 'swords', 'pentacles'].filter(k => !counts[k]);
-          if (miss.length === 1) overview.push(`Vắng hẳn Bộ ${miss[0]}: lưu ý nguy cơ ${SUIT_MISSING[miss[0]]}.`);
+          if (miss.length === 1) signals.push(`Vắng hẳn Bộ ${miss[0]}: lưu ý nguy cơ ${SUIT_MISSING[miss[0]]}.`);
         }
         const byNum = {}; minors.filter(m => m.card.numVal <= 10).forEach(m => (byNum[m.card.numVal] = byNum[m.card.numVal] || []).push(m));
         Object.entries(byNum).filter(([, v]) => v.length >= 2).forEach(([n, v]) => {
-          overview.push(`Số **${n}** lặp lại ở ${v.length} lá (${v.map(x => x.card.vi).join(', ')}): nhấn mạnh chủ đề **${RANK_MEANING[n]}**.`);
+          signals.push(`Số **${n}** lặp lại ở ${v.length} lá (${v.map(x => x.card.vi).join(', ')}): nhấn mạnh chủ đề **${RANK_MEANING[n]}**.`);
           patterns.push(`Lặp số ${n} (${v.length}x)`);
         });
         const courts = tarotItems.filter(i => isCourt(i.card));
-        if (courts.length >= 2) { overview.push(`Có **${courts.length} lá Hoàng Gia** (${courts.map(c => c.card.vi).join(', ')}): nhân tố con người cụ thể quanh bạn đóng vai trò then chốt.`); patterns.push(`${courts.length} lá Hoàng Gia`); }
+        if (courts.length >= 2) { signals.push(`Có **${courts.length} lá Hoàng Gia** (${courts.map(c => c.card.vi).join(', ')}): nhân tố con người cụ thể quanh bạn đóng vai trò then chốt.`); patterns.push(`${courts.length} lá Hoàng Gia`); }
       }
 
       const synergies = detectSynergies(items);
-      synergies.forEach(s => { overview.push(s); patterns.push('Cộng hưởng cặp bài'); });
+      synergies.forEach(s => { signals.push(s); patterns.push('Cộng hưởng cặp bài'); });
 
       const elemDist = { Hỏa: 0, Thủy: 0, Kim: 0, Thổ: 0, Mộc: 0 };
       tarotItems.forEach(i => { if (elemDist[i.card.element] !== undefined) elemDist[i.card.element]++; });
@@ -4243,7 +4505,7 @@
         else if (KHAC[a.element] === b.element || KHAC[b.element] === a.element) { ten++; tenEx = tenEx || `${a.vi} (${a.element}) & ${b.vi} (${b.element})`; }
       }
       if (sup + ten > 0) {
-        overview.push(sup >= ten ? `Tương tác Ngũ Hành liền kề thiên về **tương sinh** (${supEx}): các yếu tố hỗ trợ lẫn nhau.` : `Tương tác Ngũ Hành liền kề có **tương khắc** (${tenEx}): tồn tại lực kéo ngược giữa cảm xúc và thực tế.`);
+        signals.push(sup >= ten ? `Tương tác Ngũ Hành liền kề thiên về **tương sinh** (${supEx}): các yếu tố hỗ trợ lẫn nhau.` : `Tương tác Ngũ Hành liền kề có **tương khắc** (${tenEx}): tồn tại lực kéo ngược giữa cảm xúc và thực tế.`);
         patterns.push(`${sup} sinh / ${ten} khắc`);
       }
 
@@ -4254,7 +4516,7 @@
         const tones = interps.map(i => i.tone);
         const diff = avg(tones.slice(-k)) - avg(tones.slice(0, k));
         arc = diff > .55 ? 'up' : diff < -.55 ? 'down' : 'steady';
-        overview.push(arc === 'up' ? '**Mạch năng lượng đi lên**: phần sau hanh thông hơn phần đầu, nút thắt có dấu hiệu được tháo.' : arc === 'down' ? '**Mạch năng lượng đi xuống**: chặng sau nhiều thử thách hơn chặng đầu, cần chuẩn bị kỹ và không chủ quan.' : '**Mạch năng lượng ổn định**: không có biến động đột ngột; kết quả đến từ sự kiên trì đều đặn.');
+        signals.push(arc === 'up' ? '**Mạch năng lượng đi lên**: phần sau hanh thông hơn phần đầu, nút thắt có dấu hiệu được tháo.' : arc === 'down' ? '**Mạch năng lượng đi xuống**: chặng sau nhiều thử thách hơn chặng đầu, cần chuẩn bị kỹ và không chủ quan.' : '**Mạch năng lượng ổn định**: không có biến động đột ngột; kết quả đến từ sự kiên trì đều đặn.');
         patterns.push(arc === 'up' ? 'Mạch đi lên' : arc === 'down' ? 'Mạch đi xuống' : 'Mạch ổn định');
       }
       trace.push({ title: 'Tổng hợp mạch truyện, cặp bài & Ngũ Hành', result: patterns.length ? patterns.join(' · ') + '.' : 'Đọc trực tiếp theo từng vị trí.' });
@@ -4270,25 +4532,50 @@
       let direct;
       if (intent === 'yesno') {
         const s = score * .5 + outcomeTone * .5;
-        const yn = s >= .65 ? 'Nghiêng rõ về CÓ' : s >= .12 ? 'CÓ, nhưng kèm điều kiện' : s >= -.35 ? 'CHƯA RÕ — nên chờ thêm dữ kiện' : 'Nghiêng về CHƯA NÊN vội';
-        const why = `Chỉ số biểu tượng quy ước là **${pct}/100**, với lá trụ cột **${key.card.vi}** và lá kết quả **${outcomeItem.card.vi}${outcomeItem.isReversed ? ' (ngược)' : ''}** (*${interps[items.indexOf(outcomeItem)].core}*).${obstacleItem ? ` Nút thắt cần tháo nằm ở **${obstacleItem.card.vi}**: *${interpretCard(obstacleItem, topic, question).core}*.` : ''}\n🐾 *Mèo Tiên Tri nhắn nhỏ:* Nếu bạn đáp ứng được điều kiện thực tế và giữ nhịp ${lens.act}, cán cân sẽ nghiêng rất thuận về phía bạn.`;
+        const yn = `Khuynh hướng biểu tượng: ${s >= .65 ? 'nghiêng về CÓ' : s >= .12 ? 'CÓ, nhưng kèm điều kiện' : s >= -.35 ? 'chưa rõ — nên chờ thêm dữ kiện' : 'nghiêng về CHƯA NÊN vội'}`;
+        const why = `**Căn cứ biểu tượng:** Lá then chốt **${key.card.vi}** và lá kết quả **${outcomeItem.card.vi}${outcomeItem.isReversed ? ' (ngược)' : ''}** (${interps[items.indexOf(outcomeItem)].core}) tạo nên khuynh hướng này. Chỉ số ${pct}/100 là thang đọc biểu tượng, không phải xác suất.${obstacleItem ? `\n**Điểm cần kiểm tra:** Lá **${obstacleItem.card.vi}** gợi một trở ngại cần nhìn rõ: ${interpretCard(obstacleItem, topic, question).core}.` : ''}\n**Gợi ý:** ${lens.act} trước khi quyết định.\n**Lưu ý:** Tarot không thể xác nhận chắc chắn kết quả; hãy đối chiếu với dữ kiện và hoàn cảnh thực tế của bạn.`;
         direct = { title: 'Kết luận cho câu hỏi Có / Không', headline: yn, text: why };
       } else if (intent === 'choice' && total >= 2) {
-        const t0 = interps[0].tone, t1 = interps[1].tone;
-        const win = Math.abs(t0 - t1) < 0.25 ? 'Hai phương án cân bằng nhau' : (t0 > t1 ? `Phương án 1 (${items[0].card.vi}) sáng hơn` : `Phương án 2 (${items[1].card.vi}) sáng hơn`);
-        direct = { title: 'So sánh hai hướng đi', headline: win, text: `Hướng 1 gắn với **${items[0].card.vi}** (*${interps[0].core}*), trong khi hướng 2 gắn với **${items[1].card.vi}** (*${interps[1].core}*). Độ chênh lệch năng lượng cho thấy hướng sáng hơn sẽ giúp ${lens.focus} ít gặp ma sát hơn.\n🐾 *Mèo Tiên Tri nhắn nhỏ:* Hãy chọn phương án khiến bạn thấy bình tâm khi nghĩ về 6 tháng tới, chứ không chỉ vì áp lực nhất thời.` };
+        if (total !== 2) {
+          direct = { title: 'Cần trải bài phù hợp để so sánh', headline: 'Trải bài này chưa gán riêng một lá cho mỗi phương án', text: `Các lá hiện tại được đặt theo bố cục **${sp.name}**, không phải theo hai lựa chọn A và B. Vì vậy Mây không nên kết luận phương án nào tốt hơn chỉ bằng cách so sánh hai lá đầu.\n**Để so sánh rõ hơn:** chọn trải bài 2 lá và xác định trước lá thứ nhất là phương án A, lá thứ hai là phương án B.` };
+        } else {
+          const t0 = interps[0].tone, t1 = interps[1].tone;
+          const win = Math.abs(t0 - t1) < 0.25 ? 'Hai hướng có sắc thái khá cân bằng' : (t0 > t1 ? 'Hướng 1 có sắc thái thuận hơn' : 'Hướng 2 có sắc thái thuận hơn');
+          direct = { title: 'So sánh hai hướng đi', headline: win, text: `**Phương án A — ${items[0].card.vi}${items[0].isReversed ? ' (ngược)' : ''}:** ${interps[0].core}.\n**Phương án B — ${items[1].card.vi}${items[1].isReversed ? ' (ngược)' : ''}:** ${interps[1].core}.\nĐây là so sánh biểu tượng dựa trên cách gán vị trí A/B của trải bài, không phải bảo đảm kết quả. Hãy cân nhắc thêm tiêu chí thực tế như thời gian, nguồn lực và điều bạn ưu tiên.\n**Bước tiếp theo:** ghi ra một lợi ích, một rủi ro và điều kiện cần có cho mỗi phương án trước khi chọn.` };
+        }
       } else if (intent === 'timing') {
-        direct = { title: 'Ước lượng thời điểm', headline: timeOf(outcomeItem), text: `Suy ra từ lá kết quả **${outcomeItem.card.vi}**${outcomeItem.isReversed ? ' (đang ngược nên nhịp có thể chậm lại một chút)' : ''} kết hợp với tốc độ của bộ bài.\n🐾 *Mèo Tiên Tri nhắn nhỏ:* Thời gian trong Tarot mang tính đàn hồi — sự chủ động thực hiện ${lens.act} có thể kéo mốc chuyển biến đến sớm hơn dự kiến.` };
+        direct = { title: 'Khung thời gian tham khảo', headline: timeOf(outcomeItem), text: `Khung thời gian này được suy ra theo biểu tượng của lá kết quả **${outcomeItem.card.vi}**${outcomeItem.isReversed ? ' (ngược)' : ''} và chất bài; đây chỉ là ước lượng rộng, không phải ngày hẹn chắc chắn.\n**Bạn có thể chủ động:** ${lens.act} và theo dõi các dấu hiệu thực tế thay vì chờ đúng một mốc cố định.` };
       } else if (intent === 'other') {
-        const oi = items.find(it => posRole(it.position) === 'other') || items[Math.min(1, total - 1)];
+        const oi = items.find(it => posRole(it.position) === 'other') || items.find(it => posRole(it.position) === 'present') || items[Math.min(1, total - 1)];
         const oc = interpretCard(oi, topic, question);
-        direct = { title: 'Về tâm thế đối phương', headline: oc.cls === 'pos' ? 'Thái độ cởi mở, có thiện chí' : oc.cls === 'neg' ? 'Còn dè dặt hoặc đang vướng bận riêng' : 'Đang cân nhắc, chưa bộc lộ hết', text: `Qua lá **${oi.card.vi}${oi.isReversed ? ' (ngược)' : ''}** ở vị trí *${oi.position.replace(/^\d+\.\s*/, '')}*: *${oc.core}*. Điều này cho thấy họ có góc nhìn và nhịp cảm xúc riêng chứ không hề thờ ơ.\n🐾 *Mèo Tiên Tri nhắn nhỏ:* Một câu hỏi thăm nhẹ nhàng, không ép buộc sẽ giúp đối phương hạ rào chắn nhanh hơn mọi suy đoán.` };
+        direct = { title: 'Góc nhìn về mối quan hệ', headline: 'Lá bài không thể xác nhận suy nghĩ riêng của đối phương', text: `Lá **${oi.card.vi}${oi.isReversed ? ' (ngược)' : ''}** tại vị trí *${oi.position.replace(/^\d+\.\s*/, '')}* gợi chủ đề **${oc.core}** để bạn suy ngẫm về mối quan hệ; đây không phải bằng chứng về cảm xúc hay ý định của người kia.\n**Điều nên dựa vào:** hành động nhất quán, lời nói rõ ràng và cuộc trò chuyện tôn trọng ranh giới của cả hai. Tránh xem trải bài như cách đọc được suy nghĩ của người khác.` };
       } else {
-        direct = { title: 'Thông điệp trọng tâm từ Mèo Tiên Tri Mây', headline: verdict.sum, text: `Lá then chốt giữ trục xoay của toàn trải bài là **${key.card.vi}${key.isReversed ? ' (ngược)' : ''}** tại vị trí *${key.position.replace(/^\d+\.\s*/, '')}* (*${interps[keyIdx].core}*). Trong khi đó, lá kết quả **${outcomeItem.card.vi}** đang mở ra xu hướng ${clsOfTone(outcomeTone) === 'pos' ? 'thuận lợi, sáng sủa và nhiều cơ hội' : clsOfTone(outcomeTone) === 'neg' ? 'thử thách đòi hỏi bạn chuẩn bị kỹ lưỡng' : 'cân bằng, hoàn toàn tùy thuộc vào bước đi tiếp theo của bạn'}.\n🐾 *Mèo Tiên Tri Mây nhắn nhỏ:* Đừng cố giải quyết mọi thứ trong một đêm — chỉ cần làm tốt ${lens.act} là cục diện sẽ tự động xoay chuyển.` };
+        const keyText = plain(interps[keyIdx].core);
+        const outcomeText = plain(interps[items.indexOf(outcomeItem)].core);
+        const mainHeadline = `${key.card.vi}${key.isReversed ? ' (ngược)' : ''} là lá then chốt; ${outcomeItem.card.vi}${outcomeItem.isReversed ? ' (ngược)' : ''} gợi xu hướng kết quả.`;
+        direct = {
+          title: 'Tóm tắt luận giải',
+          headline: mainHeadline,
+          text: `**Câu hỏi:** “${qShown}”\n**Lá then chốt — ${key.card.vi}${key.isReversed ? ' (ngược)' : ''}, vị trí ${key.position.replace(/^\d+\.\s*/, '')}:** ${keyText}.\n**Lá kết quả — ${outcomeItem.card.vi}${outcomeItem.isReversed ? ' (ngược)' : ''}:** ${outcomeText}. Đây là xu hướng biểu tượng nếu cách tiếp cận hiện tại tiếp diễn, không phải kết quả cố định.\n**Việc có thể làm:** ${getCardMicroAction(key.card, key.isReversed, topic)}`
+        };
       }
       trace.push({ title: 'Chốt thông điệp trọng tâm', result: `Lá then chốt: ${key.card.vi}. Lá kết quả: ${outcomeItem.card.vi}. ${direct.title}: ${plain(direct.headline)}.` });
 
-      const intro = `Trải bài **${sp.name}** ${state.systemMode !== 'tealeaf' ? `(bộ ${DECKS.find(d => d.key === state.deckStyle).name})` : 'theo Bài Trà Đạo'} — luận giải bởi **Mèo Tiên Tri Mây** cho chủ đề **${topic}**, câu hỏi: *“${qShown}”*.`;
+      const intro = `Bố cục **${sp.name}** · Chủ đề **${topic}**${state.systemMode !== 'tealeaf' ? ` · Bộ bài **${DECKS.find(d => d.key === state.deckStyle).name}**` : ' · Bài Trà Đạo'}.`;
+
+      const overview = items.map((it, i) => {
+        const cardName = `${it.card.vi}${it.isReversed ? ' (ngược)' : ''}`;
+        const position = it.position.replace(/^\d+\.\s*/, '');
+        return `**${position} — ${cardName}:** ${plain(interps[i].core)}.`;
+      });
+      overview.push(`**Lá then chốt — ${key.card.vi}${key.isReversed ? ' (ngược)' : ''}:** Nằm ở vị trí ${key.position.replace(/^\d+\.\s*/, '')}, lá này cần được chú ý khi bạn cân nhắc câu hỏi.`);
+      const outcomeReading = clsOfTone(outcomeTone) === 'pos'
+        ? 'có tín hiệu thuận lợi, nhưng vẫn cần hành động và điều kiện thực tế hỗ trợ'
+        : clsOfTone(outcomeTone) === 'neg'
+          ? 'có điểm cản cần nhận diện và xử lý trước khi tiến xa'
+          : 'chưa ngả rõ về một phía; hãy quan sát thêm thông tin thực tế';
+      overview.push(`**Xu hướng nếu giữ cách tiếp cận hiện tại — ${outcomeItem.card.vi}${outcomeItem.isReversed ? ' (ngược)' : ''}:** Lá này ${outcomeReading}.`);
+      overview.push(`**Bước nhỏ có thể làm:** ${getCardMicroAction(key.card, key.isReversed, topic)}`);
 
       const cards = items.map((it, i) => {
         const ip = interps[i], c = it.card;
@@ -4364,8 +4651,9 @@
           : 'Nếu trải bài hôm nay mang nhiều thử thách, đừng vội lo lắng nhé — hãy đi chậm lại một nhịp và chăm sóc tâm trí mình.')
         : '';
 
-      const r = { question: qShown, topic, spread: sp.name, pct, verdict, direct, intro, overview, patterns, elemDist, tarotCount: tarotItems.length, cards, tea, east, actions: { doList, avoidList, steps, prompt }, trace, caution, encouragement, intent, keyIdx, outcomeIdx: items.indexOf(outcomeItem), interps };
-      r.headline = `${verdict.sum} ${arc === 'up' ? 'Mạch bài đi lên, nút thắt sẽ dần được tháo gỡ.' : arc === 'down' ? 'Hãy cẩn trọng ở chặng cuối để giữ trọn thành quả.' : ''}`.trim();
+      const r = { question: qShown, topic, spread: sp.name, pct, verdict, direct, intro, overview, signals, patterns, elemDist, tarotCount: tarotItems.length, cards, tea, east, actions: { doList, avoidList, steps, prompt }, trace, caution, encouragement, intent, keyIdx, outcomeIdx: items.indexOf(outcomeItem), interps };
+      r.headline = direct.headline;
+      r.keySummary = `${plain(direct.headline)} ${plain(direct.text).slice(0, 420)}${plain(direct.text).length > 420 ? '…' : ''}`;
       return r;
     }
 
@@ -4423,8 +4711,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
             <div class="sm:col-span-8 space-y-2.5">
               <h4 data-summary-point class="font-display text-xl sm:text-2xl text-gold-100 font-bold leading-snug">${esc(r.verdict.label)}</h4>
-              <p data-summary-point class="text-sm sm:text-[15px] text-purple-100/95 leading-relaxed">${md(r.headline)}</p>
-              <div class="flex flex-wrap gap-1.5 pt-0.5">${r.patterns.map(p => `<span class="px-2.5 py-0.5 rounded-full bg-void/75 border border-white/10 text-[11px] text-purple-200 font-semibold">${esc(p)}</span>`).join('')}</div>
+              <p data-summary-point class="text-sm sm:text-[15px] text-purple-100/95 leading-relaxed"><span class="font-bold text-gold-200">Câu hỏi:</span> ${esc(r.question)}</p>
             </div>
             <div class="sm:col-span-4 rounded-2xl bg-void/65 border border-gold-300/25 p-4 text-center space-y-2">
               <span class="text-[11px] font-bold uppercase tracking-wider text-pink-300 block">Chỉ số biểu tượng</span>
@@ -4445,8 +4732,7 @@
           </div>
           <h4 data-summary-point class="font-display text-lg sm:text-xl text-gold-100 font-bold mb-2">${esc(plain(r.direct.headline))}</h4>
           <div class="space-y-2 text-sm sm:text-[15px] text-purple-100/95 leading-relaxed">
-            ${directLines.slice(0, 1).map(p => `<p class="last:!mb-0">${md(p)}</p>`).join('')}
-            ${directLines.length > 1 ? `<details class="mt-2 border-t border-white/10 pt-2 text-xs"><summary class="cursor-pointer font-semibold text-gold-200">Đọc thêm góc nhìn</summary><div class="mt-2 space-y-2">${directLines.slice(1).map(p => `<p>${md(p)}</p>`).join('')}</div></details>` : ''}
+            ${directLines.map(p => `<p class="last:!mb-0">${md(p)}</p>`).join('')}
           </div>
         </div>
 
@@ -4461,7 +4747,17 @@
           <button class="tab-btn" data-tab="trace" onclick="showReadingTab('trace')">Mạch luận giải</button>
         </div>
 
-        <div id="rtab-overview" class="rtab reading-prose sub-panel p-5 sm:p-6 space-y-3"><p>${md(r.intro)}</p>${mdList(r.overview.slice(0, 2))}${r.overview.length > 2 ? `<details class="border-t border-white/10 pt-2 text-xs"><summary class="cursor-pointer font-semibold text-gold-200">Mở thêm các góc nhìn</summary><div class="mt-2">${mdList(r.overview.slice(2))}</div></details>` : ''}${r.caution ? `<p class="!text-xs !text-amber-200/85 !mb-0 pt-2 border-t border-white/10">${esc(r.caution)}</p>` : ''}</div>
+        <div id="rtab-overview" class="rtab reading-prose sub-panel p-5 sm:p-6 space-y-3">
+          <div class="rounded-xl border border-white/10 bg-void/45 p-3">
+            <div class="mb-1 text-[10px] font-bold uppercase tracking-wider text-pink-300">Câu hỏi đang luận giải</div>
+            <p class="!mb-0 text-sm font-semibold text-gold-100">${esc(r.question)}</p>
+            <p class="!mb-0 mt-1 text-[11px] text-purple-200/70">${md(r.intro)}</p>
+          </div>
+          <h5 class="!mb-0 font-display text-base font-bold text-gold-200">Diễn giải theo từng vị trí</h5>
+          ${mdList(r.overview)}
+          ${r.signals.length ? `<details class="border-t border-white/10 pt-2 text-xs"><summary class="cursor-pointer font-semibold text-gold-200">Mô thức biểu tượng (tham khảo)</summary><div class="mt-2"><p class="text-[11px] text-purple-200/70">Các mô thức này là cách diễn giải truyền thống, không phải dữ kiện dự đoán chắc chắn.</p>${mdList(r.signals)}</div></details>` : ''}
+          ${r.caution ? `<p class="!text-xs !text-amber-200/85 !mb-0 pt-2 border-t border-white/10">${esc(r.caution)}</p>` : ''}
+        </div>
         <div id="rtab-cards" class="rtab hidden space-y-4">${cardsHtml}${teaHtml}</div>
         <div id="rtab-east" class="rtab hidden reading-prose sub-panel p-5 sm:p-6">${elBars}${mdList(r.east)}</div>
         <div id="rtab-action" class="rtab hidden space-y-4">
@@ -4529,9 +4825,18 @@
         renderReading(r);
         $('ai-reading-content').classList.remove('hidden');
         $('reading-actions').classList.remove('hidden');
-        renderFollowupChips(); $('chat-messages').innerHTML = '';
-        $('followup-chat-box').classList.remove('hidden');
-        saveHistory(r);
+        const isWeeklyTarotReading = Number.isInteger(activeWeeklyTarotStep) && activeWeeklyTarotStep >= 0;
+        $('chat-messages').innerHTML = '';
+        if (isWeeklyTarotReading) {
+          $('followup-chat-box').classList.add('hidden');
+        } else {
+          renderFollowupChips();
+          $('followup-chat-box').classList.remove('hidden');
+        }
+        if (isWeeklyTarotReading) saveHistory(r, getWeeklyChallenge().weekStart);
+        if (isWeeklyTarotReading && saveWeeklyTarotReading(activeWeeklyTarotStep, r) && !activeWeeklyTarotWasCompleted) {
+          completeWeeklyTarotStep(activeWeeklyTarotStep);
+        }
         showToast('🐾 Mèo Tiên Tri Mây đã hoàn tất luận giải!');
       };
       state.thinkFinish = finish;
@@ -4697,6 +5002,7 @@
     const DEVICE_KEY = 'hhc_device_seed_v1';
     const MINI_RITUAL_KEY = 'hhc_mini_ritual_v1';
     const WEEKLY_CHALLENGE_KEY = 'hhc_weekly_challenge_v1';
+    const MONTHLY_NOTE_KEY = 'hhc_monthly_note_v1';
     const HISTORY_LIMIT = 365;
     const DAILY_MINI_RITUALS = [
       { title: 'Ba hơi thở có chủ ý', duration: '30 giây', prompt: 'Thả lỏng vai, hít vào nhẹ nhàng rồi thở ra chậm. Lặp lại ba lần và để ý cơ thể đang cần gì.' },
@@ -4708,14 +5014,18 @@
       { title: 'Gửi một lời ấm áp', duration: '1 phút', prompt: 'Nghĩ về một người bạn trân trọng. Nếu thấy phù hợp, gửi họ một lời hỏi thăm chân thành.' }
     ];
     const WEEKLY_CHALLENGES = [
-      { title: 'Tuần lắng nghe mình', steps: ['Gọi tên một cảm xúc mà không phán xét.', 'Nói rõ một nhu cầu nhỏ với người phù hợp.', 'Dành 10 phút nghỉ ngơi không màn hình.'] },
-      { title: 'Tuần gieo một hạt mới', steps: ['Bắt đầu một việc bạn đã trì hoãn trong 10 phút.', 'Hỏi một câu để làm rõ thay vì tự suy đoán.', 'Ghi nhận một tiến bộ nhỏ của bản thân.'] },
-      { title: 'Tuần làm nhẹ tâm trí', steps: ['Viết ra một việc mình có thể chủ động.', 'Sắp xếp lại một góc nhỏ quanh bạn.', 'Tạm buông một điều không cần giải quyết hôm nay.'] },
-      { title: 'Tuần kết nối dịu dàng', steps: ['Gửi lời hỏi thăm chân thành đến người bạn quý.', 'Lắng nghe ai đó thêm một phút trước khi trả lời.', 'Nói một lời cảm ơn thật cụ thể.'] },
-      { title: 'Tuần nuôi dưỡng năng lượng', steps: ['Nhận ra một dấu hiệu cơ thể đang cần nghỉ.', 'Dành một khoảng nghỉ ngắn không tự trách mình.', 'Chọn một việc có thể làm chậm hoặc đơn giản hơn.'] },
-      { title: 'Tuần khơi nguồn sáng tạo', steps: ['Thử một cách mới cho việc quen thuộc.', 'Ghi lại ba ý tưởng mà chưa cần đánh giá.', 'Dành 15 phút học hoặc khám phá điều khiến bạn tò mò.'] },
-      { title: 'Tuần giữ ranh giới lành mạnh', steps: ['Xác định một việc không cần nhận thêm lúc này.', 'Nói rõ một giới hạn hoặc mong muốn với người phù hợp.', 'Giữ lại một khoảng thời gian riêng trong lịch tuần.'] },
-      { title: 'Tuần ghi nhận tiến bộ', steps: ['Viết lại một điều bạn đã làm tốt gần đây.', 'Nhìn lại một thói quen nhỏ đang giúp ích cho mình.', 'Tự cảm ơn bản thân vì đã tiếp tục cố gắng.'] }
+      {
+        title: '7 bước nghe lời nội tâm',
+        steps: [
+          'Mũi tên nào trong tuần này đang chỉ hướng mà tôi thực sự cần đi?',
+          'Điều gì đang lặp lại trong cuộc sống của tôi và tôi cần nhìn thẳng?',
+          'Tôi đang né tránh cảm xúc hoặc trách nhiệm nào ngay lúc này?',
+          'Mối quan hệ nào đang cần tôi dành thêm sự chăm sóc?',
+          'Tôi nên tiến bước hay quan sát thêm trước quyết định này?',
+          'Nguồn năng lượng nào đang âm thầm hỗ trợ tôi vượt qua thử thách?',
+          'Thông điệp nào tôi cần mang theo trong phần còn lại của hành trình?'
+        ]
+      }
     ];
     const MONTHLY_THEMES = {
       0: { theme: 'Giữ nhịp sống dịu dàng', prompt: 'Chọn một điều giúp cơ thể và tâm trí được nghỉ ngơi đủ hơn.' },
@@ -4770,10 +5080,17 @@
     function saveProfileData(p) { try { localStorage.setItem(PKEY, JSON.stringify(p)); } catch (e) {} }
 
     function switchView(view) {
+      if (activeView === 'tarot' && view !== 'tarot') {
+        if (weeklyTarotSessionActive) {
+          resetWeeklyTarotSession();
+        } else {
+          resetRegularTarotSession();
+        }
+      }
+      if (view === 'tarot' || view === 'daily') warmTarotCardBackImage();
       activeView = view;
       document.querySelectorAll('.app-view').forEach(el => el.classList.toggle('hidden', el.id !== 'view-' + view));
-      const navTab = ['birthchart', 'naming'].includes(view) ? 'numerology' : (['home', 'history', 'explore', 'profile'].includes(view) ? view : 'home');
-      document.querySelectorAll('.mnav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === navTab));
+      syncBottomNavigation(view);
       const isHome = view === 'home';
       if ($('topbar-home')) $('topbar-home').classList.toggle('hidden', !isHome);
       if ($('topbar-sub')) $('topbar-sub').classList.toggle('hidden', isHome);
@@ -4978,78 +5295,352 @@
       return MONTHLY_THEMES[getVietnamCalendarDate().getMonth()] || MONTHLY_THEMES[0];
     }
 
+    function clearExpiredWeeklyHistory(saved, currentWeekStart) {
+      const expiredReadingKeys = new Set();
+      const savedReadings = saved && saved.readings && typeof saved.readings === 'object'
+        ? Object.values(saved.readings)
+        : [];
+      savedReadings.forEach(entry => {
+        if (!entry || typeof entry.question !== 'string' || !Array.isArray(entry.cards)) return;
+        const cards = entry.cards.map(snapshot => {
+          const card = snapshot && FULL_TAROT_DECK.find(item => item.id === snapshot.cardId);
+          return card ? card.vi + (snapshot.isReversed ? ' (N)' : '') : null;
+        });
+        if (cards.length && cards.every(Boolean)) {
+          expiredReadingKeys.add(JSON.stringify([entry.question, cards]));
+        }
+      });
+
+      const history = loadHistory();
+      const retained = history.filter(entry => {
+        if (!entry || entry.kind !== 'tarot') return true;
+        if (typeof entry.weeklyChallengeWeekStart === 'string') {
+          return entry.weeklyChallengeWeekStart === currentWeekStart;
+        }
+        return !expiredReadingKeys.has(JSON.stringify([entry.q, entry.cards]));
+      });
+      if (retained.length !== history.length && storeHistory(retained)) updateHistoryBadge();
+    }
+
     function getWeeklyChallenge() {
       const today = getVietnamCalendarDate();
       today.setDate(today.getDate() - ((today.getDay() + 6) % 7));
       const weekStart = pickerISODate(today);
       let saved = null;
       try { saved = JSON.parse(localStorage.getItem(WEEKLY_CHALLENGE_KEY) || 'null'); } catch (e) {}
-      let challengeIndex = hash(`${weekStart}_mystic_challenge`) % WEEKLY_CHALLENGES.length;
-      const savedIndexIsValid = saved && Number.isInteger(saved.challengeIndex) && saved.challengeIndex >= 0 && saved.challengeIndex < WEEKLY_CHALLENGES.length;
-      if (saved && saved.weekStart === weekStart && savedIndexIsValid) challengeIndex = saved.challengeIndex;
-      else if (savedIndexIsValid && saved.challengeIndex === challengeIndex) challengeIndex = (challengeIndex + 1) % WEEKLY_CHALLENGES.length;
+      const challengeIndex = 0;
+      if (saved && saved.weekStart !== weekStart) clearExpiredWeeklyHistory(saved, weekStart);
       const completed = saved && saved.weekStart === weekStart && Array.isArray(saved.completed)
         ? Array.from(new Set(saved.completed.filter(index => Number.isInteger(index) && index >= 0 && index < WEEKLY_CHALLENGES[challengeIndex].steps.length)))
         : [];
       const completedWeeks = saved && Array.isArray(saved.completedWeeks)
         ? saved.completedWeeks.filter(item => item && typeof item.weekStart === 'string' && typeof item.title === 'string').slice(-52)
         : [];
-      let migratedCompletion = false;
-      if (saved && savedIndexIsValid && typeof saved.weekStart === 'string' && Array.isArray(saved.completed)) {
-        const previousChallenge = WEEKLY_CHALLENGES[saved.challengeIndex];
-        const previousProgress = new Set(saved.completed.filter(index => Number.isInteger(index) && index >= 0 && index < previousChallenge.steps.length));
-        if (previousProgress.size === previousChallenge.steps.length && !completedWeeks.some(item => item.weekStart === saved.weekStart)) {
-          completedWeeks.push({ weekStart: saved.weekStart, title: previousChallenge.title });
-          migratedCompletion = true;
-        }
+      const readings = {};
+      if (saved && saved.weekStart === weekStart && saved.readings && typeof saved.readings === 'object' && !Array.isArray(saved.readings)) {
+        Object.keys(saved.readings).forEach(key => {
+          const index = Number(key), entry = saved.readings[key];
+          if (Number.isInteger(index) && index >= 0 && index < WEEKLY_CHALLENGES[challengeIndex].steps.length && entry && Array.isArray(entry.cards) && entry.reading && typeof entry.reading === 'object') {
+            readings[index] = entry;
+          }
+        });
       }
+      let migratedCompletion = false;
       const currentComplete = saved && saved.weekStart === weekStart && completed.length === WEEKLY_CHALLENGES[challengeIndex].steps.length;
       if (currentComplete && !completedWeeks.some(item => item.weekStart === weekStart)) {
         completedWeeks.push({ weekStart, title: WEEKLY_CHALLENGES[challengeIndex].title });
         migratedCompletion = true;
       }
       if (completedWeeks.length > 52) completedWeeks.splice(0, completedWeeks.length - 52);
-      if (!saved || saved.weekStart !== weekStart || !savedIndexIsValid || !Array.isArray(saved.completed) || !Array.isArray(saved.completedWeeks) || migratedCompletion) {
-        try { localStorage.setItem(WEEKLY_CHALLENGE_KEY, JSON.stringify({ weekStart, challengeIndex, completed, completedWeeks })); }
+      if (!saved || saved.weekStart !== weekStart || saved.challengeIndex !== challengeIndex || !Array.isArray(saved.completed) || !Array.isArray(saved.completedWeeks) || !saved.readings || typeof saved.readings !== 'object' || Array.isArray(saved.readings) || migratedCompletion) {
+        try { localStorage.setItem(WEEKLY_CHALLENGE_KEY, JSON.stringify({ weekStart, challengeIndex, completed, completedWeeks, readings })); }
         catch (error) {
           console.error('Lưu thử thách tuần thất bại:', error);
           showToast('Không thể lưu tiến trình thử thách tuần trên thiết bị này.', 'error');
         }
       }
-      return { ...WEEKLY_CHALLENGES[challengeIndex], weekStart, challengeIndex, completed, completedWeeks };
+      return { ...WEEKLY_CHALLENGES[challengeIndex], weekStart, challengeIndex, completed, completedWeeks, readings };
     }
 
-    function toggleWeeklyChallengeStep(index) {
+    let activeWeeklyTarotStep = null;
+    let activeWeeklyTarotWasCompleted = false;
+    let weeklyTarotSessionActive = false;
+    let weeklyTarotPreviousSetup = null;
+
+    function saveWeeklyTarotReading(index, reading) {
+      if (!Number.isInteger(index) || index < 0 || !reading || state.selectedMainCards.length !== 3) {
+        console.error('Không thể lưu luận giải thử thách tuần: dữ liệu trải bài không hợp lệ.');
+        showToast('Không thể lưu luận giải cho bước thử thách này.', 'error');
+        return false;
+      }
       const challenge = getWeeklyChallenge();
-      if (index < 0 || index >= challenge.steps.length) return;
-      if (challenge.completed.length === challenge.steps.length) return;
-      const completed = new Set(challenge.completed);
-      if (completed.has(index)) completed.delete(index);
-      else completed.add(index);
-      const completedNow = completed.size === challenge.steps.length;
+      const readings = {
+        ...challenge.readings,
+        [index]: {
+          question: challenge.steps[index],
+          cards: state.selectedMainCards.map(item => ({
+            cardId: item.card.id,
+            isReversed: item.isReversed,
+            position: item.position
+          })),
+          reading
+        }
+      };
+      try {
+        localStorage.setItem(WEEKLY_CHALLENGE_KEY, JSON.stringify({
+          weekStart: challenge.weekStart,
+          challengeIndex: 0,
+          completed: challenge.completed,
+          completedWeeks: challenge.completedWeeks,
+          readings
+        }));
+        return true;
+      } catch (error) {
+        console.error('Lưu luận giải thử thách tuần thất bại:', error);
+        showToast('Không thể lưu luận giải thử thách tuần trên thiết bị này.', 'error');
+        return false;
+      }
+    }
+
+    function restoreWeeklyTarotReading(index, savedEntry) {
+      const reading = savedEntry && savedEntry.reading;
+      if (!reading || !Array.isArray(reading.cards) || reading.cards.length !== 3 || !Array.isArray(savedEntry.cards) || savedEntry.cards.length !== 3 || !Array.isArray(reading.trace) || !Array.isArray(reading.overview) || !Array.isArray(reading.signals) || !Array.isArray(reading.tea) || !Array.isArray(reading.east) || !reading.direct || !reading.verdict || !reading.actions) {
+        console.error(`Luận giải đã lưu của thử thách tuần ${index + 1} không hợp lệ.`);
+        showToast('Không thể mở luận giải đã lưu. Hãy rút lại 3 lá cho bước này.', 'error');
+        return false;
+      }
+      const items = savedEntry.cards.map((snapshot, cardIndex) => {
+        const card = snapshot && FULL_TAROT_DECK.find(candidate => candidate.id === snapshot.cardId);
+        if (!card || !reading.cards[cardIndex] || !reading.cards[cardIndex].item) return null;
+        return {
+          type: 'tarot',
+          card,
+          isReversed: Boolean(snapshot.isReversed),
+          position: String(snapshot.position || reading.cards[cardIndex].position || `Vị trí ${cardIndex + 1}`),
+          flipped: true,
+          poolIndex: -1
+        };
+      });
+      if (items.some(item => !item)) {
+        console.error(`Không tìm thấy đủ lá bài để khôi phục thử thách tuần ${index + 1}.`);
+        showToast('Bộ bài đã lưu không đầy đủ. Hãy rút lại 3 lá cho bước này.', 'error');
+        return false;
+      }
+
+      reading.cards.forEach((cardReading, cardIndex) => {
+        cardReading.item = items[cardIndex];
+        cardReading.position = items[cardIndex].position;
+      });
+      state.systemMode = 'tarot';
+      state.spreadCount = 3;
+      state.allowReversed = true;
+      state.topic = reading.topic || 'Phát triển bản thân & Tâm linh';
+      state.selectedMainCards = items;
+      state.selectedTeaCards = [];
+      state.pool = [];
+      state.teaPool = [];
+      state.poolPicked = new Set();
+      state.reading = reading;
+      state.readingText = readingToPlain(reading);
+      $('user-question').value = savedEntry.question || reading.question || '';
+      $('allow-reversed').checked = true;
+      setSystemMode('tarot');
+      renderTopicChips();
+      renderSpreadButtons();
+      updateSpreadDescription();
+      updateSetupSummary();
+
+      $('setup-panel').classList.add('hidden');
+      $('picking-stage').classList.add('hidden');
+      $('ai-reading-section').classList.remove('hidden');
+      $('ai-loading').classList.add('hidden');
+      $('ai-reading-content').classList.remove('hidden');
+      $('reading-actions').classList.remove('hidden');
+      $('followup-chat-box').classList.add('hidden');
+      $('chat-messages').innerHTML = '';
+      renderSpreadBoard();
+      renderReading(reading);
+      updateStepper(4);
+      $('ai-reading-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast(`Đã mở lại luận giải đã lưu cho bước ${index + 1}/7.`);
+      return true;
+    }
+
+    function resetWeeklyTarotSession() {
+      cancelThinking();
+      clearTarotRitualTimers();
+      activeWeeklyTarotStep = null;
+      activeWeeklyTarotWasCompleted = false;
+      weeklyTarotSessionActive = false;
+      state.selectedMainCards = [];
+      state.selectedTeaCards = [];
+      state.reading = null;
+      state.readingText = '';
+      state.pool = [];
+      state.teaPool = [];
+      state.poolPicked = new Set();
+      autoTarotReadingTriggered = false;
+
+      if (weeklyTarotPreviousSetup) {
+        state.systemMode = weeklyTarotPreviousSetup.systemMode;
+        state.deckStyle = weeklyTarotPreviousSetup.deckStyle;
+        state.spreadCount = weeklyTarotPreviousSetup.spreadCount;
+        state.allowReversed = weeklyTarotPreviousSetup.allowReversed;
+        state.topic = weeklyTarotPreviousSetup.topic;
+        $('user-question').value = weeklyTarotPreviousSetup.question;
+      } else {
+        $('user-question').value = '';
+      }
+      weeklyTarotPreviousSetup = null;
+
+      $('allow-reversed').checked = state.allowReversed;
+      setSystemMode(state.systemMode);
+      renderTopicChips();
+      renderSpreadButtons();
+      updateSpreadDescription();
+      updateSetupSummary();
+
+      $('setup-panel').classList.remove('hidden');
+      ['picking-stage', 'spread-board', 'ai-reading-section'].forEach(id => $(id).classList.add('hidden'));
+      $('reading-actions').classList.add('hidden');
+      $('followup-chat-box').classList.add('hidden');
+      $('ai-reading-content').innerHTML = '';
+      $('chat-messages').innerHTML = '';
+      $('ritual-question').textContent = '';
+      $('board-question').textContent = '';
+      $('revealed-cards-grid').innerHTML = '';
+      $('revealed-tea-grid').innerHTML = '';
+      updateStepper(1);
+      updateReadingUnlock();
+    }
+
+    function resetRegularTarotSession() {
+      cancelThinking();
+      clearTarotRitualTimers();
+      state.selectedMainCards = [];
+      state.selectedTeaCards = [];
+      state.reading = null;
+      state.readingText = '';
+      state.pool = [];
+      state.teaPool = [];
+      state.poolPicked = new Set();
+      autoTarotReadingTriggered = false;
+      $('user-question').value = '';
+
+      $('setup-panel').classList.remove('hidden');
+      ['picking-stage', 'spread-board', 'ai-reading-section'].forEach(id => $(id).classList.add('hidden'));
+      $('ai-loading').classList.add('hidden');
+      $('ai-reading-content').innerHTML = '';
+      $('think-steps').innerHTML = '';
+      $('reading-actions').classList.add('hidden');
+      $('followup-chat-box').classList.add('hidden');
+      $('chat-messages').innerHTML = '';
+      $('ritual-question').textContent = '';
+      $('board-question').textContent = '';
+      $('revealed-cards-grid').innerHTML = '';
+      $('revealed-tea-grid').innerHTML = '';
+      updateStepper(1);
+      updateReadingUnlock();
+    }
+
+    function completeWeeklyTarotStep(index) {
+      if (!Number.isInteger(index) || index < 0) return;
+      const challenge = getWeeklyChallenge();
+      const completed = Array.from(new Set([
+        ...challenge.completed,
+        index
+      ])).filter(step => Number.isInteger(step) && step >= 0 && step < challenge.steps.length);
+      const completedNow = completed.length === challenge.steps.length;
       const completedWeeks = challenge.completedWeeks.slice();
       if (completedNow && !completedWeeks.some(item => item.weekStart === challenge.weekStart)) {
         completedWeeks.push({ weekStart: challenge.weekStart, title: challenge.title });
       }
       try {
-        localStorage.setItem(WEEKLY_CHALLENGE_KEY, JSON.stringify({ weekStart: challenge.weekStart, challengeIndex: challenge.challengeIndex, completed: Array.from(completed), completedWeeks: completedWeeks.slice(-52) }));
+        localStorage.setItem(WEEKLY_CHALLENGE_KEY, JSON.stringify({
+          weekStart: challenge.weekStart,
+          challengeIndex: 0,
+          completed,
+          completedWeeks: completedWeeks.slice(-52),
+          readings: challenge.readings
+        }));
       } catch (error) {
         console.error('Lưu tiến trình thử thách tuần thất bại:', error);
         showToast('Không thể lưu tiến trình thử thách tuần trên thiết bị này.', 'error');
         return;
       }
-      renderHomeView();
-      if (completedNow) showToast(`Bạn đã hoàn thành thử thách tuần! Đã ghi nhận ${completedWeeks.length} tuần hoàn thành.`);
+      activeWeeklyTarotStep = null;
+      activeWeeklyTarotWasCompleted = false;
+      renderHomeFreshContent();
+      showToast(completedNow
+        ? `Bạn đã hoàn thành cả 7 bước! Đã ghi nhận ${completedWeeks.length} tuần hoàn thành.`
+        : `Đã hoàn thành bước ${index + 1}/7. Bước tiếp theo đã mở khóa.`);
+    }
+
+    function startWeeklyTarotStep(index) {
+      const challenge = getWeeklyChallenge();
+      if (!challenge || index < 0 || index >= challenge.steps.length) return;
+      activeWeeklyTarotWasCompleted = challenge.completed.includes(index);
+      if (activeWeeklyTarotWasCompleted) {
+        showToast('Mục này đã hoàn thành. Bạn có thể làm lại nhưng thứ tự vẫn được giữ.');
+      }
+      if (index > 0 && !challenge.completed.includes(index - 1)) {
+        showToast(`Hãy hoàn thành bước ${index} trước để mở khóa mục này.`);
+        return;
+      }
+      if (!weeklyTarotSessionActive) {
+        weeklyTarotPreviousSetup = {
+          systemMode: state.systemMode,
+          deckStyle: state.deckStyle,
+          spreadCount: state.spreadCount,
+          allowReversed: $('allow-reversed').checked,
+          topic: state.topic,
+          question: getQuestion()
+        };
+      }
+      weeklyTarotSessionActive = true;
+      activeWeeklyTarotStep = index;
+      switchView('tarot');
+      state.systemMode = 'tarot';
+      state.deckStyle = state.deckStyle || 'rws';
+      state.spreadCount = 3;
+      state.allowReversed = true;
+      state.topic = 'Phát triển bản thân & Tâm linh';
+      if ($('allow-reversed')) $('allow-reversed').checked = true;
+      if ($('system-mode-tarot')) $('system-mode-tarot').checked = true;
+      if ($('user-question')) $('user-question').value = challenge.steps[index];
+      if (typeof renderTopicChips === 'function') renderTopicChips();
+      if (typeof renderSpreadButtons === 'function') renderSpreadButtons();
+      if (typeof updateSpreadDescription === 'function') updateSpreadDescription();
+      if (typeof updateSetupSummary === 'function') updateSetupSummary();
+      if (activeWeeklyTarotWasCompleted && challenge.readings[index] && restoreWeeklyTarotReading(index, challenge.readings[index])) return;
+      window.requestAnimationFrame(() => {
+        if (!weeklyTarotSessionActive || activeWeeklyTarotStep !== index) return;
+        startShuffleRitual();
+        showToast(`Bước ${index + 1}/7 · Hãy tập trung vào câu hỏi rồi rút 3 lá.`);
+      });
     }
 
     function renderHomeFreshContent() {
       const monthTheme = getCurrentMonthTheme();
       const seasonBox = $('home-season-note');
-      if (seasonBox) seasonBox.innerHTML = `
-        <div class="rounded-2xl border border-pink-300/15 bg-pink-300/[0.035] px-3.5 py-3">
-          <p class="text-[9px] font-extrabold uppercase tracking-[.18em] text-pink-200/75">Chủ đề tháng · ${esc(monthTheme.theme)}</p>
-          <p class="mt-1 text-[11px] leading-relaxed text-blush-100/75">${esc(monthTheme.prompt)}</p>
-        </div>`;
+      if (seasonBox) {
+        const monthKey = `${getVietnamCalendarDate().getFullYear()}-${String(getVietnamCalendarDate().getMonth() + 1).padStart(2, '0')}`;
+        let savedNote = '';
+        try {
+          const saved = JSON.parse(localStorage.getItem(MONTHLY_NOTE_KEY) || 'null');
+          if (saved && saved.monthKey === monthKey) savedNote = String(saved.note || '');
+        } catch (error) {}
+        seasonBox.innerHTML = `
+          <div class="rounded-2xl border border-pink-300/15 bg-pink-300/[0.035] px-3.5 py-3">
+            <p class="text-[9px] font-extrabold uppercase tracking-[.18em] text-pink-200/75">Chủ đề tháng · ${esc(monthTheme.theme)}</p>
+            <p class="mt-1 text-[11px] leading-relaxed text-blush-100/75">${esc(monthTheme.prompt)}</p>
+            <label class="mt-2.5 block">
+              <span class="mb-1 block text-[9px] font-bold uppercase tracking-wider text-pink-200/60">Một câu dành cho tháng này</span>
+              <textarea id="home-month-note" rows="2" maxlength="180" oninput="saveMonthlyNote(this)" placeholder="Viết ngắn gọn điều bạn muốn nuôi dưỡng..." class="w-full resize-none rounded-xl border border-pink-300/15 bg-void/45 px-3 py-2 text-[11px] leading-relaxed text-blush-100 outline-none placeholder:text-blush-200/35 focus:border-pink-300/45">${esc(savedNote)}</textarea>
+            </label>
+            <p id="home-month-note-status" class="mt-1 min-h-3 text-[9px] ${savedNote ? 'text-emerald-200/75' : 'text-blush-200/45'}">${savedNote ? 'Đã lưu trên thiết bị này' : 'Không bắt buộc — chỉ cần nghĩ hoặc viết khi thấy cần.'}</p>
+          </div>`;
+      }
       const challenge = getWeeklyChallenge();
       const challengeBox = $('home-weekly-challenge');
       if (!challengeBox) return;
@@ -5059,17 +5650,20 @@
         <section class="rounded-2xl border border-emerald-300/15 bg-emerald-300/[0.035] p-3.5" aria-label="Thử thách tuần">
           <div class="flex items-center justify-between gap-2">
             <div><p class="text-[9px] font-extrabold uppercase tracking-[.18em] text-emerald-200/75">Thử thách tuần · ${progress}/${challenge.steps.length}</p><h3 class="mt-0.5 text-xs font-bold text-gold-100">${esc(challenge.title)}</h3></div>
-            <i class="fa-solid fa-seedling text-emerald-200/80" aria-hidden="true"></i>
+            <i class="fa-solid ${isComplete ? 'fa-award text-gold-300' : 'fa-route text-emerald-200/80'}" aria-hidden="true"></i>
           </div>
           <div class="mt-2 rounded-xl border border-emerald-300/15 bg-emerald-300/[0.04] px-2.5 py-2 text-[10px] leading-relaxed text-emerald-100/80">
-            ${isComplete ? '<i class="fa-solid fa-award mr-1.5 text-gold-300" aria-hidden="true"></i>Tuần này đã hoàn thành — tiến trình được ghi nhận.' : 'Hoàn thành đủ 3 bước để ghi nhận dấu mốc tuần.'}
+            ${isComplete ? '<i class="fa-solid fa-award mr-1.5 text-gold-300" aria-hidden="true"></i>Tuần này đã hoàn thành — bạn đã đi hết 7 bước.' : 'Mở từng bước theo thứ tự bằng trải bài 3 lá.'}
             <span class="block mt-0.5 text-blush-200/60">Tổng cộng: ${challenge.completedWeeks.length} tuần hoàn thành</span>
           </div>
           <div class="mt-2.5 space-y-1.5">${challenge.steps.map((step, index) => {
             const checked = challenge.completed.includes(index);
-            return `<button type="button" aria-pressed="${checked}" ${isComplete ? 'disabled' : ''} onclick="toggleWeeklyChallengeStep(${index})" class="flex w-full items-start gap-2 rounded-xl px-2 py-1.5 text-left text-[10px] leading-relaxed transition ${checked ? 'text-emerald-200/60' : 'text-blush-100/80 hover:bg-white/[0.035]'}">
-              <span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${checked ? 'border-emerald-300/60 bg-emerald-300/20' : 'border-white/20'}"><i class="fa-solid ${checked ? 'fa-check' : 'fa-plus'} text-[8px]" aria-hidden="true"></i></span>
-              <span class="${checked ? 'line-through' : ''}">${esc(step)}</span>
+            const unlocked = index === 0 || challenge.completed.includes(index - 1) || checked;
+            const locked = !unlocked && !checked;
+            return `<button type="button" aria-pressed="${checked}" ${locked ? 'disabled' : ''} onclick="startWeeklyTarotStep(${index})" class="flex w-full items-start gap-2 rounded-xl border px-2.5 py-2 text-left text-[10px] leading-relaxed transition ${checked ? 'border-emerald-300/25 bg-emerald-300/[0.07] text-emerald-100/75' : locked ? 'cursor-not-allowed border-white/[0.06] bg-black/10 text-blush-200/35' : 'border-gold-300/20 bg-gold-300/[0.04] text-blush-100/85 hover:border-gold-300/45 hover:bg-gold-300/[0.08]'}">
+              <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${checked ? 'border-emerald-300/60 bg-emerald-300/20' : locked ? 'border-white/10 bg-black/20' : 'border-gold-300/45 bg-gold-300/10'}"><i class="fa-solid ${checked ? 'fa-check' : locked ? 'fa-lock' : 'fa-star'} text-[8px]" aria-hidden="true"></i></span>
+              <span class="min-w-0 flex-1"><strong class="mr-1 text-gold-100">${index + 1}.</strong>${esc(step)}</span>
+              ${checked ? '<i class="fa-solid fa-circle-check mt-1 shrink-0 text-emerald-300/80"></i>' : locked ? '<i class="fa-solid fa-lock mt-1 shrink-0 text-blush-200/25"></i>' : '<i class="fa-solid fa-chevron-right mt-1 shrink-0 text-gold-300/70"></i>'}
             </button>`;
           }).join('')}</div>
         </section>`;
@@ -5097,11 +5691,152 @@
       }
     }
 
+    function showMiniCatDance() {
+      let overlay = $('mini-cat-dance-overlay');
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'mini-cat-dance-overlay';
+        overlay.className = 'mini-cat-dance-overlay';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-label', 'Mèo Mystic Cat đang nhảy múa');
+        overlay.innerHTML = `
+          <div class="mini-cat-dance-stage" aria-hidden="true">
+            <i class="mini-cat-dance-spark one fa-solid fa-sparkles"></i>
+            <i class="mini-cat-dance-spark two fa-solid fa-star"></i>
+            <img class="mini-cat-dancer" src="./assets/mystic-cat-mascot.svg" alt="" />
+          </div>
+          <div class="mini-cat-dance-text">
+            <p class="mb-2 font-display text-base font-bold text-gold-100">Mèo Mystic Cat nhảy cùng bạn</p>
+            <span id="mini-cat-dance-count" class="mini-cat-dance-count">30</span>
+            <p class="mt-2 text-[10px] text-gold-200/70"><i class="fa-solid fa-guitar mr-1 text-gold-300"></i>Canon in Love · Guitar acoustic</p>
+          </div>
+          <button type="button" onclick="cancelDailyMiniRitual('home-mini-ritual')" class="rounded-full border border-gold-300/35 bg-void/75 px-4 py-2 text-xs font-bold text-gold-100">Dừng lại</button>`;
+        document.body.appendChild(overlay);
+      }
+      if (window.miniCatDanceTimer) clearInterval(window.miniCatDanceTimer);
+      let seconds = 30;
+      const count = $('mini-cat-dance-count');
+      if (count) count.textContent = String(seconds);
+      overlay.classList.add('is-active');
+      startMiniGuitar();
+      window.miniCatDanceTimer = setInterval(() => {
+        seconds = Math.max(0, seconds - 1);
+        if (count) count.textContent = String(seconds);
+        if (seconds <= 0) hideMiniCatDance();
+      }, 1000);
+    }
+
+    function hideMiniCatDance() {
+      if (window.miniCatDanceTimer) clearInterval(window.miniCatDanceTimer);
+      window.miniCatDanceTimer = null;
+      stopMiniGuitar();
+      $('mini-cat-dance-overlay')?.classList.remove('is-active');
+    }
+
+    function startMiniGuitar() {
+      stopMiniGuitar();
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      try {
+        const context = new AudioContextClass();
+        window.miniGuitarContext = context;
+        if (context.state === 'suspended') context.resume().catch(() => {});
+
+        const master = context.createGain();
+        master.gain.setValueAtTime(0.0001, context.currentTime);
+        master.gain.exponentialRampToValueAtTime(0.16, context.currentTime + 0.12);
+        master.gain.setValueAtTime(0.16, context.currentTime + 29.2);
+        master.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 30);
+
+        const warmFilter = context.createBiquadFilter();
+        warmFilter.type = 'lowpass';
+        warmFilter.frequency.value = 2600;
+        warmFilter.Q.value = 0.7;
+        warmFilter.connect(master);
+        master.connect(context.destination);
+
+        const chordPatterns = [
+          [293.66, 369.99, 440.00, 587.33],
+          [220.00, 293.66, 440.00, 554.37],
+          [246.94, 293.66, 369.99, 493.88],
+          [184.99, 246.94, 369.99, 493.88],
+          [196.00, 293.66, 392.00, 587.33],
+          [293.66, 369.99, 440.00, 587.33],
+          [196.00, 246.94, 392.00, 493.88],
+          [220.00, 329.63, 440.00, 554.37]
+        ];
+        let step = 0;
+
+        const pluck = (frequency, delay = 0, volume = 0.24) => {
+          const start = context.currentTime + delay;
+          const osc = context.createOscillator();
+          const harmonic = context.createOscillator();
+          const gain = context.createGain();
+          const harmonicGain = context.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(frequency, start);
+          harmonic.type = 'sine';
+          harmonic.frequency.setValueAtTime(frequency * 2.01, start);
+
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(volume, start + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 1.8);
+
+          harmonicGain.gain.setValueAtTime(0.0001, start);
+          harmonicGain.gain.exponentialRampToValueAtTime(volume * 0.22, start + 0.008);
+          harmonicGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.9);
+
+          osc.connect(gain);
+          harmonic.connect(harmonicGain);
+          gain.connect(warmFilter);
+          harmonicGain.connect(warmFilter);
+          osc.start(start);
+          harmonic.start(start);
+          osc.stop(start + 2);
+          harmonic.stop(start + 1);
+        };
+
+        for (let index = 0; index < 15; index++) {
+          const chord = chordPatterns[Math.floor(index / 4) % chordPatterns.length];
+          const delay = index * 2;
+          pluck(chord[0] / 2, delay, 0.16);
+          pluck(chord[(index + 0) % chord.length], delay + 0.18, 0.2);
+          pluck(chord[(index + 1) % chord.length], delay + 0.54, 0.18);
+          pluck(chord[(index + 2) % chord.length], delay + 0.9, 0.16);
+        }
+
+        window.miniGuitarStep = setInterval(() => {
+          const chord = chordPatterns[Math.floor(step / 4) % chordPatterns.length];
+          pluck(chord[step % chord.length] * 2, 0, 0.09);
+          step = (step + 1) % 16;
+        }, 900);
+
+        window.miniGuitarStopTimer = setTimeout(stopMiniGuitar, 30000);
+      } catch (error) {
+        console.warn('Không thể khởi tạo bản guitar acoustic:', error);
+      }
+    }
+
+    function stopMiniGuitar() {
+      if (window.miniGuitarStep) clearInterval(window.miniGuitarStep);
+      window.miniGuitarStep = null;
+      if (window.miniGuitarStopTimer) clearTimeout(window.miniGuitarStopTimer);
+      window.miniGuitarStopTimer = null;
+      if (window.miniGuitarContext) {
+        const context = window.miniGuitarContext;
+        window.miniGuitarContext = null;
+        context.close().catch(() => {});
+      }
+    }
+
     function renderDailyMiniRitual(containerId) {
       const container = $(containerId);
       if (!container) return;
       const ritual = getDailyMiniRitual();
       const complete = isDailyMiniRitualComplete();
+      const activeSeconds = Number(window.miniRitualSeconds || 0);
+      const active = activeSeconds > 0 && !complete;
       container.innerHTML = `
         <section class="rounded-2xl border border-purple-300/20 bg-gradient-to-br from-purple-400/[0.08] via-gold-300/[0.035] to-transparent p-3.5" aria-label="Nghi thức nhỏ hôm nay">
           <div class="flex items-start gap-2.5">
@@ -5115,10 +5850,42 @@
             </div>
           </div>
           <div class="mt-2.5 flex items-center justify-between gap-2">
-            <span class="text-[10px] ${complete ? 'text-emerald-200' : 'text-blush-200/55'}" role="status" aria-live="polite">${complete ? 'Đã dành một nhịp cho mình hôm nay' : 'Một nghi thức mới sẽ xuất hiện vào ngày mai'}</span>
-            <button type="button" onclick="completeDailyMiniRitual()" ${complete ? 'disabled' : ''} class="shrink-0 rounded-full border border-gold-300/30 bg-gold-300/10 px-3 py-1.5 text-[10px] font-bold text-gold-100 transition hover:bg-gold-300/20 disabled:cursor-default disabled:border-emerald-300/20 disabled:bg-emerald-300/10 disabled:text-emerald-200">${complete ? 'Đã hoàn thành' : 'Thử ngay'}</button>
+            <span class="text-[10px] ${complete ? 'text-emerald-200' : active ? 'text-purple-200' : 'text-blush-200/55'}" role="status" aria-live="polite">${complete ? 'Đã dành một nhịp cho mình hôm nay' : active ? `Đang thực hiện · còn ${activeSeconds} giây` : 'Một nhịp ngắn, không cần làm gấp.'}</span>
+            <button type="button" id="${containerId}-mini-action" onclick="${active ? `cancelDailyMiniRitual('${containerId}')` : `startDailyMiniRitual('${containerId}')`}" ${complete ? 'disabled' : ''} class="shrink-0 rounded-full border border-gold-300/30 bg-gold-300/10 px-3 py-1.5 text-[10px] font-bold text-gold-100 transition hover:bg-gold-300/20 disabled:cursor-default disabled:border-emerald-300/20 disabled:bg-emerald-300/10 disabled:text-emerald-200">${complete ? 'Đã hoàn thành' : active ? 'Dừng lại' : `Thực hiện · ${esc(ritual.duration)}`}</button>
           </div>
         </section>`;
+    }
+
+    function startDailyMiniRitual(containerId) {
+      if (isDailyMiniRitualComplete()) return;
+      if (window.miniRitualInterval) clearInterval(window.miniRitualInterval);
+      const ritual = getDailyMiniRitual();
+      const match = String(ritual.duration || '').match(/(\d+)/);
+      const durationValue = match ? Number(match[1]) : 30;
+      window.miniRitualSeconds = /phút/i.test(String(ritual.duration || ''))
+        ? Math.max(60, durationValue * 60)
+        : Math.max(10, durationValue);
+      showMiniCatDance();
+      const containerIds = ['home-mini-ritual', 'daily-mini-ritual'].filter(id => $(id));
+      renderDailyMiniRitual(containerIds.includes(containerId) ? containerId : containerIds[0]);
+      window.miniRitualInterval = setInterval(() => {
+        window.miniRitualSeconds = Math.max(0, Number(window.miniRitualSeconds || 0) - 1);
+        containerIds.forEach(id => renderDailyMiniRitual(id));
+        if (window.miniRitualSeconds <= 0) {
+          clearInterval(window.miniRitualInterval);
+          window.miniRitualInterval = null;
+          completeDailyMiniRitual();
+        }
+      }, 1000);
+    }
+
+    function cancelDailyMiniRitual(containerId) {
+      if (window.miniRitualInterval) clearInterval(window.miniRitualInterval);
+      window.miniRitualInterval = null;
+      window.miniRitualSeconds = 0;
+      hideMiniCatDance();
+      ['home-mini-ritual', 'daily-mini-ritual'].forEach(id => { if ($(id)) renderDailyMiniRitual(id); });
+      showToast('Đã dừng nhịp nghỉ. Không sao, bạn có thể thử lại lúc khác.');
     }
 
     function completeDailyMiniRitual() {
@@ -5126,6 +5893,8 @@
       getDailyMiniRitual();
       let saved = null;
       try { saved = JSON.parse(localStorage.getItem(MINI_RITUAL_KEY) || 'null'); } catch (e) {}
+      window.miniRitualSeconds = 0;
+      hideMiniCatDance();
       try {
         localStorage.setItem(MINI_RITUAL_KEY, JSON.stringify({ date: getVietnamCalendarDateKey(), index: saved && saved.index, done: true }));
       } catch (e) {}
@@ -5167,6 +5936,24 @@
       const today = getVietnamCalendarDateKey();
       const completed = loadHistory().some(entry => entry.kind === 'daily' && entry.date === today);
       switchView(completed ? 'history' : 'daily');
+    }
+
+    function saveMonthlyNote(input) {
+      if (!input) return;
+      const date = getVietnamCalendarDate();
+      const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+      const note = String(input.value || '').slice(0, 180);
+      try {
+        localStorage.setItem(MONTHLY_NOTE_KEY, JSON.stringify({ monthKey, note }));
+      } catch (error) {
+        showToast('Không thể lưu câu ghi chú của tháng này trên thiết bị.', 'error');
+        return;
+      }
+      const status = $('home-month-note-status');
+      if (status) {
+        status.textContent = note.trim() ? 'Đã lưu trên thiết bị này' : 'Không bắt buộc — chỉ cần nghĩ hoặc viết khi thấy cần.';
+        status.className = `mt-1 min-h-3 text-[9px] ${note.trim() ? 'text-emerald-200/75' : 'text-blush-200/45'}`;
+      }
     }
 
     const HOME_GREETING_QUOTES = [
@@ -5627,8 +6414,7 @@
       }
       if ($('daily-date-label')) $('daily-date-label').textContent = new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date());
       const art = generateCardSVG(card, false, state.deckStyle);
-      const backCls = `deck-back-${state.deckStyle || 'rws'}`;
-      const dailyBackArt = '<img src="./assets/mystic-cat-mascot.svg" alt="" class="h-10 w-10 object-contain" />';
+      const backCls = 'deck-back-image';
       if ($('daily-card-stage')) {
         const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
         const cardWidth = 5.25 * rootFontSize;
@@ -5656,8 +6442,7 @@
               <div class="perspective-1000 w-44 aspect-[2/3.15] cursor-pointer deck-float-in" onclick="toggleDailyFlip()">
                 <div class="card-inner ${dailyFlipped ? 'is-flipped' : ''}">
                   <div class="card-face card-back ${backCls} flex items-center justify-center p-1.5 text-center relative">
-                    <div class="w-full h-full relative rounded-xl overflow-hidden bg-void/30">
-                      ${window.MYSTIC_ART && MYSTIC_ART.getCatCardBackSVG ? MYSTIC_ART.getCatCardBackSVG(false) : '<img src="./assets/mystic-cat-mascot.svg" alt="Mystic Cat" class="w-14 h-14 object-contain" />'}
+                    <div class="w-full h-full relative rounded-xl overflow-hidden bg-transparent">
                       <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-void/85 border border-gold-300/45 font-display text-[11px] text-gold-200 font-bold whitespace-nowrap">Chạm để lật</span>
                     </div>
                   </div>
@@ -5710,7 +6495,6 @@
             const hue = (index * 137.5) % 360;
             return `
             <div class="daily-shuffle-card daily-pile-${isLeft ? 'left' : 'right'} ${backCls} p-1" style="--card-hue:${hue};--pile-x:${side * pileX}px;--pile-y:${pileY}px;--pile-rot:${pileRot}deg;--approach-x:${side * 26}px;--flight-rot:${flightRot}deg;--mix-x:${mixX}px;--mix-y:${mixY}px;--mix-rot:${mixRot}deg;--mix-return-x:${-mixX}px;--mix-return-y:${-mixY}px;--mix-return-rot:${-mixRot}deg;--mix2-x:${mix2X}px;--mix2-y:${mix2Y}px;--mix2-rot:${mix2Rot}deg;--settle-x:${settleX}px;--settle-y:${settleY}px;--settle-rot:${settleRot}deg;--reduced-shift-x:${reducedShiftX}px;--reduced-shift-rot:${reducedShiftRot}deg;--rush-delay:${rushDelay}s">
-              <div class="relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl">${dailyBackArt}</div>
             </div>`;
           }).join('');
           const phaseLabel = dailyRitualPhase === 'floating' ? 'Chuẩn bị' : dailyRitualPhase === 'shuffling' ? 'Xào trộn' : 'Chia bài';
@@ -5733,7 +6517,6 @@
         } else if (dailyRitualPhase === 'merging' || dailyRitualPhase === 'dealing') {
           const mergedStack = Array.from({ length: 5 }, (_, index) => `
             <div class="daily-merged-card ${backCls} p-1" style="--stack-y:${(index - 2) * 3}px;--stack-rot:${(index - 2) * 1.6}deg">
-              <div class="relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl">${dailyBackArt}</div>
             </div>`).join('');
           if (dailyRitualPhase === 'merging') {
             $('daily-card-stage').innerHTML = `
@@ -5754,7 +6537,6 @@
             const dealPositions = [[-128,-22,-22],[128,-22,22],[-94,48,-15],[94,48,15],[-58,-88,-12],[58,-88,12],[-28,92,-7],[28,92,7]];
             const dealCards = dealPositions.map(([x,y,rotation],index) => `
               <div class="daily-deal-card ${backCls} p-1" data-deal-x="${x}" data-deal-y="${y}" data-deal-rot="${rotation}" style="--deal-x:${x}px;--deal-y:${y}px;--deal-rot:${rotation}deg;--deal-delay:${index * .03}s">
-                <div class="relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl">${dailyBackArt}</div>
               </div>`).join('');
             $('daily-card-stage').innerHTML = `
               <div class="w-full flex flex-col items-center justify-center gap-1 overflow-hidden rounded-3xl border border-gold-300/20 bg-gradient-to-b from-purple-500/10 via-void/55 to-void/75 px-3 py-4 shadow-[0_14px_40px_rgba(0,0,0,.24)]">
@@ -7189,6 +7971,7 @@
         const mệnhHouse = palaces.find(p => p.name === 'Mệnh') || byBranch[chart.earthlyBranchOfSoulPalace];
         const thânHouse = palaces.find(p => p.isBodyPalace) || byBranch[chart.earthlyBranchOfBodyPalace];
         const starTheme = palace => palace?.majorStars?.length ? palace.majorStars.map(star => `${esc(star.name)}${starMeanings[star.name] ? ` (${starMeanings[star.name]})` : ''}${star.mutagen ? ` · Hóa ${esc(star.mutagen)}` : ''}`).join('; ') : 'Vô chính diệu; cần xét sao xung chiếu và tam hợp';
+        const oppositeStars = starTheme(oppositePalace);
         const zoneHours = Math.floor(Math.abs(solarInfo.utcOffsetMinutes)/60), zoneMinutes = Math.abs(solarInfo.utcOffsetMinutes)%60;
         const zoneText = `UTC${solarInfo.utcOffsetMinutes>=0?'+':'−'}${String(zoneHours).padStart(2,'0')}:${String(zoneMinutes).padStart(2,'0')}`;
         const transformationPoints = ['Lộc','Quyền','Khoa','Kỵ'].map(type => {
@@ -7196,6 +7979,13 @@
           return `${type}: ${matches.length ? matches.join(', ') : 'không có sao Hóa '+type+' được an trong các nhóm sao đang hiển thị'}`;
         });
         const toughLocations = palaces.flatMap(p => [...p.majorStars,...p.minorStars].filter(star => star.type === 'tough').map(star => `${esc(star.name)} tại ${esc(p.name)}`)).slice(0,5);
+        const overallSynthesis = [
+          ['Mệnh', mệnhHouse],
+          ['Thân', thânHouse],
+          ['Xung chiếu', oppositePalace]
+        ].map(([label, palace]) => `<div class="rounded-xl bg-void/55 border border-white/5 p-3"><strong class="block text-gold-100 text-sm">Cung ${label} · ${esc(palace?.earthlyBranch || '—')}</strong><span class="mt-1 block text-xs text-blush-100/75">${starTheme(palace)}</span></div>`).join('');
+        const solarHourText = `${String(solarInfo.solarHour).padStart(2,'0')}:${String(solarInfo.solarMinute).padStart(2,'0')}`;
+        const keySummary = `<section class="sub-panel p-4 space-y-3"><div><h4 class="font-display text-base font-bold text-gold-200">Giờ sinh và các sao cần lưu ý</h4><p class="mt-1 text-xs text-blush-200/75">Giờ mặt trời biểu kiến ${solarHourText} tại ${esc(place.name)} · ${zoneText}.</p></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${transformationPoints.map(point => `<p class="rounded-lg bg-void/45 p-2 text-[11px] leading-relaxed text-blush-100/75">${point}</p>`).join('')}</div>${toughLocations.length ? `<p class="text-xs leading-relaxed text-blush-100/75"><strong class="text-gold-200">Sao thuộc nhóm cần xem cùng toàn cục:</strong> ${toughLocations.join(', ')}</p>` : '<p class="text-xs text-blush-200/70">Không có sao thuộc nhóm cần lưu ý trong các cung đang hiển thị.</p>'}</section>`;
         const tamHopPanel = `<section class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3 border border-gold-300/25"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-gold-300/10 border border-gold-300/25 text-gold-200 flex items-center justify-center"><i class="fa-solid fa-draw-polygon"></i></span><div><h4 class="font-display text-lg text-gold-200 font-bold">Tam hợp cung Mệnh</h4><p class="text-xs text-blush-200/65">Bộ ba cung nhìn theo tam phương, kèm cung xung chiếu đối diện.</p></div></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2">${tamHopEvidence}</div><div class="rounded-xl border border-pink-300/15 bg-mystic/25 p-3 text-xs leading-relaxed text-blush-100/80"><strong class="text-pink-200">Xung chiếu:</strong> ${esc(oppositePalace?.name || 'Chưa xác định')} (${esc(oppositePalace?.earthlyBranch || '—')}) · ${oppositeStars}. Đọc tam hợp cùng xung chiếu và các sao tọa thủ; đường nối chỉ biểu diễn quan hệ cung, không tự mang ý nghĩa tốt/xấu.</div><p class="text-[11px] text-blush-200/55">Trên ảnh: nét vàng là tam hợp Mệnh; các nét màu còn lại là ba nhóm tam hợp địa chi.</p></section>`;
         out.innerHTML = `<div class="space-y-4 fade-up"><div class="sub-panel p-4 border border-gold-300/30 space-y-3"><div class="flex items-center justify-between gap-3"><div><h4 class="font-display text-lg font-bold text-gold-200">Bản đồ lá số 12 cung</h4><p class="text-[11px] text-blush-200/65 mt-1">${esc(genderLabel)} · ${esc(dateText)} lúc ${esc(time)} · ${esc(place.name)}</p></div><a href="${svgUrl}" download="la-so-tu-vi-${year}.svg" class="shrink-0 rounded-xl px-3 py-2 bg-gold-300/15 border border-gold-300/30 text-gold-100 text-xs font-bold"><i class="fa-solid fa-download mr-1"></i>Tải ảnh</a></div><div class="overflow-x-auto rounded-2xl border border-gold-300/20 bg-[#100d1b]"><img src="${svgUrl}" alt="Bản đồ lá số Tử Vi 12 cung" class="block w-full min-w-[680px] h-auto"></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"><div class="rounded-xl bg-void/65 p-3"><span class="block text-blush-200/60">Âm lịch</span><strong class="text-gold-100">${esc(chart.lunarDate || '—')}</strong></div><div class="rounded-xl bg-void/65 p-3"><span class="block text-blush-200/60">Can Chi</span><strong class="text-gold-100">${esc(chart.chineseDate || '—')}</strong></div><div class="rounded-xl bg-void/65 p-3"><span class="block text-blush-200/60">Ngũ hành cục</span><strong class="text-gold-100">${esc(chart.fiveElementsClass || '—')}</strong></div><div class="rounded-xl bg-void/65 p-3"><span class="block text-blush-200/60">Mệnh chủ · Thân chủ</span><strong class="text-gold-100">${esc(chart.soul || '—')} · ${esc(chart.body || '—')}</strong></div></div></div><section class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3 border border-purple-300/20"><div><h4 class="font-display text-lg text-gold-200 font-bold">Tổng hợp các ý chính</h4><p class="text-xs text-blush-200/65 mt-1">Đọc theo dữ liệu an sao, mối liên hệ giữa các cung và giờ sinh đã hiệu chỉnh.</p></div><div class="space-y-2">${overallSynthesis}</div></section>${tamHopPanel}<div class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3"><div><h4 class="font-display text-lg text-gold-200 font-bold">Luận giải theo từng cung</h4><p class="text-xs text-blush-200/65 mt-1">Đã an sao cho ${palaces.length} cung; ${majorCount} cung có chính tinh tọa thủ. Đây là cách diễn giải biểu tượng theo Tử Vi truyền thống, không phải kết luận chắc chắn về tương lai.</p></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">${interpretation}</div></div><p class="px-1 text-[11px] leading-relaxed text-blush-200/55">Độ khớp phụ thuộc giờ sinh và quy ước an sao. Hệ thống dùng ngày dương lịch đổi sang lịch âm và giờ địa phương múi giờ lịch sử phù hợp với địa điểm đã chọn; đã hiệu chỉnh giờ mặt trời theo kinh độ và phương trình thời gian tại thành phố đã chọn. Tử Vi là hệ thống chiêm nghiệm văn hóa, không thay thế tư vấn y tế, tài chính hoặc quyết định quan trọng.</p></div>`;
         out.insertAdjacentHTML('afterbegin', keySummary);
@@ -7817,6 +8607,11 @@
         ]
       },
       {
+        id: 'dream_group', title: 'Khám Phá Giấc Mơ', subtitle: 'Tra cứu & giải mã 50 giấc mơ được tìm kiếm nhiều nhất',
+        icon: 'fa-cloud-moon', color: 'text-indigo-300',
+        tests: []
+      },
+      {
         id: 'secret_group', title: 'Bí Mật', subtitle: 'Trắc nghiệm tâm lý kể chuyện cùng Mèo Thấu Cảm · 3 bài',
         icon: 'fa-key', color: 'text-rose-300', special: true,
         tests: [
@@ -8077,6 +8872,12 @@
       const group = EXPLORE_GROUPS.find(g => g.id === groupId);
       const menu = $('explore-test-menu'), body = $('explore-test-body');
       if (!group || !menu || !body) return;
+      if (groupId === 'dream_group') {
+        menu.classList.add('hidden');
+        body.classList.remove('hidden');
+        renderDreamExplorer(body);
+        return;
+      }
       const exploreStats = loadExploreStats();
       menu.classList.add('hidden');
       body.classList.remove('hidden');
@@ -8142,6 +8943,855 @@
       box.insertAdjacentHTML('afterbegin', backBtn + timerHtml);
       if (isExploreTestDone(tab)) stopExploreTimer();
     }
+    // --- KHÁM PHÁ GIẤC MƠ ---
+    const DREAM_CATEGORIES = [
+      { id: 'all', label: 'Tất cả' },
+      { id: 'emotion', label: 'Cảm xúc & Áp lực' },
+      { id: 'animal', label: 'Động vật' },
+      { id: 'people', label: 'Con người' },
+      { id: 'nature', label: 'Thiên nhiên' },
+      { id: 'life', label: 'Cuộc sống & Tài lộc' }
+    ];
+    const DREAM_SYMBOLS = [
+      {
+        id: 'teeth', title: 'Mơ thấy rụng răng / gãy răng', category: 'emotion', hot: true,
+        icon: 'fa-tooth', color: 'text-rose-300',
+        keywords: 'rung rang gay rang sau rang chay mau rang',
+        summary: 'Biểu tượng phổ biến nhất của nỗi lo thay đổi, cảm giác mất kiểm soát hoặc áp lực hình ảnh bản thân.',
+        psychology: 'Trong tâm lý học giấc mơ, răng gắn liền với sự tự tin, khả năng giao tiếp và cảm giác vững vàng. Mơ rụng răng thường xuất hiện khi bạn đang trải qua giai đoạn chuyển tiếp lớn, lo sợ nói hớ, hoặc cảm thấy mình chưa đủ sẵn sàng trước một trách nhiệm mới.',
+        symbolism: 'Theo chiêm nghiệm Á Đông, giấc mơ này nhắc bạn chú ý hơn đến sức khỏe, lời ăn tiếng nói và những mối quan hệ thân cận đang cần sự lắng nghe.',
+        variants: [
+          { label: 'Rụng răng không đau, không máu', detail: 'Thường phản ánh một sự thay đổi tất yếu sắp tới (chuyển việc, đổi môi trường) mà sâu thẳm bạn đã bắt đầu chấp nhận.' },
+          { label: 'Răng lung lay rồi vỡ vụn', detail: 'Dấu hiệu của sự do dự kéo dài hoặc cảm giác tự ti về một quyết định chưa dám dứt khoát.' },
+          { label: 'Rụng răng chảy máu nhiều', detail: 'Cảnh báo bạn đang kiệt sức về mặt cảm xúc và cần thời gian nghỉ ngơi, nạp lại năng lượng.' }
+        ],
+        advice: 'Đừng quá hoang mang. Hãy kiểm tra lại xem gần đây có điều gì khiến bạn phải "cắn răng chịu đựng" không, và thử chia sẻ bớt áp lực với người đáng tin.'
+      },
+      {
+        id: 'snake', title: 'Mơ thấy rắn', category: 'animal', hot: true,
+        icon: 'fa-staff-snake', color: 'text-emerald-300',
+        keywords: 'ran ho mang ran luc ran bo ran can ran trang ran vang',
+        summary: 'Đại diện cho trực giác mạnh mẽ, sự chuyển hóa nội tâm, hoặc một mối quan hệ/tình huống khiến bạn dè chừng.',
+        psychology: 'Carl Jung xem rắn là biểu tượng của năng lượng tiềm thức và quá trình tái sinh ("lột xác"). Nếu bạn thấy sợ hãi trong mơ, có thể bạn đang né tránh một xung đột ngầm hoặc cảm thấy bị ai đó đe dọa ranh giới cá nhân.',
+        symbolism: 'Trong văn hóa phương Đông, rắn vừa là linh vật trí tuệ, tài lộc, vừa nhắc nhở sự tỉnh táo trước những lời nói khéo léo nhưng thiếu chân thành.',
+        variants: [
+          { label: 'Bị rắn rượt đuổi hoặc cắn', detail: 'Bạn đang có điều cần đối diện nhưng lại chần chừ, hoặc đang cảnh giác với sự cạnh tranh quanh mình.' },
+          { label: 'Rắn bò hiền hòa hoặc lột xác', detail: 'Tín hiệu tích cực: bạn sắp bước sang một phiên bản trưởng thành hơn, bỏ lại thói quen cũ.' },
+          { label: 'Rắn vàng hoặc rắn trắng', detail: 'Thường gắn với trực giác nhạy bén và những cơ hội bất ngờ nếu bạn giữ được sự điềm tĩnh.' }
+        ],
+        advice: 'Hãy tin vào linh cảm đầu tiên của mình tuần này, đồng thời giữ ranh giới rõ ràng trong công việc và tình cảm.'
+      },
+      {
+        id: 'chased', title: 'Mơ thấy bị rượt đuổi / chạy trốn', category: 'emotion', hot: true,
+        icon: 'fa-person-running', color: 'text-amber-300',
+        keywords: 'bi ruot duoi chay tron truy duoi chay khong noi',
+        summary: 'Phản ánh việc bạn đang né tránh một vấn đề, deadline hoặc cảm xúc khó chịu trong đời thực.',
+        psychology: 'Kẻ đuổi theo trong mơ thường chính là phần áp lực hoặc nỗi sợ mà bạn chưa dám quay lại nhìn thẳng. Chân chạy nặng nề hay chạy mãi không thoát là phản xạ tự nhiên khi não bộ ở trạng thái REM căng thẳng.',
+        symbolism: 'Nhắc nhở rằng càng trốn tránh, nỗi lo càng lớn; chỉ cần bạn dừng lại đối mặt từng bước nhỏ, áp lực sẽ tự thu nhỏ lại.',
+        variants: [
+          { label: 'Bị người lạ mặt hoặc bóng đen đuổi', detail: 'Nỗi lo mơ hồ về tương lai, tài chính hoặc kỳ vọng của người khác đè nặng lên bạn.' },
+          { label: 'Chân nặng như chì, không chạy nhanh được', detail: 'Cảm giác bất lực hoặc thiếu công cụ/sự hỗ trợ để giải quyết việc hiện tại.' }
+        ],
+        advice: 'Hãy viết ra giấy 1 việc bạn đang trì hoãn nhất hôm nay và xử lý 15 phút đầu tiên của nó.'
+      },
+      {
+        id: 'falling', title: 'Mơ thấy rơi từ trên cao', category: 'emotion', hot: true,
+        icon: 'fa-arrow-down-long', color: 'text-sky-300',
+        keywords: 'roi tu tren cao te nga hut chan giat minh tinh giac',
+        summary: 'Tín hiệu của sự bất an, thiếu điểm tựa hoặc nỗi sợ mất đi vị thế/sự kiểm soát.',
+        psychology: 'Đây là một trong những giấc mơ phổ biến nhất toàn cầu. Khi cuộc sống có biến động (tình cảm lung lay, áp lực công việc), não bộ mô phỏng cảm giác rơi tự do để báo hiệu bạn đang cần một điểm neo an toàn.',
+        symbolism: 'Không phải điềm gở, mà là lời mời bạn thả lỏng bớt sự gồng mình và kiểm tra lại nền tảng hiện tại.',
+        variants: [
+          { label: 'Rơi xuống rồi giật mình tỉnh giấc', detail: 'Thường đi kèm căng thẳng thần kinh hoặc cơ thể đang quá mệt mỏi.' },
+          { label: 'Rơi nhưng lại đáp xuống êm ái', detail: 'Tiềm thức cho thấy bạn có khả năng thích nghi tốt hơn mình tưởng.' }
+        ],
+        advice: 'Giảm bớt kỳ vọng hoàn hảo trong vài ngày tới và ngủ đủ giấc hơn.'
+      },
+      {
+        id: 'flying', title: 'Mơ thấy mình biết bay', category: 'emotion', hot: true,
+        icon: 'fa-feather-pointed', color: 'text-cyan-300',
+        keywords: 'biet bay bay len troi luon tren khong',
+        summary: 'Khát khao tự do, vượt lên trên giới hạn cũ hoặc cảm giác hưng phấn khi làm chủ được tình huống.',
+        psychology: 'Mơ thấy bay thường xuất hiện khi bạn vừa gỡ được một nút thắt lớn, hoặc ngược lại, khi đời thực quá gò bó nên tâm trí tạo ra không gian tự do bù đắp.',
+        symbolism: 'Tượng trưng cho tầm nhìn rộng mở, sự sáng tạo và tinh thần sẵn sàng bứt phá.',
+        variants: [
+          { label: 'Bay cao, nhẹ nhàng và thoải mái', detail: 'Bạn đang ở trạng thái tinh thần tự tin, nhiều cảm hứng và nhìn nhận vấn đề rất thoáng.' },
+          { label: 'Bay thấp, chật vật vướng dây điện/cành cây', detail: 'Bạn muốn tiến lên nhưng vẫn còn vướng bận nỗi lo thực tế hoặc sự níu kéo xung quanh.' }
+        ],
+        advice: 'Tận dụng nguồn năng lượng sáng tạo này để bắt tay vào kế hoạch bạn ấp ủ bấy lâu.'
+      },
+      {
+        id: 'ex', title: 'Mơ thấy người yêu cũ', category: 'people', hot: true,
+        icon: 'fa-heart-crack', color: 'text-pink-300',
+        keywords: 'nguoi yeu cu nyc quay lai noi chuyen chia tay',
+        summary: 'Không hẳn là muốn quay lại — thường là ký ức chưa khép hẳn hoặc bạn đang tìm lại một cảm giác quen thuộc.',
+        psychology: 'Người yêu cũ trong mơ đại diện cho một giai đoạn tuổi trẻ, một bài học tình cảm hoặc nhu cầu được lắng nghe/công nhận mà hiện tại bạn đang thiếu. Đôi khi bộ não chỉ vô tình ghép gương mặt quen thuộc vào một kịch bản cảm xúc mới.',
+        symbolism: 'Lời nhắc nhìn lại xem vết thương cũ đã thực sự lành chưa, hay bạn đang lặp lại một thói quen cũ trong mối quan hệ mới.',
+        variants: [
+          { label: 'Gặp lại vui vẻ, nói chuyện bình thường', detail: 'Bạn đã dần buông bỏ oán trách và giữ lại sự thanh thản cho quá khứ.' },
+          { label: 'Cãi vã hoặc thấy họ bỏ đi lần nữa', detail: 'Vẫn còn một khúc mắc chưa được giải tỏa hoặc nỗi sợ bị bỏ rơi đang trỗi dậy.' }
+        ],
+        advice: 'Đừng vội nhắn tin chỉ vì một giấc mơ; hãy hỏi bản thân hôm nay mình đang cần sự ấm áp gì cho chính mình.'
+      },
+      {
+        id: 'deceased', title: 'Mơ thấy người thân đã mất', category: 'people', hot: true,
+        icon: 'fa-dove', color: 'text-purple-300',
+        keywords: 'nguoi than da mat ong ba bo me nguoi chet ve tham',
+        summary: 'Biểu hiện của nỗi nhớ sâu sắc, nhu cầu tìm điểm tựa tinh thần hoặc sự kết nối với cội nguồn.',
+        psychology: 'Trong tâm lý học tang chế, tiềm thức lưu giữ hình ảnh người thân như một "nguồn an ủi nội tâm". Giấc mơ thường đến vào lúc bạn yếu lòng, đứng trước ngã rẽ hoặc gần ngày giỗ/lễ tết.',
+        symbolism: 'Nhiều người Á Đông xem đây là sự nhắc nhớ bình an, khuyên bạn sống tử tế, giữ gìn sức khỏe và trân trọng gia đình hiện tại.',
+        variants: [
+          { label: 'Người thân mỉm cười, trò chuyện ấm áp', detail: 'Tâm trí bạn đang tự xoa dịu và tìm lại cảm giác được che chở.' },
+          { label: 'Người thân im lặng hoặc nhìn buồn', detail: 'Có thể bạn đang tự trách mình về điều gì đó, hoặc đang quá cô đơn mà chưa chia sẻ với ai.' }
+        ],
+        advice: 'Dành chút thời gian gọi điện hỏi thăm người thân đang còn bên cạnh, hoặc thắp nén nhang tưởng nhớ nhẹ nhàng.'
+      },
+      {
+        id: 'exam', title: 'Mơ thấy đi thi / trễ giờ thi', category: 'emotion', hot: true,
+        icon: 'fa-file-pen', color: 'text-amber-300',
+        keywords: 'di thi tre gio thi quen bai khong lam duoc bai kiem tra',
+        summary: 'Giấc mơ "kinh điển" ngay cả với người đã ra trường nhiều năm: sợ bị đánh giá hoặc sợ chưa chuẩn bị đủ.',
+        psychology: 'Não bộ dùng ký ức phòng thi để mô phỏng cảm giác áp lực hiệu suất hiện tại — chẳng hạn sắp thuyết trình, đổi việc, ra mắt gia đình hoặc tự đặt tiêu chuẩn quá cao cho bản thân.',
+        symbolism: 'Nhắc bạn rằng giá trị của bạn không nằm trọn trong một bài kiểm tra hoàn hảo.',
+        variants: [
+          { label: 'Vào phòng thi mà không hiểu đề / giấy trắng', detail: 'Bạn đang thấy thiếu tự tin hoặc mông lung về một nhiệm vụ mới.' },
+          { label: 'Chạy cuống cuồng tìm phòng thi nhưng vẫn đến kịp', detail: 'Áp lực cao nhưng sâu bên trong bạn vẫn giữ được quyết tâm vượt qua.' }
+        ],
+        advice: 'Chuẩn bị kỹ những gì nằm trong tầm tay, rồi cho phép bản thân được thở nhẹ một chút.'
+      },
+      {
+        id: 'water', title: 'Mơ thấy nước / lũ lụt / biển', category: 'nature', hot: true,
+        icon: 'fa-water', color: 'text-sky-300',
+        keywords: 'nuoc lu lut song bien chet duoi nuoc dang ngap lut',
+        summary: 'Nước là tấm gương phản chiếu trực tiếp thế giới cảm xúc và tiềm thức của bạn.',
+        psychology: 'Trạng thái của nước trong mơ cho thấy mức độ bình yên hay hỗn loạn trong lòng bạn: nước trong xanh là tâm trí sáng rõ; nước đục hoặc sóng lớn là cảm xúc đang bị dồn nén quá mức.',
+        symbolism: 'Trong phong thủy & dân gian, nước tượng trưng cho dòng chảy tài lộc và sự thích nghi mềm mại.',
+        variants: [
+          { label: 'Nước trong veo, mặt hồ/biển êm đềm', detail: 'Trạng thái cân bằng, chữa lành và sẵn sàng đón nhận điều mới.' },
+          { label: 'Lũ lụt dâng cao hoặc suýt chết đuối', detail: 'Bạn đang bị choáng ngợp bởi quá nhiều cảm xúc hoặc trách nhiệm ập đến cùng lúc.' }
+        ],
+        advice: 'Nếu thấy nước xiết trong mơ, hãy chậm lại, tách mình khỏi tin tức/drama và chăm sóc giấc ngủ.'
+      },
+      {
+        id: 'money', title: 'Mơ thấy tiền / nhặt được tiền', category: 'life', hot: true,
+        icon: 'fa-coins', color: 'text-gold-300',
+        keywords: 'tien nhat duoc tien mat tien dem tien vang bac',
+        summary: 'Gắn liền với giá trị bản thân, sự công nhận năng lực và mối bận tâm về tài chính.',
+        psychology: 'Tiền trong giấc mơ không chỉ là vật chất mà còn đại diện cho năng lượng trao đổi, quyền tự chủ và cảm giác an toàn. Mất tiền thường phản ánh nỗi sợ hụt hẫng hoặc mất cơ hội; nhặt được tiền thể hiện sự kỳ vọng vào một khởi sắc.',
+        symbolism: 'Lời nhắc cân bằng giữa nỗ lực kiếm tiền và sự trân trọng những giá trị tinh thần xung quanh.',
+        variants: [
+          { label: 'Nhặt được tiền hoặc được cho tiền', detail: 'Tâm thế lạc quan, hoặc bạn đang mong chờ một sự ghi nhận xứng đáng cho công sức của mình.' },
+          { label: 'Làm rơi hoặc bị mất ví tiền', detail: 'Cảnh báo bạn đang chi tiêu cảm tính hoặc lo lắng về một khoản kế hoạch sắp tới.' }
+        ],
+        advice: 'Rà soát lại kế hoạch chi tiêu tuần này để giữ tâm lý vững vàng.'
+      },
+      {
+        id: 'dog', title: 'Mơ thấy chó (chó cắn / chó quấn)', category: 'animal', hot: false,
+        icon: 'fa-dog', color: 'text-amber-300',
+        keywords: 'cho can cho duoi cho vay duoi cho con cho den cho vang',
+        summary: 'Biểu tượng của lòng trung thành, tình bạn, bản năng bảo vệ và ranh giới niềm tin.',
+        psychology: 'Mơ thấy chó thân thiện thường phản ánh nhu cầu gắn kết và sự tin tưởng vào người quanh mình. Ngược lại, mơ bị chó sủa hoặc cắn cho thấy bạn đang cảm thấy bị công kích, hoặc có khúc mắc về lòng tin với ai đó.',
+        symbolism: 'Nhắc bạn trân trọng những người bạn thật lòng nhưng vẫn giữ sự tỉnh táo cần thiết.',
+        variants: [
+          { label: 'Chó vẫy đuôi, quấn quýt', detail: 'Cảm giác an toàn, có quý nhân hoặc bạn bè tốt đồng hành.' },
+          { label: 'Chó gầm gừ hoặc cắn vào tay/chân', detail: 'Mâu thuẫn âm ỉ trong giao tiếp hoặc nỗi sợ bị phản bội niềm tin.' }
+        ],
+        advice: 'Nếu có hiểu lầm nhỏ với bạn bè/đồng nghiệp, hãy chủ động nói chuyện thẳng thắn.'
+      },
+      {
+        id: 'cat', title: 'Mơ thấy mèo', category: 'animal', hot: false,
+        icon: 'fa-cat', color: 'text-purple-300',
+        keywords: 'meo con meo den meo trang meo cao vuot ve meo',
+        summary: 'Đại diện cho trực giác nữ tính, sự độc lập, nét tinh tế và nhu cầu tự do cá nhân.',
+        psychology: 'Mèo là loài vật vừa mềm mại vừa có ranh giới rõ ràng. Mơ thấy mèo thường nhắc bạn lắng nghe trực giác, dành thời gian nuông chiều bản thân và đừng quá phụ thuộc vào sự tán đồng của số đông.',
+        symbolism: 'Biểu tượng của sự khéo léo, bí ẩn và khả năng quan sát tinh tường.',
+        variants: [
+          { label: 'Vuốt ve mèo ngoan ngoãn', detail: 'Bạn đang hài hòa với chính mình và có trực giác khá nhạy.' },
+          { label: 'Mèo cào hoặc kêu dữ dội', detail: 'Có ai đó đang chạm vào ranh giới riêng tư khiến bạn khó chịu.' }
+        ],
+        advice: 'Dành cho mình một buổi tối yên tĩnh, làm điều bạn thích mà không cần giải thích với ai.'
+      },
+      {
+        id: 'fire', title: 'Mơ thấy lửa / cháy nhà', category: 'nature', hot: false,
+        icon: 'fa-fire', color: 'text-orange-300',
+        keywords: 'lua chay nha dam chay ngon lua khoi',
+        summary: 'Năng lượng mãnh liệt: có thể là đam mê bùng cháy, cơn giận dồn nén hoặc sự thanh lọc cái cũ.',
+        psychology: 'Lửa mang hai mặt đối lập: sưởi ấm và thiêu rụi. Nếu bạn đang ức chế điều gì lâu ngày mà không nói ra, tiềm thức dễ tạo hình ảnh ngọn lửa bùng phát.',
+        symbolism: 'Theo chiêm nghiệm truyền thống, thấy lửa cháy sáng (không gây hại) đôi khi gắn với vận khí sôi nổi và bước chuyển mình mạnh mẽ.',
+        variants: [
+          { label: 'Ngọn lửa ấm áp, cháy sáng rõ', detail: 'Nhiệt huyết và động lực sáng tạo đang lên cao.' },
+          { label: 'Cháy lớn hoảng loạn, nhiều khói', detail: 'Cảm xúc nóng giận hoặc áp lực đang vượt ngưỡng chịu đựng.' }
+        ],
+        advice: 'Hít thở sâu trước khi phản ứng nóng vội hôm nay; chuyển hóa năng lượng đó vào vận động hoặc công việc.'
+      },
+      {
+        id: 'blood', title: 'Mơ thấy máu', category: 'emotion', hot: false,
+        icon: 'fa-droplet', color: 'text-rose-300',
+        keywords: 'mau chay mau vet thuong mau do',
+        summary: 'Biểu tượng của sinh lực, tổn thương cảm xúc sâu hoặc sự hao hụt năng lượng vì cho đi quá nhiều.',
+        psychology: 'Thấy máu trong mơ hiếm khi liên quan đến tai nạn thật, mà thường là dấu hiệu bạn đang cảm thấy "chảy máu năng lượng" — làm việc quá sức hoặc bị tổn thương lòng tự trọng.',
+        symbolism: 'Lời nhắc chú ý chăm sóc sức khỏe thể chất và đặt lại giới hạn cho bản thân.',
+        variants: [
+          { label: 'Thấy vết thương nhỏ chảy máu', detail: 'Một nỗi buồn cũ hoặc lời nói vô tình của ai đó vẫn làm bạn bận tâm.' },
+          { label: 'Thấy người khác chảy máu', detail: 'Bạn đang quá lo lắng cho vấn đề của người thân mà quên chăm mình.' }
+        ],
+        advice: 'Kiểm tra lại nhịp sinh hoạt, ăn uống đủ chất và tránh thức khuya.'
+      },
+      {
+        id: 'lost', title: 'Mơ thấy bị lạc đường', category: 'life', hot: false,
+        icon: 'fa-signs-post', color: 'text-teal-300',
+        keywords: 'lac duong khong tim duoc loi ra me cung quen duong ve',
+        summary: 'Phản ánh cảm giác mông lung, thiếu định hướng hoặc đang đứng trước một lựa chọn khó.',
+        psychology: 'Khi bạn đổi môi trường sống, phân vân giữa hai ngã rẽ sự nghiệp hoặc mất kết nối với mục tiêu cá nhân, não bộ thường dựng lên bối cảnh đường phố lạ lẫm không lối ra.',
+        symbolism: 'Nhắc bạn dừng lại định vị lại điều mình thực sự muốn thay vì cứ đi theo quán tính.',
+        variants: [
+          { label: 'Lạc ở nơi quen thuộc nhưng mọi thứ biến đổi', detail: 'Bạn cảm thấy một mối quan hệ hoặc môi trường quen thuộc không còn như trước.' },
+          { label: 'Cuối cùng tìm thấy ánh sáng hoặc người chỉ đường', detail: 'Bạn sắp tìm ra lời giải từ một người có kinh nghiệm.' }
+        ],
+        advice: 'Chia nhỏ mục tiêu lớn thành 1–2 bước rõ ràng cho tuần này thay vì cố giải quyết cả năm.'
+      },
+      {
+        id: 'wedding', title: 'Mơ thấy đám cưới / kết hôn', category: 'people', hot: false,
+        icon: 'fa-ring', color: 'text-pink-300',
+        keywords: 'dam cuoi ket hon mac vay cuoi lay chong lay vo',
+        summary: 'Biểu tượng của sự cam kết mới, bước ngoặt trưởng thành hoặc sự hòa hợp trong nội tâm.',
+        psychology: 'Theo Carl Jung, "hôn nhân trong mơ" không nhất thiết nói về chuyện cưới xin mà là sự kết hợp giữa lý trí và cảm xúc bên trong bạn, hoặc việc bạn chuẩn bị bước vào một hợp tác/vai trò mới.',
+        symbolism: 'Gắn với những khởi đầu trang trọng và nhu cầu được gắn bó bền vững.',
+        variants: [
+          { label: 'Đám cưới vui vẻ, rạng rỡ', detail: 'Bạn đang sẵn sàng mở lòng với một chương mới tốt đẹp.' },
+          { label: 'Đám cưới bị hoãn, quên đồ hoặc lúng túng', detail: 'Bạn đang băn khoăn chưa chắc chắn về một cam kết sắp tới.' }
+        ],
+        advice: 'Lắng nghe xem mình thực sự mong muốn điều gì, đừng nhận lời chỉ vì áp lực xung quanh.'
+      },
+      {
+        id: 'baby', title: 'Mơ thấy em bé / mang thai', category: 'life', hot: false,
+        icon: 'fa-baby', color: 'text-amber-200',
+        keywords: 'em be tre con mang thai co bau sinh con be em be',
+        summary: 'Tượng trưng cho khởi đầu mới, ý tưởng đang ấp ủ hoặc phần ngây thơ trong tâm hồn cần được nâng niu.',
+        psychology: 'Em bé hay mang thai trong mơ thường đại diện cho một "đứa con tinh thần" (dự án mới, kỹ năng mới, lối sống mới) đang thành hình, hoặc khao khát được bảo vệ, yêu thương.',
+        symbolism: 'Mang ý nghĩa sinh sôi, hy vọng và sự nảy mầm của những điều tốt lành.',
+        variants: [
+          { label: 'Bế em bé cười xinh xắn', detail: 'Tâm trạng tích cực, tin vui nhỏ hoặc sự hài lòng với hướng đi mới.' },
+          { label: 'Em bé khóc mà không dỗ được', detail: 'Có một khía cạnh trong cuộc sống đang cần bạn kiên nhẫn chăm chút hơn.' }
+        ],
+        advice: 'Nuôi dưỡng những ý tưởng mới của bạn từng chút một, đừng vội bỏ cuộc khi mới bắt đầu.'
+      },
+      {
+        id: 'fish', title: 'Mơ thấy cá / bắt cá', category: 'animal', hot: false,
+        icon: 'fa-fish-fins', color: 'text-cyan-300',
+        keywords: 'ca bat ca ca chep ca boi duoi nuoc cau ca',
+        summary: 'Biểu tượng của cơ hội từ tiềm thức, sự linh hoạt và tín hiệu thuận lợi về tinh thần lẫn tài lộc.',
+        psychology: 'Cá bơi dưới nước đại diện cho những ý tưởng, cơ hội hoặc cảm xúc sâu kín đang trồi lên bề mặt nhận thức. Bắt được cá là dấu hiệu bạn sắp nắm bắt được điều mình tìm kiếm.',
+        symbolism: 'Trong văn hóa Á Đông, cá (đặc biệt là cá chép) gắn với sự sung túc, kiên trì và tin vui.',
+        variants: [
+          { label: 'Đàn cá bơi lội trong nước sạch', detail: 'Môi trường xung quanh hài hòa, nhiều cơ hội nhỏ đang mở ra.' },
+          { label: 'Bắt được cá lớn hoặc cá nhảy lên bờ', detail: 'Nỗ lực bền bỉ của bạn sắp mang lại thành quả rõ rệt.' }
+        ],
+        advice: 'Giữ tâm thế cởi mở để đón nhận các cơ hội hợp tác mới.'
+      },
+      {
+        id: 'house', title: 'Mơ thấy nhà cửa (nhà cũ / nhà mới)', category: 'life', hot: false,
+        icon: 'fa-house-chimney', color: 'text-gold-300',
+        keywords: 'nha cua nha cu nha moi xay nha nha do tim phong',
+        summary: 'Ngôi nhà trong mơ chính là bản đồ tâm trí của bạn ở thời điểm hiện tại.',
+        psychology: 'Tâm lý học chiều sâu xem mỗi căn phòng là một phần con người bạn: phòng khách là cách bạn giao tiếp, căn bếp là sự ấm áp nuôi dưỡng, còn những căn phòng lạ bị khóa là tiềm năng hoặc ký ức bạn chưa khám phá.',
+        symbolism: 'Nhà mới, khang trang báo hiệu giai đoạn tái thiết bản thân; nhà cũ nhắc về cội nguồn và giá trị cốt lõi.',
+        variants: [
+          { label: 'Phát hiện thêm căn phòng mới trong nhà quen', detail: 'Bạn vừa nhận ra một năng lực hoặc góc nhìn mới ở chính mình.' },
+          { label: 'Nhà dột nát hoặc đổ vỡ', detail: 'Cần củng cố lại nền tảng nghỉ ngơi, sức khỏe hoặc sự ổn định tinh thần.' }
+        ],
+        advice: 'Dọn dẹp lại góc bàn làm việc hoặc phòng ngủ hôm nay — không gian gọn gàng giúp tâm trí sáng rõ hẳn.'
+      },
+      {
+        id: 'ghost', title: 'Mơ thấy ma / bóng đè', category: 'emotion', hot: false,
+        icon: 'fa-ghost', color: 'text-violet-300',
+        keywords: 'ma bong de ac mong bi liet khong keu duoc ma duoi',
+        summary: 'Thường liên quan đến thiếu ngủ, căng thẳng thần kinh hoặc nỗi sợ vô hình chưa được gọi tên.',
+        psychology: 'Hiện tượng bóng đè xảy ra khi ý thức tỉnh dậy sớm hơn cơ thể trong giai đoạn ngủ REM, tạo cảm giác bị đè nặng và ảo giác đáng sợ. Về mặt tâm lý, "bóng ma" thường là điều bạn ngại đối diện hoặc hối tiếc chưa buông.',
+        symbolism: 'Nhắc bạn ưu tiên giấc ngủ sâu, giảm caffeine/màn hình khuya và giải tỏa căng thẳng trước khi ngủ.',
+        variants: [
+          { label: 'Bóng đè, muốn hét mà không ra tiếng', detail: 'Dấu hiệu rõ rệt của cơ thể thiếu ngủ, stress kéo dài hoặc nằm ngửa khi quá mệt.' },
+          { label: 'Thấy bóng ma nhưng không sợ, chỉ quan sát', detail: 'Bạn đang dần làm chủ được nỗi lo cũ và nhìn nhận quá khứ nhẹ nhàng hơn.' }
+        ],
+        advice: 'Ngủ đúng giờ hơn, tránh dùng điện thoại sát giờ ngủ và giữ phòng ngủ thoáng, ấm áp.'
+      },
+      {
+        id: 'stranger', title: 'Mơ thấy người lạ / bị người lạ tiếp cận', category: 'people', hot: false,
+        icon: 'fa-user-secret', color: 'text-slate-300',
+        keywords: 'nguoi la mat bi tan cong nguoi la theo doi',
+        summary: 'Đại diện cho phần tính cách ẩn giấu bên trong bạn hoặc một thay đổi bất ngờ sắp tới.',
+        psychology: 'Trong tâm lý học Jung, người lạ không có gương mặt rõ ràng thường là "Cái Bóng" — những cảm xúc, năng lực hoặc nỗi sợ mà bạn chưa từng thừa nhận với chính mình.',
+        symbolism: 'Lời nhắc giữ sự tỉnh táo khi bước vào môi trường mới, nhưng cũng đừng khép lòng trước cơ hội mới.',
+        variants: [
+          { label: 'Người lạ thân thiện, giúp đỡ mình', detail: 'Bạn sắp nhận được sự hỗ trợ bất ngờ hoặc tự tìm ra hướng giải quyết sáng suốt.' },
+          { label: 'Người lạ đe dọa hoặc theo dõi', detail: 'Cảm giác mất an toàn trong môi trường sống/làm việc hiện tại.' }
+        ],
+        advice: 'Kiểm tra lại ranh giới an toàn cá nhân và lắng nghe trực giác khi làm quen với điều mới.'
+      },
+      {
+        id: 'death', title: 'Mơ thấy mình chết / đám tang', category: 'emotion', hot: true,
+        icon: 'fa-skull', color: 'text-purple-300',
+        keywords: 'minh chet dam tang quan tai chet di song lai',
+        summary: 'Không phải điềm xấu — biểu tượng mạnh mẽ nhất của việc khép lại một giai đoạn cũ để tái sinh.',
+        psychology: 'Tâm lý học giấc mơ xem "cái chết" là ẩn dụ cho sự chuyển hóa: bạn đang bỏ lại một thói quen cũ, một công việc cũ hoặc một phiên bản cũ của chính mình.',
+        symbolism: 'Trong quan niệm dân gian, mơ thấy đám tang hay cái chết đôi khi lại là dấu hiệu "sinh dữ tử lành", báo hiệu bước ngoặt mới.',
+        variants: [
+          { label: 'Thấy đám tang của người lạ', detail: 'Một mối bận tâm cũ sắp kết thúc êm đẹp.' },
+          { label: 'Mơ thấy mình qua đời rồi tỉnh lại', detail: 'Khát khao làm lại từ đầu và giải thoát khỏi áp lực hiện tại.' }
+        ],
+        advice: 'Hãy xem điều gì trong cuộc sống hiện tại đã đến lúc bạn nên buông bỏ để nhẹ lòng hơn.'
+      },
+      {
+        id: 'car_accident', title: 'Mơ thấy tai nạn xe / mất lái', category: 'life', hot: true,
+        icon: 'fa-car', color: 'text-rose-300',
+        keywords: 'tai nan xe oto xe may mat lai va cham giao thong',
+        summary: 'Cảnh báo bạn đang đi quá nhanh, ôm đồm quá nhiều việc và có nguy cơ mất kiểm soát nhịp sống.',
+        psychology: 'Chiếc xe tượng trưng cho hành trình và quyền tự chủ của bạn. Mất phanh hay va chạm phản ánh nỗi sợ sai lầm hoặc sự kiệt sức vì chạy theo mục tiêu.',
+        symbolism: 'Lời nhắc sống chậm lại, kiểm tra kỹ các quyết định quan trọng trước khi nhấn ga.',
+        variants: [
+          { label: 'Xe mất phanh, lao dốc', detail: 'Bạn cảm thấy một tình huống đang trôi tuột khỏi tầm tay.' },
+          { label: 'Va chạm nhẹ nhưng không bị thương', detail: 'Áp lực nhỏ nhắc bạn điều chỉnh lại kế hoạch kịp thời.' }
+        ],
+        advice: 'Giảm tốc độ công việc vài ngày, ngủ đủ giấc và kiểm tra kỹ khi di chuyển ngoài đường.'
+      },
+      {
+        id: 'flight', title: 'Mơ thấy đi máy bay / lỡ chuyến bay', category: 'life', hot: false,
+        icon: 'fa-plane', color: 'text-sky-300',
+        keywords: 'may bay lo chuyen bay cat canh ha canh san bay',
+        summary: 'Phản ánh khát vọng vươn xa, dự án lớn hoặc nỗi lo bỏ lỡ một cơ hội quan trọng.',
+        psychology: 'Máy bay gắn với những mục tiêu tầm cao và bước chuyển lớn. Lỡ chuyến bay là nỗi sợ tụt lại phía sau; bay êm ái là sự tự tin vào hướng đi hiện tại.',
+        symbolism: 'Biểu tượng của tầm nhìn mới, sự dịch chuyển và mở rộng chân trời.',
+        variants: [
+          { label: 'Cất cánh suôn sẻ lên bầu trời xanh', detail: 'Kế hoạch bạn ấp ủ đang có đà thuận lợi.' },
+          { label: 'Chạy hụt hơi đến sân bay nhưng trễ giờ', detail: 'Áp lực sợ bỏ lỡ cơ hội hoặc tự thấy mình chưa chuẩn bị kịp.' }
+        ],
+        advice: 'Rà soát lại lịch trình và ưu tiên việc quan trọng nhất thay vì ôm quá nhiều đầu việc.'
+      },
+      {
+        id: 'train', title: 'Mơ thấy đi tàu hỏa / tàu thủy', category: 'life', hot: false,
+        icon: 'fa-train', color: 'text-teal-300',
+        keywords: 'tau hoa xe lua tau thuy ga tau chuyen di',
+        summary: 'Tượng trưng cho hành trình dài hạn theo lộ trình định sẵn và sự kiên nhẫn đi đường dài.',
+        psychology: 'Khác với ô tô (tự lái), tàu hỏa đi theo đường ray — phản ánh cảm giác bạn đang đi theo một kế hoạch chung của gia đình, công ty hoặc số phận.',
+        symbolism: 'Nhắc bạn tận hưởng cảnh đẹp dọc đường thay vì chỉ chăm chăm nhìn ga cuối.',
+        variants: [
+          { label: 'Ngồi tàu ngắm cảnh bình yên', detail: 'Bạn đang hài lòng với nhịp tiến triển ổn định hiện tại.' },
+          { label: 'Lên nhầm tàu hoặc lỡ chuyến tàu', detail: 'Băn khoăn không biết mình có đang đi đúng con đường mình muốn không.' }
+        ],
+        advice: 'Dành 10 phút kiểm tra lại xem mục tiêu dài hạn hiện tại có thực sự phù hợp với bạn.'
+      },
+      {
+        id: 'luggage', title: 'Mơ thấy dọn hành lý / đi du lịch', category: 'life', hot: false,
+        icon: 'fa-suitcase-rolling', color: 'text-amber-300',
+        keywords: 'du lich don hanh ly vali chuyen nha di xa',
+        summary: 'Nhu cầu đổi gió, thoát khỏi guồng quay lặp lại hoặc tâm thế sẵn sàng cho chương mới.',
+        psychology: 'Hành lý trong mơ đại diện cho những "gánh nặng" hoặc ký ức bạn mang theo. Vali quá nặng cho thấy bạn đang ôm giữ quá nhiều điều cũ kỹ.',
+        symbolism: 'Tín hiệu tâm trí đang cần nghỉ ngơi hoặc sắp có sự thay đổi môi trường.',
+        variants: [
+          { label: 'Xếp đồ gọn gàng, háo hức lên đường', detail: 'Tinh thần sẵn sàng đón nhận trải nghiệm mới.' },
+          { label: 'Quên đồ hoặc vali không đóng nổi', detail: 'Bạn vẫn còn vương vấn chuyện cũ chưa sắp xếp xong.' }
+        ],
+        advice: 'Lên kế hoạch một buổi đi chơi ngắn hoặc đơn giản là nghỉ ngơi cuối tuần đúng nghĩa.'
+      },
+      {
+        id: 'haircut', title: 'Mơ thấy cắt tóc / rụng tóc', category: 'emotion', hot: true,
+        icon: 'fa-scissors', color: 'text-pink-300',
+        keywords: 'cat toc rung toc toc dai toc ngan hoi dau',
+        summary: 'Tóc gắn với bản sắc và sức sống; cắt tóc là muốn đổi mới, rụng tóc là dấu hiệu mệt mỏi.',
+        psychology: 'Trong nhiều nền văn hóa, cắt tóc tượng trưng cho việc cắt bỏ phiền muộn để bắt đầu lại. Ngược lại, tóc rụng từng mảng thường xuất hiện khi bạn stress hoặc mất tự tin.',
+        symbolism: 'Lời nhắc chăm sóc ngoại hình, tinh thần và làm mới năng lượng cá nhân.',
+        variants: [
+          { label: 'Tự cắt tóc và thấy nhẹ nhõm, đẹp hơn', detail: 'Bạn đã sẵn sàng buông bỏ chuyện cũ để bước tiếp.' },
+          { label: 'Tóc rụng nhiều khiến bạn hoảng sợ', detail: 'Cơ thể đang báo động quá tải, cần nghỉ ngơi và giảm lo âu.' }
+        ],
+        advice: 'Thử thay đổi một thói quen nhỏ hoặc chăm sóc bản thân nhiều hơn trong tuần này.'
+      },
+      {
+        id: 'lost_phone', title: 'Mơ thấy mất điện thoại / mất đồ', category: 'life', hot: true,
+        icon: 'fa-phone', color: 'text-sky-300',
+        keywords: 'mat dien thoai mat do mat vi mat xe quen do',
+        summary: 'Nỗi lo mất kết nối với người quan trọng hoặc sợ đánh mất công cụ/cơ hội trong tay.',
+        psychology: 'Điện thoại là cầu nối giao tiếp thời hiện đại. Mơ mất điện thoại phản ánh cảm giác cô lập, sợ bị bỏ rơi hoặc áp lực thông tin quá tải.',
+        symbolism: 'Nhắc bạn kiểm tra lại các mối quan hệ quan trọng xem có đang bị lơ là không.',
+        variants: [
+          { label: 'Tìm mãi không thấy điện thoại', detail: 'Bạn đang cần liên lạc hoặc bày tỏ điều gì đó với ai đó nhưng bị nghẽn.' },
+          { label: 'Mất rồi lại tìm thấy', detail: 'Khúc mắc hoặc nỗi lo chỉ là tạm thời, mọi thứ sẽ ổn.' }
+        ],
+        advice: 'Gọi điện hoặc nhắn tin hỏi thăm một người bạn lâu rồi chưa nói chuyện.'
+      },
+      {
+        id: 'gold_gem', title: 'Mơ thấy vàng / trang sức / nhẫn', category: 'life', hot: true,
+        icon: 'fa-gem', color: 'text-gold-300',
+        keywords: 'vang trang suc nhan kim cuong nhat duoc vang',
+        summary: 'Biểu tượng của giá trị bền vững, tài năng tiềm ẩn và những điều quý giá bạn trân trọng.',
+        psychology: 'Vàng và đá quý đại diện cho phần "tinh túy" trong con người bạn hoặc một thành tựu bạn tự hào. Mơ thấy mất trang sức là sợ đánh mất giá trị hay tình cảm quý giá.',
+        symbolism: 'Trong dân gian thường gắn với tin vui, sự ghi nhận hoặc cơ hội tài chính.',
+        variants: [
+          { label: 'Nhặt được hoặc được tặng vàng/nhẫn', detail: 'Tâm thế lạc quan, có dấu hiệu được quý nhân hoặc người thương trân trọng.' },
+          { label: 'Làm rơi mất nhẫn hoặc trang sức', detail: 'Lo lắng rạn nứt một cam kết hoặc tự ti về giá trị bản thân.' }
+        ],
+        advice: 'Tin vào giá trị riêng của mình và đừng so sánh bản thân với người khác.'
+      },
+      {
+        id: 'key', title: 'Mơ thấy chìa khóa / mở được cửa', category: 'life', hot: false,
+        icon: 'fa-key', color: 'text-amber-300',
+        keywords: 'chia khoa mo cua o khoa tim chia khoa',
+        summary: 'Tín hiệu của lời giải đáp, cơ hội mới sắp mở ra hoặc bạn vừa hiểu ra một nút thắt.',
+        psychology: 'Chìa khóa là biểu tượng kinh điển của giải pháp và quyền tiếp cận tri thức mới. Mở được cánh cửa đóng kín cho thấy bạn sắp vượt qua rào cản tâm lý.',
+        symbolism: 'Báo hiệu sự khai thông, hanh thông trong công việc hoặc tình cảm.',
+        variants: [
+          { label: 'Cầm chùm chìa khóa mở đúng cửa', detail: 'Bạn đã có đủ năng lực và giải pháp trong tay.' },
+          { label: 'Đánh rơi chìa khóa', detail: 'Cảm giác tạm thời bối rối trước một vấn đề mới.' }
+        ],
+        advice: 'Đừng ngại thử phương án mới mà bạn vừa nghĩ ra gần đây.'
+      },
+      {
+        id: 'locked', title: 'Mơ thấy bị nhốt / không mở được cửa', category: 'emotion', hot: false,
+        icon: 'fa-lock', color: 'text-rose-300',
+        keywords: 'bi nhot khoa cua mac ket khong thoat ra duoc',
+        summary: 'Cảm giác bế tắc, bị giới hạn bởi hoàn cảnh, công việc hoặc một mối quan hệ ngột ngạt.',
+        psychology: 'Không gian kín không lối thoát phản ánh sự dồn nén khi bạn cảm thấy tiếng nói hoặc lựa chọn của mình bị bó hẹp.',
+        symbolism: 'Lời mời nhìn lại xem "ổ khóa" nào là do hoàn cảnh, và ổ khóa nào do chính nỗi sợ của bạn tạo ra.',
+        variants: [
+          { label: 'Kẹt trong phòng tối nhỏ hẹp', detail: 'Áp lực bí bách cần được giải tỏa bằng chia sẻ hoặc thay đổi không gian.' },
+          { label: 'Cuối cùng phá cửa thoát ra', detail: 'Nội lực mạnh mẽ giúp bạn tự giải thoát khỏi bế tắc.' }
+        ],
+        advice: 'Tìm một không gian thoáng đãng đi dạo hôm nay và nói rõ mong muốn của bạn.'
+      },
+      {
+        id: 'elevator', title: 'Mơ thấy thang máy (rơi hoặc kẹt)', category: 'emotion', hot: true,
+        icon: 'fa-elevator', color: 'text-indigo-300',
+        keywords: 'thang may roi thang may ket thang may len cao',
+        summary: 'Biểu tượng của sự thăng trầm nhanh chóng trong công việc, vị thế hoặc tâm trạng.',
+        psychology: 'Thang máy lên xuống nhanh mô phỏng cảm giác thành công hay tụt dốc bất ngờ mà bạn không tự kiểm soát từng bước.',
+        symbolism: 'Nhắc bạn giữ tâm thế vững vàng trước những thay đổi đột ngột.',
+        variants: [
+          { label: 'Thang máy đi lên êm ái', detail: 'Công việc hoặc tinh thần đang trên đà đi lên.' },
+          { label: 'Thang máy rơi tự do hoặc kẹt giữa tầng', detail: 'Nỗi lo mất đà, áp lực KPI hoặc cảm giác bị chững lại.' }
+        ],
+        advice: 'Xây dựng từng bước chắc chắn thay vì quá phụ thuộc vào may rủi.'
+      },
+      {
+        id: 'stairs', title: 'Mơ thấy leo cầu thang / leo núi', category: 'life', hot: false,
+        icon: 'fa-stairs', color: 'text-emerald-300',
+        keywords: 'cau thang leo cau thang leo nui buoc len cao',
+        summary: 'Quá trình nỗ lực từng bước để đạt mục tiêu, hoặc hành trình tự hoàn thiện bản thân.',
+        psychology: 'Khác với thang máy, leo cầu thang đòi hỏi sức bền cá nhân. Leo lên dễ dàng là dấu hiệu tiến bộ; cầu thang gãy hoặc leo mãi không tới đỉnh là dấu hiệu kiệt sức.',
+        symbolism: 'Khẳng định giá trị của sự kiên trì và từng bước đi vững chãi.',
+        variants: [
+          { label: 'Leo lên cao thấy khung cảnh rộng mở', detail: 'Nỗ lực của bạn đang đi đúng hướng.' },
+          { label: 'Đi xuống cầu thang tối', detail: 'Bạn đang quay vào bên trong để đối diện ký ức hoặc cảm xúc sâu kín.' }
+        ],
+        advice: 'Kiên nhẫn thêm một chút — những bước nhỏ mỗi ngày đều đang cộng dồn.'
+      },
+      {
+        id: 'bridge', title: 'Mơ thấy qua cầu / cầu sập', category: 'nature', hot: false,
+        icon: 'fa-bridge', color: 'text-cyan-300',
+        keywords: 'qua cau cay cau cau sap cau go song',
+        summary: 'Cây cầu tượng trưng cho giai đoạn chuyển tiếp từ quá khứ sang tương lai.',
+        psychology: 'Bước qua cầu là chấp nhận thay đổi (chuyển việc, kết hôn, trưởng thành). Sợ cây cầu rung lắc là sự do dự trước quyết định mới.',
+        symbolism: 'Lời nhắc giữ thăng bằng giữa cái cũ và cái mới khi bước qua ngã rẽ.',
+        variants: [
+          { label: 'Qua cầu vững chãi sang bờ bên kia', detail: 'Bạn đã sẵn sàng cho chặng đường mới.' },
+          { label: 'Cầu lung lay hoặc bị gãy giữa chừng', detail: 'Bạn cần thêm thời gian chuẩn bị trước khi quyết định lớn.' }
+        ],
+        advice: 'Đừng vội đốt cháy giai đoạn; chuẩn bị kỹ hành trang trước khi sang bờ mới.'
+      },
+      {
+        id: 'storm', title: 'Mơ thấy mưa bão / sấm sét', category: 'nature', hot: false,
+        icon: 'fa-bolt', color: 'text-amber-300',
+        keywords: 'mua bao sam set giong to gio lon mua to',
+        summary: 'Bão tố cảm xúc đang dâng lên hoặc sự giải phóng căng thẳng sau thời gian kìm nén.',
+        psychology: 'Mưa bão và sấm sét đại diện cho cơn giận, nỗi buồn hoặc biến động bất ngờ. Sau cơn mưa trời lại sáng cũng là cơ chế tự xả stress của tâm trí.',
+        symbolism: 'Nhắc bạn tìm nơi trú ẩn an toàn cho cảm xúc, tránh quyết định nóng vội giữa "cơn bão".',
+        variants: [
+          { label: 'Đứng trú mưa bình yên nhìn bão', detail: 'Bạn giữ được sự điềm tĩnh giữa hoàn cảnh xáo trộn.' },
+          { label: 'Bị ướt sũng giữa giông sét', detail: 'Cảm xúc đang bị tổn thương hoặc quá tải.' }
+        ],
+        advice: 'Cho phép mình buồn hoặc nghỉ ngơi một chút, cơn bão tâm trạng nào rồi cũng qua.'
+      },
+      {
+        id: 'snow', title: 'Mơ thấy tuyết rơi / trời lạnh', category: 'nature', hot: false,
+        icon: 'fa-snowflake', color: 'text-sky-200',
+        keywords: 'tuyet roi troi lanh bang gia mua dong',
+        summary: 'Cảm giác thanh lọc tinh khôi, hoặc sự cô đơn, lạnh lẽo trong một mối quan hệ.',
+        psychology: 'Tuyết trắng xóa mang lại cảm giác bình yên tĩnh lặng, nhưng cái lạnh buốt có thể phản ánh sự xa cách tình cảm với người xung quanh.',
+        symbolism: 'Lời mời sưởi ấm lại các kết nối thân quen hoặc tận hưởng sự tĩnh tâm.',
+        variants: [
+          { label: 'Ngắm tuyết rơi nhẹ, thấy đẹp và yên', detail: 'Tâm trí đang muốn gột rửa muộn phiền để bắt đầu tinh khôi.' },
+          { label: 'Lạc trong bão tuyết lạnh cóng', detail: 'Cảm giác thiếu sự đồng cảm từ những người xung quanh.' }
+        ],
+        advice: 'Chủ động kết nối với người khiến bạn thấy ấm áp và dễ chịu.'
+      },
+      {
+        id: 'sun', title: 'Mơ thấy mặt trời / bình minh', category: 'nature', hot: false,
+        icon: 'fa-sun', color: 'text-amber-300',
+        keywords: 'mat troi binh minh anh sang hoang hon cau vong',
+        summary: 'Biểu tượng của hy vọng, sự rõ ràng, năng lượng sống tích cực và khởi đầu rạng rỡ.',
+        psychology: 'Ánh sáng mặt trời xuất hiện khi tâm trí bạn vừa tìm ra lối thoát cho một băn khoăn kéo dài.',
+        symbolism: 'Tín hiệu cát lành, tinh thần minh mẫn và vận khí hanh thông.',
+        variants: [
+          { label: 'Bình minh rực rỡ ấm áp', detail: 'Một giai đoạn tươi sáng và đầy động lực đang mở ra.' },
+          { label: 'Hoàng hôn dịu nhẹ', detail: 'Sự khép lại êm đềm của một chặng đường, mang lại cảm giác bình an.' }
+        ],
+        advice: 'Tiếp tục duy trì năng lượng tích cực và lan tỏa sự ấm áp tới mọi người.'
+      },
+      {
+        id: 'moon', title: 'Mơ thấy trăng tròn / bầu trời sao', category: 'nature', hot: false,
+        icon: 'fa-moon', color: 'text-indigo-300',
+        keywords: 'mat trang trang tron bau troi sao dem trang',
+        summary: 'Đại diện cho trực giác sâu sắc, thế giới nội tâm phong phú và sự dịu dàng chữa lành.',
+        psychology: 'Mặt trăng gắn với cảm xúc tinh tế, nghệ thuật và những suy tư thầm kín ban đêm.',
+        symbolism: 'Nhắc bạn lắng nghe tiếng nói dịu dàng bên trong thay vì chạy theo ồn ào bên ngoài.',
+        variants: [
+          { label: 'Trăng tròn sáng vằng vặc', detail: 'Trực giác rất nhạy bén, phù hợp để chiêm nghiệm và sáng tạo.' },
+          { label: 'Bầu trời đầy sao lấp lánh', detail: 'Niềm tin vào tương lai và những ước mơ đẹp đang nhen nhóm.' }
+        ],
+        advice: 'Dành 15 phút yên tĩnh buổi tối để viết nhật ký hoặc thả lỏng tâm trí.'
+      },
+      {
+        id: 'tree', title: 'Mơ thấy cây cối / rừng xanh', category: 'nature', hot: false,
+        icon: 'fa-tree', color: 'text-emerald-300',
+        keywords: 'cay coi rung xanh cay to no hoa ket trai',
+        summary: 'Biểu tượng của sức sống, sự phát triển bền vững, gia đình và cội rễ nội tâm.',
+        psychology: 'Cây cổ thụ vững chãi đại diện cho nền tảng tinh thần; cây đâm chồi nảy lộc là dấu hiệu của sự hồi phục và trưởng thành.',
+        symbolism: 'Tín hiệu bình an, sinh trưởng và sự gắn bó với thiên nhiên.',
+        variants: [
+          { label: 'Cây xanh tốt hoặc nở hoa kết trái', detail: 'Nỗ lực chăm vun của bạn sắp đơm hoa kết quả.' },
+          { label: 'Cây héo úa hoặc bị chặt', detail: 'Cần chăm sóc lại sức khỏe và nguồn năng lượng sống.' }
+        ],
+        advice: 'Ra ngoài hít thở không khí trong lành hoặc trồng một chậu cây nhỏ.'
+      },
+      {
+        id: 'spider', title: 'Mơ thấy nhện / côn trùng', category: 'animal', hot: false,
+        icon: 'fa-spider', color: 'text-purple-300',
+        keywords: 'nhen mang nhen con trung kien gian ret',
+        summary: 'Phản ánh cảm giác vướng vào "mạng lưới" rắc rối, hoặc sự kiên nhẫn đan dệt kế hoạch.',
+        psychology: 'Nhện vừa mang ý nghĩa bẫy rập (bị ai đó kiểm soát), vừa tượng trưng cho sự khéo léo, tỉ mỉ sáng tạo.',
+        symbolism: 'Nhắc bạn gỡ bỏ những phiền toái nhỏ nhặt trước khi chúng tích tụ thành khó chịu lớn.',
+        variants: [
+          { label: 'Bị vướng mạng nhện hoặc nhện bò lên người', detail: 'Cảm giác bị làm phiền bởi chuyện vặt hoặc mối quan hệ rắc rối.' },
+          { label: 'Thấy nhện đang dệt tơ', detail: 'Bạn đang âm thầm xây dựng một kế hoạch dài hơi.' }
+        ],
+        advice: 'Giải quyết dứt điểm những việc lặt vặt đang khiến bạn phân tâm.'
+      },
+      {
+        id: 'bird', title: 'Mơ thấy chim / quạ / chim bay vào nhà', category: 'animal', hot: false,
+        icon: 'fa-crow', color: 'text-sky-300',
+        keywords: 'chim qua chim bay vao nha chim bo cau chim hot',
+        summary: 'Biểu tượng của tin tức mới, khát vọng tự do hoặc thông điệp từ trực giác.',
+        psychology: 'Chim bay lượn đại diện cho suy nghĩ thanh thoát; quạ đôi khi gợi nỗi lo về tin xấu nhưng trong tâm lý học lại tượng trưng cho trí tuệ sắc sảo.',
+        symbolism: 'Lời nhắc mở lòng đón nhận thông tin mới một cách điềm tĩnh.',
+        variants: [
+          { label: 'Chim hót vui hoặc bay vào nhà hiền lành', detail: 'Tâm trạng nhẹ nhõm, dễ đón tin vui hoặc lời hỏi thăm bất ngờ.' },
+          { label: 'Chim bị nhốt trong lồng', detail: 'Bạn đang cảm thấy tài năng hoặc tự do của mình bị kìm hãm.' }
+        ],
+        advice: 'Thử chia sẻ ý tưởng mới của bạn với một người biết lắng nghe.'
+      },
+      {
+        id: 'dragon', title: 'Mơ thấy rồng', category: 'animal', hot: false,
+        icon: 'fa-dragon', color: 'text-amber-300',
+        keywords: 'rong rong bay rong vang rong den',
+        summary: 'Biểu tượng của quyền lực, khát vọng lớn, bản lĩnh mạnh mẽ hoặc cái tôi đang trỗi dậy.',
+        psychology: 'Rồng đại diện cho sức mạnh nội tại phi thường và tham vọng chinh phục đỉnh cao. Đôi khi là áp lực từ một người có quyền uy quanh bạn.',
+        symbolism: 'Trong văn hóa phương Đông, rồng gắn với khí phách, vận hội lớn và sự bứt phá.',
+        variants: [
+          { label: 'Rồng bay lượn trên bầu trời', detail: 'Khát vọng lớn và tinh thần sẵn sàng vươn lên.' },
+          { label: 'Đối diện rồng phun lửa', detail: 'Thử thách lớn đòi hỏi bạn phải dùng hết bản lĩnh để vượt qua.' }
+        ],
+        advice: 'Đặt mục tiêu táo bạo nhưng giữ sự khiêm nhường và tỉnh táo khi hành động.'
+      },
+      {
+        id: 'frog', title: 'Mơ thấy ếch / cóc', category: 'animal', hot: false,
+        icon: 'fa-frog', color: 'text-emerald-300',
+        keywords: 'ech coc con coc nhay ech keu',
+        summary: 'Đại diện cho sự chuyển mình, thích nghi linh hoạt giữa hai môi trường hoặc tài lộc nhỏ.',
+        psychology: 'Ếch là loài lưỡng cư — biểu tượng của khả năng thích nghi cả trong cảm xúc (nước) lẫn thực tế (đất).',
+        symbolism: 'Dân gian Việt Nam hay ví cóc/ếch với điềm mưa thuận gió hòa và tin vui bất ngờ.',
+        variants: [
+          { label: 'Ếch nhảy vui vẻ bên bờ nước', detail: 'Sự chuyển biến tích cực, linh hoạt trong công việc.' },
+          { label: 'Tiếng ếch kêu inh ỏi', detail: 'Có nhiều lời bàn tán xung quanh nhưng không đáng bận tâm.' }
+        ],
+        advice: 'Giữ sự linh hoạt để thích nghi với thay đổi nhỏ trong tuần này.'
+      },
+      {
+        id: 'horse', title: 'Mơ thấy ngựa / trâu bò', category: 'animal', hot: false,
+        icon: 'fa-horse', color: 'text-amber-200',
+        keywords: 'ngua cuoi ngua trau bo gia suc',
+        summary: 'Biểu tượng của sức bền, tốc độ tiến bước và tinh thần lao động chăm chỉ.',
+        psychology: 'Ngựa phi nước đại thể hiện nguồn năng lượng dồi dào và khát khao chinh phục; trâu bò đại diện cho sự kiên nhẫn, chắc chắn.',
+        symbolism: 'Gắn với câu chúc "mã đáo thành công" — thành quả đến từ sự bền bỉ.',
+        variants: [
+          { label: 'Cưỡi ngựa chạy êm trên đồng cỏ', detail: 'Bạn đang làm chủ tốt tốc độ và hướng đi của mình.' },
+          { label: 'Ngựa chạy mất kiểm soát', detail: 'Cần kiềm chế sự bốc đồng hoặc áp lực chạy quá nhanh.' }
+        ],
+        advice: 'Phân bổ sức lực hợp lý để đi đường dài mà không bị hụt hơi.'
+      },
+      {
+        id: 'feast', title: 'Mơ thấy ăn uống / tiệc tùng', category: 'life', hot: false,
+        icon: 'fa-utensils', color: 'text-orange-300',
+        keywords: 'an uong tiec tung do an banh keo nau an',
+        summary: 'Nhu cầu được nuôi dưỡng cả về thể chất lẫn tinh thần, sự sum vầy và tận hưởng.',
+        psychology: 'Thức ăn ngon trong mơ phản ánh sự hài lòng hoặc cơn thèm khát niềm vui, sự quan tâm mà đời thực đang thiếu.',
+        symbolism: 'Gắn với không khí ấm cúng, kết nối bạn bè và sự đủ đầy.',
+        variants: [
+          { label: 'Ăn bữa cơm ngon cùng người thân', detail: 'Cảm giác được yêu thương, che chở và bình yên.' },
+          { label: 'Thấy đồ ăn nhưng không ăn được', detail: 'Có cơ hội trước mắt nhưng bạn vẫn còn e ngại chưa dám nắm lấy.' }
+        ],
+        advice: 'Tự thưởng cho mình một bữa ăn ngon hoặc rủ bạn thân đi cà phê.'
+      },
+      {
+        id: 'shoes', title: 'Mơ thấy mất giày / đi chân đất / quần áo mới', category: 'life', hot: false,
+        icon: 'fa-shoe-prints', color: 'text-teal-300',
+        keywords: 'mat giay dep di chan dat quan ao moi vay ao',
+        summary: 'Giày dép và trang phục phản ánh cách bạn bước đi trong đời và hình ảnh bạn muốn thể hiện.',
+        psychology: 'Mất giày hay đi chân đất thường gợi cảm giác thiếu sự bảo vệ hoặc mất định hướng; mặc áo mới thể hiện mong muốn làm mới bản thân.',
+        symbolism: 'Nhắc bạn chọn con đường phù hợp "vừa chân" mình thay vì gượng ép.',
+        variants: [
+          { label: 'Đi chân đất trên cỏ êm', detail: 'Muốn sống thật, giản dị và gần gũi với tự nhiên hơn.' },
+          { label: 'Tìm giày khắp nơi không thấy', detail: 'Bối rối trước vai trò hoặc môi trường mới.' }
+        ],
+        advice: 'Chọn nhịp sống thoải mái nhất với chính bạn, đừng gồng theo khuôn mẫu.'
+      },
+      {
+        id: 'hospital', title: 'Mơ thấy bệnh viện / ốm đau / bác sĩ', category: 'emotion', hot: false,
+        icon: 'fa-hospital', color: 'text-rose-300',
+        keywords: 'benh vien om dau bac si tiem thuoc cap cuu',
+        summary: 'Tín hiệu rõ ràng cho thấy bạn cần chú ý đến sức khỏe hoặc đang cần được "chữa lành" tâm lý.',
+        psychology: 'Bệnh viện trong mơ hiếm khi báo bệnh thật, mà là cách tiềm thức nhắc bạn dừng lại chăm sóc cơ thể đang mệt mỏi hoặc vết thương lòng.',
+        symbolism: 'Lời nhắc ưu tiên sức khỏe và đừng ngại tìm sự giúp đỡ khi cần.',
+        variants: [
+          { label: 'Vào viện khám hoặc gặp bác sĩ ân cần', detail: 'Bạn đang chủ động tìm cách chữa lành và cân bằng lại.' },
+          { label: 'Thấy người thân nằm viện', detail: 'Lo lắng âm thầm cho sức khỏe hoặc sự an toàn của người đó.' }
+        ],
+        advice: 'Uống đủ nước, ngủ sớm hơn hôm nay và đừng bỏ qua các dấu hiệu mệt mỏi của cơ thể.'
+      },
+      {
+        id: 'crying', title: 'Mơ thấy mình khóc nức nở', category: 'emotion', hot: true,
+        icon: 'fa-face-sad-tear', color: 'text-sky-300',
+        keywords: 'khoc nuc no nuoc mat buon ba tui than',
+        summary: 'Cơ chế giải tỏa cảm xúc bị dồn nén suốt thời gian qua — tỉnh dậy thường thấy nhẹ lòng hơn.',
+        psychology: 'Ban ngày bạn có thể phải tỏ ra mạnh mẽ, nên ban đêm giấc mơ giúp bạn xả bớt áp lực tâm lý thông qua nước mắt.',
+        symbolism: 'Thường là dấu hiệu gột rửa muộn phiền để tâm trí nhẹ nhàng hơn.',
+        variants: [
+          { label: 'Khóc to rồi tỉnh dậy thấy nhẹ nhõm', detail: 'Căng thẳng đã được giải phóng phần nào.' },
+          { label: 'Khóc vì tủi thân không ai hiểu', detail: 'Bạn đang rất cần một người biết lắng nghe mình lúc này.' }
+        ],
+        advice: 'Đừng ép mình phải mạnh mẽ mãi; hãy cho phép bản thân được yếu lòng và tâm sự.'
+      },
+      {
+        id: 'friends_work', title: 'Mơ thấy bạn thân / đồng nghiệp / sếp', category: 'people', hot: false,
+        icon: 'fa-users', color: 'text-indigo-300',
+        keywords: 'ban than dong nghiep sep cong ty di lam',
+        summary: 'Phản ánh động lực công việc, nhu cầu hợp tác hoặc những áp lực giao tiếp nơi công sở.',
+        psychology: 'Bộ não tiếp tục xử lý các tương tác xã hội ban ngày: sếp đại diện cho kỳ vọng/quyền lực, bạn thân đại diện cho sự đồng cảm.',
+        symbolism: 'Nhắc bạn cân bằng giữa công việc và cuộc sống riêng tư.',
+        variants: [
+          { label: 'Cười nói vui vẻ cùng bạn bè cũ', detail: 'Nhớ về quãng thời gian vô tư hoặc cần kết nối lại với bạn thân.' },
+          { label: 'Bị sếp phê bình hoặc trễ việc', detail: 'Áp lực trách nhiệm đang theo bạn cả vào giấc ngủ.' }
+        ],
+        advice: 'Tách bạch giờ nghỉ ngơi khỏi tin nhắn công việc vào buổi tối.'
+      },
+      {
+        id: 'crush', title: 'Mơ thấy người mình thầm thích (crush)', category: 'people', hot: true,
+        icon: 'fa-heart', color: 'text-pink-300',
+        keywords: 'crush nguoi tham thich nguoi ay to tinh hen ho',
+        summary: 'Phản ánh mong muốn được chú ý, sự rung động tự nhiên hoặc khao khát kết nối gần gũi hơn.',
+        psychology: 'Khi ban ngày bạn suy nghĩ nhiều về ai đó hoặc kìm nén cảm xúc, tiềm thức sẽ dựng lên những kịch bản hẹn hò hoặc trò chuyện mà bạn mong đợi.',
+        symbolism: 'Dấu hiệu trái tim đang rộng mở với những rung động tích cực.',
+        variants: [
+          { label: 'Cả hai trò chuyện vui vẻ, tự nhiên', detail: 'Bạn đang khao khát sự đồng điệu và tự tin hơn trong giao tiếp.' },
+          { label: 'Người ấy quay lưng hoặc đi xa', detail: 'Nỗi sợ bị từ chối khiến bạn còn rụt rè chưa dám mở lời.' }
+        ],
+        advice: 'Hãy thử bắt chuyện nhẹ nhàng bằng một chủ đề chung tự nhiên xem sao.'
+      }
+    ];
+
+    let dreamExplorerCategory = 'all';
+    let dreamExplorerQuery = '';
+    let activeDreamId = null;
+
+    function normalizeDreamText(str) {
+      return String(str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D')
+        .toLowerCase()
+        .trim();
+    }
+
+    function filterDreamsList() {
+      const q = normalizeDreamText(dreamExplorerQuery);
+      const matches = DREAM_SYMBOLS.filter(item => {
+        const catOk = dreamExplorerCategory === 'all' || item.category === dreamExplorerCategory;
+        if (!catOk) return false;
+        if (!q) return true;
+        const haystack = normalizeDreamText(`${item.title} ${item.keywords} ${item.summary}`);
+        return haystack.includes(q);
+      });
+      return matches.sort((a, b) => Number(Boolean(b.hot)) - Number(Boolean(a.hot)));
+    }
+
+    function setDreamCategory(catId) {
+      dreamExplorerCategory = catId;
+      activeDreamId = null;
+      const box = $('explore-test-body');
+      if (box) renderDreamExplorer(box);
+    }
+
+    function onDreamSearchInput(val) {
+      dreamExplorerQuery = val || '';
+      activeDreamId = null;
+      const listEl = $('dream-list-container');
+      const countEl = $('dream-count-label');
+      if (!listEl) return;
+      const matches = filterDreamsList();
+      if (countEl) countEl.textContent = `Hiển thị ${matches.length}/${DREAM_SYMBOLS.length} giấc mơ phổ biến`;
+      listEl.innerHTML = renderDreamCardsHtml(matches);
+    }
+
+    function selectDreamSymbol(dreamId, preserveScroll = false) {
+      activeDreamId = dreamId;
+      const box = $('explore-test-body');
+      if (box) {
+        const windowTop = window.scrollY;
+        const windowLeft = window.scrollX;
+        const boxTop = box.scrollTop;
+        renderDreamExplorer(box);
+        if (preserveScroll) {
+          requestAnimationFrame(() => {
+            window.scrollTo({ left: windowLeft, top: windowTop, behavior: 'auto' });
+            box.scrollTop = boxTop;
+            requestAnimationFrame(() => {
+              window.scrollTo({ left: windowLeft, top: windowTop, behavior: 'auto' });
+              box.scrollTop = boxTop;
+            });
+          });
+        } else {
+          box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    function openRandomDream() {
+      const pool = filterDreamsList();
+      const list = pool.length ? pool : DREAM_SYMBOLS;
+      const alternatives = list.filter(item => item.id !== activeDreamId);
+      const candidates = alternatives.length ? alternatives : list;
+      const pick = candidates[Math.floor(Math.random() * candidates.length)];
+      if (pick) selectDreamSymbol(pick.id, true);
+    }
+
+    function renderDreamCardsHtml(items) {
+      if (!items.length) {
+        return `<div class="sub-panel p-6 text-center space-y-2 border border-white/10 rounded-2xl">
+          <i class="fa-solid fa-cloud-moon text-2xl text-indigo-300"></i>
+          <p class="text-sm font-semibold text-gold-100">Chưa tìm thấy giấc mơ khớp từ khóa</p>
+          <p class="text-xs text-blush-200/70">Thử tìm ngắn hơn như: <em>rắn, răng, người yêu cũ, bay, rơi, nước, tiền, thi...</em></p>
+        </div>`;
+      }
+      return items.map(item => `
+        <button type="button" onclick="selectDreamSymbol('${item.id}')" class="sub-panel p-4 text-left flex items-start gap-3.5 border border-white/10 hover:border-gold-300/50 hover:bg-mystic/35 transition rounded-2xl">
+          <span class="w-11 h-11 rounded-2xl bg-void/80 border border-gold-300/25 flex items-center justify-center text-lg ${item.color} shrink-0 mt-0.5"><i class="fa-solid ${item.icon}"></i></span>
+          <span class="min-w-0 flex-1">
+            <span class="flex flex-wrap items-center gap-2">
+              <strong class="text-sm font-bold text-gold-100">${esc(item.title)}</strong>
+              ${item.hot ? '<span class="px-2 py-0.5 rounded-full bg-amber-300/15 border border-amber-300/35 text-[10px] font-bold text-amber-200">Tìm nhiều</span>' : ''}
+            </span>
+            <span class="block text-xs text-blush-200/75 mt-1 leading-relaxed">${esc(item.summary)}</span>
+          </span>
+          <i class="fa-solid fa-chevron-right text-xs text-gold-300 self-center shrink-0"></i>
+        </button>`).join('');
+    }
+
+    function renderDreamExplorer(box) {
+      const selected = activeDreamId ? DREAM_SYMBOLS.find(d => d.id === activeDreamId) : null;
+      if (selected) {
+        const catMeta = DREAM_CATEGORIES.find(c => c.id === selected.category);
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="button" onclick="activeDreamId=null;renderDreamExplorer($('explore-test-body'))" class="inline-flex items-center gap-2 text-xs font-bold text-gold-200 hover:text-gold-100 px-3 py-2 rounded-full border border-gold-300/25 bg-void/50">
+              <i class="fa-solid fa-arrow-left"></i>Danh sách giấc mơ
+            </button>
+            <button type="button" onclick="openRandomDream()" class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-200 px-3 py-2 rounded-full border border-indigo-300/30 bg-void/50 hover:border-indigo-300/60 transition">
+              <i class="fa-solid fa-shuffle"></i>Xem giấc mơ khác
+            </button>
+          </div>
+          <article class="sub-panel p-5 sm:p-6 border border-gold-300/30 rounded-3xl space-y-4">
+            <div class="flex items-start gap-3.5">
+              <span class="w-12 h-12 rounded-2xl bg-void/80 border border-gold-300/30 flex items-center justify-center text-xl ${selected.color} shrink-0"><i class="fa-solid ${selected.icon}"></i></span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  ${catMeta ? `<span class="text-[10px] font-bold uppercase tracking-wider text-gold-300">${esc(catMeta.label)}</span>` : ''}
+                  ${selected.hot ? '<span class="px-2 py-0.5 rounded-full bg-amber-300/15 border border-amber-300/35 text-[10px] font-bold text-amber-200">Top tìm kiếm</span>' : ''}
+                </div>
+                <h4 class="font-display text-xl font-bold text-gold-100">${esc(selected.title)}</h4>
+                <p class="text-xs sm:text-sm text-blush-200/85 mt-1 leading-relaxed">${esc(selected.summary)}</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="rounded-2xl bg-void/55 border border-white/10 p-4 space-y-1.5">
+                <div class="text-xs font-bold text-sky-300 flex items-center gap-1.5"><i class="fa-solid fa-brain"></i>Góc nhìn tâm lý học</div>
+                <p class="text-xs sm:text-sm text-blush-100/90 leading-relaxed">${esc(selected.psychology)}</p>
+              </div>
+              <div class="rounded-2xl bg-void/55 border border-white/10 p-4 space-y-1.5">
+                <div class="text-xs font-bold text-gold-300 flex items-center gap-1.5"><i class="fa-solid fa-moon"></i>Biểu tượng & Chiêm nghiệm</div>
+                <p class="text-xs sm:text-sm text-blush-100/90 leading-relaxed">${esc(selected.symbolism)}</p>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-gold-200/90"><i class="fa-solid fa-code-branch mr-1.5 text-pink-300"></i>Các tình huống hay gặp</div>
+              <div class="space-y-2">
+                ${selected.variants.map(v => `
+                  <div class="rounded-2xl bg-void/45 border border-gold-300/15 px-4 py-3">
+                    <strong class="block text-xs sm:text-sm text-gold-100">${esc(v.label)}</strong>
+                    <p class="text-xs text-blush-200/80 mt-0.5 leading-relaxed">${esc(v.detail)}</p>
+                  </div>`).join('')}
+              </div>
+            </div>
+            <div class="rounded-2xl bg-gradient-to-r from-indigo-500/15 via-purple-500/10 to-amber-400/10 border border-gold-300/25 p-4 flex items-start gap-3">
+              <i class="fa-solid fa-sparkles text-gold-300 mt-0.5"></i>
+              <div>
+                <strong class="block text-xs font-bold text-gold-200">Gợi ý nhẹ nhàng cho bạn</strong>
+                <p class="text-xs sm:text-sm text-blush-100/90 mt-0.5 leading-relaxed">${esc(selected.advice)}</p>
+              </div>
+            </div>
+            <p class="text-[11px] text-blush-200/60 leading-relaxed"><i class="fa-solid fa-circle-info mr-1 text-gold-300"></i>Giải mã giấc mơ mang tính tham khảo tâm lý & biểu tượng văn hóa, giúp bạn lắng nghe cảm xúc của chính mình.</p>
+          </article>`;
+        return;
+      }
+
+      const matches = filterDreamsList();
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button type="button" onclick="backToExploreTests()" class="inline-flex items-center gap-2 text-xs font-bold text-gold-200 hover:text-gold-100 px-3 py-2 rounded-full border border-gold-300/25 bg-void/50">
+            <i class="fa-solid fa-arrow-left"></i>Danh mục Phát hiện
+          </button>
+          <button type="button" onclick="openRandomDream()" class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-200 px-3 py-2 rounded-full border border-indigo-300/30 bg-void/50 hover:border-indigo-300/60 transition">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>Gợi ý 1 giấc mơ
+          </button>
+        </div>
+        <div class="sub-panel p-4 border border-gold-300/25 flex items-center gap-3">
+          <span class="w-11 h-11 rounded-xl bg-void/80 border border-white/10 flex items-center justify-center text-xl text-indigo-300 shrink-0"><i class="fa-solid fa-cloud-moon"></i></span>
+          <div>
+            <h4 class="font-display text-lg font-bold text-gold-100">Khám Phá Giấc Mơ</h4>
+            <p class="text-xs text-blush-200/75">Tổng hợp ${DREAM_SYMBOLS.length} giấc mơ được tìm kiếm nhiều nhất & giải mã theo góc nhìn tâm lý — biểu tượng.</p>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <label class="flex items-center gap-2.5 rounded-2xl bg-void/85 border border-gold-300/30 px-4 py-2.5 focus-within:border-gold-300 transition">
+            <i class="fa-solid fa-magnifying-glass text-gold-300 text-sm"></i>
+            <input id="dream-search-input" type="search" value="${esc(dreamExplorerQuery)}" oninput="onDreamSearchInput(this.value)" placeholder="Tìm giấc mơ: rắn, rụng răng, người yêu cũ, bay, rơi, nước..." class="w-full bg-transparent outline-none text-sm text-gold-100 placeholder-purple-200/45">
+          </label>
+          <div class="flex flex-wrap gap-2">
+            ${DREAM_CATEGORIES.map(cat => `<button type="button" onclick="setDreamCategory('${cat.id}')" class="chip ${dreamExplorerCategory === cat.id ? 'on' : ''}">${cat.label}</button>`).join('')}
+          </div>
+          <div id="dream-count-label" class="text-[11px] text-blush-200/65 px-1">Hiển thị ${matches.length}/${DREAM_SYMBOLS.length} giấc mơ phổ biến</div>
+          <div id="dream-list-container" class="grid grid-cols-1 gap-2.5">${renderDreamCardsHtml(matches)}</div>
+        </div>`;
+    }
+
     // --- BÍ MẬT: TRÒ CHUYỆN KỂ CHUYỆN CÙNG MÈO THẤU CẢM ---
     const SECRET_STORY_META = {
       secret1: {
@@ -9336,9 +10986,23 @@
         return false;
       }
     }
-    function saveHistory(r) {
+    function saveHistory(r, weeklyChallengeWeekStart) {
       const h = loadHistory();
-      h.unshift({ ts: Date.now(), kind: 'tarot', q: r.question, topic: r.topic, spread: r.spread, pct: r.pct, verdict: r.verdict.label, cards: state.selectedMainCards.map(i => i.card.vi + (i.isReversed ? ' (N)' : '')), summary: r.headline });
+      const entry = {
+        ts: Date.now(),
+        kind: 'tarot',
+        q: r.question,
+        topic: r.topic,
+        spread: r.spread,
+        pct: r.pct,
+        verdict: r.verdict.label,
+        cards: state.selectedMainCards.map(i => i.card.vi + (i.isReversed ? ' (N)' : '')),
+        keyCard: r.cards[r.keyIdx]?.title || '',
+        outcomeCard: r.cards[r.outcomeIdx]?.title || '',
+        summary: r.keySummary || r.headline
+      };
+      if (weeklyChallengeWeekStart) entry.weeklyChallengeWeekStart = weeklyChallengeWeekStart;
+      h.unshift(entry);
       if (!storeHistory(h.slice(0, HISTORY_LIMIT))) return false;
       updateHistoryBadge();
       return true;
@@ -9468,6 +11132,7 @@
             <div class="text-sm font-bold text-gold-200">${esc(x.q || 'Trải bài Tarot')}</div>
             <div class="text-xs text-purple-100/85">${esc(x.verdict || '')}${x.kind === 'tarot' && Number.isFinite(x.pct) ? ` · Chỉ số biểu tượng ${x.pct}/100` : ''}</div>
             ${x.cards && x.cards.length ? `<div class="text-[11px] text-blush-200/75">${x.cards.map(esc).join(' · ')}</div>` : ''}
+            ${x.kind === 'tarot' && (x.keyCard || x.outcomeCard) ? `<div class="rounded-xl border border-pink-300/15 bg-pink-300/[0.04] px-3 py-2 text-[11px] leading-relaxed text-blush-100/85"><strong class="text-gold-200">Ý chính:</strong> ${x.keyCard ? `lá then chốt ${esc(x.keyCard)}` : ''}${x.keyCard && x.outcomeCard ? ' · ' : ''}${x.outcomeCard ? `lá kết quả ${esc(x.outcomeCard)}` : ''}</div>` : ''}
             ${x.summary ? `<div class="text-xs leading-relaxed text-blush-100/80">${esc(x.summary)}</div>` : ''}
             ${x.reflectionNote ? `<div class="mt-2 rounded-xl border border-pink-300/15 bg-pink-300/[0.04] p-3"><p class="mb-1 text-[10px] font-bold uppercase tracking-wider text-pink-200/80">Ghi chú của bạn</p><p class="whitespace-pre-wrap break-words text-xs leading-relaxed text-blush-100/85">${esc(x.reflectionNote)}</p></div>` : ''}
             ${x.reflectionAction ? `<div class="mt-2 rounded-xl border border-gold-300/15 bg-gold-300/[0.04] p-3"><p class="mb-1 text-[10px] font-bold uppercase tracking-wider text-gold-200/80">Bước nhỏ đã chọn</p><p class="text-xs leading-relaxed text-blush-100/85">${esc(x.reflectionAction)}</p></div>` : ''}
@@ -9481,7 +11146,12 @@
     function renderLibTabs() {
       $('lib-tabs').innerHTML = LIB_TABS.map(([k, l]) => `<button type="button" onclick="filterLibrary('${k}')" class="chip shrink-0 ${k === activeLibraryFilter ? 'on' : ''}">${l}</button>`).join('');
     }
-    function openLibraryModal() { renderLibTabs(); showModal('library-modal'); renderLibraryList(); }
+    function openLibraryModal() {
+      renderLibTabs();
+      showModal('library-modal');
+      renderLibraryList();
+      window.MYSTIC_UI.setActiveNavigation('library');
+    }
     function closeLibraryModal(e) { if (e.target.id === 'library-modal') hideModal('library-modal'); }
     function filterLibrary(cat) { activeLibraryFilter = cat; renderLibTabs(); renderLibraryList(); }
     function openLibraryCardDetail(cardId) {
@@ -9492,7 +11162,7 @@
           <div class="w-32 aspect-[2/3.15] shrink-0 rounded-2xl overflow-hidden border border-gold-300/50 shadow-xl">${generateCardSVG(c, false, state.deckStyle)}</div>
           <div class="text-center sm:text-left space-y-1">
             <span class="inline-block px-2.5 py-0.5 rounded-full bg-void/80 border border-gold-300/30 text-[11px] font-bold text-gold-300">${esc(c.suitVi)}</span>
-            <h4 class="font-display text-xl font-bold text-gold-200">${esc(c.vi)}</h4>
+            <h4 class="mc-vietnamese-copy text-xl font-bold text-gold-200">${esc(c.vi)}</h4>
             <p class="text-xs font-serif italic text-blush-200">${esc(c.name)} • ${esc(c.elementFull)}</p>
           </div>
         </div>
@@ -9516,7 +11186,7 @@
           <div class="w-32 aspect-[2/3.15] shrink-0 rounded-2xl overflow-hidden border border-amber-300/50 shadow-xl">${generateCardSVG(c, true, state.deckStyle)}</div>
           <div class="text-center sm:text-left space-y-1">
             <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-300/10 border border-amber-300/30 text-[11px] font-bold text-amber-200"><i class="fa-solid fa-mug-hot mr-1"></i>Bài Trà Đạo</span>
-            <h4 class="font-display text-xl font-bold text-gold-200">${esc(c.vi)}</h4>
+            <h4 class="mc-vietnamese-copy text-xl font-bold text-gold-200">${esc(c.vi)}</h4>
             <p class="text-xs font-serif italic text-blush-200">${esc(c.name)}</p>
             <p class="text-xs text-amber-200/90"><i class="fa-regular fa-clock mr-1"></i>${esc(c.time)}</p>
           </div>
@@ -9543,7 +11213,7 @@
           <button type="button" onclick="openLibraryTeaDetail('${c.id}')" class="sub-panel p-3 border border-amber-300/20 hover:border-amber-300/60 transition flex flex-col items-center text-center gap-2.5 group">
             <div class="w-full max-w-[112px] aspect-[2/3.15] rounded-xl overflow-hidden border border-amber-300/30 bg-void shadow-md group-hover:scale-[1.03] transition">${generateCardSVG(c, true, state.deckStyle)}</div>
             <div class="w-full min-w-0 space-y-0.5">
-              <h4 class="font-display font-bold text-gold-200 text-xs sm:text-sm truncate">${esc(c.vi)}</h4>
+              <h4 class="mc-vietnamese-copy font-bold text-gold-200 text-xs sm:text-sm truncate">${esc(c.vi)}</h4>
               <p class="text-[11px] font-serif italic text-blush-200/75 truncate">${esc(c.name)}</p>
               <span class="inline-block mt-0.5 text-[10px] px-2 py-0.5 rounded-full bg-amber-300/10 border border-amber-300/20 text-amber-200">${esc(c.time)}</span>
             </div>
@@ -9554,7 +11224,7 @@
         <button type="button" onclick="openLibraryCardDetail('${c.id}')" class="sub-panel p-3 border border-gold-300/15 hover:border-gold-300/60 transition flex flex-col items-center text-center gap-2.5 group">
           <div class="w-full max-w-[112px] aspect-[2/3.15] rounded-xl overflow-hidden border border-gold-300/30 bg-void shadow-md group-hover:scale-[1.03] transition">${generateCardSVG(c, false, state.deckStyle)}</div>
           <div class="w-full min-w-0 space-y-0.5">
-            <h4 class="font-display font-bold text-gold-200 text-xs sm:text-sm truncate">${esc(c.vi)}</h4>
+            <h4 class="mc-vietnamese-copy font-bold text-gold-200 text-xs sm:text-sm truncate">${esc(c.vi)}</h4>
             <p class="text-[11px] font-serif italic text-blush-200/75 truncate">${esc(c.name)}</p>
             <span class="inline-block mt-0.5 text-[10px] px-2 py-0.5 rounded-full bg-void/80 border border-white/10 text-gold-300/90">${esc(c.suitVi)}</span>
           </div>
@@ -10288,7 +11958,24 @@
       applyTheme(saved === 'light' ? 'light' : 'dark');
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('mc-shared-storage-change', event => {
+      const changedKeys = new Set(event.detail && event.detail.keys || []);
+      if (changedKeys.has(TKEY)) initTheme();
+      updateHistoryBadge();
+      const editing = document.activeElement && document.activeElement.matches('input, textarea, select');
+      if (editing) return;
+      if (changedKeys.has(PKEY)) syncProfileToAllViews();
+      if (activeView === 'home') renderHomeView();
+      else if (activeView === 'history') renderFullHistoryView();
+      else if (activeView === 'profile') renderProfileView();
+      else if (activeView === 'daily' && dailyRitualPhase === 'idle') renderDailyView();
+    });
+    window.addEventListener('mc-shared-storage-connected', () => {
+      showToast('Dữ liệu Mystic Cat đang dùng chung trên máy này.');
+    });
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      if (window.MC_SHARED_STORAGE) await window.MC_SHARED_STORAGE.ready;
       initMobileViewport();
       initTheme();
       initStarfield(); renderTopicChips(); renderDeckGrid(); initSpreadButtons();
@@ -10298,6 +11985,13 @@
       document.addEventListener('keydown', event => { if (event.key === 'Escape') closeKeySummary(); });
       switchView('home'); initNativeMobileApp();
       document.addEventListener('keydown', e => { if (e.key === 'Escape') ['card-detail-modal', 'library-modal', 'history-modal'].forEach(hideModal); });
+      if (window.MC_SHARED_STORAGE && window.MC_SHARED_STORAGE.active) {
+        showToast('Dữ liệu Mystic Cat đang dùng chung trên máy này.');
+      } else if (window.MC_SHARED_STORAGE && window.MC_SHARED_STORAGE.enabled && !window.MC_SHARED_STORAGE.connected) {
+        showToast('Chưa kết nối dữ liệu chung. Chạy npm run wifi rồi tải lại trang.');
+      } else if (window.MC_SHARED_STORAGE && window.MC_SHARED_STORAGE.connected) {
+        showToast('Kho dữ liệu chung đang chờ bản có dữ liệu khởi tạo.');
+      }
     });
   </script>
 </body>
