@@ -17,18 +17,27 @@
   <script src="./js/oracle.js"></script>
   <script src="./js/numerology.js"></script>
   <style>
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; width:100%; max-width:100%; }
     body {
       background: linear-gradient(180deg, #13111c 0%, #1b1729 55%, #13111c 100%);
       color: #F2EDE4;
       font-family: 'Be Vietnam Pro', 'Roboto', system-ui, sans-serif;
       line-height: 1.65;
+      width:100%;
+      max-width:100%;
+      min-height:100vh;
+      min-height:100dvh;
       overflow-x: hidden;
       overscroll-behavior-y: contain;
       -webkit-tap-highlight-color: transparent;
       -webkit-font-smoothing: antialiased;
       padding-bottom: calc(4.8rem + env(safe-area-inset-bottom));
     }
+    *, *::before, *::after { box-sizing:border-box; }
+    img, svg, canvas, video { max-width:100%; }
+    .app-view, .app-view > *, main { min-width:0; }
+    .app-bottom-nav { height:calc(4.25rem + env(safe-area-inset-bottom)); padding-bottom:env(safe-area-inset-bottom); }
+    #toast-container { top:calc(.75rem + env(safe-area-inset-top)); right:max(.75rem,env(safe-area-inset-right)); }
     .home-tile { background: rgba(34, 29, 50, 0.88); border: 1px solid rgba(222, 192, 124, 0.22); border-radius: 1.15rem; padding: .9rem .6rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .45rem; transition: transform .18s, border-color .18s; }
     .home-tile:active { transform: scale(0.97); }
     .home-tile:hover { border-color: #DEC07C; }
@@ -1562,6 +1571,55 @@
       .profile-card-layout { display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); }
       .profile-card-hero { border-right:1px solid rgba(255,255,255,.1); border-bottom:0; }
       .profile-card-form { display:flex; flex-direction:column; justify-content:center; padding:2rem clamp(2rem,4vw,4rem); }
+    }
+    @media(max-width:600px) {
+      body { padding-bottom:calc(4.5rem + env(safe-area-inset-bottom)); }
+      header { position:sticky; }
+      header > div { padding-left:max(.75rem,env(safe-area-inset-left)); padding-right:max(.75rem,env(safe-area-inset-right)); }
+      main { padding-left:max(.75rem,env(safe-area-inset-left)); padding-right:max(.75rem,env(safe-area-inset-right)); }
+      #topbar-home, #topbar-sub { min-width:0; }
+      #topbar-home > div:first-child { min-width:0; }
+      #topbar-home h1 { max-width:8.5rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      #topbar-home > div:last-child { flex-shrink:0; }
+      #topbar-sub h2 { min-width:0; text-align:center; }
+      .app-bottom-nav {
+        left:max(0px,env(safe-area-inset-left));
+        right:max(0px,env(safe-area-inset-right));
+        height:calc(4.25rem + env(safe-area-inset-bottom));
+        min-height:calc(4.25rem + env(safe-area-inset-bottom));
+        padding-left:max(.35rem,env(safe-area-inset-left));
+        padding-right:max(.35rem,env(safe-area-inset-right));
+      }
+      .mnav-btn { min-width:0; min-height:3.35rem; padding:.4rem .15rem; font-size:.63rem; line-height:1.15; }
+      .mnav-btn > span { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .tarot-setup-hero { align-items:flex-start; }
+      .tarot-setup-hero > :last-child { max-width:42%; }
+      .tarot-system-grid { grid-template-columns:minmax(0,1fr); }
+      .tarot-system-grid .mode-btn:nth-child(3) { grid-column:auto; }
+      .tarot-spread-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .tarot-fan-row, .daily-fan-row { padding-left:.25rem; padding-right:.25rem; }
+      .pool-tile { width:72px; height:116px; }
+      .bcard { max-width:calc(100vw - 2rem); }
+      #library-modal > div,
+      #history-modal > div,
+      #card-detail-modal > div,
+      #zodiac-picker-modal > div,
+      #badge-notebook-modal > section,
+      #badge-unlock-modal > section,
+      #home-info-modal > section {
+        max-height:calc(92dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      }
+      #welcome-splash { padding:0; }
+      #welcome-splash > div { width:100%; max-width:none; height:100dvh; max-height:none; border-radius:0; border-left:0; border-right:0; }
+    }
+    @media(max-width:360px) {
+      header > div, main { padding-left:.5rem; padding-right:.5rem; }
+      #topbar-home h1 { max-width:6.5rem; }
+      #topbar-home > div:last-child { gap:.25rem; }
+      #topbar-home button { width:2.25rem; height:2.25rem; }
+      .home-tile { padding-left:.35rem; padding-right:.35rem; }
+      .tarot-spread-grid { gap:.45rem; }
+      .tarot-system-grid { gap:.45rem; }
     }
   </style>
 </head>
@@ -9853,6 +9911,23 @@
       window.addEventListener('resize', resize); resize(); if (!still) animate();
     }
 
+    function initMobileViewport() {
+      const viewport = window.visualViewport;
+      const updateViewport = () => {
+        const height = Math.round(viewport ? viewport.height : window.innerHeight);
+        const top = Math.round(viewport ? viewport.offsetTop : 0);
+        document.documentElement.style.setProperty('--app-viewport-height', `${height}px`);
+        document.documentElement.style.setProperty('--app-viewport-top', `${top}px`);
+      };
+      updateViewport();
+      window.addEventListener('resize', updateViewport, { passive: true });
+      window.addEventListener('orientationchange', updateViewport, { passive: true });
+      if (viewport) {
+        viewport.addEventListener('resize', updateViewport, { passive: true });
+        viewport.addEventListener('scroll', updateViewport, { passive: true });
+      }
+    }
+
     function initNativeMobileApp() {
       const cap = window.Capacitor;
       if (!cap || !cap.Plugins) return;
@@ -10181,6 +10256,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      initMobileViewport();
       initTheme();
       initStarfield(); renderTopicChips(); renderDeckGrid(); initSpreadButtons();
       setSystemMode('tarot'); updateHistoryBadge(); updateStepper(1);

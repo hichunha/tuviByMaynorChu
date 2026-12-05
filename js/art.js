@@ -308,6 +308,23 @@
     '20-Judgement.jpg', '21-TheWorld.jpg'
   ];
 
+  const MINOR_ART_RANKS = [
+    'ace', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight',
+    'nine', 'ten', 'page', 'knight', 'queen', 'king'
+  ];
+  const MINOR_ART_PNG = {
+    wands: new Set([2, 3, 4, 5, 7])
+  };
+
+  function getMinorArtPath(card) {
+    const suit = card.category;
+    const rank = MINOR_ART_RANKS[card.numVal - 1];
+    if (!rank || !['wands', 'cups', 'swords', 'pentacles'].includes(suit)) return null;
+    const pngRanks = MINOR_ART_PNG[suit];
+    const extension = pngRanks && pngRanks.has(card.numVal) ? 'png' : 'jpg';
+    return `./assets/tarot-78card/minor_arcana/${suit}/${card.numVal}-${rank}.${extension}`;
+  }
+
   function generateCardSVG(card, isTea = false, deckStyle = 'rws') {
     const uid = `${card.id}_${deckStyle}_${Math.random().toString(36).slice(2, 6)}`;
     if (isTea) return generateTeaLeafSVG(card, uid);
@@ -331,6 +348,10 @@
     if (card.category === 'major' && MAJOR_ART_FILES[card.idx]) {
       const imgPath = `./assets/tarot-78card/major_arcana/${MAJOR_ART_FILES[card.idx]}`;
       return `<div class="relative w-full h-full bg-[#160D27] flex items-center justify-center"><img src="${imgPath}" alt="${esc(card.name)}" loading="eager" decoding="sync" class="w-full h-full object-contain card-img-crisp" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" /><div class="hidden w-full h-full">${fallbackSvg}</div></div>`;
+    }
+    const minorImgPath = getMinorArtPath(card);
+    if (minorImgPath) {
+      return `<div class="relative w-full h-full bg-[#160D27] flex items-center justify-center"><img src="${minorImgPath}" alt="${esc(card.name)}" loading="eager" decoding="sync" class="w-full h-full object-contain card-img-crisp" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" /><div class="hidden w-full h-full">${fallbackSvg}</div></div>`;
     }
     return fallbackSvg;
   }
