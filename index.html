@@ -1528,6 +1528,29 @@
     #subscreen-title { font-size:clamp(.875rem,1.25vw,1.125rem); }
     .profile-card-layout { min-width:0; }
     .profile-card-hero,.profile-card-form { min-width:0; }
+    #home-greeting { font-family:Roboto,system-ui,sans-serif; letter-spacing:normal; }
+    #explore-test-menu > button {
+      display:grid;
+      grid-template-columns:3rem minmax(0,1fr) .75rem;
+      align-items:center;
+      gap:.875rem;
+      width:100%;
+      min-width:0;
+    }
+    #explore-test-menu > button > span:nth-child(2) { min-width:0; }
+    #library-grid {
+      place-items:stretch;
+      align-content:start;
+      justify-content:center;
+    }
+    #library-grid > button.sub-panel {
+      width:min(100%,220px);
+      justify-self:center;
+    }
+    #library-grid > button.sub-panel > div:first-child {
+      margin-left:auto;
+      margin-right:auto;
+    }
     body.light-theme .profile-card-hero { border-right-color:rgba(154,108,42,.18); }
     body.light-theme nav.app-bottom-nav { background:rgba(253,250,246,.94) !important; border-color:rgba(154,108,42,.22) !important; }
     @media(min-width:768px) {
@@ -4709,7 +4732,7 @@
       11: { theme: 'Khép năm bằng dịu dàng', prompt: 'Điều nhỏ nào trong năm nay bạn muốn cảm ơn chính mình?' }
     };
     const DAILY_STREAK_BADGES = [
-      { id: 'first-light', days: 3, title: 'Ánh Sao Đầu Tiên', icon: 'fa-sparkles' },
+      { id: 'first-light', days: 3, title: 'Ánh Sao Đầu Tiên', icon: 'fa-star' },
       { id: 'steady-orbit', days: 7, title: 'Quỹ Đạo Bền Bỉ', icon: 'fa-moon' },
       { id: 'starlight-keeper', days: 14, title: 'Người Giữ Ánh Sao', icon: 'fa-star' },
       { id: 'cosmic-journey', days: 30, title: 'Hành Trình Tinh Tú', icon: 'fa-award' }
@@ -4822,10 +4845,20 @@
           newlyUnlocked.push(badge.id);
         }
       });
-      const s = { count, last: today, badges: Array.from(badges) };
+      const badgeIcons = {};
+      DAILY_STREAK_BADGES.forEach(badge => {
+        if (badges.has(badge.id)) badgeIcons[badge.id] = badge.icon;
+      });
+      const s = { count, last: today, badges: Array.from(badges), badgeIcons };
       try { localStorage.setItem(SKEY, JSON.stringify(s)); } catch (e) {}
       if ($('daily-streak-num')) $('daily-streak-num').textContent = s.count;
       return { ...s, newlyUnlocked };
+    }
+
+    function getSavedBadgeIcon(badge, saved) {
+      const icon = saved && saved.badgeIcons && saved.badgeIcons[badge.id];
+      const currentIcon = icon === 'fa-sparkles' ? 'fa-star' : icon;
+      return typeof currentIcon === 'string' && /^fa-[a-z0-9-]+$/.test(currentIcon) ? currentIcon : badge.icon;
     }
 
     function renderBadgeNotebook() {
@@ -4854,7 +4887,7 @@
             const unlocked = isUnlocked(badge);
             const remaining = Math.max(0, badge.days - count);
             return `<article class="flex items-center gap-3 rounded-2xl border ${unlocked ? 'border-gold-300/35 bg-gold-300/[0.08]' : 'border-white/10 bg-white/[0.025]'} p-3">
-              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${unlocked ? 'bg-gold-300/15 text-gold-200' : 'bg-white/5 text-blush-200/40'}"><i class="fa-solid ${unlocked ? badge.icon : 'fa-lock'} text-lg" aria-hidden="true"></i></div>
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${unlocked ? 'bg-gold-300/15 text-gold-200' : 'bg-white/5 text-blush-200/40'}"><i class="fa-solid ${unlocked ? getSavedBadgeIcon(badge, saved) : 'fa-lock'} text-lg" aria-hidden="true"></i></div>
               <div class="min-w-0"><h3 class="truncate text-xs font-bold ${unlocked ? 'text-gold-100' : 'text-blush-200/65'}">${badge.title}</h3><p class="mt-1 text-[10px] ${unlocked ? 'text-emerald-200/80' : 'text-blush-200/50'}">${unlocked ? 'Đã mở khóa' : `${remaining} ngày nữa · mốc ${badge.days} ngày`}</p></div>
             </article>`;
           }).join('')}
@@ -5496,7 +5529,7 @@
           </div>
           <p class="mt-1.5 text-[10px] text-blush-200/60">${nextBadge ? daysLeft ? `Còn ${daysLeft} ngày để mở khóa “${nextBadge.title}”` : `Bạn đã mở khóa “${nextBadge.title}”` : 'Bạn đã mở khóa trọn bộ huy hiệu hành trình.'}</p>
           <div class="mt-2 flex flex-wrap gap-1.5" aria-label="Huy hiệu đã mở khóa">
-            ${earnedBadges.length ? earnedBadges.map(badge => `<span class="inline-flex items-center gap-1 rounded-full border border-gold-300/20 bg-gold-300/[0.07] px-2 py-1 text-[9px] font-bold text-gold-200"><i class="fa-solid ${badge.icon}" aria-hidden="true"></i>${badge.title}</span>`).join('') : '<span class="text-[10px] text-blush-200/55">Huy hiệu đầu tiên sẽ mở ở mốc 3 ngày.</span>'}
+            ${earnedBadges.length ? earnedBadges.map(badge => `<span class="inline-flex items-center gap-1 rounded-full border border-gold-300/20 bg-gold-300/[0.07] px-2 py-1 text-[9px] font-bold text-gold-200"><i class="fa-solid ${getSavedBadgeIcon(badge, streak)}" aria-hidden="true"></i>${badge.title}</span>`).join('') : '<span class="text-[10px] text-blush-200/55">Huy hiệu đầu tiên sẽ mở ở mốc 3 ngày.</span>'}
           </div>`;
       }
       if ($('home-daily-prompt')) $('home-daily-prompt').textContent = getDailyReflectionQuestion(dailyCard);
@@ -9250,7 +9283,7 @@
       if ($('profile-badges-list')) {
         $('profile-badges-list').innerHTML = profileBadges.length
           ? profileBadges.map(badge => `<div class="flex min-w-0 items-center gap-2 rounded-xl border border-gold-300/20 bg-gold-300/[0.06] p-2.5">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gold-300/15 text-gold-200"><i class="fa-solid ${badge.icon}" aria-hidden="true"></i></span>
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gold-300/15 text-gold-200"><i class="fa-solid ${getSavedBadgeIcon(badge, streakData)}" aria-hidden="true"></i></span>
               <span class="min-w-0"><strong class="block truncate text-[10px] text-gold-100">${badge.title}</strong><span class="text-[9px] text-blush-200/55">${badge.days} ngày</span></span>
             </div>`).join('')
           : '<p class="col-span-2 rounded-xl border border-dashed border-white/10 px-3 py-4 text-center text-[10px] text-blush-200/55">Huy hiệu đầu tiên sẽ xuất hiện khi bạn giữ nhịp 3 ngày.</p>';
